@@ -1,0 +1,25 @@
+﻿
+
+
+
+DengjiJushi_story = {
+    type = character
+    text = { 
+        trigger = { 
+            has_variable = SanGong_Zhongxing_var
+        } 
+        localization_key = DengjiJushi_story_1
+    }
+    text = { 
+        trigger = { 
+                has_variable = SanGong_HunJun_var2
+        } 
+        localization_key = DengjiJushi_story_2
+    }
+    text = { 
+        trigger = { 
+            always = yes
+        } 
+        localization_key = DengjiJushi_story_3
+    }
+}

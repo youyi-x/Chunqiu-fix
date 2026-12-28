@@ -1,0 +1,51 @@
+﻿# ────────────────────────────────────────────────────────────────────────────
+# 战争召封臣 · 军书群发
+#
+#   root        = 战争领袖（攻方君主或守方君主）
+#   $THRESHOLD$ = 兵力门槛，只向 max_military_strength >= 该值的直属封臣发军书
+#   $TT$        = 说明行的本地化键（玩家选档时显示所选范围，AI 用通用键）
+#   依赖        = root 上的变量 dm_war_call_war（由 on_war_started 写入，选项用后即删）
+#
+#   受召者仍走原版式「应召 / 拒命」事件：攻方 dm_war_call.0001，守方 0002。
+#   本效果不藏任何东西：说明行与逐个封臣的名单都作为 tooltip 列出，玩家能看清谁收了军书。
+# ────────────────────────────────────────────────────────────────────────────
+
+# 攻方君主发军书
+dm_war_call_attacker_letters_effect = {
+	save_scope_as = dm_war_call_attacker_leader
+	scope:dm_war_call_attacker_leader.var:dm_war_call_war = { save_scope_as = dm_war_call_war }
+	# 说明行：召的是哪一档
+	custom_tooltip = $TT$
+	# 名单：逐个列出受书者（tooltip 在当前作用域求值，故能显示各自姓名）
+	every_vassal = {
+		limit = {
+			is_landed = yes
+			max_military_strength >= $THRESHOLD$
+			NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			# 正在与君上交战的封臣不发军书：他已在此战对立面，不应被问「救不救君上」
+			NOT = { is_at_war_with = scope:dm_war_call_attacker_leader }
+			dmcf_770_letter_valid = { SIDE = attacker LEADER = scope:dm_war_call_attacker_leader }
+		}
+		custom_tooltip = dm_war_call_letter_to_vassal_tt
+		trigger_event = dm_war_call.0001
+	}
+}
+
+# 守方君主发军书
+dm_war_call_defender_letters_effect = {
+	save_scope_as = dm_war_call_defender_leader
+	scope:dm_war_call_defender_leader.var:dm_war_call_war = { save_scope_as = dm_war_call_war }
+	custom_tooltip = $TT$
+	every_vassal = {
+		limit = {
+			is_landed = yes
+			max_military_strength >= $THRESHOLD$
+			NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			# 正在与君上交战的封臣不发军书（含正在攻打君上的叛臣）
+			NOT = { is_at_war_with = scope:dm_war_call_defender_leader }
+			dmcf_770_letter_valid = { SIDE = defender LEADER = scope:dm_war_call_defender_leader }
+		}
+		custom_tooltip = dm_war_call_letter_to_vassal_tt
+		trigger_event = dm_war_call.0002
+	}
+}

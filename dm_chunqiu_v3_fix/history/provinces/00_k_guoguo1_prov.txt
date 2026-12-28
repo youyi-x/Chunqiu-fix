@@ -1,0 +1,352 @@
+﻿##### d_guoshi2 ############################
+
+### c_guo4
+# GUO
+2194 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = hemp_district
+			level = 6
+			buildings = {
+				hemp_thatching_1
+				ropeworks_1
+				hemp_weaving_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				syrup_boiling_vats_1
+			}
+		}
+	}
+}
+# ZHONGQIU
+77 = {
+	holding = none
+}
+
+
+### c_xing
+# XING
+72 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = hemp_district
+			level = 6
+			buildings = {
+				hemp_thatching_1
+				ropeworks_1
+				hemp_weaving_1
+			}
+		}
+		district = {
+			type = mine_district
+			level = 6
+			buildings = {
+				bronze_artisan_workshop_1
+				bell_foundry_1
+				artillery_works_1
+			}
+		}
+	}
+}
+
+
+### c_anyang1
+# ANYANG1
+2195 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = hemp_district
+			level = 6
+			buildings = {
+				hemp_thatching_1
+				ropeworks_1
+				hemp_weaving_1
+			}
+		}
+		district = {
+			type = wine_district
+			level = 6
+			buildings = {
+				beam_press_1
+				syrup_boiling_vats_1
+				vinegar_stores_1
+			}
+		}
+		district = {
+			type = flax_district
+			level = 6
+			buildings = {
+				textiles_flax_building_1
+				linseed_oil_1
+				varnishing_workshop_1
+			}
+		}
+	}
+}
+
+
+##### d_muqiushi ############################
+
+### c_muqiu
+# MUQIU
+66 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = hemp_district
+			level = 6
+			buildings = {
+				hemp_thatching_1
+				ropeworks_1
+				hemp_weaving_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				syrup_boiling_vats_1
+			}
+		}
+	}
+}
+
+
+### c_beixing
+# BEIXING
+71 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = salt_district
+			level = 6
+			buildings = {
+				pan_smith_1
+				salt_taxation_office_1
+				sack_basket_weavers_1
+			}
+		}
+		district = {
+			type = fish_district
+			level = 6
+			buildings = {
+				fish_oil_vats_1
+				glue_cauldrons_1
+				fish_saltery_1
+			}
+		}
+	}
+}
+
+
+### c_qing3
+# QING
+2193 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = ceramics_district
+			level = 6
+			buildings = {
+				fuel_charcoal_burners_1
+				ceramics_glazeworks_1
+				luxury_ceramics_workshops_1
+			}
+		}
+		district = {
+			type = wine_district
+			level = 6
+			buildings = {
+				beam_press_1
+				syrup_boiling_vats_1
+				vinegar_stores_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				# DM Fix: no free slot, seasonal_labor_shared_1
+			}
+		}
+	}
+}
+# LINYI
+2192 = {
+	holding = none
+}
+
+
+##### d_xiguoshi ############################
+
+### c_liushu
+# LIUSHU
+69 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = salt_district
+			level = 6
+			buildings = {
+				pan_smith_1
+				salt_taxation_office_1
+				sack_basket_weavers_1
+			}
+		}
+		district = {
+			type = stone_district
+			level = 6
+			buildings = {
+				stone_masons_1
+				stone_statue_workshop_1
+				millstone_workshop_1
+			}
+		}
+	}
+}
+
+
+### c_ke
+# KE
+75 = {
+	culture = qi
+	rite = qili_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = salt_district
+			level = 6
+			buildings = {
+				pan_smith_1
+				salt_taxation_office_1
+				sack_basket_weavers_1
+			}
+		}
+		district = {
+			type = flax_district
+			level = 6
+			buildings = {
+				textiles_flax_building_1
+				linseed_oil_1
+				varnishing_workshop_1
+			}
+		}
+	}
+}
+# XUELING
+73 = {
+	holding = none
+}

@@ -1,0 +1,131 @@
+﻿#############  于山  #############
+yushanguo1={
+  sexuality = heterosexual
+  name="guchaoxiannan7"
+  dynasty=xin1192
+  rite = "huimo_shaman_rite"
+  culture="huimo"
+
+  3826.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+########################
+zhizuozuchenshi1={
+  sexuality = heterosexual
+  name="shi5"
+  dynasty_house=house_baijia10
+	rite = "xizhouli" 
+	culture="zhou"
+  father=han1161
+  trait = DM_Xing_Gui
+
+  3787.1.1 = {
+		birth = yes
+	}
+  3844.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+zhizuozuchenshi2={
+  sexuality = heterosexual
+  name="fou1"
+  dynasty_house=house_baijia10
+	rite = "xizhouli" 
+	culture="zhou"
+  father=zhizuozuchenshi1
+  trait = DM_Xing_Gui
+
+  3807.1.1 = {
+		birth = yes
+	}
+  3849.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+zhizuozuchenshi3={
+  name="heng"
+  dna=hand_qiandai_dna  
+  dynasty_house=house_baijia10
+	rite = "xizhouli" 
+	culture="zhou"
+	sexuality = heterosexual
+  father=zhizuozuchenshi2
+  trait = DM_Xing_Gui 
+  trait = education_martial_5
+  trait = lustful
+  trait = content
+  trait = eccentric 
+  trait = gallant
+  trait = logistician
+  trait = military_engineer
+  trait = fs_red_dragon_blood
+  diplomacy=15
+	martial=15
+	intrigue=15
+	stewardship=15
+	learning=12
+
+  3834.1.1 = {
+		birth = yes
+		effect = { add_character_flag = dm_chuangjieren }#制作组
+	}
+  3850.1.1 = {
+		add_spouse = zhizuozuchenshi3wife
+		effect = {
+			set_relation_soulmate = character:zhizuozuchenshi3wife
+		}
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+
+zhizuozuchenshi3wife = {
+  name="mi3"
+  female=yes
+	rite = "xizhouli" 
+	culture="zhou"
+	sexuality = heterosexual
+  dna = hand_qiandai_wife_dna
+  dynasty_house=house_baijia155
+  trait = beauty_good_3
+  trait = education_martial_5
+  trait = DM_Xing_Ji
+  trait = chaste
+  trait = humble
+  trait = patient
+  trait = gregarious
+  father=han331
+  diplomacy=15
+	martial=15
+	intrigue=15
+	stewardship=15
+	learning=12
+  3834.1.1 = {
+		birth = yes
+	}
+  3850.1.1 = {
+		add_spouse = zhizuozuchenshi3
+    effect = {
+			if = { limit = { NOT = { has_relation_soulmate = character:zhizuozuchenshi3 } } set_relation_soulmate = character:zhizuozuchenshi3 }
+		}
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+
+}

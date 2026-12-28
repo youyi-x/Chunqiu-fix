@@ -1,0 +1,118 @@
+﻿namespace = dm_fw_deyu_wangquan
+
+dm_fw_deyu_wangquan.0001 = {
+	type = character_event
+	title = dm_fw_deyu_wangquan.0001_t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:dm_fw_deyu_wangquan_on_water = yes }
+				desc = dm_fw_deyu_wangquan.0001_water_d
+			}
+			desc = dm_fw_deyu_wangquan.0001_land_d
+		}
+		desc = dm_fw_deyu_wangquan.0001_common_d
+	}
+	theme = travel
+	override_background = {
+		trigger = { scope:dm_fw_deyu_wangquan_on_water = yes }
+		reference = fp1_ocean
+	}
+	override_background = { reference = ep3_campfire }
+	left_portrait = {
+		character = root
+		# 儿童沿用已有适龄待机/倾听分支；成人低头端详，朝向右侧老者。
+		triggered_animation = {
+			trigger = { is_adult = no }
+			animation = idle
+		}
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:dm_fw_deyu_wangquan_elder
+		animation = dm_fw_deyu_wangquan_teaching
+		hide_info = yes
+	}
+	trigger = { dm_fw_deyu_wangquan_eligible_trigger = yes }
+	immediate = {
+		remove_character_flag = dm_fw_deyu_wangquan_pending
+		# 先锁本人终身资格，再准备本场演出；落空及入场失败不走此处。
+		add_character_flag = dm_fw_deyu_wangquan_seen
+		# 背景与首句共用本次入场快照；后续换省或水陆转换不改本场呈现。
+		save_scope_value_as = { name = dm_fw_deyu_wangquan_on_water value = no }
+		if = {
+			limit = { exists = location }
+			if = {
+				limit = { location = { is_sea_province = yes } }
+				save_scope_value_as = { name = dm_fw_deyu_wangquan_on_water value = yes }
+			}
+		}
+		# 沿用丁公凿井/东施的无雇主人物池范例；不借用或改变真实队员。
+		# 本场只造一名老者，无王朝、雇主、廷臣/旅行队关系或永久人物变量。
+		# 结束后留在原生人物池收尾，不以死亡、短寿命或延迟事件清场。
+		create_character = {
+			name = dm_fw_deyu_wangquan_elder_name
+			age = { 60 75 }
+			gender = male
+			random_traits = no
+			dynasty = none
+			culture = root.culture
+			faith = root.faith
+			location = root.location
+			save_scope_as = dm_fw_deyu_wangquan_elder
+			after_creation = {
+				# 地点不作资格门槛；存在时才将人物放到本次歇脚处的人物池。
+				if = {
+					limit = { exists = root.location }
+					move_to_pool_at = root.location
+				}
+			}
+		}
+	}
+	on_trigger_fail = { remove_character_flag = dm_fw_deyu_wangquan_pending }
+
+	# 搁简分鱼：悬浮先显示动作，再由引擎显示本人的实际减压。
+	option = {
+		name = dm_fw_deyu_wangquan.0001.a
+		custom_tooltip = dm_fw_deyu_wangquan.0001.a_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_deyu_wangquan_settled } }
+			hidden_effect = { add_character_flag = dm_fw_deyu_wangquan_settled }
+			stress_impact = { base = -15 }
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 2 has_trait = content }
+		}
+	}
+
+	# 收紧筌口：只授管理生活方式经验，不造鱼筌或物品。
+	option = {
+		name = dm_fw_deyu_wangquan.0001.b
+		custom_tooltip = dm_fw_deyu_wangquan.0001.b_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_deyu_wangquan_settled } }
+			hidden_effect = { add_character_flag = dm_fw_deyu_wangquan_settled }
+			add_stewardship_lifestyle_xp = 100
+		}
+		ai_chance = {
+			base = 30
+			modifier = { factor = 2 has_trait = diligent }
+		}
+	}
+
+	# 另讲一遍：只授学识生活方式经验，一个窗口收束。
+	option = {
+		name = dm_fw_deyu_wangquan.0001.c
+		custom_tooltip = dm_fw_deyu_wangquan.0001.c_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_deyu_wangquan_settled } }
+			hidden_effect = { add_character_flag = dm_fw_deyu_wangquan_settled }
+			add_learning_lifestyle_xp = 100
+		}
+		ai_chance = {
+			base = 35
+			modifier = { factor = 2 has_trait = patient }
+		}
+	}
+}

@@ -1,0 +1,25 @@
+﻿# Only vanilla county references that resolve on the parent map.
+trade_good_medicaments = { counties = { c_bazhou c_zhenfan c_woye c_quzhou c_changzhou c_wuyuan c_qingyang c_wulan } }
+trade_good_horses = { counties = { c_tui c_zhenfan c_tao c_wulan } }
+trade_good_honey = { counties = { c_qingyuan c_wa c_kaizhou c_luyang c_yulin c_chengdu c_bazhou c_suo c_nanxi c_langya } }
+trade_good_cattle = { counties = { c_qingyang c_tui c_kankan c_zhenfan c_quzhou c_tao c_wulan c_luyang c_yezhou c_hehe } }
+trade_good_copper = { counties = { c_suo } }
+trade_good_dyes = { counties = { c_suo c_baishan c_qingyuan } }
+trade_good_fish = { counties = { c_yazhou c_dongguan c_suo c_tui } }
+trade_good_flax = { counties = { c_tui } }
+trade_good_fruit = { counties = { c_yulin c_kankan c_yazhou c_quzhou c_yunyang c_bazhou } }
+trade_good_grain = { counties = { c_jianyang } }
+trade_good_hemp = { counties = { c_linzhou c_quzhou c_nanxi c_yunyang c_qiongzhou c_xiangcheng c_meizhou c_langzhou c_dang } }
+trade_good_incense = { counties = { c_yulin c_yazhou c_dongguan c_putao } }
+trade_good_iron = { counties = { c_huaian c_qiongzhou } }
+trade_good_ivory = { counties = { c_kankan } }
+trade_good_millet = { counties = { c_zhenfan c_wulan c_wuyuan c_jiushijiuquan c_woye c_qingyang c_langya c_tui c_linzhou c_zhanyin c_wa c_jianyang } }
+trade_good_rice = { counties = { c_changzhou c_yunyang c_putao c_dongguan c_langzhou c_baishan c_dang c_jiangling c_kankan c_yulin } }
+trade_good_salt = { counties = { c_changzhou c_jianyang c_chengdu } }
+trade_good_silk = { counties = { c_changzhou c_yunyang c_jiangling c_chengdu } }
+trade_good_spices = { counties = { c_chengdu c_dongguan c_meizhou c_qiongzhou c_yazhou c_yulin } }
+trade_good_stone = { counties = { c_chengji c_huaian c_kaizhou c_qiongzhou c_suo c_tao c_wuyuan c_xiangcheng c_xiaoguan c_yezhou c_meizhou } }
+trade_good_sugar = { counties = { c_putao c_changzhou } }
+trade_good_wood = { counties = { c_quzhou c_yazhou c_kaizhou c_bazhou c_dongguan c_langzhou c_nanxi c_jiangling c_luyang c_baishan c_chengji c_dang c_hehe c_huaian c_jiushijiuquan c_langya c_linzhou c_qingyang c_qingyuan c_tao c_wa c_woye c_wuyuan c_xiangcheng c_xiaoguan c_yezhou c_zhanyin c_putao } }
+trade_good_wool = { counties = { c_zhenfan c_jiushijiuquan c_linzhou c_kankan c_zhanyin c_hehe c_wulan c_baishan c_woye c_langya c_xiaoguan c_yezhou c_huaian c_chengji } }
+trade_good_tea = { counties = { c_qiongzhou c_putao c_jianyang c_meizhou c_xiangcheng c_yunyang c_chengji c_chengdu } }

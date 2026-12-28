@@ -1,0 +1,974 @@
+﻿namespace = british_isles
+
+##################################################
+
+### British Isles Major Decision Events
+
+# 0001 - Reclaiming Britannia
+# 1001 - Restoring the Danelaw
+# 2001 - Embrace English Culture
+# 3001 - Request Laudabiliter
+
+##################################################
+
+##################################################
+# Reclaim Britannia
+# by Linnéa Thimrén
+##################################################
+
+british_isles.0001 = {
+	type = character_event
+	title = british_isles.0001.t
+	desc = british_isles.0001.desc
+	theme = realm
+	left_portrait = {
+		character = scope:reclaimer
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		save_scope_as = reclaimer
+		reclaim_britannia_decision_effect = yes
+		legend_seed_great_deed_region_effect = {
+			REGION = geographical_region:world_europe_west_britannia
+		}
+	}
+
+	option = {
+		name = british_isles.0001.a
+	}
+}
+
+# Players informed
+british_isles.0002 = {
+	type = character_event
+	title = british_isles.0001.t
+	desc = british_isles.0002.desc
+	theme = realm
+	left_portrait = {
+		character = scope:reclaimer
+		animation = personality_honorable
+	}
+
+	option = { # Not celtic
+		name = british_isles.0002.a
+		trigger = {
+			NOR = {
+				culture = { has_cultural_pillar = heritage_goidelic }
+				culture = { has_cultural_pillar = heritage_brythonic }
+			}
+		}
+	}
+	option = { # Also celtic
+		name = british_isles.0002.b
+		trigger = {
+			OR = {
+				culture = { has_cultural_pillar = heritage_goidelic }
+				culture = { has_cultural_pillar = heritage_brythonic }
+			}
+		}
+	}
+}
+
+##################################################
+# Restoring the Danelaw
+# by Linnéa Thimrén
+##################################################
+
+british_isles.1001 = {
+	type = character_event
+	title = british_isles.1001.t
+	desc = british_isles.1001.desc
+	theme = realm
+	orphan = yes
+	left_portrait = {
+		character = scope:restorer
+		animation = personality_honorable
+	}
+
+	immediate = {
+		save_scope_as = restorer
+		
+		restore_the_danelaw_effect = yes
+	}
+
+	option = {
+		name = british_isles.1001.a
+	}
+}
+
+# Players informed of the Danelaw being created
+british_isles.1002 = {
+	type = character_event
+	title = british_isles.1002.t
+	orphan = yes
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+				}
+				desc = british_isles.1002.desc_same_culture
+			}
+			desc = british_isles.1002.desc
+		}
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:restorer
+		animation = personality_honorable
+	}
+	override_background = { reference = farmland }
+
+	option = { # Not Danish
+		name = british_isles.1002.a
+		trigger = {
+			NOT = { culture = { has_cultural_pillar = heritage_north_germanic } }
+		}
+	}
+
+	option = { # Also Danish
+		name = british_isles.1002.b
+		trigger = {
+			culture = { has_cultural_pillar = heritage_north_germanic }
+		}
+	}
+
+	option = { # Give players close to restorer a chance to convert
+		name = british_isles.1002.c
+		trigger = {
+			root.culture != scope:restorer.culture
+			OR = {
+				is_close_family_of = scope:restorer
+				is_vassal_of = scope:restorer
+			}
+		}
+		set_culture = scope:restorer.culture
+		hidden_effect = {
+			if = {
+				limit = { any_spouse = { is_landed = no } }
+				every_spouse = {
+					set_culture = scope:restorer.culture
+				}
+			}
+			if = {
+				limit = {
+					any_close_family_member = {
+						is_landed = no
+						NOT = { is_spouse_of = prev }
+					}
+				}
+				every_close_family_member = {
+					limit = {
+						is_landed = no
+						NOT = { is_spouse_of = prev }
+					}
+					set_culture = scope:restorer.culture
+				}
+			}
+		}
+	}
+}
+
+#	You proposition a powerful opposing warlord about partitioning the nation.
+#		by Ewan Cowhig Croft
+british_isles.1011 = {
+	type = character_event
+	title = british_isles.1011.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { negotiate_the_danelaw_norse_side_trigger = yes }
+				desc = british_isles.1011.nord
+			}
+			desc = british_isles.1011.brit
+		}
+		desc = british_isles.1011.outro
+	}
+	theme = crown
+	left_portrait = {
+		character = scope:ntd_actor
+		animation = personality_rational
+	}
+	
+
+	immediate = {
+		# Grab actors.
+		## Root initially.
+		save_scope_as = ntd_actor
+		## But also the best possible opposition.
+		### We start by grabbing all possible opposition.
+		
+		### Then sort through those to find the best.
+		
+		## Now, let's figure out who's who.
+		scope:ntd_actor = {
+			if = {
+				limit = { negotiate_the_danelaw_british_side_trigger = yes }
+				save_scope_as = ntd_brit
+			}
+			else = { save_scope_as = ntd_nord }
+		}
+		
+	}
+
+	# Send the letter.
+	option = {
+		name = british_isles.1011.a
+
+		# Scope:ntd_recipient will get to decide.
+		custom_tooltip = british_isles.1011.a.tt
+		
+		# Show the possible results.
+		show_as_tooltip = { negotiate_the_danelaw_each_way_effect = yes }
+
+		# No stress for the basic option.
+		ai_chance = {
+			# AI should always be fairly likely to pick this.
+			base = 100
+		}
+	}
+	
+	# Send the letter, and an open hand of friendship.
+	option = {
+		name = british_isles.1011.b
+		trigger = {
+			# Must be following a reformed faith.
+			faith = {
+				NOT = { has_doctrine_parameter = unreformed }
+			}
+			# And be able to accept them as a friend.
+			always = no
+		}
+
+		# All of the above results apply.
+		custom_tooltip = british_isles.1011.b.above_applies.tt
+		# But also you'll take them into your faith & household.
+		custom_tooltip = british_isles.1011.b.offer_faith.tt
+		save_scope_value_as = {
+			name = ntd_friendship_offered
+			value = yes
+		}
+		
+
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+			zealous = medium_stress_impact_loss
+			forgiving = major_stress_impact_loss
+			trusting = major_stress_impact_loss
+			shy = minor_stress_impact_gain
+			cynical = medium_stress_impact_gain
+			vengeful = major_stress_impact_gain
+			paranoid = major_stress_impact_gain
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_compassion = 1
+				ai_vengefulness = -1
+			}
+			modifier = {	# Weight up for stress.
+				add = 10
+				has_trait = gregarious
+			}
+			modifier = {	# Weight up for stress.
+				add = 20
+				has_trait = zealous
+			}
+			modifier = {	# Weight up for stress.
+				add = 30
+				has_trait = forgiving
+			}
+			modifier = {	# Weight up for stress.
+				add = 30
+				has_trait = trusting
+			}
+			modifier = {	# Weight down for stress.
+				add = -10
+				has_trait = shy
+			}
+			modifier = {	# Weight down for stress.
+				add = -20
+				has_trait = cynical
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = vengeful
+			}
+			modifier = {	# Weight down for stress.
+				add = -30
+				has_trait = paranoid
+			}
+		}
+	}
+	
+	# Diplomacy is the coward's way out!
+	option = {
+		name = british_isles.1011.c
+
+		# The Danelaw may yet be negotiated by someone else.
+		custom_tooltip = british_isles.1011.c.tt
+		remove_list_global_variable = {
+			name = unavailable_unique_decisions
+			target = flag:negotiate_the_danelaw_decision
+		}
+
+		# No stress for cancelling out of a decision before it's started.
+		ai_chance = {
+			# If the AI has taken the decision, then they should always go through with it.
+			base = 0
+		}
+	}
+}
+
+scripted_effect british_isles_1021_notify_other_players_effect = {
+	every_player = {
+		limit = {
+			NOR = {
+				this = scope:ntd_actor
+				always = no
+			}
+			any_sub_realm_county = {
+				title_province = { geographical_region = world_europe_west_britannia }
+			}
+		}
+		trigger_event = british_isles.1022
+	}
+}
+
+#	An enemy ruler proposes that you and they partition k_england.
+#		by Ewan Cowhig Croft
+
+
+#	Danelaw Negotiated, other POV.
+#		by Ewan Cowhig Croft
+british_isles.1022 = {
+	type = character_event
+	title = british_isles.1022.t
+	desc = british_isles.1022.desc
+	theme = crown
+	left_portrait = {
+		character = scope:ntd_actor
+		animation = personality_honorable
+	}
+	
+	override_background = { reference = farmland }
+
+	immediate = {
+		play_music_cue = "mx_cue_peace_ensues"
+		# Show the effects playing out elsewhere.
+		show_as_tooltip = { negotiate_the_danelaw_accept_effect = yes }
+		# Save a dummy gender for loc.
+		random_dummy_gender_soldier_effect = { SCOPE_NAME = dummy_gender }		
+	}
+
+	# What brazen treachery of their countrywomenmen is this?
+	option = {
+		name = british_isles.1022.a
+
+		# A partition is begun...
+		custom_tooltip = british_isles.1022.a.tt
+
+		# No stress for a simply notification event.
+		ai_chance = {
+			# No need for complex AI chance for single-option event.
+			base = 100
+		}
+	}
+}
+
+#	Partition Result - Destruction
+british_isles.1031 = {
+	hidden = yes
+	orphan = yes
+
+	trigger = {
+		# Partition must be active.
+		always = no
+		# And the destroyed title must be one of the two partitioned entities.
+		OR = {
+			always = no
+			always = no
+		}
+	}
+
+	immediate = {
+		# If k_england has been destroyed, set k_danelaw as the de jure inheritor.
+		if = {
+			limit = { always = no }
+			
+			# Try to grab the old holder for down the line.
+			if = {
+				limit = {
+					is_alive = yes
+				}
+				save_scope_as = loser
+			}
+		}
+		# If k_danelaw has been destroyed, set k_england as the de jure inheritor.
+		if = {
+			limit = { always = no }
+			
+			if = {
+				limit = {
+					is_alive = yes
+				}
+				save_scope_as = loser
+			}
+		}
+		# Either way, trigger the maintenance event.
+		trigger_event = british_isles.1041
+	}
+}
+
+#	Partition Result - Gained Both
+british_isles.1032 = {
+	hidden = yes
+
+	trigger = {
+		# Partition must be active.
+		always = no
+		# The gained title must be one of the two partitioned entities.
+		OR = {
+			always = no
+			always = no
+		}
+		# And you must now hold both titles.
+		always = no
+		always = no
+	}
+
+	immediate = {
+		# If k_england has been inherited, set k_danelaw as the de jure inheritor.
+		if = {
+			limit = { always = no }
+			
+			# Try to grab the old holder for down the line.
+			if = {
+				limit = { exists = scope:previous_holder }
+				scope:previous_holder = { save_scope_as = loser }
+			}
+		}
+		# If k_danelaw has been inherited, set k_england as the de jure inheritor.
+		if = {
+			limit = { always = no }
+			
+			# Try to grab the old holder for down the line.
+			if = {
+				limit = { exists = scope:previous_holder }
+				scope:previous_holder = { save_scope_as = loser }
+			}
+		}
+		# Either way, trigger the maintenance event.
+		trigger_event = british_isles.1041
+	}
+}
+
+scripted_trigger british_isles_1033_england_lost_last_de_jure_trigger = {
+	AND = {
+		always = no
+		always = no
+	}
+}
+
+scripted_trigger british_isles_1033_danelaw_lost_last_de_jure_trigger = {
+	AND = {
+		always = no
+		always = no
+	}
+}
+
+#	Partition Result - Lost All De Jure
+british_isles.1033 = {
+	hidden = yes
+
+	trigger = {
+		# Partition must be active.
+		always = no
+		# Must hold one of the two partitioned titles.
+		OR = {
+			always = no
+			always = no
+		}
+		# But not any of the de jure land beneath them.
+		OR = {
+			# First the k_england check.
+			british_isles_1033_england_lost_last_de_jure_trigger = yes
+			# Then the k_danelaw check.
+			british_isles_1033_danelaw_lost_last_de_jure_trigger = yes
+		}
+	}
+
+	immediate = {
+		# If k_england has lost its last de jure, set k_danelaw as the de jure inheritor.
+		if = {
+			limit = { british_isles_1033_england_lost_last_de_jure_trigger = yes }
+			
+			# Try to grab the old holder for down the line.
+			
+		}
+		# If k_danelaw has lost its last de jure, set k_england as the de jure inheritor.
+		if = {
+			limit = { british_isles_1033_danelaw_lost_last_de_jure_trigger = yes }
+			
+			# Try to grab the old holder for down the line.
+			
+		}
+		# Either way, trigger the maintenance event.
+		trigger_event = british_isles.1041
+	}
+}
+
+#	Partition Result - Processing
+british_isles.1041 = {
+	hidden = yes
+
+	trigger = {
+		# Prevent looping my ensuring that the partition is active...
+		always = no
+	}
+
+	immediate = {
+		# ... & then immediately removing its active status.
+		
+		# First, let's save some scopes for loc & general convenience.
+		
+		if = {
+			limit = { always = no }
+			
+		}
+		else_if = {
+			limit = { always = no }
+			
+		}
+		
+		# Send out result events.
+		## To the winner.
+		
+		## If they're still alive, to the loser.
+		if = {
+			limit = { exists = scope:loser }
+			scope:loser = { trigger_event = british_isles.1052 }
+		}
+		## And any other players within the British Isles.
+		every_player = {
+			limit = {
+				NOR = {
+					always = no
+					AND = {
+						exists = scope:loser
+						this = scope:loser
+					}
+				}
+				any_sub_realm_county = {
+					title_province = { geographical_region = world_europe_west_britannia }
+				}
+			}
+			trigger_event = british_isles.1053
+		}
+		# Process the actual results.
+		## We do this last so that we can show correct tooltips in the various preceding events.
+		resolve_danelaw_partition_effect = yes
+	}
+}
+
+#	Danelaw Partition Settled, Scope:victor POV.
+#		by Ewan Cowhig Croft
+
+
+#	Danelaw Partition Settled, Scope:loser POV.
+#		by Ewan Cowhig Croft
+british_isles.1052 = {
+	type = character_event
+	title = british_isles.1052.t
+	desc = british_isles.1052.desc
+	theme = crown
+	left_portrait = {
+		character = scope:loser
+		animation = shame
+	}
+	
+	override_background = { reference = farmland }
+
+	immediate = {
+		play_music_cue = "mx_cue_murder"
+		# Show the effects playing out elsewhere.
+		show_as_tooltip = { resolve_danelaw_partition_effect = yes }
+	}
+
+	# There will be a reckoning for this slight.
+	option = {
+		name = british_isles.1052.a
+
+		# Gain some penalty stress.
+		add_stress = medium_stress_gain
+		# The partition is ended!
+		custom_tooltip = british_isles.1052.a.tt
+
+		# No stress for a simply notification event.
+		ai_chance = {
+			# No need for complex AI chance for single-option event.
+			base = 100
+		}
+	}
+}
+
+#	Danelaw Partition Settled, other POV.
+#		by Ewan Cowhig Croft
+british_isles.1053 = {
+	type = character_event
+	title = british_isles.1053.t
+	desc = british_isles.1053.desc
+	theme = crown
+	
+	right_portrait = {
+		character = scope:loser
+		animation = shame
+	}
+	override_background = { reference = farmland }
+
+	immediate = {
+		play_music_cue = "mx_cue_peace_ensues"
+		# Show the effects playing out elsewhere.
+		show_as_tooltip = { resolve_danelaw_partition_effect = yes }
+	}
+
+	# Stability for England at last?
+	option = {
+		name = british_isles.1053.a
+
+		# The partition is ended!
+		custom_tooltip = british_isles.1053.a.tt
+
+		# No stress for a simply notification event.
+		ai_chance = {
+			# No need for complex AI chance for single-option event.
+			base = 100
+		}
+	}
+}
+
+#	Daneland Formalised, Scope:founder POV.
+#		by Ewan Cowhig Croft
+british_isles.1061 = {
+	type = character_event
+	title = british_isles.1061.t
+	desc = british_isles.1061.desc
+	theme = crown
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+	
+	override_background = { reference = farmland }
+
+	immediate = {
+		play_music_cue = "mx_cue_peace_ensues"
+		# Show the effects playing out elsewhere.
+		formalise_the_daneland_effect = yes
+	}
+
+	# We shall find out together.
+	option = {
+		name = british_isles.1061.a
+
+		# Gain a hefty chunk of prestige.
+		add_prestige = major_prestige_gain
+
+		# No stress for a simply notification event.
+		ai_chance = {
+			# No need for complex AI chance for single-option event.
+			base = 100
+		}
+	}
+}
+
+#	Daneland Formalised, Scope:england POV.
+#		by Ewan Cowhig Croft
+
+
+#	Daneland Formalised, other POV.
+#		by Ewan Cowhig Croft
+british_isles.1063 = {
+	type = character_event
+	title = british_isles.1063.t
+	desc = british_isles.1063.desc
+	theme = crown
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+	
+	override_background = { reference = farmland }
+
+	immediate = {
+		play_music_cue = "mx_cue_peace_ensues"
+		# Show the effects playing out elsewhere.
+		show_as_tooltip = {
+			scope:founder = { formalise_the_daneland_effect = yes }
+		}
+	}
+
+	# Perhaps this will calm some tempers...
+	option = {
+		name = british_isles.1063.a
+
+		# The partition is ended!
+		custom_tooltip = british_isles.1063.a.tt
+
+		# No stress for a simply notification event.
+		ai_chance = {
+			# No need for complex AI chance for single-option event.
+			base = 100
+		}
+	}
+}
+
+##################################################
+# Embrace English culture
+# by Linnéa Thimrén
+##################################################
+
+british_isles.2001 = {
+	type = character_event
+	title = british_isles.2001.t
+	desc = british_isles.2001.desc
+	theme = culture_change
+	left_portrait = {
+		character = scope:embracer
+		animation = personality_bold
+	}
+
+	immediate = {
+		save_scope_as = embracer
+		culture = { save_scope_as = embracer_former_culture }
+	}
+
+	option = {
+		name = british_isles.2001.a
+		embrace_english_culture_effect = yes
+		hidden_effect = { # Moved here from embrace_english_culture_decision
+			# Send event to other players
+			every_player = {
+				limit = {
+					this != root
+					OR = {
+						primary_title = {
+							OR = {
+								always = no
+								always = no
+								always = no
+							}
+						}
+						culture = { has_cultural_pillar = heritage_north_germanic }
+						culture = { has_cultural_pillar = heritage_central_germanic }
+						culture = { has_cultural_pillar = heritage_west_germanic }
+						culture = { has_cultural_pillar = heritage_goidelic }
+						culture = { has_cultural_pillar = heritage_brythonic }
+					}
+				}
+				trigger_event = british_isles.2002
+			}
+		}
+	}
+}
+
+# Players informed
+british_isles.2002 = {
+	type = character_event
+	title = british_isles.2001.t
+	desc = british_isles.2002.desc
+	theme = culture_change
+	left_portrait = {
+		character = scope:embracer
+		animation = personality_bold
+	}
+
+	option = { # Not norman
+		name = british_isles.2002.a
+		trigger = {
+			NOT = { has_culture = scope:embracer.culture }
+		}
+	}
+	option = { # Also norman
+		name = british_isles.2002.b
+		trigger = {
+			has_culture = scope:embracer.culture
+		}
+	}
+}
+
+##################################################
+# Laudabiliter
+# by Flavio Verna
+##################################################
+
+british_isles.3001 = {
+	type = letter_event
+	opening = {
+		desc = british_isles.3001.t
+	}
+	desc = british_isles.3001.desc
+	sender = {
+		character = scope:scoped_pope
+		animation = personality_zealous
+	}
+
+	immediate = {
+		save_scope_as = scoped_ruler
+		root.faith.religious_head = {
+			save_scope_as = scoped_pope
+		}
+		house = {
+			add_house_modifier = {
+				modifier = ireland_laudabiliter_modifier
+				years = 100
+			}
+		}
+	}
+
+	option = { #Inform relevant players.
+		name = british_isles.3001.a
+		every_player = {
+			limit = {
+				this != root
+				OR = {
+					culture = { has_cultural_pillar = heritage_west_germanic }
+					culture = { has_cultural_pillar = heritage_goidelic }
+				}
+			}
+			trigger_event = british_isles.3002
+		}
+	}
+}
+
+british_isles.3002 = {
+	type = character_event
+	title = british_isles.3002.t
+	desc = british_isles.3002.desc.irish
+	theme = war
+	left_portrait = {
+		character = scope:scoped_pope
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:scoped_ruler
+		animation = scheme
+	}
+
+	option = {
+		name = {
+			trigger = {
+				capital_province = {
+					geographical_region = custom_roman_hibernia
+				}
+				NOT = { target_is_liege_or_above = scope:scoped_ruler }
+			}
+			text = british_isles.3002.a
+		}
+		name = {
+			trigger = {
+				OR = {
+					target_is_liege_or_above = scope:scoped_ruler
+					NOT = {
+						capital_province = {
+							geographical_region = custom_roman_hibernia
+						}
+					}
+				}
+			}
+			text = british_isles.3002.b
+		}
+		if = {
+			limit = {
+				capital_province = {
+					geographical_region = custom_roman_hibernia
+				}
+				NOT = { target_is_liege_or_above = scope:scoped_ruler }
+			}
+			add_opinion = {
+				target = scope:scoped_ruler
+				modifier = treacherous_invader_opinion
+			}
+		}
+	}
+}
+
+################
+# Restore Dumnonia
+# by Ewan Cowhig Croft
+################
+
+#The kingdom revived.
+british_isles.4001 = {
+	type = character_event
+	title = british_isles.4001.t
+	desc = british_isles.4001.desc
+	theme = realm
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_positive_effect"
+		restore_dumnonia_decision_scripted_effect = yes
+	}
+
+	#Take the nickname.
+	option = {
+		name = british_isles.4001.a
+		give_nickname = nick_the_trojan
+		add_prestige = minor_prestige_gain
+	}
+	#No thanks on the nickname, more prestige instead please.
+	option = {
+		name = british_isles.4001.b
+		add_prestige = medium_prestige_gain
+	}
+}
+
+
+#Inform any players.
+british_isles.4002 = {
+	type = character_event
+	title = british_isles.4001.t
+	desc = british_isles.4002.desc
+	theme = diplomacy
+	left_portrait = {
+		character = scope:founder
+		animation = personality_honorable
+	}
+
+	option = {
+		name = { #Brythonic peoples are happy.
+			trigger = {
+				culture = { has_cultural_pillar = heritage_brythonic }
+				NOT = { always = no }
+			}
+			text = british_isles.4002.a
+		}
+		name = { #Anglo-Saxons, the English, & the monarch of England are outraged.
+			trigger = {
+				OR = {
+					has_culture = culture:anglo_saxon
+					has_culture = culture:english
+					always = no
+				}
+			}
+			text = british_isles.4002.b
+		}
+		name = { #Noone else especially cares.
+			trigger = {
+				NOR = {
+					culture = { has_cultural_pillar = heritage_brythonic }
+					has_culture = culture:anglo_saxon
+					has_culture = culture:english
+					always = no
+				}
+			}
+			text = british_isles.4002.c
+		}
+	}
+}

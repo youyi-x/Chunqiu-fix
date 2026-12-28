@@ -1,0 +1,19 @@
+﻿# ============================================================
+# 大梦春秋 · 宗庙（zm）—— character modifiers·【昭穆名分（生者）】
+#   生者用修正（本文件），亡者用特质（common/traits/ZongMiao/zm_traits.txt）。
+#   ★ 纯名分标记：不设任何数值效果，只为在角色面板「修正」栏显示出昭 / 穆。
+#   ★ 图标取原版 modifiers 图标库（与 DM 主 mod 同源，已验可用）。
+#   名称与说明见 localization/simp_chinese/ZongMiao/zm_modifiers_l_simp_chinese.yml
+#   ★ 写入接口唯一：common/scripted_effects/ZongMiao/zm_effects_zhaomu_mark.txt
+#     的 zm_mark_zhao_effect / zm_mark_mu_effect —— 勿在别处直呼 add_character_modifier。
+# ============================================================
+
+zm_zhao_modifier = {#昭 —— 在世之昭穆名分（身后转为 zm_zhao 特质）
+	icon = prestige_positive
+
+}
+
+zm_mu_modifier = {#穆 —— 在世之昭穆名分（身后转为 zm_mu 特质）
+	icon = piety_positive
+
+}

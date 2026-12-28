@@ -1,0 +1,174 @@
+﻿##### d_shenshi1 ############################
+
+### c_shen4
+# SHEN4
+1363 = {
+	culture = jin
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = cattle_district
+			level = 6
+			buildings = {
+				cheesemaker_1
+				manure_piles_1
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = furs_district
+			level = 6
+			buildings = {
+				furs_trade_post_1
+				musk_processing_shop_1
+				furriers_1
+			}
+		}
+	}
+}
+# SI1
+1364 = {
+	holding = none
+}
+
+
+### c_ru1
+# RU1
+1365 = {
+	culture = jin
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = cattle_district
+			level = 6
+			buildings = {
+				cheesemaker_1
+				manure_piles_1
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = wool_district
+			level = 6
+			buildings = {
+				textiles_wool_building_1
+				rug_weaving_1
+				# DM Fix: no free slot, wool_oil_finishing_1
+			}
+		}
+	}
+}
+
+
+##### d_zhangshi1 ############################
+
+### c_huchu
+# HUCHU
+1361 = {
+	culture = jin
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = wool_district
+			level = 6
+			buildings = {
+				textiles_wool_building_1
+				rug_weaving_1
+				wool_oil_finishing_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+	}
+}
+
+
+### c_ji19
+# JI19
+2460 = {
+	culture = jin
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = furs_district
+			level = 6
+			buildings = {
+				furs_trade_post_1
+				musk_processing_shop_1
+				furriers_1
+			}
+		}
+		district = {
+			type = stone_district
+			level = 6
+			buildings = {
+				stone_masons_1
+				stone_statue_workshop_1
+				millstone_workshop_1
+			}
+		}
+	}
+}

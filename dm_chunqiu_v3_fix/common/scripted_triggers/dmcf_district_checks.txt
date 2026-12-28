@@ -1,0 +1,8 @@
+﻿dmcf_district_regular_primary = {
+    OR = { has_building_or_higher = pb_border_forts_01 has_building_or_higher = pb_bureaucratic_01 has_building_or_higher = pb_entertainment_01 has_building_or_higher = pb_guild_01 has_building_or_higher = pb_manor_houses_01 has_building_or_higher = pb_market_01 has_building_or_higher = pb_military_01 has_building_or_higher = pb_patrician_01 has_building_or_higher = pb_port_01 has_building_or_higher = pb_religious_community_01 has_building_or_higher = pb_royal_palace_01 has_building_or_higher = pb_temple_01 has_building_or_higher = pb_tribal_economy_prestige_01 has_building_or_higher = pb_tribal_military_01 has_building_or_higher = pb_tribal_wanua_01 has_building_or_higher = pb_urban_housing_01 has_building_or_higher = pb_villages_01 has_building_or_higher = pb_walls_01 }
+}
+dmcf_workshop_holder = {
+    district_province.barony.holder ?= {
+        NOT = { government_has_flag = government_is_tribal }
+    }
+}

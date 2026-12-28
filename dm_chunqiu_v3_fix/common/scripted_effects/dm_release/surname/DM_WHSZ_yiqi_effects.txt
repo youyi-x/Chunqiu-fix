@@ -1,0 +1,688 @@
+﻿DM_WHSZ_yiqi_rebuild_bonuses_effect = {
+	hidden_effect = {
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_governance_good } remove_character_modifier = DM_WHSZ_yiqi_governance_good }
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_governance_great } remove_character_modifier = DM_WHSZ_yiqi_governance_great }
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_diplomacy_good } remove_character_modifier = DM_WHSZ_yiqi_diplomacy_good }
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_diplomacy_great } remove_character_modifier = DM_WHSZ_yiqi_diplomacy_great }
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_military_good } remove_character_modifier = DM_WHSZ_yiqi_military_good }
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_military_great } remove_character_modifier = DM_WHSZ_yiqi_military_great }
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_valor_good } remove_character_modifier = DM_WHSZ_yiqi_valor_good }
+		# Six removes work whether the engine removes one or all instances.
+		while = { count = 6 limit = { has_character_modifier = DM_WHSZ_yiqi_valor_great } remove_character_modifier = DM_WHSZ_yiqi_valor_great }
+		set_variable = { name = DM_WHSZ_yiqi_total_governance value = 0 }
+		set_variable = { name = DM_WHSZ_yiqi_total_diplomacy value = 0 }
+		set_variable = { name = DM_WHSZ_yiqi_total_military value = 0 }
+		set_variable = { name = DM_WHSZ_yiqi_total_valor value = 0 }
+		if = { limit = { exists = var:DM_WHSZ_yiqi_slot_1_target }
+			var:DM_WHSZ_yiqi_slot_1_target = {
+				if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = 1 }
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 2 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 4 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 5 } }
+					}
+				} } }
+		if = { limit = { exists = var:DM_WHSZ_yiqi_slot_2_target }
+			var:DM_WHSZ_yiqi_slot_2_target = {
+				if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = 2 }
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 2 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 4 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 5 } }
+					}
+				} } }
+		if = { limit = { exists = var:DM_WHSZ_yiqi_slot_3_target }
+			var:DM_WHSZ_yiqi_slot_3_target = {
+				if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = 3 }
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 2 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 4 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 5 } }
+					}
+				} } }
+		if = { limit = { exists = var:DM_WHSZ_yiqi_slot_4_target }
+			var:DM_WHSZ_yiqi_slot_4_target = {
+				if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = 4 }
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 2 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 4 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 5 } }
+					}
+				} } }
+		if = { limit = { exists = var:DM_WHSZ_yiqi_slot_5_target }
+			var:DM_WHSZ_yiqi_slot_5_target = {
+				if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = 5 }
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 2 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 4 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 5 } }
+					}
+				} } }
+		if = { limit = { exists = var:DM_WHSZ_yiqi_slot_6_target }
+			var:DM_WHSZ_yiqi_slot_6_target = {
+				if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = 6 }
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 1 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_governance_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_governance add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 2 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 2 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_diplomacy_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_diplomacy add = 4 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 3 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_military_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_military add = 5 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 1 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_good }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 3 } }
+					}
+					if = { limit = { var:DM_WHSZ_yiqi_direction = 4 var:DM_WHSZ_yiqi_current_performance = 2 }
+						var:DM_WHSZ_yiqi_patron = { add_character_modifier = { modifier = DM_WHSZ_yiqi_valor_great }
+							change_variable = { name = DM_WHSZ_yiqi_total_valor add = 5 } }
+					}
+				} } }
+		if = { limit = { DM_WHSZ_yiqi_roster_count_value > 0 } add_character_flag = DM_WHSZ_yiqi_has_active_roster }
+		else = { remove_character_flag = DM_WHSZ_yiqi_has_active_roster }
+	}
+}
+
+DM_WHSZ_yiqi_end_assignment_effect = {
+	save_scope_as = DM_WHSZ_yiqi_ending_talent
+	if = { limit = { exists = var:DM_WHSZ_yiqi_patron }
+		var:DM_WHSZ_yiqi_patron = {
+			if = { limit = { var:DM_WHSZ_yiqi_slot_1_target ?= scope:DM_WHSZ_yiqi_ending_talent } remove_variable = DM_WHSZ_yiqi_slot_1_target }
+			if = { limit = { var:DM_WHSZ_yiqi_slot_2_target ?= scope:DM_WHSZ_yiqi_ending_talent } remove_variable = DM_WHSZ_yiqi_slot_2_target }
+			if = { limit = { var:DM_WHSZ_yiqi_slot_3_target ?= scope:DM_WHSZ_yiqi_ending_talent } remove_variable = DM_WHSZ_yiqi_slot_3_target }
+			if = { limit = { var:DM_WHSZ_yiqi_slot_4_target ?= scope:DM_WHSZ_yiqi_ending_talent } remove_variable = DM_WHSZ_yiqi_slot_4_target }
+			if = { limit = { var:DM_WHSZ_yiqi_slot_5_target ?= scope:DM_WHSZ_yiqi_ending_talent } remove_variable = DM_WHSZ_yiqi_slot_5_target }
+			if = { limit = { var:DM_WHSZ_yiqi_slot_6_target ?= scope:DM_WHSZ_yiqi_ending_talent } remove_variable = DM_WHSZ_yiqi_slot_6_target }
+		}
+		remove_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_known_opinion }
+		var:DM_WHSZ_yiqi_patron = { DM_WHSZ_yiqi_rebuild_bonuses_effect = yes }
+	}
+	remove_variable = DM_WHSZ_yiqi_patron
+	remove_variable = DM_WHSZ_yiqi_slot_index
+	remove_variable = DM_WHSZ_yiqi_direction
+	remove_variable = DM_WHSZ_yiqi_review_quarters
+	remove_variable = DM_WHSZ_yiqi_reviews_completed
+	remove_variable = DM_WHSZ_yiqi_term_success_count
+	remove_variable = DM_WHSZ_yiqi_term_great_count
+	remove_variable = DM_WHSZ_yiqi_current_performance
+	remove_variable = DM_WHSZ_yiqi_appointment_serial
+	remove_variable = DM_WHSZ_yiqi_term_id
+	remove_variable = DM_WHSZ_yiqi_reward_pending
+	remove_variable = DM_WHSZ_yiqi_pending_performance
+	remove_variable = DM_WHSZ_yiqi_term_due
+	remove_variable = DM_WHSZ_yiqi_term_open
+}
+
+DM_WHSZ_yiqi_validate_slot_effect = {
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_$INDEX$_target }
+		var:DM_WHSZ_yiqi_slot_$INDEX$_target = {
+			if = { limit = { NOT = { AND = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = $INDEX$ } } }
+				if = { limit = { var:DM_WHSZ_yiqi_patron = prev }
+					DM_WHSZ_yiqi_notify_invalid_effect = yes
+					DM_WHSZ_yiqi_end_assignment_effect = yes
+				} }
+		}
+		if = { limit = { exists = var:DM_WHSZ_yiqi_slot_$INDEX$_target var:DM_WHSZ_yiqi_slot_$INDEX$_target = { NOT = { AND = { DM_WHSZ_yiqi_assignment_valid_trigger = yes var:DM_WHSZ_yiqi_patron = prev var:DM_WHSZ_yiqi_slot_index = $INDEX$ } } } }
+			remove_variable = DM_WHSZ_yiqi_slot_$INDEX$_target
+		}
+	}
+	else = { remove_variable = DM_WHSZ_yiqi_slot_$INDEX$_target }
+}
+
+DM_WHSZ_yiqi_notify_invalid_effect = {
+	if = { limit = { exists = var:DM_WHSZ_yiqi_patron var:DM_WHSZ_yiqi_patron = { is_ai = no is_alive = yes } }
+		save_scope_as = DM_WHSZ_yiqi_invalid_talent
+		var:DM_WHSZ_yiqi_patron = {
+			if = { limit = { scope:DM_WHSZ_yiqi_invalid_talent = { is_alive = no } }
+				send_interface_toast = { title = DM_WHSZ_yiqi_empty_title desc = DM_WHSZ_yiqi_empty_desc left_icon = scope:DM_WHSZ_yiqi_invalid_talent }
+			}
+			else = { send_interface_toast = { title = DM_WHSZ_yiqi_invalid_title desc = DM_WHSZ_yiqi_invalid_desc left_icon = scope:DM_WHSZ_yiqi_invalid_talent } }
+		} }
+}
+
+DM_WHSZ_yiqi_reconcile_roster_effect = {
+	DM_WHSZ_yiqi_validate_slot_effect = { INDEX = 1 }
+	DM_WHSZ_yiqi_validate_slot_effect = { INDEX = 2 }
+	DM_WHSZ_yiqi_validate_slot_effect = { INDEX = 3 }
+	DM_WHSZ_yiqi_validate_slot_effect = { INDEX = 4 }
+	DM_WHSZ_yiqi_validate_slot_effect = { INDEX = 5 }
+	DM_WHSZ_yiqi_validate_slot_effect = { INDEX = 6 }
+	if = { limit = { DM_WHSZ_yiqi_roster_count_value > DM_WHSZ_yiqi_slot_cap_value }
+		# At most six trims; choose the newest serial, independent of reused slot numbers.
+		while = { count = 6 limit = { DM_WHSZ_yiqi_roster_count_value > DM_WHSZ_yiqi_slot_cap_value }
+			save_scope_value_as = { name = DM_WHSZ_yiqi_newest_serial value = -1 }
+			if = { limit = { exists = var:DM_WHSZ_yiqi_slot_1_target }
+				var:DM_WHSZ_yiqi_slot_1_target = { if = { limit = { var:DM_WHSZ_yiqi_appointment_serial > scope:DM_WHSZ_yiqi_newest_serial }
+						save_scope_as = DM_WHSZ_yiqi_newest save_scope_value_as = { name = DM_WHSZ_yiqi_newest_serial value = var:DM_WHSZ_yiqi_appointment_serial }
+					} } }
+			if = { limit = { exists = var:DM_WHSZ_yiqi_slot_2_target }
+				var:DM_WHSZ_yiqi_slot_2_target = { if = { limit = { var:DM_WHSZ_yiqi_appointment_serial > scope:DM_WHSZ_yiqi_newest_serial }
+						save_scope_as = DM_WHSZ_yiqi_newest save_scope_value_as = { name = DM_WHSZ_yiqi_newest_serial value = var:DM_WHSZ_yiqi_appointment_serial }
+					} } }
+			if = { limit = { exists = var:DM_WHSZ_yiqi_slot_3_target }
+				var:DM_WHSZ_yiqi_slot_3_target = { if = { limit = { var:DM_WHSZ_yiqi_appointment_serial > scope:DM_WHSZ_yiqi_newest_serial }
+						save_scope_as = DM_WHSZ_yiqi_newest save_scope_value_as = { name = DM_WHSZ_yiqi_newest_serial value = var:DM_WHSZ_yiqi_appointment_serial }
+					} } }
+			if = { limit = { exists = var:DM_WHSZ_yiqi_slot_4_target }
+				var:DM_WHSZ_yiqi_slot_4_target = { if = { limit = { var:DM_WHSZ_yiqi_appointment_serial > scope:DM_WHSZ_yiqi_newest_serial }
+						save_scope_as = DM_WHSZ_yiqi_newest save_scope_value_as = { name = DM_WHSZ_yiqi_newest_serial value = var:DM_WHSZ_yiqi_appointment_serial }
+					} } }
+			if = { limit = { exists = var:DM_WHSZ_yiqi_slot_5_target }
+				var:DM_WHSZ_yiqi_slot_5_target = { if = { limit = { var:DM_WHSZ_yiqi_appointment_serial > scope:DM_WHSZ_yiqi_newest_serial }
+						save_scope_as = DM_WHSZ_yiqi_newest save_scope_value_as = { name = DM_WHSZ_yiqi_newest_serial value = var:DM_WHSZ_yiqi_appointment_serial }
+					} } }
+			if = { limit = { exists = var:DM_WHSZ_yiqi_slot_6_target }
+				var:DM_WHSZ_yiqi_slot_6_target = { if = { limit = { var:DM_WHSZ_yiqi_appointment_serial > scope:DM_WHSZ_yiqi_newest_serial }
+						save_scope_as = DM_WHSZ_yiqi_newest save_scope_value_as = { name = DM_WHSZ_yiqi_newest_serial value = var:DM_WHSZ_yiqi_appointment_serial }
+					} } }
+			if = { limit = { exists = scope:DM_WHSZ_yiqi_newest } scope:DM_WHSZ_yiqi_newest = { DM_WHSZ_yiqi_end_assignment_effect = yes } }
+		}
+		if = { limit = { is_ai = no is_alive = yes } send_interface_toast = { title = DM_WHSZ_yiqi_over_cap_title desc = DM_WHSZ_yiqi_over_cap_desc } }
+	}
+	DM_WHSZ_yiqi_rebuild_bonuses_effect = yes
+}
+
+DM_WHSZ_yiqi_start_assignment_effect = {
+	DM_WHSZ_yiqi_reconcile_roster_effect = yes
+	if = { limit = { DM_WHSZ_yiqi_ruler_trigger = yes prestige >= 50
+			DM_WHSZ_yiqi_roster_count_value < DM_WHSZ_yiqi_slot_cap_value
+			$TALENT$ = { DM_WHSZ_yiqi_candidate_trigger = { RULER = prev } } }
+		save_scope_as = DM_WHSZ_yiqi_new_patron
+		$TALENT$ = { DM_WHSZ_yiqi_end_assignment_effect = yes }
+		add_prestige = -50
+		if = { limit = { NOT = { has_variable = DM_WHSZ_yiqi_next_serial } } set_variable = { name = DM_WHSZ_yiqi_next_serial value = 0 } }
+		change_variable = { name = DM_WHSZ_yiqi_next_serial add = 1 }
+		if = { limit = { NOT = { exists = var:DM_WHSZ_yiqi_slot_1_target } }
+			set_variable = { name = DM_WHSZ_yiqi_slot_1_target value = $TALENT$ } $TALENT$ = { set_variable = { name = DM_WHSZ_yiqi_slot_index value = 1 } }
+		}
+		else_if = { limit = { NOT = { exists = var:DM_WHSZ_yiqi_slot_2_target } }
+			set_variable = { name = DM_WHSZ_yiqi_slot_2_target value = $TALENT$ } $TALENT$ = { set_variable = { name = DM_WHSZ_yiqi_slot_index value = 2 } }
+		}
+		else_if = { limit = { NOT = { exists = var:DM_WHSZ_yiqi_slot_3_target } }
+			set_variable = { name = DM_WHSZ_yiqi_slot_3_target value = $TALENT$ } $TALENT$ = { set_variable = { name = DM_WHSZ_yiqi_slot_index value = 3 } }
+		}
+		else_if = { limit = { NOT = { exists = var:DM_WHSZ_yiqi_slot_4_target } }
+			set_variable = { name = DM_WHSZ_yiqi_slot_4_target value = $TALENT$ } $TALENT$ = { set_variable = { name = DM_WHSZ_yiqi_slot_index value = 4 } }
+		}
+		else_if = { limit = { NOT = { exists = var:DM_WHSZ_yiqi_slot_5_target } }
+			set_variable = { name = DM_WHSZ_yiqi_slot_5_target value = $TALENT$ } $TALENT$ = { set_variable = { name = DM_WHSZ_yiqi_slot_index value = 5 } }
+		}
+		else_if = { limit = { NOT = { exists = var:DM_WHSZ_yiqi_slot_6_target } }
+			set_variable = { name = DM_WHSZ_yiqi_slot_6_target value = $TALENT$ } $TALENT$ = { set_variable = { name = DM_WHSZ_yiqi_slot_index value = 6 } }
+		}
+		$TALENT$ = {
+			set_variable = { name = DM_WHSZ_yiqi_patron value = scope:DM_WHSZ_yiqi_new_patron } set_variable = { name = DM_WHSZ_yiqi_direction value = $DIRECTION$ }
+			set_variable = { name = DM_WHSZ_yiqi_appointment_serial value = scope:DM_WHSZ_yiqi_new_patron.var:DM_WHSZ_yiqi_next_serial }
+			set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 5 } set_variable = { name = DM_WHSZ_yiqi_reviews_completed value = 0 } set_variable = { name = DM_WHSZ_yiqi_term_success_count value = 0 } set_variable = { name = DM_WHSZ_yiqi_term_great_count value = 0 } set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_term_id value = 1 }
+			add_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_known_opinion }
+			if = { limit = { is_ai = no var:DM_WHSZ_yiqi_patron = { is_ai = yes } }
+				var:DM_WHSZ_yiqi_patron = { save_scope_as = DM_WHSZ_yiqi_patron }
+				trigger_event = DM_WHSZ_yiqi.0500
+			}
+		}
+		DM_WHSZ_yiqi_rebuild_bonuses_effect = yes
+	}
+}
+
+DM_WHSZ_yiqi_capture_event_effect = {
+	save_scope_as = DM_WHSZ_yiqi_talent
+	save_scope_value_as = { name = DM_WHSZ_yiqi_serial value = var:DM_WHSZ_yiqi_appointment_serial }
+	save_scope_value_as = { name = DM_WHSZ_yiqi_term value = var:DM_WHSZ_yiqi_term_id }
+	save_scope_value_as = { name = DM_WHSZ_yiqi_review value = var:DM_WHSZ_yiqi_reviews_completed }
+	if = { limit = { has_variable = DM_WHSZ_yiqi_pending_performance }
+		save_scope_value_as = { name = DM_WHSZ_yiqi_result value = var:DM_WHSZ_yiqi_pending_performance }
+	} else = { save_scope_value_as = { name = DM_WHSZ_yiqi_result value = var:DM_WHSZ_yiqi_current_performance } }
+}
+
+DM_WHSZ_yiqi_stale_event_effect = {
+	if = { limit = { exists = scope:DM_WHSZ_yiqi_talent
+			scope:DM_WHSZ_yiqi_talent = { var:DM_WHSZ_yiqi_patron = root var:DM_WHSZ_yiqi_appointment_serial = scope:DM_WHSZ_yiqi_serial NOT = { DM_WHSZ_yiqi_assignment_valid_trigger = yes } } }
+		scope:DM_WHSZ_yiqi_talent = { DM_WHSZ_yiqi_end_assignment_effect = yes }
+	}
+	DM_WHSZ_yiqi_reconcile_roster_effect = yes
+}
+
+DM_WHSZ_yiqi_renew_assignment_effect = {
+	if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes has_variable = DM_WHSZ_yiqi_term_due
+			NOT = { has_variable = DM_WHSZ_yiqi_reward_pending } var:DM_WHSZ_yiqi_patron = { prestige >= 35 } }
+		var:DM_WHSZ_yiqi_patron = { add_prestige = -35 }
+		set_variable = { name = DM_WHSZ_yiqi_reviews_completed value = 0 } set_variable = { name = DM_WHSZ_yiqi_term_success_count value = 0 } set_variable = { name = DM_WHSZ_yiqi_term_great_count value = 0 }
+		set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 } change_variable = { name = DM_WHSZ_yiqi_term_id add = 1 }
+		remove_variable = DM_WHSZ_yiqi_term_due remove_variable = DM_WHSZ_yiqi_term_open
+		# Preserve direction and fifth review's performance; never reroll on renewal.
+		remove_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_known_opinion }
+		add_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_known_opinion }
+		var:DM_WHSZ_yiqi_patron = { DM_WHSZ_yiqi_rebuild_bonuses_effect = yes }
+	}
+}
+
+DM_WHSZ_yiqi_handle_term_due_effect = {
+	if = { limit = { has_variable = DM_WHSZ_yiqi_term_due NOT = { has_variable = DM_WHSZ_yiqi_reward_pending } }
+		if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = no } DM_WHSZ_yiqi_end_assignment_effect = yes }
+		else_if = { limit = { var:DM_WHSZ_yiqi_patron = { is_ai = yes } }
+			if = { limit = { var:DM_WHSZ_yiqi_patron = { prestige >= 100 } }
+				random_list = {
+					0 = { modifier = { add = DM_WHSZ_yiqi_renew_chance_value } DM_WHSZ_yiqi_renew_assignment_effect = yes }
+					0 = { modifier = { add = DM_WHSZ_yiqi_renew_failure_value } DM_WHSZ_yiqi_end_assignment_effect = yes }
+				}
+			} else = { DM_WHSZ_yiqi_end_assignment_effect = yes }
+		}
+		else_if = { limit = { NOT = { has_variable = DM_WHSZ_yiqi_term_open } }
+			set_variable = { name = DM_WHSZ_yiqi_term_open value = yes } DM_WHSZ_yiqi_capture_event_effect = yes
+			var:DM_WHSZ_yiqi_patron = { trigger_event = DM_WHSZ_yiqi.0400 }
+		}
+	}
+}
+
+DM_WHSZ_yiqi_reward_effect = {
+	save_scope_value_as = { name = DM_WHSZ_yiqi_reward_kind value = $REWARD$ }
+	if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes has_variable = DM_WHSZ_yiqi_reward_pending
+			OR = { AND = { scope:DM_WHSZ_yiqi_reward_kind = 1 var:DM_WHSZ_yiqi_patron = { prestige >= 25 } }
+				AND = { scope:DM_WHSZ_yiqi_reward_kind = 2 var:DM_WHSZ_yiqi_patron = { gold >= 20 } } scope:DM_WHSZ_yiqi_reward_kind = 3 } }
+		var:DM_WHSZ_yiqi_patron = { save_scope_as = DM_WHSZ_yiqi_reward_patron }
+		if = { limit = { scope:DM_WHSZ_yiqi_reward_kind = 1 }
+			var:DM_WHSZ_yiqi_patron = { add_prestige = -25 } add_prestige = 75
+			remove_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_honored_opinion }
+			add_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_honored_opinion years = 3 }
+			if = { limit = { is_ai = no scope:DM_WHSZ_yiqi_reward_patron = { is_ai = yes } }
+				send_interface_toast = { title = DM_WHSZ_yiqi_reward_title desc = DM_WHSZ_yiqi_reward_honored_desc left_icon = scope:DM_WHSZ_yiqi_reward_patron } }
+		}
+		else_if = { limit = { scope:DM_WHSZ_yiqi_reward_kind = 2 }
+			var:DM_WHSZ_yiqi_patron = { remove_short_term_gold = 20 } add_gold = 20
+			remove_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_gift_opinion }
+			add_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_gift_opinion years = 3 }
+			if = { limit = { has_trait = greedy }
+				remove_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_greedy_opinion }
+				add_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_greedy_opinion years = 3 }
+			}
+			if = { limit = { is_ai = no scope:DM_WHSZ_yiqi_reward_patron = { is_ai = yes } }
+				send_interface_toast = { title = DM_WHSZ_yiqi_reward_title desc = DM_WHSZ_yiqi_reward_gift_desc left_icon = scope:DM_WHSZ_yiqi_reward_patron } }
+		}
+		else = {
+			add_prestige = 25
+			if = { limit = { has_trait = arrogant }
+				remove_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_proud_opinion }
+				add_opinion = { target = var:DM_WHSZ_yiqi_patron modifier = DM_WHSZ_yiqi_proud_opinion years = 2 }
+			}
+			if = { limit = { is_ai = no scope:DM_WHSZ_yiqi_reward_patron = { is_ai = yes } }
+				send_interface_toast = { title = DM_WHSZ_yiqi_reward_title desc = DM_WHSZ_yiqi_reward_record_desc left_icon = scope:DM_WHSZ_yiqi_reward_patron } }
+		}
+		remove_variable = DM_WHSZ_yiqi_reward_pending
+		remove_variable = DM_WHSZ_yiqi_pending_performance
+		DM_WHSZ_yiqi_handle_term_due_effect = yes
+	}
+}
+
+DM_WHSZ_yiqi_review_talent_effect = {
+	if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes
+			NOT = { has_variable = DM_WHSZ_yiqi_term_due }
+			var:DM_WHSZ_yiqi_reviews_completed < 5 }
+		# A previous unread reward must not stop the annual clock or preserve its bonus.
+		remove_variable = DM_WHSZ_yiqi_reward_pending remove_variable = DM_WHSZ_yiqi_pending_performance
+		set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 }
+		random = { chance = DM_WHSZ_yiqi_success_chance_value
+			set_variable = { name = DM_WHSZ_yiqi_current_performance value = 1 } change_variable = { name = DM_WHSZ_yiqi_term_success_count add = 1 }
+			random = { chance = DM_WHSZ_yiqi_great_chance_value set_variable = { name = DM_WHSZ_yiqi_current_performance value = 2 } change_variable = { name = DM_WHSZ_yiqi_term_great_count add = 1 } }
+		}
+		change_variable = { name = DM_WHSZ_yiqi_reviews_completed add = 1 }
+		if = { limit = { var:DM_WHSZ_yiqi_reviews_completed = 5 } set_variable = { name = DM_WHSZ_yiqi_term_due value = yes } }
+		var:DM_WHSZ_yiqi_patron = { DM_WHSZ_yiqi_rebuild_bonuses_effect = yes }
+		if = { limit = { var:DM_WHSZ_yiqi_current_performance > 0 }
+			set_variable = { name = DM_WHSZ_yiqi_reward_pending value = var:DM_WHSZ_yiqi_reviews_completed }
+			set_variable = { name = DM_WHSZ_yiqi_pending_performance value = var:DM_WHSZ_yiqi_current_performance }
+			if = { limit = { var:DM_WHSZ_yiqi_patron = { is_ai = no } }
+				DM_WHSZ_yiqi_capture_event_effect = yes
+				var:DM_WHSZ_yiqi_patron = { trigger_event = DM_WHSZ_yiqi.0300 }
+			} else = { DM_WHSZ_yiqi_ai_reward_effect = yes }
+		}
+		else = { DM_WHSZ_yiqi_handle_term_due_effect = yes }
+	}
+	else_if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = no } DM_WHSZ_yiqi_end_assignment_effect = yes }
+}
+
+DM_WHSZ_yiqi_quarterly_effect = {
+	DM_WHSZ_yiqi_reconcile_roster_effect = yes
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_1_target }
+		var:DM_WHSZ_yiqi_slot_1_target = { if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes }
+				change_variable = { name = DM_WHSZ_yiqi_review_quarters add = -1 }
+				if = { limit = { var:DM_WHSZ_yiqi_review_quarters <= 0 }
+					if = { limit = { has_variable = DM_WHSZ_yiqi_term_due }
+						# Fifth-review performance also expires, even if its reward/renewal window is left open.
+						set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 }
+						DM_WHSZ_yiqi_handle_term_due_effect = yes
+					} else = { DM_WHSZ_yiqi_review_talent_effect = yes }
+				}
+			} } }
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_2_target }
+		var:DM_WHSZ_yiqi_slot_2_target = { if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes }
+				change_variable = { name = DM_WHSZ_yiqi_review_quarters add = -1 }
+				if = { limit = { var:DM_WHSZ_yiqi_review_quarters <= 0 }
+					if = { limit = { has_variable = DM_WHSZ_yiqi_term_due }
+						# Fifth-review performance also expires, even if its reward/renewal window is left open.
+						set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 }
+						DM_WHSZ_yiqi_handle_term_due_effect = yes
+					} else = { DM_WHSZ_yiqi_review_talent_effect = yes }
+				}
+			} } }
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_3_target }
+		var:DM_WHSZ_yiqi_slot_3_target = { if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes }
+				change_variable = { name = DM_WHSZ_yiqi_review_quarters add = -1 }
+				if = { limit = { var:DM_WHSZ_yiqi_review_quarters <= 0 }
+					if = { limit = { has_variable = DM_WHSZ_yiqi_term_due }
+						# Fifth-review performance also expires, even if its reward/renewal window is left open.
+						set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 }
+						DM_WHSZ_yiqi_handle_term_due_effect = yes
+					} else = { DM_WHSZ_yiqi_review_talent_effect = yes }
+				}
+			} } }
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_4_target }
+		var:DM_WHSZ_yiqi_slot_4_target = { if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes }
+				change_variable = { name = DM_WHSZ_yiqi_review_quarters add = -1 }
+				if = { limit = { var:DM_WHSZ_yiqi_review_quarters <= 0 }
+					if = { limit = { has_variable = DM_WHSZ_yiqi_term_due }
+						# Fifth-review performance also expires, even if its reward/renewal window is left open.
+						set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 }
+						DM_WHSZ_yiqi_handle_term_due_effect = yes
+					} else = { DM_WHSZ_yiqi_review_talent_effect = yes }
+				}
+			} } }
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_5_target }
+		var:DM_WHSZ_yiqi_slot_5_target = { if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes }
+				change_variable = { name = DM_WHSZ_yiqi_review_quarters add = -1 }
+				if = { limit = { var:DM_WHSZ_yiqi_review_quarters <= 0 }
+					if = { limit = { has_variable = DM_WHSZ_yiqi_term_due }
+						# Fifth-review performance also expires, even if its reward/renewal window is left open.
+						set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 }
+						DM_WHSZ_yiqi_handle_term_due_effect = yes
+					} else = { DM_WHSZ_yiqi_review_talent_effect = yes }
+				}
+			} } }
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_6_target }
+		var:DM_WHSZ_yiqi_slot_6_target = { if = { limit = { DM_WHSZ_yiqi_assignment_valid_trigger = yes }
+				change_variable = { name = DM_WHSZ_yiqi_review_quarters add = -1 }
+				if = { limit = { var:DM_WHSZ_yiqi_review_quarters <= 0 }
+					if = { limit = { has_variable = DM_WHSZ_yiqi_term_due }
+						# Fifth-review performance also expires, even if its reward/renewal window is left open.
+						set_variable = { name = DM_WHSZ_yiqi_current_performance value = 0 } set_variable = { name = DM_WHSZ_yiqi_review_quarters value = 4 }
+						DM_WHSZ_yiqi_handle_term_due_effect = yes
+					} else = { DM_WHSZ_yiqi_review_talent_effect = yes }
+				}
+			} } }
+	DM_WHSZ_yiqi_rebuild_bonuses_effect = yes
+}
+
+DM_WHSZ_yiqi_death_effect = {
+	# on_death fires before is_alive changes. Explicitly clear, do not rely on validity.
+	if = { limit = { has_variable = DM_WHSZ_yiqi_patron }
+		if = { limit = { exists = var:DM_WHSZ_yiqi_patron var:DM_WHSZ_yiqi_patron = { is_ai = no is_alive = yes } }
+			save_scope_as = DM_WHSZ_yiqi_invalid_talent
+			var:DM_WHSZ_yiqi_patron = { send_interface_toast = { title = DM_WHSZ_yiqi_empty_title desc = DM_WHSZ_yiqi_empty_desc left_icon = scope:DM_WHSZ_yiqi_invalid_talent } }
+		}
+		DM_WHSZ_yiqi_end_assignment_effect = yes
+	}
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_1_target }
+		var:DM_WHSZ_yiqi_slot_1_target = { if = { limit = { var:DM_WHSZ_yiqi_patron = prev } DM_WHSZ_yiqi_end_assignment_effect = yes } }
+	}
+	remove_variable = DM_WHSZ_yiqi_slot_1_target
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_2_target }
+		var:DM_WHSZ_yiqi_slot_2_target = { if = { limit = { var:DM_WHSZ_yiqi_patron = prev } DM_WHSZ_yiqi_end_assignment_effect = yes } }
+	}
+	remove_variable = DM_WHSZ_yiqi_slot_2_target
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_3_target }
+		var:DM_WHSZ_yiqi_slot_3_target = { if = { limit = { var:DM_WHSZ_yiqi_patron = prev } DM_WHSZ_yiqi_end_assignment_effect = yes } }
+	}
+	remove_variable = DM_WHSZ_yiqi_slot_3_target
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_4_target }
+		var:DM_WHSZ_yiqi_slot_4_target = { if = { limit = { var:DM_WHSZ_yiqi_patron = prev } DM_WHSZ_yiqi_end_assignment_effect = yes } }
+	}
+	remove_variable = DM_WHSZ_yiqi_slot_4_target
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_5_target }
+		var:DM_WHSZ_yiqi_slot_5_target = { if = { limit = { var:DM_WHSZ_yiqi_patron = prev } DM_WHSZ_yiqi_end_assignment_effect = yes } }
+	}
+	remove_variable = DM_WHSZ_yiqi_slot_5_target
+	if = { limit = { exists = var:DM_WHSZ_yiqi_slot_6_target }
+		var:DM_WHSZ_yiqi_slot_6_target = { if = { limit = { var:DM_WHSZ_yiqi_patron = prev } DM_WHSZ_yiqi_end_assignment_effect = yes } }
+	}
+	remove_variable = DM_WHSZ_yiqi_slot_6_target
+	DM_WHSZ_yiqi_rebuild_bonuses_effect = yes
+}
+
+DM_WHSZ_yiqi_open_choice_effect = {
+	DM_WHSZ_yiqi_reconcile_roster_effect = yes
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yiqi_choice_epoch } } set_variable = { name = DM_WHSZ_yiqi_choice_epoch value = 0 } }
+	change_variable = { name = DM_WHSZ_yiqi_choice_epoch add = 1 } set_variable = { name = DM_WHSZ_yiqi_choice_target value = scope:recipient }
+	save_scope_value_as = { name = DM_WHSZ_yiqi_choice_epoch value = var:DM_WHSZ_yiqi_choice_epoch }
+	scope:recipient = { save_scope_as = DM_WHSZ_yiqi_talent }
+	trigger_event = DM_WHSZ_yiqi.0001
+}
+
+DM_WHSZ_yiqi_ai_consider_candidate_effect = {
+	if = { limit = { DM_WHSZ_yiqi_ai_candidate_trigger = yes }
+		save_scope_as = DM_WHSZ_yiqi_ai_candidate
+		if = { limit = { scope:DM_WHSZ_yiqi_ai_patron = { var:DM_WHSZ_yiqi_ai_pool_size < 12 } }
+			add_to_list = DM_WHSZ_yiqi_ai_pool scope:DM_WHSZ_yiqi_ai_patron = { change_variable = { name = DM_WHSZ_yiqi_ai_pool_size add = 1 } }
+		}
+		else = { ordered_in_list = { list = DM_WHSZ_yiqi_ai_pool
+				order_by = DM_WHSZ_yiqi_ai_lowest_raw_value position = 0 check_range_bounds = no
+				if = { limit = { DM_WHSZ_yiqi_ai_best_raw_value < scope:DM_WHSZ_yiqi_ai_candidate.DM_WHSZ_yiqi_ai_best_raw_value }
+					remove_from_list = DM_WHSZ_yiqi_ai_pool
+					scope:DM_WHSZ_yiqi_ai_candidate = { add_to_list = DM_WHSZ_yiqi_ai_pool }
+				}
+			} }
+	}
+}
+
+DM_WHSZ_yiqi_ai_recruit_effect = {
+	DM_WHSZ_yiqi_reconcile_roster_effect = yes
+	if = { limit = { is_ai = yes DM_WHSZ_yiqi_ruler_trigger = yes prestige >= 200
+			DM_WHSZ_yiqi_roster_count_value < DM_WHSZ_yiqi_slot_cap_value }
+		random = { chance = DM_WHSZ_yiqi_ai_recruit_chance_value
+			save_scope_as = DM_WHSZ_yiqi_ai_patron
+			add_to_list = DM_WHSZ_yiqi_ai_pool
+			every_in_list = { list = DM_WHSZ_yiqi_ai_pool remove_from_list = DM_WHSZ_yiqi_ai_pool }
+			set_variable = { name = DM_WHSZ_yiqi_ai_pool_size value = 0 }
+			every_councillor = { DM_WHSZ_yiqi_ai_consider_candidate_effect = yes }
+			every_knight = { DM_WHSZ_yiqi_ai_consider_candidate_effect = yes }
+			if = { limit = { var:DM_WHSZ_yiqi_ai_pool_size > 0 } ordered_in_list = { list = DM_WHSZ_yiqi_ai_pool order_by = DM_WHSZ_yiqi_ai_score_value position = 0 check_range_bounds = no save_scope_as = DM_WHSZ_yiqi_ai_rank_0 } }
+			if = { limit = { var:DM_WHSZ_yiqi_ai_pool_size > 1 } ordered_in_list = { list = DM_WHSZ_yiqi_ai_pool order_by = DM_WHSZ_yiqi_ai_score_value position = 1 check_range_bounds = no save_scope_as = DM_WHSZ_yiqi_ai_rank_1 } }
+			if = { limit = { var:DM_WHSZ_yiqi_ai_pool_size > 2 } ordered_in_list = { list = DM_WHSZ_yiqi_ai_pool order_by = DM_WHSZ_yiqi_ai_score_value position = 2 check_range_bounds = no save_scope_as = DM_WHSZ_yiqi_ai_rank_2 } }
+			if = { limit = { var:DM_WHSZ_yiqi_ai_pool_size > 0 }
+				random_list = {
+					50 = { trigger = { var:DM_WHSZ_yiqi_ai_pool_size >= 1 }
+						scope:DM_WHSZ_yiqi_ai_rank_0 = { save_scope_value_as = { name = DM_WHSZ_yiqi_ai_direction value = DM_WHSZ_yiqi_ai_direction_value } }
+						DM_WHSZ_yiqi_start_assignment_effect = { TALENT = scope:DM_WHSZ_yiqi_ai_rank_0 DIRECTION = scope:DM_WHSZ_yiqi_ai_direction }
+					}
+					30 = { trigger = { var:DM_WHSZ_yiqi_ai_pool_size >= 2 }
+						scope:DM_WHSZ_yiqi_ai_rank_1 = { save_scope_value_as = { name = DM_WHSZ_yiqi_ai_direction value = DM_WHSZ_yiqi_ai_direction_value } }
+						DM_WHSZ_yiqi_start_assignment_effect = { TALENT = scope:DM_WHSZ_yiqi_ai_rank_1 DIRECTION = scope:DM_WHSZ_yiqi_ai_direction }
+					}
+					20 = { trigger = { var:DM_WHSZ_yiqi_ai_pool_size >= 3 }
+						scope:DM_WHSZ_yiqi_ai_rank_2 = { save_scope_value_as = { name = DM_WHSZ_yiqi_ai_direction value = DM_WHSZ_yiqi_ai_direction_value } }
+						DM_WHSZ_yiqi_start_assignment_effect = { TALENT = scope:DM_WHSZ_yiqi_ai_rank_2 DIRECTION = scope:DM_WHSZ_yiqi_ai_direction }
+					}
+				}
+			}
+			every_in_list = { list = DM_WHSZ_yiqi_ai_pool remove_from_list = DM_WHSZ_yiqi_ai_pool }
+			remove_variable = DM_WHSZ_yiqi_ai_pool_size
+		}
+	}
+}
+
+DM_WHSZ_yiqi_ai_reward_effect = {
+	random_list = {
+		35 = { trigger = { var:DM_WHSZ_yiqi_patron = { prestige >= 25 } }
+			modifier = { add = 20 var:DM_WHSZ_yiqi_patron = { has_trait = just } }
+			modifier = { add = -30 var:DM_WHSZ_yiqi_patron = { prestige < 100 } }
+			DM_WHSZ_yiqi_reward_effect = { REWARD = 1 }
+		}
+		30 = { trigger = { var:DM_WHSZ_yiqi_patron = { gold >= 80 } }
+			modifier = { add = 25 var:DM_WHSZ_yiqi_patron = { has_trait = generous } }
+			modifier = { add = -15 var:DM_WHSZ_yiqi_patron = { has_trait = greedy } }
+			DM_WHSZ_yiqi_reward_effect = { REWARD = 2 }
+		}
+		35 = {
+			modifier = { add = 20 var:DM_WHSZ_yiqi_patron = { has_trait = greedy } }
+			modifier = { add = 20 var:DM_WHSZ_yiqi_patron = { gold < 80 } }
+			modifier = { add = 15 var:DM_WHSZ_yiqi_patron = { prestige < 100 } }
+			DM_WHSZ_yiqi_reward_effect = { REWARD = 3 }
+		}
+	}
+}

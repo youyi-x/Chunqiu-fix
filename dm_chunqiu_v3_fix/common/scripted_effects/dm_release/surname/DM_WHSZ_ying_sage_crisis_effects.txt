@@ -1,0 +1,187 @@
+﻿# Title scope. Select counties and army size once, at the end of the warning.
+DM_WHSZ_ying_sage_start_crisis_effect = {
+	if = {
+		limit = {
+			var:DM_WHSZ_ying_sage_phase = 1
+			var:DM_WHSZ_ying_sage_warning_until <= DM_WHSZ_ying_sage_today
+			NOT = { has_variable = DM_WHSZ_ying_sage_crisis_started }
+			exists = holder
+			holder = { is_alive = yes }
+		}
+		set_variable = { name = DM_WHSZ_ying_sage_crisis_started value = 1 }
+		set_variable = { name = DM_WHSZ_ying_sage_phase value = 2 }
+		set_variable = { name = DM_WHSZ_ying_sage_crisis_mode value = 2 }
+		save_scope_as = DM_WHSZ_ying_sage_country_title
+		holder = { save_scope_as = DM_WHSZ_ying_sage_country_holder }
+		clear_saved_scope = DM_WHSZ_ying_sage_first_county
+		clear_saved_scope = DM_WHSZ_ying_sage_new_faction
+		every_in_list = { list = DM_WHSZ_ying_sage_other_countries remove_from_list = DM_WHSZ_ying_sage_other_countries }
+		holder = {
+			every_held_title = {
+				limit = { has_variable = DM_WHSZ_ying_sage_migration_version NOT = { this = scope:DM_WHSZ_ying_sage_country_title } }
+				add_to_list = DM_WHSZ_ying_sage_other_countries
+			}
+		}
+		clear_variable_list = DM_WHSZ_ying_sage_crisis_counties
+		# Stock peasant factions accept direct holdings. Never absorb an existing
+		# ordinary rebellion, or redirect a vassal king's crisis to his liege.
+		if = {
+			limit = {
+				holder = {
+					is_landed = yes
+					is_independent_ruler = yes
+					NOT = { any_targeting_faction = { OR = { faction_is_type = peasant_faction faction_is_type = populist_faction faction_is_type = escalated_peasant_faction } } }
+					NOT = { any_character_war = { OR = { using_cb = peasant_war using_cb = populist_war } } }
+				}
+			}
+			holder = {
+				if = {
+					limit = { exists = capital_county capital_county = { DM_WHSZ_ying_sage_revolt_county_trigger = yes } }
+					capital_county = {
+						save_scope_as = DM_WHSZ_ying_sage_first_county
+						scope:DM_WHSZ_ying_sage_country_title = { add_to_variable_list = { name = DM_WHSZ_ying_sage_crisis_counties target = scope:DM_WHSZ_ying_sage_first_county } }
+					}
+				}
+				ordered_sub_realm_county = {
+					limit = {
+						DM_WHSZ_ying_sage_revolt_county_trigger = yes
+						NOT = { this ?= scope:DM_WHSZ_ying_sage_first_county }
+					}
+					order_by = DM_WHSZ_ying_sage_county_priority
+					max = 6
+					check_range_bounds = no
+					if = {
+						limit = { scope:DM_WHSZ_ying_sage_country_title = { DM_WHSZ_ying_sage_selected_counties < 6 } }
+						save_scope_as = DM_WHSZ_ying_sage_selected_county
+						scope:DM_WHSZ_ying_sage_country_title = { add_to_variable_list = { name = DM_WHSZ_ying_sage_crisis_counties target = scope:DM_WHSZ_ying_sage_selected_county } }
+					}
+				}
+			}
+			if = {
+				limit = { has_variable_list = DM_WHSZ_ying_sage_crisis_counties }
+				DM_WHSZ_ying_sage_create_revolt_effect = yes
+			}
+		}
+		if = {
+			limit = { var:DM_WHSZ_ying_sage_phase = 2 var:DM_WHSZ_ying_sage_crisis_mode = 2 }
+			DM_WHSZ_ying_sage_offer_local_effect = yes
+		}
+	}
+}
+
+DM_WHSZ_ying_sage_create_revolt_effect = {
+	# Guard guarantees no peasant faction existed; bind the new one synchronously.
+	ordered_in_list = {
+		variable = DM_WHSZ_ying_sage_crisis_counties
+		position = 0
+		check_range_bounds = no
+		save_scope_as = DM_WHSZ_ying_sage_founder
+		title_create_faction = { type = peasant_faction target = scope:DM_WHSZ_ying_sage_country_holder }
+	}
+	scope:DM_WHSZ_ying_sage_country_holder = {
+		random_targeting_faction = {
+			limit = {
+				faction_is_type = peasant_faction
+				faction_target = scope:DM_WHSZ_ying_sage_country_holder
+				any_faction_county_member = { this = scope:DM_WHSZ_ying_sage_founder }
+			}
+			save_scope_as = DM_WHSZ_ying_sage_new_faction
+		}
+	}
+	if = {
+		limit = { exists = scope:DM_WHSZ_ying_sage_new_faction }
+		set_variable = { name = DM_WHSZ_ying_sage_crisis_faction value = scope:DM_WHSZ_ying_sage_new_faction }
+		every_in_list = { variable = DM_WHSZ_ying_sage_crisis_counties title_join_faction = scope:DM_WHSZ_ying_sage_new_faction }
+		scope:DM_WHSZ_ying_sage_founder = { save_scope_as = peasant_county }
+		clear_saved_scope = peasant_leader
+		scope:DM_WHSZ_ying_sage_new_faction = { setup_peasant_leader_effect = yes }
+		if = {
+			limit = { exists = scope:peasant_leader }
+			set_variable = { name = DM_WHSZ_ying_sage_crisis_leader value = scope:peasant_leader }
+			set_variable = { name = DM_WHSZ_ying_sage_crisis_troops value = scope:DM_WHSZ_ying_sage_country_holder.DM_WHSZ_ying_sage_revolt_size }
+			set_variable = { name = DM_WHSZ_ying_sage_crisis_mode value = 1 }
+			scope:peasant_leader = {
+				set_variable = { name = DM_WHSZ_ying_sage_rebel_country value = scope:DM_WHSZ_ying_sage_country_title }
+				set_variable = { name = DM_WHSZ_ying_sage_rebel_cycle value = scope:DM_WHSZ_ying_sage_country_title.var:DM_WHSZ_ying_sage_cycle_id }
+			}
+			scope:DM_WHSZ_ying_sage_new_faction = { faction_start_war = {} }
+			# Bind directly as well: never depend on the ordering of additive hooks.
+			if = {
+				limit = { exists = scope:DM_WHSZ_ying_sage_new_faction.faction_war }
+				set_variable = { name = DM_WHSZ_ying_sage_crisis_war value = scope:DM_WHSZ_ying_sage_new_faction.faction_war }
+				var:DM_WHSZ_ying_sage_crisis_war = {
+					set_variable = { name = DM_WHSZ_ying_sage_war_country value = scope:DM_WHSZ_ying_sage_country_title }
+					set_variable = { name = DM_WHSZ_ying_sage_war_cycle value = scope:DM_WHSZ_ying_sage_country_title.var:DM_WHSZ_ying_sage_cycle_id }
+				}
+			}
+			if = {
+				limit = {
+					exists = var:DM_WHSZ_ying_sage_crisis_war
+					var:DM_WHSZ_ying_sage_crisis_war = { primary_defender = scope:DM_WHSZ_ying_sage_country_holder }
+					var:DM_WHSZ_ying_sage_phase = 2
+				}
+				DM_WHSZ_ying_sage_spawn_revolt_effect = yes
+				DM_WHSZ_ying_sage_save_event_context_effect = yes
+				holder = { trigger_event = DM_WHSZ_ying_sage.0310 }
+			}
+			else_if = {
+				limit = { var:DM_WHSZ_ying_sage_phase = 2 NOT = { exists = var:DM_WHSZ_ying_sage_crisis_war } }
+				set_variable = { name = DM_WHSZ_ying_sage_crisis_mode value = 2 }
+				scope:DM_WHSZ_ying_sage_new_faction = { destroy_faction = yes }
+			}
+		}
+		else = { scope:DM_WHSZ_ying_sage_new_faction = { destroy_faction = yes } }
+	}
+}
+
+DM_WHSZ_ying_sage_spawn_revolt_effect = {
+	set_variable = { name = DM_WHSZ_ying_sage_spawn_points value = 0 }
+	clear_variable_list = DM_WHSZ_ying_sage_spawn_counties
+	ordered_in_list = {
+		variable = DM_WHSZ_ying_sage_crisis_counties
+		max = 3
+		check_range_bounds = no
+		save_scope_as = DM_WHSZ_ying_sage_spawn_county
+		scope:DM_WHSZ_ying_sage_country_title = {
+			add_to_variable_list = { name = DM_WHSZ_ying_sage_spawn_counties target = scope:DM_WHSZ_ying_sage_spawn_county }
+			change_variable = { name = DM_WHSZ_ying_sage_spawn_points add = 1 }
+		}
+	}
+	set_variable = { name = DM_WHSZ_ying_sage_troops_remaining value = var:DM_WHSZ_ying_sage_crisis_troops }
+	every_in_list = {
+		variable = DM_WHSZ_ying_sage_spawn_counties
+		title_province = { save_scope_as = DM_WHSZ_ying_sage_spawn_location }
+		scope:DM_WHSZ_ying_sage_country_title = {
+			save_scope_value_as = {
+				name = DM_WHSZ_ying_sage_stack_size
+				value = { value = var:DM_WHSZ_ying_sage_troops_remaining divide = var:DM_WHSZ_ying_sage_spawn_points floor = yes }
+			}
+			change_variable = { name = DM_WHSZ_ying_sage_troops_remaining subtract = scope:DM_WHSZ_ying_sage_stack_size }
+			change_variable = { name = DM_WHSZ_ying_sage_spawn_points subtract = 1 }
+			var:DM_WHSZ_ying_sage_crisis_leader = {
+				spawn_army = {
+					levies = scope:DM_WHSZ_ying_sage_stack_size
+					location = scope:DM_WHSZ_ying_sage_spawn_location
+					war = scope:DM_WHSZ_ying_sage_country_title.var:DM_WHSZ_ying_sage_crisis_war
+					name = peasant_faction_event_troops
+				}
+			}
+		}
+	}
+	remove_variable = DM_WHSZ_ying_sage_spawn_points
+	remove_variable = DM_WHSZ_ying_sage_troops_remaining
+	clear_variable_list = DM_WHSZ_ying_sage_spawn_counties
+}
+
+# Re-offer after a holder change. An old recipient cannot act for the new ruler.
+# Both title state and the event retain the price calculated when it opens.
+DM_WHSZ_ying_sage_offer_local_effect = {
+	if = {
+		limit = { exists = holder holder = { is_alive = yes } NOT = { var:DM_WHSZ_ying_sage_local_recipient ?= holder } }
+		set_variable = { name = DM_WHSZ_ying_sage_local_recipient value = holder }
+		set_variable = { name = DM_WHSZ_ying_sage_relief_cost value = holder.DM_WHSZ_ying_sage_relief_cost }
+		DM_WHSZ_ying_sage_save_event_context_effect = yes
+		save_scope_value_as = { name = DM_WHSZ_ying_sage_event_cost value = var:DM_WHSZ_ying_sage_relief_cost }
+		holder = { trigger_event = DM_WHSZ_ying_sage.0311 }
+	}
+}

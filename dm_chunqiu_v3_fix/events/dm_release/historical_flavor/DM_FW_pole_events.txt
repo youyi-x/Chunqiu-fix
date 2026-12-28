@@ -1,0 +1,160 @@
+﻿namespace = dm_fw_pole
+
+dm_fw_pole.0001 = {
+	type = character_event
+	title = dm_fw_pole.0001_t
+	desc = dm_fw_pole.0001_d
+	theme = travel
+	override_background = ep3_city_gate
+	left_portrait = {
+		character = root
+		animation = thinking
+		camera = camera_body_left_slight
+	}
+	trigger = { dm_fw_pole_eligible_trigger = yes }
+	immediate = {
+		dm_fw_historical_flavor_start_travel_cooldown_effect = yes
+		remove_character_flag = dm_fw_pole_pending
+		# 只有实际入场才消耗终身资格；四个选项均算经历过。
+		add_character_flag = dm_fw_pole_seen
+	}
+
+	# 前后抬竿：管理经验；傲慢者才显示并承受额外压力。
+	option = {
+		name = dm_fw_pole.0001.a
+		custom_tooltip = dm_fw_pole.0001.a_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_pole_settled } }
+			hidden_effect = { add_character_flag = dm_fw_pole_settled }
+			add_stewardship_lifestyle_xp = 75
+			if = {
+				limit = { has_trait = arrogant }
+				stress_impact = { arrogant = 5 }
+			}
+			hidden_effect = {
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_generic_good_text
+						title = dm_fw_pole.0001_t
+						desc = dm_fw_pole.0001.a_result
+						left_icon = root
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			modifier = { factor = 2 has_trait = diligent }
+			modifier = { factor = 1.5 has_trait = humble }
+		}
+	}
+
+	# 以梁相问：外交经验；羞怯者才显示并承受额外压力。
+	option = {
+		name = dm_fw_pole.0001.b
+		custom_tooltip = dm_fw_pole.0001.b_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_pole_settled } }
+			hidden_effect = { add_character_flag = dm_fw_pole_settled }
+			add_diplomacy_lifestyle_xp = 75
+			if = {
+				limit = { has_trait = shy }
+				stress_impact = { shy = 5 }
+			}
+			hidden_effect = {
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_generic_good_text
+						title = dm_fw_pole.0001_t
+						desc = dm_fw_pole.0001.b_result
+						left_icon = root
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 25
+			modifier = { factor = 1.5 has_trait = gregarious }
+			modifier = { factor = 0.5 has_trait = shy }
+		}
+	}
+
+	# 出钱截竿：恰好5金可选；点击时重查，失败绝不扣款、减压或显示已赔付。
+	option = {
+		name = dm_fw_pole.0001.c
+		trigger = {
+			custom_tooltip = {
+				text = dm_fw_pole.0001.c_requirement_tt
+				gold >= 5
+			}
+		}
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_fw_pole.0001.c_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_pole_settled } }
+			hidden_effect = { add_character_flag = dm_fw_pole_settled }
+			if = {
+				limit = { gold >= 5 }
+				remove_short_term_gold = 5
+				# 同一次调用合计，贪婪者基础净压力 -10，避免0下限与重复计算。
+				stress_impact = { base = -15 greedy = 5 }
+				hidden_effect = {
+					if = {
+						limit = { is_ai = no }
+						send_interface_toast = {
+							type = event_generic_neutral_text
+							title = dm_fw_pole.0001_t
+							desc = dm_fw_pole.0001.c_result
+							left_icon = root
+						}
+					}
+				}
+			}
+			else = {
+				hidden_effect = {
+					if = {
+						limit = { is_ai = no }
+						send_interface_toast = {
+							type = event_generic_neutral_text
+							title = dm_fw_pole.0001_t
+							desc = dm_fw_pole.0001.c_unavailable_result
+							left_icon = root
+						}
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 15
+			modifier = { factor = 1.5 has_trait = generous }
+			modifier = { factor = 0.25 has_trait = greedy }
+		}
+	}
+
+	# 贴门而过：只结算经历和结果文字，不改变数值或旅行计划。
+	option = {
+		name = dm_fw_pole.0001.d
+		custom_tooltip = dm_fw_pole.0001.d_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_pole_settled } }
+			hidden_effect = {
+				add_character_flag = dm_fw_pole_settled
+				if = {
+					limit = { is_ai = no }
+					send_interface_toast = {
+						type = event_generic_neutral_text
+						title = dm_fw_pole.0001_t
+						desc = dm_fw_pole.0001.d_result
+						left_icon = root
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+			modifier = { factor = 2 has_trait = impatient }
+		}
+	}
+}

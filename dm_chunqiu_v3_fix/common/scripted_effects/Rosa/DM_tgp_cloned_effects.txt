@@ -1,0 +1,166 @@
+﻿dm_tgp_create_house_bloc_effect = {
+	# 保存作用域：将创建阵营的角色保存为 bloc_creator，方便后续调用
+	save_scope_as = bloc_creator
+	
+	# 将传入的参数 $TYPE$（如 ceremony, strength, prosperity 等）转换为一个标志类型的变量并保存
+	save_scope_value_as = {
+		name = type
+		value = flag:$TYPE$
+	}
+	# 自定义描述（包含实际的创建逻辑）
+	# 玩家界面会看到 "create_house_bloc_effect" 对应的本地化文本，后台执行隐藏效果
+	custom_description = {
+		text = create_house_bloc_effect
+		subject = scope:bloc_creator.house_head # 主体：创建者的家督
+		
+		# 在家督的作用域下创建阵营
+		house_head = {
+			create_confederation = {
+				name = $NAME$ # 阵营名称的本地化键名
+				type = confederation_type:house_bloc_$TYPE$ # 动态拼接阵营类型！例如传入 strength，则类型为 confederation_type:house_bloc_strength
+				leader = house # 当前家族自动成为该阵营的领袖家族
+			}
+		}
+		# 创建完成后，获取新生成的阵营
+		house_confederation ?= {
+			save_scope_as = bloc # 将新阵营保存为 bloc 作用域，供后续脚本（如加入阵营、离开阵营）使用
+			set_coa = scope:bloc_creator # 将阵营的纹章设置与创建者家族的纹章相同
+		}
+	}
+}
+
+
+dm_tgp_claim_mandate_of_heaven_effect = {
+	# 将当前角色（新天子）保存为作用域，方便后续调用
+	save_scope_as = new_son_of_heaven
+
+	# 设置一个临时变量，记录新天子，有效期为2天
+	set_variable = {
+		name = new_son_of_heaven
+		value = scope:new_son_of_heaven
+		days = 2
+	}
+
+	set_variable = {
+		name = claimed_mandate_var
+		value = yes
+		days = 30
+	}
+
+	# === 接管帝国头衔（天下共主） ===
+	# 创建一个头衔和封臣变更操作：类型为“创建”
+	create_title_and_vassal_change = {
+		type = created
+		save_scope_as = mandate_change
+		add_claim_on_loss = no # 被剥夺头衔时不产生强宣称
+	}
+	# 将中华帝国头衔(h_china)的持有者变更为新天子
+	title:h_china = {
+		change_title_holder = {
+			holder = scope:new_son_of_heaven
+			change = scope:mandate_change
+		}
+	}
+	# 执行并结算刚才的头衔变更操作
+	resolve_title_and_vassal_change = scope:mandate_change
+	# 设置标志位变量，表示已宣称天命，有效期30天（防止重复触发或用于后续AI判定）
+	custom_tooltip = {
+		text = DM_convert_all_tributaries_to_vassals_effect
+		if = {
+			limit = {
+				number_of_tributaries > 0
+			}
+			# Vassalize tributaries within China (except if it's a player)
+			create_title_and_vassal_change = {
+				type = swear_fealty
+				save_scope_as = mandate_vassalize_tributaries_change
+			}
+			every_tributary = {
+				limit = {
+					is_ai = yes
+					primary_title = {
+						target_is_de_jure_liege_or_above = title:h_china
+					}
+				}
+				hidden_effect = { end_tributary = yes }
+				change_liege = {
+					liege = scope:new_son_of_heaven
+					change = scope:mandate_vassalize_tributaries_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:mandate_vassalize_tributaries_change
+			# Turn your other tributaries into hegemonic
+			every_tributary = {
+				custom = custom.every_tributary
+				limit = {
+					NAND = {
+						is_ai = yes
+						primary_title = {
+							target_is_de_jure_liege_or_above = title:h_china
+						}
+					}
+				}
+				start_tributary = {
+					contract_group = tributary_celestial
+					suzerain = scope:new_son_of_heaven
+				}
+			}
+		}
+	}
+
+	# === 新天子自身的转化与奖励 ===
+	scope:new_son_of_heaven = {
+		# === 给予新天子（新朝建立）的丰厚奖励 ===
+		hidden_effect = {
+			add_treasury = { value = gold min = 1000 }                     # 至少加1000金币
+			change_influence = { value = monumental_influence_gain multiply = 4 } # 大量影响力
+			add_legitimacy = mandate_legitimacy_max                        # 满合法性
+		}
+		# 家族获得大量威望
+		dynasty = { add_dynasty_prestige = excessive_dynasty_prestige_value }
+		# 加一个“宣称天命”的角色修正
+		# 提升中华帝国法理内所有直辖县的控制力 +25
+		hidden_effect = {
+			every_realm_county = {
+				custom = custom_every_realm_county
+				limit = { target_is_de_jure_liege_or_above = title:h_china }
+				change_county_control = 25
+			}
+		}
+		# 纯UI提示框效果：为了在决议面板上显示更好看，模拟显示帝国头衔控制力+25
+		show_as_tooltip = { 
+			title:h_china = { change_county_control = 25 }
+		}
+
+
+	} # scope:new_son_of_heaven 结束
+
+	situation:dynastic_cycle = { end_situation = yes }
+	dm_jiuding_seize_effect = yes
+		if = {
+			limit = {
+				exists = faith:xizhouli.religious_head
+				exists = faith:xizhouli.religious_head_title
+				faith:xizhouli.religious_head != root
+			}
+			faith:xizhouli.religious_head_title = { set_delete_on_destroy = yes }
+			root = { destroy_title = faith:xizhouli.religious_head_title }
+		}
+		
+	# Retired invalid set_character_flag. DM has no reader for dm_tianmingzhuanyi_done.
+}
+
+
+DM_cycle_libengyuehuai_effect = {
+	if = {
+		limit = {
+			situation:dynastic_cycle ?= { situation_current_phase = DM_situation_dynastic_cycle_phase_WangGangJieNiu }
+		}
+		custom_tooltip = DM_cycle_libengyuehuai_effect_tt
+		situation:dynastic_cycle = {
+			situation_top_sub_region = {
+				change_phase = { phase = DM_situation_dynastic_cycle_phase_LiBengLeHuai }
+			}
+		} 
+	}
+}

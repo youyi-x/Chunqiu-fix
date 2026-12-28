@@ -1,0 +1,122 @@
+﻿namespace = dm_fw_xiaoren_pengyu
+
+dm_fw_xiaoren_pengyu.0001 = {
+	type = character_event
+	title = dm_fw_xiaoren_pengyu.0001_t
+	desc = dm_fw_xiaoren_pengyu.0001_d
+	theme = travel
+	override_background = { reference = tgp_feast_asia }
+	left_portrait = {
+		character = scope:dm_fw_xiaoren_pengyu_host
+		animation = happiness
+		outfit_tags = { dm_fw_xiaoren_pengyu_host_outfit }
+		hide_info = yes
+	}
+	right_portrait = {
+		character = scope:dm_fw_xiaoren_pengyu_keeper
+		animation = gongshou
+		outfit_tags = { dm_fw_xiaoren_pengyu_keeper_outfit }
+		hide_info = yes
+	}
+	# 自然入口严格检查旅行及 635；主窗保留控制台直开预览能力。
+	trigger = {
+		is_alive = yes
+		dm_fw_historical_flavor_travel_cooldown_available_trigger = yes
+		NOT = { has_character_flag = dm_fw_xiaoren_pengyu_seen }
+		exists = province:635.culture
+		exists = province:635.faith
+	}
+	immediate = {
+		# 只有实际入场才锁定终身资格、生成两位本场人物。
+		dm_fw_historical_flavor_start_travel_cooldown_effect = yes
+		add_character_flag = dm_fw_xiaoren_pengyu_seen
+		# 两次新建保证两人互异且均非旅行者；不借用领主/历史人物。
+		# 沿用无雇主的本地人物池收尾，不入宫廷/旅行队、不设寿命、不杀人。
+		create_character = {
+			name = dm_fw_xiaoren_pengyu_host_name
+			age = { 35 60 }
+			gender = male
+			random_traits = no
+			dynasty = none
+			culture = province:635.culture
+			faith = province:635.faith
+			location = province:635
+			save_scope_as = dm_fw_xiaoren_pengyu_host
+			after_creation = { move_to_pool_at = province:635 }
+		}
+		create_character = {
+			name = dm_fw_xiaoren_pengyu_keeper_name
+			age = { 20 50 }
+			gender = male
+			random_traits = no
+			dynasty = none
+			culture = province:635.culture
+			faith = province:635.faith
+			location = province:635
+			save_scope_as = dm_fw_xiaoren_pengyu_keeper
+			after_creation = { move_to_pool_at = province:635 }
+		}
+	}
+
+	option = {
+		name = dm_fw_xiaoren_pengyu.0001.a
+		custom_tooltip = dm_fw_xiaoren_pengyu.0001.a_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_xiaoren_pengyu_settled } }
+			hidden_effect = { add_character_flag = dm_fw_xiaoren_pengyu_settled }
+			add_diplomacy_lifestyle_xp = 100
+		}
+		ai_chance = { base = 35 modifier = { factor = 2 has_trait = honest } }
+	}
+
+	option = {
+		name = dm_fw_xiaoren_pengyu.0001.b
+		custom_tooltip = dm_fw_xiaoren_pengyu.0001.b_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_xiaoren_pengyu_settled } }
+			hidden_effect = { add_character_flag = dm_fw_xiaoren_pengyu_settled }
+			add_diplomacy_lifestyle_xp = 50
+			stress_impact = { base = -10 }
+		}
+		ai_chance = { base = 35 modifier = { factor = 2 has_trait = compassionate } }
+	}
+
+	option = {
+		name = dm_fw_xiaoren_pengyu.0001.c
+		custom_tooltip = dm_fw_xiaoren_pengyu.0001.c_tt
+		if = {
+			limit = { NOT = { has_character_flag = dm_fw_xiaoren_pengyu_settled } }
+			hidden_effect = { add_character_flag = dm_fw_xiaoren_pengyu_settled }
+			add_intrigue_lifestyle_xp = 100
+		}
+		ai_chance = { base = 30 modifier = { factor = 2 has_trait = deceitful } }
+	}
+}
+
+# 即时到访检查，无弹窗、无第二道入场概率；root 是实际旅行者本人。
+dm_fw_xiaoren_pengyu.0002 = {
+	type = character_event
+	hidden = yes
+	trigger = { dm_fw_xiaoren_pengyu_traveller_trigger = yes }
+	immediate = {
+		dm_fw_xiaoren_pengyu_init_travel_effect = yes
+		if = {
+			limit = { NOT = { current_travel_plan.current_location = var:dm_fw_xiaoren_pengyu_last_location } }
+			# 先记本次实际位置，落空、停留、重复回调与读档均不能重掷。
+			# 也登记其他省份，落空后离开再访才会重新获得一次抽签。
+			set_variable = { name = dm_fw_xiaoren_pengyu_last_location value = current_travel_plan.current_location }
+			if = {
+				limit = {
+					current_travel_plan.current_location = province:635
+					location = province:635
+					exists = province:635.culture
+					exists = province:635.faith
+				}
+				random = {
+					chance = 25
+					trigger_event = { id = dm_fw_xiaoren_pengyu.0001 }
+				}
+			}
+		}
+	}
+}

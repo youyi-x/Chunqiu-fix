@@ -1,0 +1,4 @@
+﻿tgp_korea_single_heir_succession_override_trigger = {
+	save_temporary_scope_as = holder_temp
+	always = no
+}

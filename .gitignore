@@ -1,0 +1,9 @@
+/.work/
+/logs/
+/crashes/
+/save games/
+*.ck3
+*.log
+*.zip
+Thumbs.db
+.DS_Store

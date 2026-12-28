@@ -1,0 +1,379 @@
+﻿# ============================================================================
+# 大梦春秋 III · 兵种（Men-at-Arms）· 头衔兵士 —— 6 条
+# ============================================================================
+# 门槛落在具体头衔上：周天子、殷商帝号、申息二邑。
+#
+# 本文件由 2026-11-12 重构生成：按 MAA 类型重新归并，键名统一 dmqbz_ 前缀。
+# 原文件：dmqbz_maa_types.txt
+# ============================================================================
+
+# 殷商虎贲（长枪兵）—— 商王之亲卫，须持商帝国头衔
+dmqbz_shangwang_huben = {
+	type = pikemen
+
+	damage = 45
+	toughness = 80
+	pursuit = 0
+	screen = 0
+	control_value = 6
+
+	terrain_bonus = {
+		hills = { damage = 9 toughness = 16 }
+	}
+
+	counters = {
+		light_cavalry = 2
+		heavy_cavalry = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+		dmqbz_yishou = 1	# [2026-11-08] 异兽克制 = 轻骑克制的一半
+	}
+
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		has_title = title:e_shangdi
+		culture = { has_cultural_era_or_later = culture_era_early_medieval }
+	}
+
+	buy_cost = { gold = 50 }
+	low_maintenance_cost = { gold = 0.69 }
+	high_maintenance_cost = { gold = 2.07 }
+	provision_cost = 1.0
+
+	stack = 80
+	ai_quality = { value = 1000 }
+	max_regiments = 2
+
+
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_shangwang_huben }
+
+
+}
+
+# 殷商旅贲（战车兵）—— 商王戎车之师；平地全数值 +25%，丘陵林地 -25%，山地沼泽 -50%
+dmqbz_shangwang_lvben = {
+	type = dmqbz_zhanchebing
+
+	damage = 120
+	toughness = 85
+	pursuit = 40
+	screen = 40
+	control_value = 12
+
+	terrain_bonus = {
+		# 平原 / 旱地 / 农田 / 草原：全数值 +25%
+		plains = { damage = 30 toughness = 21 pursuit = 10 screen = 10 }
+		drylands = { damage = 30 toughness = 21 pursuit = 10 screen = 10 }
+		farmlands = { damage = 30 toughness = 21 pursuit = 10 screen = 10 }
+		steppe = { damage = 30 toughness = 21 pursuit = 10 screen = 10 }
+		# 丘陵 / 林地：全数值 -25%
+		terraced_hills = { damage = -30 toughness = -21 pursuit = -10 screen = -10 }
+		hills = { damage = -30 toughness = -21 pursuit = -10 screen = -10 }
+		forest = { damage = -30 toughness = -21 pursuit = -10 screen = -10 }
+		taiga = { damage = -30 toughness = -21 pursuit = -10 screen = -10 }
+		# 山地 / 沼泽 / 丛林：全数值 -50%
+		mountains = { damage = -60 toughness = -43 pursuit = -20 screen = -20 }
+		desert_mountains = { damage = -60 toughness = -43 pursuit = -20 screen = -20 }
+		wetlands = { damage = -60 toughness = -43 pursuit = -20 screen = -20 }
+		jungle = { damage = -60 toughness = -43 pursuit = -20 screen = -20 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+		archers = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		has_title = title:e_shangdi
+		culture = { has_cultural_era_or_later = culture_era_early_medieval }
+	}
+
+	buy_cost = { gold = 75 }
+	low_maintenance_cost = { gold = 2.76 }
+	high_maintenance_cost = { gold = 5.52 }
+	provision_cost = 4.0
+
+	stack = 50
+	ai_quality = { value = 1000 }
+	max_regiments = 1
+
+
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_shangwang_lvben }
+
+
+}
+
+# 申息之师战车（战车兵）—— 头衔兵：荆楚传承 + 息国/申国头衔
+dmqbz_shenxizhishi_chariot = {
+	type = dmqbz_zhanchebing
+	damage = 90
+	toughness = 80
+	pursuit = 30
+	screen = 30
+	control_value = 12
+
+	terrain_bonus = {
+		plains = { damage = 15  toughness = 20 }
+		farmlands = { damage = 15  toughness = 20 }
+		drylands = { damage = 15  toughness = 20 }
+		steppe = { damage = 15  toughness = 20 }
+		terraced_hills = { damage = -8  toughness = -10  pursuit = -5  screen = -5 }
+		hills = { damage = -15  toughness = -20  pursuit = -10  screen = -10 }
+		taiga = { damage = -18  toughness = -12  pursuit = -18  screen = -18 }
+		forest = { damage = -30  toughness = -20  pursuit = -30  screen = -30 }
+		jungle = { damage = -30  toughness = -20  pursuit = -30  screen = -30 }
+		mountains = { damage = -30  toughness = -40  pursuit = -20  screen = -20 }
+		desert_mountains = { damage = -30  toughness = -40  pursuit = -20  screen = -20 }
+		wetlands = { damage = -45  toughness = -40  pursuit = -30  screen = -30 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -30 toughness = -20 }
+		normal_winter = { damage = -15 toughness = -10 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+		archers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		# 1. 文化属于荆楚传承
+		culture = { has_cultural_pillar = heritage_jingchu }
+		# 2. 持有息邑（c_xi3）或申邑（c_sheng1）—— 伯爵领头衔的持有者即该地领主
+		OR = {
+			has_title = title:c_xi3
+			has_title = title:c_sheng1
+		}
+		# 3. 文化已达到第二时代
+		culture = { has_cultural_era_or_later = culture_era_early_medieval }
+	}
+
+	buy_cost = { gold = 60 }
+	low_maintenance_cost = { gold = 2.53 }
+	high_maintenance_cost = { gold = 5.06 }
+	provision_cost = 6.4
+
+	stack = 50
+	ai_quality = { value = 1000 }
+	max_regiments = 1
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_shenxizhishi_chariot }
+
+	# [2026-11-02] 地产加成：在部落地产作战时按白值 50% 提升攻防追击掩护
+	holding_bonus = {
+		tribal_holding = {
+			damage = 45
+			toughness = 40
+			pursuit = 15
+			screen = 15
+		}
+	}
+}
+
+# 申息之师步卒（重步兵）—— 头衔兵：荆楚传承 + 息国/申国头衔
+dmqbz_shenxizhishi_infantry = {
+	type = heavy_infantry
+
+	damage = 40
+	toughness = 45
+	pursuit = 0
+	screen = 0
+	control_value = 6
+
+	terrain_bonus = {
+		plains = { damage = 8 toughness = 9 screen = 4 }
+		jungle = { damage = 8 toughness = 9 }
+		wetlands = { damage = 8 toughness = 9 }
+	}
+
+	counters = {
+		pikemen = 1
+		archers = 1
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		# 1. 文化属于荆楚传承
+		culture = { has_cultural_pillar = heritage_jingchu }
+		# 2. 持有息邑（c_xi3）或申邑（c_sheng1）—— 伯爵领头衔的持有者即该地领主
+		OR = {
+			has_title = title:c_xi3
+			has_title = title:c_sheng1
+		}
+		# 3. 文化已达到第二时代
+		culture = { has_cultural_era_or_later = culture_era_early_medieval }
+	}
+
+	buy_cost = { gold = 35 }
+	low_maintenance_cost = { gold = 0.46 }
+	high_maintenance_cost = { gold = 1.84 }
+	provision_cost = 3.0
+
+	stack = 100
+	ai_quality = { value = 1000 }
+	max_regiments = 2
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_shenxizhishi_infantry }
+
+	# [2026-11-02] 地产加成：在部落地产作战时按白值 50% 提升攻防追击掩护
+	holding_bonus = {
+		tribal_holding = {
+			damage = 20
+			toughness = 22.5
+		}
+	}
+}
+
+# 虎贲 - heavy infantry, title-gated (e_zhoutianzi / e_zhoutianzi1), no innovation required
+dmqbz_zhou_huben = {
+	type = heavy_infantry
+
+	damage = 70
+	toughness = 50
+	pursuit = 0
+	screen = 20
+	control_value = 6
+
+	terrain_bonus = {
+		farmlands = { damage = 14 toughness = 10 pursuit = 0 screen = 4 }
+		plains = { damage = 14 toughness = 10 pursuit = 0 screen = 4 }
+	}
+
+	holding_bonus = {
+		castle_holding = { damage = 14 toughness = 10 }
+		city_holding = { damage = 28 toughness = 20 }
+	}
+
+	counters = {
+		pikemen = 1
+		archers = 1
+		skirmishers = 1
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		OR = {
+			has_title = title:e_zhoutianzi
+			has_title = title:e_zhoutianzi1
+		}
+	}
+
+	buy_cost = { gold = 75 }
+	low_maintenance_cost = { gold = 1.38 }
+	high_maintenance_cost = { gold = 2.76 }
+	provision_cost = 4.0
+
+	stack = 80
+	ai_quality = { value = 1000 }
+	max_regiments = 1
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_zhou_huben }
+
+}
+
+# 旅贲 - chariot, title-gated (e_zhoutianzi / e_zhoutianzi1), no innovation required
+dmqbz_zhou_lvben = {
+	type = dmqbz_zhanchebing
+	damage = 140
+	toughness = 100
+	pursuit = 50
+	screen = 50
+	control_value = 12
+
+	terrain_bonus = {
+		plains = { damage = 24  toughness = 25 }
+		farmlands = { damage = 24  toughness = 25 }
+		drylands = { damage = 24  toughness = 25 }
+		steppe = { damage = 24  toughness = 25 }
+		terraced_hills = { damage = -12  toughness = -12  pursuit = -5  screen = -5 }
+		hills = { damage = -24  toughness = -25  pursuit = -10  screen = -10 }
+		taiga = { damage = -29  toughness = -27  pursuit = -18  screen = -18 }
+		forest = { damage = -48  toughness = -45  pursuit = -30  screen = -30 }
+		jungle = { damage = -48  toughness = -45  pursuit = -30  screen = -30 }
+		mountains = { damage = -36  toughness = -40  pursuit = -20  screen = -20 }
+		desert_mountains = { damage = -36  toughness = -40  pursuit = -20  screen = -20 }
+		wetlands = { damage = -60  toughness = -50  pursuit = -30  screen = -30 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -48 toughness = -25 }
+		normal_winter = { damage = -24 toughness = -12.5 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+		archers = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		OR = {
+			has_title = title:e_zhoutianzi
+			has_title = title:e_zhoutianzi1
+		}
+	}
+
+	buy_cost = { gold = 80 }
+	low_maintenance_cost = { gold = 2.88 }
+	high_maintenance_cost = { gold = 5.75 }
+	provision_cost = 8.0
+
+	stack = 40
+	ai_quality = { value = 1000 }
+	max_regiments = 1
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_zhou_lvben }
+
+}

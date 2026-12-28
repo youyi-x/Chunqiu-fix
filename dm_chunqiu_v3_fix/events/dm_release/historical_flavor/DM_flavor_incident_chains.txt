@@ -1,0 +1,1037 @@
+﻿# 后续事件
+namespace = dm_Flavor_incident_events
+
+# CH01 逃户链
+dm_Flavor_incident_events.0101 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0101_t
+	desc = dm_Flavor_incident_events.0101_d
+	theme = stewardship
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:shanxiao animation = anger }
+
+	immediate = {
+		create_character = {
+			name = dm_flavor_incident_name_shanxiao
+			culture = root.culture
+			faith = root.faith
+			gender = male
+			age = 35
+			location = root.capital_province
+			save_scope_as = shanxiao
+		}
+		set_variable = { name = dm_flavor_ch01_person value = scope:shanxiao }
+	}
+
+	# 遣人招抚
+	option = {
+		name = dm_Flavor_incident_events.0101.a
+		trigger = { NOT = { has_trait = sadistic } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_sadistic
+		trait = sadistic
+		remove_short_term_gold = 8
+		add_prestige = 10
+		add_stress = 5
+		add_character_flag = dm_flavor_ch01_spared
+		trigger_event = { id = dm_Flavor_incident_events.0126 days = 180 }
+		trigger_event = { id = dm_Flavor_incident_events.0102 days = 30 }
+	}
+
+	# 发兵清剿
+	option = {
+		name = dm_Flavor_incident_events.0101.b
+		add_prestige = 15
+		add_dread = 5
+		add_stress = 5
+		capital_county = { change_county_control = 10 }
+		capital_county = {
+			add_county_modifier = {
+				modifier = dm_flavor_mod_bandit_cleared
+				years = 5
+			}
+		}
+		scope:shanxiao = {
+			if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = root } }
+		}
+		trigger_event = { id = dm_Flavor_incident_events.0102 days = 30 }
+	}
+}
+
+dm_Flavor_incident_events.0102 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0102_t
+	desc = dm_Flavor_incident_events.0102_d
+	theme = stewardship
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0102.a
+		trigger = { NOT = { has_trait = greedy } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_greedy
+		trait = greedy
+		remove_short_term_gold = 5
+		add_prestige = 5
+		add_stress = 5
+		add_character_flag = dm_flavor_ch01_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0102.b
+		add_stress = 5
+		add_character_flag = dm_flavor_ch01_done
+	}
+}
+
+# CH02 媒聘链
+dm_Flavor_incident_events.0103 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0103_t
+	desc = dm_Flavor_incident_events.0103_d
+	theme = diplomacy
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = var:dm_flavor_ch02_matchmaker animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0103.a
+		trigger = { NOT = { has_trait = craven } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_craven
+		trait = craven
+		add_prestige = 5
+		add_stress = 10
+		trigger_event = { id = dm_Flavor_incident_events.0104 days = 20 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0103.b
+		add_prestige = -5
+		add_stress = 5
+		trigger_event = { id = dm_Flavor_incident_events.0104 days = 20 }
+	}
+}
+
+dm_Flavor_incident_events.0104 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0104_t
+	desc = dm_Flavor_incident_events.0104_d
+	theme = diplomacy
+	override_background = courtyard
+
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = dm_Flavor_incident_events.0104.a
+		trigger = { NOT = { has_trait = stubborn } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_stubborn
+		trait = stubborn
+		remove_short_term_gold = 5
+		add_prestige = 5
+		add_character_flag = dm_flavor_ch02_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0104.b
+		add_prestige = 10
+		add_stress = 5
+		add_character_flag = dm_flavor_ch02_done
+	}
+	after = {
+		if = {
+			limit = { exists = var:dm_flavor_ch02_matchmaker }
+			var:dm_flavor_ch02_matchmaker = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+		}
+	}
+}
+
+# CH03 试剑链
+dm_Flavor_incident_events.0105 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0105_t
+	desc = dm_Flavor_incident_events.0105_d
+	theme = intrigue
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = var:dm_flavor_ch03_person animation = worry }
+
+	trigger = {
+		exists = var:dm_flavor_ch03_person
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0105.a
+		add_prestige = -5
+		add_stress = 10
+		trigger_event = { id = dm_Flavor_incident_events.0106 days = 20 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0105.b
+		trigger = { NOT = { has_trait = compassionate } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_compassionate
+		trait = compassionate
+		add_dread = 5
+		add_stress = 5
+		capital_county = { change_county_control = -5 }
+		trigger_event = { id = dm_Flavor_incident_events.0106 days = 20 }
+	}
+}
+
+dm_Flavor_incident_events.0106 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0106_t
+	desc = dm_Flavor_incident_events.0106_d
+	theme = intrigue
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = var:dm_flavor_ch03_person animation = worry }
+
+	trigger = {
+		exists = var:dm_flavor_ch03_person
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0106.a
+		trigger = { NOT = { has_trait = stubborn } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_stubborn
+		trait = stubborn
+		add_prestige = -15
+		if = { limit = { has_legitimacy = yes } add_legitimacy = 10 }
+		add_stress = -5
+		add_character_flag = dm_flavor_ch03_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0106.b
+		add_dread = 10
+		add_tyranny = 10
+		capital_county = { change_county_control = 10 }
+		add_character_flag = dm_flavor_ch03_done
+	}
+}
+
+# CH04 借粮链
+dm_Flavor_incident_events.0107 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0107_t
+	desc = dm_Flavor_incident_events.0107_d
+	theme = stewardship
+	override_background = { reference = council_chamber }
+
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = dm_Flavor_incident_events.0107.a
+		add_prestige = 5
+		add_stress = 5
+		trigger_event = { id = dm_Flavor_incident_events.0108 days = 45 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0107.b
+		trigger = { NOT = { has_trait = sadistic } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_sadistic
+		trait = sadistic
+		add_piety = 5
+		add_prestige = -5
+		trigger_event = { id = dm_Flavor_incident_events.0108 days = 45 }
+	}
+}
+
+dm_Flavor_incident_events.0108 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0108_t
+	desc = dm_Flavor_incident_events.0108_d
+	theme = court
+	override_background = courtyard
+
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = dm_Flavor_incident_events.0108.a
+		trigger = { NOT = { has_trait = paranoid } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_paranoid
+		trait = paranoid
+		add_gold = 2
+		add_stress = 5
+		add_character_flag = dm_flavor_ch04_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0108.b
+		add_prestige = 5
+		add_piety = 5
+		add_stress = 5
+		add_character_flag = dm_flavor_ch04_done
+	}
+}
+
+# CH05 井争链
+dm_Flavor_incident_events.0109 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0109_t
+	desc = dm_Flavor_incident_events.0109_d
+	theme = intrigue
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = scope:village_elder animation = worry }
+
+	immediate = {
+		create_character = {
+			name = dm_flavor_incident_name_laosang
+			culture = root.culture
+			faith = root.faith
+			gender = male
+			age = 62
+			location = root.capital_province
+			save_scope_as = village_elder
+		}
+		set_variable = { name = dm_flavor_ch05_person value = scope:village_elder }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0109.a
+		trigger = { NOT = { has_trait = craven } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_craven
+		trait = craven
+		add_stress = 10
+		add_prestige = 5
+		trigger_event = { id = dm_Flavor_incident_events.0110 days = 20 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0109.b
+		add_stress = 5
+		capital_county = { change_county_control = -5 }
+		trigger_event = { id = dm_Flavor_incident_events.0110 days = 30 }
+	}
+}
+
+dm_Flavor_incident_events.0110 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0110_t
+	desc = dm_Flavor_incident_events.0110_d
+	theme = martial
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0110.a
+		trigger = { NOT = { has_trait = compassionate } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_compassionate
+		trait = compassionate
+		capital_county = { change_county_control = 5 }
+		add_tyranny = 5
+		add_stress = 5
+		if = {
+			limit = { exists = var:dm_flavor_ch05_person }
+			var:dm_flavor_ch05_person = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_execution killer = root } }
+			}
+		}
+		add_character_flag = dm_flavor_ch05_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0110.b
+		if = {
+			limit = { exists = var:dm_flavor_ch05_person }
+			var:dm_flavor_ch05_person = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+		}
+		remove_short_term_gold = 5
+		add_prestige = 5
+		add_stress = 5
+		add_character_flag = dm_flavor_ch05_done
+	}
+}
+
+# CH06 童养回响
+dm_Flavor_incident_events.0111 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0111_t
+	desc = dm_Flavor_incident_events.0111_d
+	theme = family
+	override_background = bedchamber
+
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = var:dm_flavor_ch06_person animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0111.a
+		remove_short_term_gold = 10
+		add_prestige = 5
+		add_stress = 5
+		add_character_flag = dm_flavor_ch06_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0111.b
+		trigger = { NOT = { has_trait = just } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_just
+		trait = just
+		add_stress = 5
+		add_character_flag = dm_flavor_ch06_done
+	}
+	after = {
+		if = {
+			limit = { exists = var:dm_flavor_ch06_person }
+			var:dm_flavor_ch06_person = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+		}
+	}
+}
+
+# CH07 弃婴回响
+dm_Flavor_incident_events.0112 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0112_t
+	desc = dm_Flavor_incident_events.0112_d
+	theme = family
+	override_background = courtyard
+
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = var:dm_flavor_ch07_person animation = idle }
+
+	# DMCF96 returned visitor
+	trigger = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch07_person var:dm_flavor_ch07_person = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } }
+	immediate = { var:dm_flavor_ch07_person = { save_scope_as = dmcf_returning_visitor } }
+
+	option = {
+		name = dm_Flavor_incident_events.0112.a
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch07_person var:dm_flavor_ch07_person = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch07_person }
+			var:dm_flavor_ch07_person = { save_scope_as = recruit_target }
+			add_courtier = scope:recruit_target
+			if = {
+				limit = { scope:dmcf_returning_visitor = { is_alive = yes is_courtier_of = root } }
+				add_prestige = 5
+				add_stress = -5
+				add_character_flag = dm_flavor_ch07_done
+			}
+		}
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0112.b
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch07_person var:dm_flavor_ch07_person = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch07_person }
+			var:dm_flavor_ch07_person = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+			remove_short_term_gold = 5
+			add_prestige = 5
+			add_character_flag = dm_flavor_ch07_done
+		}
+	}
+}
+
+# CH08 饿殍记忆
+dm_Flavor_incident_events.0113 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0113_t
+	desc = dm_Flavor_incident_events.0113_d
+	theme = learning
+	override_background = temple
+
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0113.a
+		remove_short_term_gold = 10
+		add_prestige = 10
+		add_stress = 5
+		add_character_flag = dm_flavor_ch08_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0113.b
+		trigger = { NOT = { has_trait = just } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_just
+		trait = just
+		add_piety = 5
+		add_stress = -5
+		add_character_flag = dm_flavor_ch08_done
+	}
+}
+
+# CH09 役人暴动链
+dm_Flavor_incident_events.0114 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0114_t
+	desc = dm_Flavor_incident_events.0114_d
+	theme = martial
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = scope:ashi animation = anger }
+
+	trigger = { is_alive = yes exists = capital_province exists = capital_county }
+	immediate = {
+		create_character = {
+			name = dm_flavor_incident_name_ashi
+			culture = root.culture
+			faith = root.faith
+			gender = male
+			age = 30
+			location = root.capital_province
+			save_scope_as = ashi
+		}
+		set_variable = { name = dm_flavor_ch09_person value = scope:ashi }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0114.a
+		trigger = { NOT = { has_trait = sadistic } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_sadistic
+		trait = sadistic
+		remove_short_term_gold = 10
+		capital_county ?= { change_county_control = 5 }
+		add_prestige = -5
+		trigger_event = { id = dm_Flavor_incident_events.0115 days = 20 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0114.b
+		add_dread = 10
+		capital_county ?= { change_county_control = 10 }
+		add_stress = 10
+		add_tyranny = 5
+		scope:ashi = {
+			if = { limit = { is_alive = yes } death = { death_reason = death_battle killer = root } }
+		}
+		trigger_event = { id = dm_Flavor_incident_events.0115 days = 20 }
+	}
+}
+
+dm_Flavor_incident_events.0115 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0115_t
+	desc = dm_Flavor_incident_events.0115_d
+	theme = stewardship
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0115.a
+		remove_short_term_gold = 8
+		add_prestige = 5
+		capital_county ?= { change_county_control = 5 }
+		add_character_flag = dm_flavor_ch09_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0115.b
+		remove_short_term_gold = 5
+		add_stress = 5
+		capital_county ?= { change_county_control = -5 }
+		add_character_flag = dm_flavor_ch09_done
+	}
+	after = {
+		if = {
+			limit = { exists = var:dm_flavor_ch09_person }
+			var:dm_flavor_ch09_person = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+		}
+	}
+}
+
+# CH10 封臣结党链
+dm_Flavor_incident_events.0116 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0116_t
+	desc = dm_Flavor_incident_events.0116_d
+	theme = intrigue
+	override_background = { reference = council_chamber }
+
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = dm_Flavor_incident_events.0116.a
+		add_stress = 10
+		trigger_event = { id = dm_Flavor_incident_events.0117 days = 30 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0116.b
+		trigger = { NOT = { has_trait = just } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_just
+		trait = just
+		add_stress = -5
+		trigger_event = { id = dm_Flavor_incident_events.0117 days = 60 }
+	}
+}
+
+dm_Flavor_incident_events.0117 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0117_t
+	desc = dm_Flavor_incident_events.0117_d
+	theme = intrigue
+	override_background = { reference = council_chamber }
+
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = dm_Flavor_incident_events.0117.a
+		add_prestige = 5
+		add_stress = 5
+		add_character_flag = dm_flavor_ch10_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0117.b
+		trigger = { NOT = { has_trait = compassionate } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_compassionate
+		trait = compassionate
+		add_tyranny = 15
+		add_dread = 10
+		capital_county = { change_county_control = 10 }
+		add_character_flag = dm_flavor_ch10_done
+	}
+}
+
+# CH11 市集信誉链
+dm_Flavor_incident_events.0118 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0118_t
+	desc = dm_Flavor_incident_events.0118_d
+	theme = stewardship
+	override_background = market_east
+
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = dm_Flavor_incident_events.0118.a
+		trigger = { NOT = { has_trait = greedy } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_greedy
+		trait = greedy
+		remove_short_term_gold = 5
+		add_prestige = 5
+		trigger_event = { id = dm_Flavor_incident_events.0119 days = 45 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0118.b
+		capital_county = { change_county_control = 5 }
+		add_prestige = -5
+		add_stress = 5
+		trigger_event = { id = dm_Flavor_incident_events.0119 days = 45 }
+	}
+}
+
+dm_Flavor_incident_events.0119 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0119_t
+	desc = dm_Flavor_incident_events.0119_d
+	theme = stewardship
+	override_background = market_east
+
+	left_portrait = { character = root animation = thinking }
+
+	option = {
+		name = dm_Flavor_incident_events.0119.a
+		remove_short_term_gold = 8
+		add_prestige = 10
+		capital_county = {
+			add_county_modifier = {
+				modifier = dm_flavor_mod_market_trust
+				years = 5
+			}
+		}
+		add_character_flag = dm_flavor_ch11_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0119.b
+		add_gold = 5
+		add_stress = 5
+		capital_county = { change_county_control = -5 }
+		add_character_flag = dm_flavor_ch11_done
+	}
+}
+
+# CH12 疫病链
+dm_Flavor_incident_events.0120 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0120_t
+	desc = dm_Flavor_incident_events.0120_d
+	theme = stewardship
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0120.a
+		trigger = { NOT = { has_trait = greedy } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_greedy
+		trait = greedy
+		remove_short_term_gold = 10
+		add_prestige = 5
+		capital_county = { change_county_control = 5 }
+		trigger_event = { id = dm_Flavor_incident_events.0121 days = 45 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0120.b
+		add_prestige = 5
+		add_dread = 5
+		capital_county = { change_county_control = 5 }
+		trigger_event = { id = dm_Flavor_incident_events.0121 days = 45 }
+	}
+}
+
+dm_Flavor_incident_events.0121 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0121_t
+	desc = dm_Flavor_incident_events.0121_d
+	theme = stewardship
+	override_background = { reference = farmland }
+
+	left_portrait = { character = root animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0121.a
+		trigger = { NOT = { has_trait = greedy } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_greedy
+		trait = greedy
+		remove_short_term_gold = 8
+		add_prestige = 5
+		add_piety = 5
+		capital_county = {
+			add_county_modifier = {
+				modifier = dm_flavor_mod_plague
+				years = 3
+			}
+		}
+		add_character_flag = dm_flavor_ch12_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0121.b
+		add_gold = 5
+		add_stress = 5
+		capital_county = { change_county_control = -5 }
+		capital_county = {
+			add_county_modifier = {
+				modifier = dm_flavor_mod_plague
+				years = 3
+			}
+		}
+		add_character_flag = dm_flavor_ch12_done
+	}
+}
+
+# CH13 赎人链
+dm_Flavor_incident_events.0122 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0122_t
+	desc = dm_Flavor_incident_events.0122_d
+	theme = intrigue
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = var:dm_flavor_ch13_person animation = worry }
+
+	trigger = {
+		exists = var:dm_flavor_ch13_person
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0122.a
+		trigger = { NOT = { has_trait = greedy } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_greedy
+		trait = greedy
+		remove_short_term_gold = 12
+		add_prestige = 5
+		add_stress = 5
+		trigger_event = { id = dm_Flavor_incident_events.0123 days = 20 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0122.b
+		add_stress = 10
+		trigger_event = { id = dm_Flavor_incident_events.0123 days = 45 }
+	}
+}
+
+dm_Flavor_incident_events.0123 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0123_t
+	desc = dm_Flavor_incident_events.0123_d
+	theme = intrigue
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = var:dm_flavor_ch13_person animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0123.a
+		add_stress = 5
+		add_prestige = 5
+		add_character_flag = dm_flavor_ch13_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0123.b
+		add_stress = 8
+		add_prestige = -5
+		add_character_flag = dm_flavor_ch13_done
+	}
+}
+
+# CH15 寡妇诉讼链
+dm_Flavor_incident_events.0124 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0124_t
+	desc = dm_Flavor_incident_events.0124_d
+	theme = intrigue
+	override_background = courtyard
+
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = var:dm_flavor_ch15_widow animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0124.a
+		trigger = { NOT = { has_trait = arbitrary } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_arbitrary
+		trait = arbitrary
+		add_prestige = 5
+		trigger_event = { id = dm_Flavor_incident_events.0125 days = 30 }
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0124.b
+		remove_short_term_gold = 5
+		add_prestige = 5
+		trigger_event = { id = dm_Flavor_incident_events.0125 days = 30 }
+	}
+}
+
+dm_Flavor_incident_events.0125 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0125_t
+	desc = dm_Flavor_incident_events.0125_d
+	theme = intrigue
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = var:dm_flavor_ch15_widow animation = worry }
+
+	option = {
+		name = dm_Flavor_incident_events.0125.a
+		remove_short_term_gold = 8
+		add_prestige = 5
+		add_stress = 5
+		add_character_flag = dm_flavor_ch15_done
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0125.b
+		trigger = { NOT = { has_trait = arbitrary } }
+		show_as_unavailable = { always = yes }
+		custom_tooltip = dm_flavor_incident_locked_arbitrary
+		trait = arbitrary
+		capital_county = { change_county_control = 5 }
+		add_stress = 5
+		add_character_flag = dm_flavor_ch15_done
+	}
+	after = {
+		if = {
+			limit = { exists = var:dm_flavor_ch15_widow }
+			var:dm_flavor_ch15_widow = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+		}
+	}
+}
+
+dm_Flavor_incident_events.0126 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0126_t
+	desc = dm_Flavor_incident_events.0126_d
+	theme = court
+	override_background = courtyard
+
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = var:dm_flavor_ch01_person animation = personality_rational }
+
+	# DMCF96 returned visitor
+	trigger = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch01_person var:dm_flavor_ch01_person = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = capital_county }
+	immediate = { var:dm_flavor_ch01_person = { save_scope_as = dmcf_returning_visitor } }
+
+	option = {
+		name = dm_Flavor_incident_events.0126.a
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch01_person var:dm_flavor_ch01_person = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = capital_county exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch01_person }
+			var:dm_flavor_ch01_person = { save_scope_as = recruit_target }
+			add_courtier = scope:recruit_target
+			if = {
+				limit = { scope:dmcf_returning_visitor = { is_alive = yes is_courtier_of = root } }
+				add_prestige = 10
+				capital_county = { change_county_control = 5 }
+			}
+		}
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0126.b
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch01_person var:dm_flavor_ch01_person = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = capital_county exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch01_person }
+			var:dm_flavor_ch01_person = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+			remove_short_term_gold = 10
+			add_prestige = 5
+			add_stress = 5
+		}
+	}
+}
+
+dm_Flavor_incident_events.0127 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0127_t
+	desc = dm_Flavor_incident_events.0127_d
+	theme = court
+	override_background = courtyard
+
+	left_portrait = { character = root animation = thinking }
+	right_portrait = { character = var:dm_flavor_ch_thief_child animation = idle }
+
+	# DMCF96 returned visitor
+	trigger = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch_thief_child var:dm_flavor_ch_thief_child = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } }
+	immediate = { var:dm_flavor_ch_thief_child = { save_scope_as = dmcf_returning_visitor } }
+
+	option = {
+		name = dm_Flavor_incident_events.0127.a
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch_thief_child var:dm_flavor_ch_thief_child = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch_thief_child }
+			var:dm_flavor_ch_thief_child = { save_scope_as = recruit_target }
+			add_courtier = scope:recruit_target
+			if = {
+				limit = { scope:dmcf_returning_visitor = { is_alive = yes is_courtier_of = root } }
+				add_prestige = 5
+			}
+		}
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0127.b
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch_thief_child var:dm_flavor_ch_thief_child = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch_thief_child }
+			var:dm_flavor_ch_thief_child = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+			remove_short_term_gold = 5
+			add_prestige = 5
+			add_stress = 5
+		}
+	}
+}
+
+dm_Flavor_incident_events.0128 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0128_t
+	desc = dm_Flavor_incident_events.0128_d
+	theme = martial
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+
+	trigger = { exists = var:dm_flavor_ch_lame_man }
+
+	immediate = {
+		if = {
+			limit = { exists = var:dm_flavor_ch_lame_man }
+			var:dm_flavor_ch_lame_man = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_battle } }
+			}
+		}
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0128.a
+		remove_short_term_gold = 8
+		add_prestige = 5
+		add_stress = 5
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0128.b
+		remove_short_term_gold = 3
+		add_stress = 3
+	}
+}
+
+dm_Flavor_incident_events.0129 = {
+	type = character_event
+	title = dm_Flavor_incident_events.0129_t
+	desc = dm_Flavor_incident_events.0129_d
+	theme = martial
+	override_background = courtyard
+
+	left_portrait = { character = root animation = worry }
+	right_portrait = { character = var:dm_flavor_ch_lame_man animation = worry }
+
+	# DMCF96 returned visitor
+	trigger = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch_lame_man var:dm_flavor_ch_lame_man = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } }
+	immediate = { var:dm_flavor_ch_lame_man = { save_scope_as = dmcf_returning_visitor } }
+
+	option = {
+		name = dm_Flavor_incident_events.0129.a
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch_lame_man var:dm_flavor_ch_lame_man = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch_lame_man }
+			var:dm_flavor_ch_lame_man = { save_scope_as = recruit_target }
+			add_courtier = scope:recruit_target
+			if = {
+				limit = { scope:dmcf_returning_visitor = { is_alive = yes is_courtier_of = root } }
+				add_prestige = 5
+			}
+		}
+	}
+
+	option = {
+		name = dm_Flavor_incident_events.0129.b
+		if = {
+			limit = { is_alive = yes is_ruler = yes is_imprisoned = no exists = var:dm_flavor_ch_lame_man var:dm_flavor_ch_lame_man = { is_alive = yes is_ruler = no is_imprisoned = no is_courtier = no is_foreign_court_guest = no } exists = scope:dmcf_returning_visitor scope:dmcf_returning_visitor = var:dm_flavor_ch_lame_man }
+			var:dm_flavor_ch_lame_man = {
+				if = { limit = { is_alive = yes } death = { death_reason = death_vanished } }
+			}
+			remove_short_term_gold = 5
+			add_stress = -3
+		}
+	}
+}

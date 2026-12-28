@@ -1,0 +1,136 @@
+﻿
+story_cycle_hongyanhuoshui = {#红颜祸水
+	# 故事启动时执行的效果
+	on_setup = {
+		story_owner = {
+			#copy_inheritable_appearance_from = character:han3369
+			save_scope_as = hongyan_owner
+			add_character_flag = DM_HyhuoShui_story_active
+			# 免疫疾病兜底：史实角色预置等不经 on_trait_gained 的路径，在此补授
+			add_character_flag = immune_to_disease
+
+			DM_HyhuoShui_effect = yes
+			remove_trait = chaste
+
+			add_trait = beauty_good_3
+			add_trait = lustful
+			add_trait = intellect_good_3
+			add_trait = DM_HyhuoShui
+
+			if = {
+				limit = { exists = father }
+				father = {
+					save_scope_as = hongyan_father
+				}
+			}
+		}
+		every_player = {
+			limit = {
+				is_ruler = yes
+				exists = scope:hongyan_father
+			}
+			if = {
+				limit = {
+					this = scope:hongyan_father
+				}
+				trigger_event = { id = DM_hongyanhuoshui.0001 days = 1 }
+			}
+			else_if = {
+				limit = {
+					exists = scope:hongyan_father.liege
+					this = scope:hongyan_father.liege
+				}
+				trigger_event = { id = DM_hongyanhuoshui.0003 days = 1 }
+			}
+			else = {
+				trigger_event = { id = DM_hongyanhuoshui.0002 days = 1 }
+			}
+		}
+	}
+	effect_group = {
+		years = { 15 30 }
+		# 枕边风：她的儿子已过十二岁、且不是现任继承人时，入帐进言
+		triggered_effect = {
+			trigger = {
+				story_owner = {
+					is_alive = yes
+					has_trait = DM_HyhuoShui
+					exists = primary_spouse
+					primary_spouse = {
+						is_alive = yes
+						# 一次性：劝过一次（无论成否）便不再提
+						NOT = { has_character_flag = dm_hy_zbf_done }
+						any_child = {
+							is_alive = yes
+							is_male = yes
+							age > 12
+							mother ?= root.story_owner
+							NOT = { is_primary_heir_of = prev }
+						}
+					}
+				}
+			}
+			effect = {
+				story_owner = {
+					save_scope_as = hongyan_wife
+					primary_spouse = {
+						random_child = {
+							limit = {
+								is_alive = yes
+								is_male = yes
+								age > 12
+								mother ?= root.story_owner
+								NOT = { is_primary_heir_of = prev }
+							}
+							save_scope_as = hongyan_son
+						}
+						if = {
+							limit = { exists = scope:hongyan_son }
+							add_character_flag = dm_hy_zbf_done
+							trigger_event = { id = DM_hongyanhuoshui.0013 }
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# [子嗣复仇] 每 5 天检测一次：被废的前任继承人是否要向红颜之子复仇
+	effect_group = {
+		days = 5
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { dm_hongyanhuoshui_revenge_pulse_effect = yes }
+		}
+	}
+
+	# 故事结束时执行的效果
+	on_end = {
+		story_owner ?= {
+            if = {
+                limit = { is_alive = yes }
+                remove_character_flag = DM_HyhuoShui_story_active
+            }
+        }
+	}
+	
+	# 持有者死亡时执行（继承逻辑）
+	on_owner_death = {
+		random_living_character = {
+			limit = {
+				is_ruler = no
+				is_female = yes
+				exists = father 
+				father = {
+					dm_lizhi_faith_trigger = yes
+					primary_title.tier = tier_kingdom
+				}
+				age >= 10
+				age <= 14
+				NOT = { has_trait = DM_HyhuoShui }
+			}
+			add_trait = DM_HyhuoShui
+		}
+		end_story = yes
+	}
+}

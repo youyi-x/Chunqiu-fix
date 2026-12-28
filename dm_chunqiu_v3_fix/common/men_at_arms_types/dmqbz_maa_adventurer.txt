@@ -1,0 +1,513 @@
+﻿# ============================================================================
+# 大梦春秋 III · 兵种（Men-at-Arms）· 冒险者兵士 —— 11 条
+# ============================================================================
+# 佣兵团与无地冒险者专属，正常势力在招募界面看不到。
+# 其中游牧畴骑 / 游牧彀骑另需「无地冒险者 + 西戎或北狄传承」。
+#
+# 本文件由 2026-11-12 重构生成：按 MAA 类型重新归并，键名统一 dmqbz_ 前缀。
+# 原文件：dmqbz_hire_maa_types.txt
+# ============================================================================
+
+# 国人戈卒（长枪内核）
+dmqbz_hire_guoren_gezu = {
+	type = dmqbz_guoren
+
+	damage = 7
+	toughness = 8
+	pursuit = 0
+	screen = 0
+	control_value = 2
+
+	counters = {
+		light_cavalry = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+			trigger_if = {
+			limit = { is_landless_adventurer = yes }
+			# [2026-11-27] 国人兵种：营地位于城市 / 城堡地产上才可招募
+			domicile ?= {
+				domicile_location = {
+					OR = {
+						has_holding_type = city_holding
+						has_holding_type = castle_holding
+					}
+				}
+			}
+		}
+}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.35 }
+	high_maintenance_cost = { gold = 1.04 }
+	provision_cost = 12
+
+	illustration = { reference = dmqbz_hire_guoren_gezu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# 国人弓卒（弓手内核）
+dmqbz_hire_guoren_gongzu = {
+	type = dmqbz_guoren
+
+	damage = 8
+	toughness = 3
+	pursuit = 0
+	screen = 0
+	control_value = 2
+
+	counters = {
+		skirmishers = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+			trigger_if = {
+			limit = { is_landless_adventurer = yes }
+			# [2026-11-27] 国人兵种：营地位于城市 / 城堡地产上才可招募
+			domicile ?= {
+				domicile_location = {
+					OR = {
+						has_holding_type = city_holding
+						has_holding_type = castle_holding
+					}
+				}
+			}
+		}
+}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 10 }
+	low_maintenance_cost = { gold = 0.23 }
+	high_maintenance_cost = { gold = 0.69 }
+	provision_cost = 7
+
+	illustration = { reference = dmqbz_hire_guoren_gongzu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# 国人甲卒（重步内核）
+dmqbz_hire_guoren_jiazu = {
+	type = dmqbz_guoren
+
+	damage = 10
+	toughness = 7
+	pursuit = 0
+	screen = 0
+	control_value = 2
+
+	counters = {
+		pikemen = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+			trigger_if = {
+			limit = { is_landless_adventurer = yes }
+			# [2026-11-27] 国人兵种：营地位于城市 / 城堡地产上才可招募
+			domicile ?= {
+				domicile_location = {
+					OR = {
+						has_holding_type = city_holding
+						has_holding_type = castle_holding
+					}
+				}
+			}
+		}
+}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.46 }
+	high_maintenance_cost = { gold = 1.38 }
+	provision_cost = 7
+
+	illustration = { reference = dmqbz_hire_guoren_jiazu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# ================================================================
+# 大梦春秋 · 雇佣兵 / 无地冒险者专用兵种
+# 创建日期：2026-11-07
+#
+# 背景：原版 97 个「野人」+ 8 个「国人」是为防止原版兵种泄露到玩家兵种池
+#       而做的占位改造，但它们的 allowed_in_hired_troops 默认为 yes，
+#       导致雇佣兵团与无地冒险者的兵种池被这些占位兵种污染。
+#
+# 方案：新增 9 个专用兵种给雇佣兵与冒险者，并把原有 106 个占位兵种
+#       对「雇佣兵 / 冒险者」的入口关闭。
+#
+# 9 个兵种来源：草稿/雇佣兵&冒险者.txt
+# ================================================================
+
+# ── 国人系（4 个，AI 权重 100）──
+
+# 国人徒卒（散兵内核）
+dmqbz_hire_guoren_tuzu = {
+	type = dmqbz_guoren
+
+	damage = 3
+	toughness = 5
+	pursuit = 3
+	screen = 5
+	control_value = 2
+
+	counters = {
+		heavy_infantry = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+			trigger_if = {
+			limit = { is_landless_adventurer = yes }
+			# [2026-11-27] 国人兵种：营地位于城市 / 城堡地产上才可招募
+			domicile ?= {
+				domicile_location = {
+					OR = {
+						has_holding_type = city_holding
+						has_holding_type = castle_holding
+					}
+				}
+			}
+		}
+}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 5 }
+	low_maintenance_cost = { gold = 0.17 }
+	high_maintenance_cost = { gold = 0.52 }
+	provision_cost = 3
+
+	illustration = { reference = dmqbz_hire_guoren_tuzu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# 野人戈卒
+dmqbz_hire_yeren_gezu = {
+	type = dmqbz_yeren
+
+	damage = 5
+	toughness = 6
+	pursuit = 0
+	screen = 0
+	control_value = 1
+
+	counters = {
+		light_cavalry = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+	}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 10 }
+	low_maintenance_cost = { gold = 0.29 }
+	high_maintenance_cost = { gold = 0.92 }
+	provision_cost = 10
+
+	illustration = { reference = dmqbz_hire_yeren_gezu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# 野人弓卒
+dmqbz_hire_yeren_gongzu = {
+	type = dmqbz_yeren
+
+	damage = 6
+	toughness = 2
+	pursuit = 0
+	screen = 0
+	control_value = 1
+
+	counters = {
+		skirmishers = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+	}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 10 }
+	low_maintenance_cost = { gold = 0.17 }
+	high_maintenance_cost = { gold = 0.58 }
+	provision_cost = 6
+
+	illustration = { reference = dmqbz_hire_yeren_gongzu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# 野人甲卒
+dmqbz_hire_yeren_jiazu = {
+	type = dmqbz_yeren
+
+	damage = 8
+	toughness = 5
+	pursuit = 0
+	screen = 0
+	control_value = 1
+
+	counters = {
+		pikemen = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+	}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.35 }
+	high_maintenance_cost = { gold = 1.15 }
+	provision_cost = 6
+
+	illustration = { reference = dmqbz_hire_yeren_jiazu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# ── 野人系（4 个，AI 权重 150，比国人更便宜）──
+
+# 野人徒卒
+dmqbz_hire_yeren_tuzu = {
+	type = dmqbz_yeren
+
+	damage = 2
+	toughness = 4
+	pursuit = 2
+	screen = 4
+	control_value = 1
+
+	counters = {
+		heavy_infantry = 0.5
+	}
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+	}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 5 }
+	low_maintenance_cost = { gold = 0.12 }
+	high_maintenance_cost = { gold = 0.46 }
+	provision_cost = 2.5
+
+	illustration = { reference = dmqbz_hire_yeren_tuzu }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# ── 役徒（攻城器械，1 个，AI 权重 100）──
+dmqbz_hire_yitu = {
+	type = siege_weapon
+
+	damage = 0
+	toughness = 0
+	pursuit = 0
+	screen = 0
+	siege_value = 0.03
+	siege_tier = 2
+
+	# 攻城器械不参与主相位战斗
+	fights_in_main_phase = no
+
+	control_value = 0
+
+	can_recruit = {
+		OR = {
+			is_landless_adventurer = yes
+			has_government = mercenary_government
+		}
+	}
+
+	should_show_when_unavailable = {	# [2026-11-13] 不可招时完全不显示（不进灰显列表）
+		always = no
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.35 }
+	high_maintenance_cost = { gold = 1.15 }
+	provision_cost = 12
+
+	illustration = { reference = dmqbz_hire_yitu }
+
+
+	stack = 100
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = yes
+}
+
+# 游牧畴骑（对应原版轻骑兵，数值 ×1/4）
+dmqbz_youmu_chouqi = {
+	type = dmqbz_yeren
+
+	damage = 5.5
+	toughness = 3.75
+	pursuit = 7.5
+	screen = 7.5
+	control_value = 1
+
+	counters = {
+		archers = 0.5
+	}
+
+	can_recruit = {
+		is_landless_adventurer = yes
+		culture = {
+			OR = {
+				has_cultural_pillar = heritage_xirong
+				has_cultural_pillar = heritage_beidi
+			}
+		}
+	}
+
+	should_show_when_unavailable = {	# [2026-11-13] 非西戎/北狄的冒险者完全不显示
+		always = no
+	}
+
+	buy_cost = { gold = 25 }
+	low_maintenance_cost = { gold = 0.4 }
+	high_maintenance_cost = { gold = 1.21 }
+	provision_cost = 7
+
+	illustration = { reference = dmqbz_youmu_chouqi }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = no
+}
+
+# 游牧彀骑（对应原版弓骑兵，数值 ×1/4）
+dmqbz_youmu_gouqi = {
+	type = dmqbz_yeren
+
+	damage = 9
+	toughness = 4.5
+	pursuit = 10
+	screen = 7.5
+	control_value = 1
+
+	counters = {
+		skirmishers = 0.5
+		heavy_infantry = 0.5
+	}
+
+	can_recruit = {
+		is_landless_adventurer = yes
+		culture = {
+			OR = {
+				has_cultural_pillar = heritage_xirong
+				has_cultural_pillar = heritage_beidi
+			}
+		}
+	}
+
+	should_show_when_unavailable = {	# [2026-11-13] 非西戎/北狄的冒险者完全不显示
+		always = no
+	}
+
+	buy_cost = { gold = 40 }
+	low_maintenance_cost = { gold = 0.52 }
+	high_maintenance_cost = { gold = 1.55 }
+	provision_cost = 7
+
+	illustration = { reference = dmqbz_youmu_gouqi }
+
+
+	stack = 200
+	ai_quality = { value = 200 }
+
+	allowed_in_hired_troops = no
+}

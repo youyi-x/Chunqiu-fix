@@ -1,0 +1,512 @@
+﻿##########晋国 姬姓###########
+han18={
+  sexuality = heterosexual
+  name="yu"##唐叔虞
+  dynasty_house = house_xin645
+	rite = "xizhouli" 
+	culture = "jin"
+  father = han9
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+  trait = education_martial_4   # 四级军事（天才军事家）
+  trait = diligent              # 勤勉
+  trait = brave                 # 勇敢
+  trait = gregarious            # 合群
+  trait = humble                # 谦卑
+  trait = strong                # 强壮
+  trait = gallant               # 侠义骑士
+  trait = lifestyle_blademaster         # 立志的剑客
+  trait = administrator         # 行政家
+  trait = overseer              # 监督者
+
+  3564.1.1 = {
+		birth = yes
+	}
+  3611.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_tangshuyu
+  }
+}
+han123={
+  sexuality = heterosexual
+  name="xie"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han18
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3584.1.1 = {
+		birth = yes
+	}
+  3637.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han124={
+  sexuality = heterosexual
+  name="ningzu"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han123
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3604.1.1 = {
+		birth = yes
+	}
+  3668.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinwuhou
+  }
+}
+han125={
+  sexuality = heterosexual
+  name="furen"
+  dynasty_house=house_baijia458#濮?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han124
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3655.1.1 = {
+		birth = yes
+	}
+  3735.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinchenghou
+  }
+}
+han126={
+  sexuality = heterosexual
+  name="fu1"#鏅嬪帀渚?
+  dynasty_house=house_baijia458#濮?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han125
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3700.1.1 = {
+		birth = yes
+	}
+  3761.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinlihou1
+  }
+}
+han127={
+  sexuality = heterosexual
+  name="yijiu"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han126
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3742.1.1 = {
+		birth = yes
+	}
+  3779.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinjinhou1
+  }
+}
+han128={
+  sexuality = heterosexual
+  name="situ"
+  dynasty_house=house_baijia458#濮?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han127
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3762.1.1 = {
+		birth = yes
+	}
+  3797.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinxihou
+  }
+}
+han129={
+  sexuality = heterosexual
+  name="ji3"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han128
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3780.1.1 = {
+		birth = yes
+	}
+  3808.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinxianhou1
+  }
+}
+han130={
+  sexuality = heterosexual
+  name="feiwang"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han129
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3800.1.1 = {
+		birth = yes
+	}
+  3835.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinmuhou
+  }
+}
+han131={
+  sexuality = heterosexual
+  name="shang1"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han129
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3802.1.1 = {
+		birth = yes
+	}
+  3839.1.1 = {
+		death = {
+			death_reason = death_battle
+			killer = han132
+		}
+    give_nickname = nick_jinshangshu
+  }
+}
+han132={
+  sexuality = heterosexual
+  name="chou1"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han130
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue 
+  trait = education_martial_4
+  trait = deceitful
+  trait = brave
+  trait = ambitious
+  trait = callous
+  trait = intellect_good_2
+  trait = shrewd
+  trait = disloyal
+  trait = military_engineer
+  trait = aggressive_attacker 
+  diplomacy = 4
+	martial = 17
+	intrigue = 9
+	stewardship = 16
+	learning = 9
+	prowess = 9
+
+  3820.1.1 = {
+		birth = yes
+	}
+	3838.1.1={
+		add_spouse=nvxingjinjiang1
+	}	
+  3874.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_jinwenhou
+  }
+}
+han133={
+  sexuality = heterosexual
+  name="bo"#鏅嬫槶渚紝寮€灞€鏃舵湭鎴愬勾
+  dynasty_house=house_baijia458#濮?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han132
+  mother=nvxingjinjiang1
+  trait = DM_Xing_Ji
+  trait = Dm_Juewei_HouJue
+
+  3840.1.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han134={
+  sexuality = heterosexual
+  name="wuye"#
+  dynasty_house=house_baijia458#濮?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han132
+  trait = DM_Xing_Ji
+
+  3841.1.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han135={
+  sexuality = heterosexual
+  name="yan1"#
+  dynasty_house=house_baijia458#濮?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han132
+  trait = DM_Xing_Ji
+
+  3842.1.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han136={
+  sexuality = heterosexual
+  name="luan"
+  dynasty_house=house_baijia458#濮?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han132
+  female=yes
+  trait = DM_Xing_Ji
+
+  3842.1.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+###### 曲沃一脉######
+han137={
+  sexuality = heterosexual
+  name="chengshi"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han130
+  trait = DM_Xing_Ji
+  trait = education_stewardship_5
+  trait = diligent
+  trait = patient
+  trait = ambitious
+  trait = intellect_good_2
+  trait = shrewd
+  trait = disloyal 
+  diplomacy = 12
+	martial = 11
+	intrigue = 22
+	stewardship = 12
+	learning = 16
+	prowess = 6
+
+  3821.1.1 = {
+		birth = yes
+	}
+	3874.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han138={
+  sexuality = heterosexual
+  name="shan1"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han137
+  trait = DM_Xing_Ji
+
+  3838.1.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han139={
+  sexuality = heterosexual
+  name="quliang"#
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han137
+  trait = DM_Xing_Ji
+  
+  3838.2.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han140={
+  sexuality = heterosexual
+  name="wan1"
+  dynasty_house=house_baijia458
+	rite = "xizhouli" 
+	culture="jin"
+  father=han137
+  female=yes
+  trait = DM_Xing_Ji
+
+  3839.5.5 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han141={
+  sexuality = heterosexual
+  name="wan2"
+  dynasty_house=house_baijia15
+	rite = "xizhouli" 
+	culture="jin"
+  father=han137
+  trait = DM_Xing_Ji
+
+  3839.2.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+#### 栾氏 ####
+han142={
+  sexuality = heterosexual
+  name="bing"#濮锛屾牼姘忥紝鍚嶅瓧宸插け鑰冿紝瀛楀鐖讹紝涔熻绉颁负鏍惧彅瀹剧埗锛屾槸鏅嬮潠渚殑搴跺瓩
+  dynasty_house=house_baijia243#鏍?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han128
+  trait = DM_Xing_Ji
+
+  3796.1.1 = {
+		birth = yes
+	}
+  3858.1.1 = {
+    death = yes
+  }
+}
+han143={
+  sexuality = heterosexual
+  name="cheng"#鏍惧叡瀛愶紝娓告垙寮€灞€鏃?9宀?
+  dynasty_house=house_baijia243#鏍?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han142
+  trait = DM_Xing_Ji
+
+  3824.1.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han144={
+  sexuality = heterosexual
+  name="zhi3"#鏍捐礊瀛愶紝娓告垙寮€灞€鏈垚骞?
+  dynasty_house=house_baijia243#鏍?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han143
+  trait = DM_Xing_Ji
+
+  3844.1.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han145={
+  sexuality = heterosexual
+  name="xie1"#
+  dynasty_house=house_baijia243#鏍?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han142
+  trait = DM_Xing_Ji
+
+  3834.2.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han146={
+  sexuality = heterosexual
+  name="liao"#
+  dynasty_house=house_baijia243#鏍?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han142
+  trait = DM_Xing_Ji
+
+  3834.3.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}
+han147={
+  sexuality = heterosexual
+  name="xichi"
+  dynasty_house=house_baijia243#鏍?
+	rite = "xizhouli" 
+	culture="jin"
+  father=han142
+  female=yes
+  trait = DM_Xing_Ji
+
+  3835.4.1 = {
+		birth = yes
+	}
+  3874.1.1 = {
+    death = yes
+  }
+}

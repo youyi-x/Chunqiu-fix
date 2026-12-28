@@ -1,0 +1,1249 @@
+﻿DM_WHSZ_yan_capture_scopes_effect = {
+	scope:yan_case = { var:DM_WHSZ_yan_judge = { save_scope_as = yan_judge } var:DM_WHSZ_yan_defendant = { save_scope_as = yan_defendant } }
+}
+
+DM_WHSZ_yan_classify_case_effect = {
+	# Story scope: freeze this hearing's lawful, unsettled classes, then choose its principal charge.
+	DM_WHSZ_yan_capture_scopes_effect = yes
+	set_variable = { name = DM_WHSZ_yan_schema value = 2 } set_variable = { name = DM_WHSZ_yan_law_rite value = scope:yan_judge.rite } remove_variable = DM_WHSZ_yan_crime
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_fornication_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_fornication value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_adultery_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_adultery value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_incest_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_incest value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_witchcraft_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_witchcraft value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_cannibalism_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_cannibalism value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_sodomy_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_sodomy value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_deviancy_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_deviancy value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_murder_attempt_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_murder_attempt value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_murder_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_murder value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_kinslaying_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_kinslaying value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_rebellion_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_rebellion value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_abduction_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_abduction value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_theft_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_theft value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_actionable_fraud_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_fraud value = yes } }
+	if = { limit = { scope:yan_defendant = { DM_WHSZ_yan_generic_source_trigger = { JUDGE = scope:yan_judge } } } set_variable = { name = DM_WHSZ_yan_included_generic value = yes } }
+	if = { limit = { OR = { has_variable = DM_WHSZ_yan_included_fornication has_variable = DM_WHSZ_yan_included_adultery has_variable = DM_WHSZ_yan_included_incest has_variable = DM_WHSZ_yan_included_witchcraft has_variable = DM_WHSZ_yan_included_cannibalism has_variable = DM_WHSZ_yan_included_sodomy has_variable = DM_WHSZ_yan_included_deviancy has_variable = DM_WHSZ_yan_included_murder_attempt has_variable = DM_WHSZ_yan_included_murder has_variable = DM_WHSZ_yan_included_kinslaying has_variable = DM_WHSZ_yan_included_rebellion has_variable = DM_WHSZ_yan_included_abduction has_variable = DM_WHSZ_yan_included_theft has_variable = DM_WHSZ_yan_included_fraud } } remove_variable = DM_WHSZ_yan_included_generic }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_kinslaying } set_variable = { name = DM_WHSZ_yan_crime value = 7 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_murder } set_variable = { name = DM_WHSZ_yan_crime value = 6 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_murder_attempt } set_variable = { name = DM_WHSZ_yan_crime value = 5 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_rebellion } set_variable = { name = DM_WHSZ_yan_crime value = 9 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_fraud } set_variable = { name = DM_WHSZ_yan_crime value = 12 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_incest } set_variable = { name = DM_WHSZ_yan_crime value = 3 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_adultery } set_variable = { name = DM_WHSZ_yan_crime value = 2 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_abduction } set_variable = { name = DM_WHSZ_yan_crime value = 10 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_theft } set_variable = { name = DM_WHSZ_yan_crime value = 11 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_witchcraft } set_variable = { name = DM_WHSZ_yan_crime value = 4 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_cannibalism } set_variable = { name = DM_WHSZ_yan_crime value = 4 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_sodomy } set_variable = { name = DM_WHSZ_yan_crime value = 4 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_deviancy } set_variable = { name = DM_WHSZ_yan_crime value = 4 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_fornication } set_variable = { name = DM_WHSZ_yan_crime value = 1 } }
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_crime } has_variable = DM_WHSZ_yan_included_generic } set_variable = { name = DM_WHSZ_yan_crime value = 13 } }
+}
+
+DM_WHSZ_yan_settle_groups_effect = {
+	# Story scope. Only frozen groups are written; this never grants a reward.
+	if = { limit = { has_variable = DM_WHSZ_yan_included_fornication } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_fornication value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_adultery } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_adultery value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_incest } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_incest value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_witchcraft } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_witchcraft value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_cannibalism } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_cannibalism value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_sodomy } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_sodomy value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_deviancy } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_deviancy value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_murder_attempt } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_murder_attempt value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_murder } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_murder value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_kinslaying } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_kinslaying value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_rebellion } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_rebellion value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_abduction } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_abduction value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_theft } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_theft value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_fraud } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_fraud value = yes } } }
+	if = { limit = { has_variable = DM_WHSZ_yan_included_generic } var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_settled_generic value = yes } } }
+	var:DM_WHSZ_yan_defendant = { set_variable = { name = DM_WHSZ_yan_registry_version value = 2 } DM_WHSZ_yan_refresh_registry_effect = yes }
+}
+
+DM_WHSZ_yan_refresh_registry_effect = {
+	if = { limit = { DM_WHSZ_yan_has_settled_trigger = yes NOT = { has_character_modifier = DM_WHSZ_yan_registered } }
+		add_character_modifier = DM_WHSZ_yan_registered }
+}
+
+DM_WHSZ_yan_migrate_case_effect = {
+	# Upgrade this object in place: no timer, draw, promise, response or sentence is replaced.
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_schema } }
+		set_variable = { name = DM_WHSZ_yan_schema value = 2 } set_variable = { name = DM_WHSZ_yan_legacy_case value = yes } set_variable = { name = DM_WHSZ_yan_law_rite value = var:DM_WHSZ_yan_judge.rite }
+		if = { limit = { var:DM_WHSZ_yan_crime = 1 } set_variable = { name = DM_WHSZ_yan_included_fornication value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 2 } set_variable = { name = DM_WHSZ_yan_included_adultery value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 3 } set_variable = { name = DM_WHSZ_yan_included_incest value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 5 } set_variable = { name = DM_WHSZ_yan_included_murder_attempt value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 6 } set_variable = { name = DM_WHSZ_yan_included_murder value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 7 } set_variable = { name = DM_WHSZ_yan_included_kinslaying value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 9 } set_variable = { name = DM_WHSZ_yan_included_rebellion value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 10 } set_variable = { name = DM_WHSZ_yan_included_abduction value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 11 } set_variable = { name = DM_WHSZ_yan_included_theft value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 12 } set_variable = { name = DM_WHSZ_yan_included_fraud value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 13 } set_variable = { name = DM_WHSZ_yan_included_generic value = yes } }
+		if = { limit = { var:DM_WHSZ_yan_crime = 4 } set_variable = { name = DM_WHSZ_yan_included_generic value = yes } }
+		if = { limit = { OR = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_crime = 4 } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_fornication_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_fornication value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_adultery_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_adultery value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_incest_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_incest value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_witchcraft_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_witchcraft value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_cannibalism_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_cannibalism value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_sodomy_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_sodomy value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_deviancy_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_deviancy value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_murder_attempt_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_murder_attempt value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_murder_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_murder value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_kinslaying_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_kinslaying value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_rebellion_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_rebellion value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_abduction_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_abduction value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_theft_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_theft value = yes } }
+			if = { limit = { var:DM_WHSZ_yan_defendant = { DM_WHSZ_yan_class_fraud_identity_trigger = { JUDGE = prev.var:DM_WHSZ_yan_judge } } }
+				set_variable = { name = DM_WHSZ_yan_included_fraud value = yes } }
+		}
+		if = { limit = { var:DM_WHSZ_yan_state = 2 } DM_WHSZ_yan_settle_groups_effect = yes }
+	}
+}
+
+DM_WHSZ_yan_migrate_character_effect = {
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_registry_version } }
+		save_scope_as = yan_migration_subject
+		if = { limit = { DM_WHSZ_yan_legacy_fornication_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_fornication value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_adultery_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_adultery value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_incest_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_incest value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_witchcraft_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_witchcraft value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_cannibalism_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_cannibalism value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_sodomy_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_sodomy value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_deviancy_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_deviancy value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_murder_attempt_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_murder_attempt value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_murder_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_murder value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_kinslaying_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_kinslaying value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_rebellion_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_rebellion value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_abduction_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_abduction value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_theft_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_theft value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_fraud_trigger = yes } set_variable = { name = DM_WHSZ_yan_settled_fraud value = yes } }
+		if = { limit = { DM_WHSZ_yan_legacy_generic_trigger = yes }
+			set_variable = { name = DM_WHSZ_yan_settled_generic value = yes }
+			if = { limit = { DM_WHSZ_yan_class_fornication_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_fornication value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_adultery_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_adultery value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_incest_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_incest value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_witchcraft_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_witchcraft value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_cannibalism_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_cannibalism value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_sodomy_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_sodomy value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_deviancy_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_deviancy value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_murder_attempt_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_murder_attempt value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_murder_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_murder value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_kinslaying_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_kinslaying value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_rebellion_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_rebellion value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_abduction_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_abduction value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_theft_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_theft value = yes } }
+			if = { limit = { DM_WHSZ_yan_class_fraud_identity_trigger = { JUDGE = $JUDGE$ } } set_variable = { name = DM_WHSZ_yan_settled_fraud value = yes } }
+		}
+		set_variable = { name = DM_WHSZ_yan_registry_version value = 2 }
+	}
+	if = { limit = { exists = var:DM_WHSZ_yan_case } var:DM_WHSZ_yan_case = { DM_WHSZ_yan_migrate_case_effect = yes } }
+	DM_WHSZ_yan_refresh_registry_effect = yes
+}
+
+DM_WHSZ_yan_close_case_effect = {
+	save_scope_as = yan_case
+	var:DM_WHSZ_yan_judge ?= { if = { limit = { var:DM_WHSZ_yan_pending = scope:yan_case } remove_variable = DM_WHSZ_yan_pending } }
+	var:DM_WHSZ_yan_defendant ?= {
+		if = { limit = { var:DM_WHSZ_yan_case = scope:yan_case } remove_variable = DM_WHSZ_yan_case remove_character_modifier = DM_WHSZ_yan_confinement }
+	}
+	set_variable = { name = DM_WHSZ_yan_state value = 3 } end_story = yes
+}
+
+DM_WHSZ_yan_reconcile_custody_effect = {
+	# Story scope, with exactly one defendant. Only a dead jailer's actual heir can continue custody.
+	if = { limit = { var:DM_WHSZ_yan_state = 2 exists = var:DM_WHSZ_yan_defendant var:DM_WHSZ_yan_defendant = { is_alive = yes is_imprisoned = yes } }
+		if = { limit = { var:DM_WHSZ_yan_defendant = { NOT = { is_imprisoned_by = prev.var:DM_WHSZ_yan_jailer } }
+				var:DM_WHSZ_yan_jailer = { is_alive = no exists = primary_heir }
+				var:DM_WHSZ_yan_defendant = { is_imprisoned_by = prev.var:DM_WHSZ_yan_jailer.primary_heir } }
+			set_variable = { name = DM_WHSZ_yan_jailer value = var:DM_WHSZ_yan_jailer.primary_heir }
+		}
+	}
+	if = { limit = { var:DM_WHSZ_yan_state = 2 OR = { NOT = { exists = var:DM_WHSZ_yan_defendant } var:DM_WHSZ_yan_defendant = { OR = { is_alive = no NOT = { is_imprisoned_by = prev.var:DM_WHSZ_yan_jailer } } } } }
+		DM_WHSZ_yan_close_case_effect = yes
+	}
+}
+
+DM_WHSZ_yan_collect_relations_effect = {
+	every_in_list = { list = yan_relations remove_from_list = yan_relations }
+	clear_saved_scope = yan_house_head
+	scope:yan_defendant = {
+		every_close_family_member = { limit = { is_alive = yes NOT = { this = scope:yan_judge } NOT = { this = scope:yan_defendant } NOT = { is_in_list = yan_relations } } add_to_list = yan_relations }
+		every_spouse = { limit = { is_alive = yes NOT = { this = scope:yan_judge } NOT = { this = scope:yan_defendant } NOT = { is_in_list = yan_relations } } add_to_list = yan_relations }
+		if = { limit = { exists = house.house_head } house.house_head = { save_scope_as = yan_house_head } }
+	}
+}
+
+DM_WHSZ_yan_opinions_effect = {
+	# Use the family list captured before punishment, including execution.
+	if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_category != 0 } }
+		scope:yan_defendant = { if = { limit = { is_alive = yes }
+				if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_category = 2 } } add_opinion = { modifier = DM_WHSZ_yan_harsh_self_opinion target = scope:yan_judge } }
+				else = { add_opinion = { modifier = DM_WHSZ_yan_lenient_self_opinion target = scope:yan_judge } } } }
+		every_in_list = { list = yan_relations
+			if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_category = 2 } } add_opinion = { modifier = DM_WHSZ_yan_harsh_family_opinion target = scope:yan_judge } }
+			else = { add_opinion = { modifier = DM_WHSZ_yan_lenient_family_opinion target = scope:yan_judge } }
+		}
+		if = { limit = { exists = scope:yan_house_head scope:yan_house_head = { is_alive = yes NOT = { this = scope:yan_judge } NOT = { this = scope:yan_defendant } NOT = { is_in_list = yan_relations } } }
+			scope:yan_house_head = {
+				if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_category = 2 } } add_opinion = { modifier = DM_WHSZ_yan_harsh_head_opinion target = scope:yan_judge } }
+				else = { add_opinion = { modifier = DM_WHSZ_yan_lenient_head_opinion target = scope:yan_judge } }
+			} }
+	}
+}
+
+DM_WHSZ_yan_open_case_effect = {
+	save_scope_as = yan_judge $DEFENDANT$ = { save_scope_as = yan_defendant }
+	scope:yan_defendant = { DM_WHSZ_yan_migrate_character_effect = { JUDGE = scope:yan_judge } }
+	if = { limit = { DM_WHSZ_yan_ruler_trigger = yes scope:yan_defendant = { DM_WHSZ_yan_candidate_trigger = { JUDGE = scope:yan_judge } } }
+		clear_saved_scope = yan_case
+		create_story = { type = DM_WHSZ_yan_case_story save_scope_as = yan_case }
+		scope:yan_case = { set_variable = { name = DM_WHSZ_yan_judge value = scope:yan_judge } set_variable = { name = DM_WHSZ_yan_defendant value = scope:yan_defendant } set_variable = { name = DM_WHSZ_yan_jailer value = scope:yan_judge } DM_WHSZ_yan_classify_case_effect = yes }
+		if = { limit = { scope:yan_case = { has_variable = DM_WHSZ_yan_crime } }
+			scope:yan_defendant = {
+				set_variable = { name = DM_WHSZ_yan_case value = scope:yan_case }
+			}
+			set_variable = { name = DM_WHSZ_yan_pending value = scope:yan_case }
+			scope:yan_case = { set_variable = { name = DM_WHSZ_yan_state value = 1 } set_variable = { name = DM_WHSZ_yan_stage value = 0 } set_variable = { name = DM_WHSZ_yan_category value = 0 } set_variable = { name = DM_WHSZ_yan_bribe value = scope:yan_defendant.DM_WHSZ_yan_bribe_value } }
+			DM_WHSZ_yan_draw_pretrial_effect = yes DM_WHSZ_yan_resume_effect = yes
+		} else = { scope:yan_case = { DM_WHSZ_yan_close_case_effect = yes } }
+	}
+}
+
+DM_WHSZ_yan_begin_one_click_effect = {
+	if = {
+		limit = {
+			scope:actor = { DM_WHSZ_yan_ruler_trigger = yes NOT = { exists = var:DM_WHSZ_yan_pending } }
+			scope:recipient = { DM_WHSZ_yan_candidate_trigger = { JUDGE = scope:actor } }
+		}
+		scope:actor = { DM_WHSZ_yan_open_case_effect = { DEFENDANT = scope:recipient } }
+	}
+}
+
+DM_WHSZ_yan_resume_effect = {
+	if = { limit = { exists = var:DM_WHSZ_yan_pending }
+		var:DM_WHSZ_yan_pending = { save_scope_as = yan_case } DM_WHSZ_yan_capture_scopes_effect = yes
+		scope:yan_case = { DM_WHSZ_yan_migrate_case_effect = yes }
+		if = { limit = { scope:yan_case = { DM_WHSZ_yan_case_valid_trigger = yes } }
+			if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 0 } } scope:yan_case = { set_variable = { name = DM_WHSZ_yan_stage value = 10 } } }
+			if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 10 } } trigger_event = DM_WHSZ_yan.0001 }
+			else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 20 } } trigger_event = DM_WHSZ_yan.0010 }
+			else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 21 } } trigger_event = DM_WHSZ_yan.0011 }
+			else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 22 } } trigger_event = DM_WHSZ_yan.0012 }
+			else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 23 } } trigger_event = DM_WHSZ_yan.0013 }
+			else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 30 } } DM_WHSZ_yan_dispatch_pretrial_effect = yes }
+			else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 40 } } DM_WHSZ_yan_dispatch_pretrial_effect = yes
+				if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_stage = 40 } } trigger_event = DM_WHSZ_yan.0130 } }
+		}
+		else = { scope:yan_case = { DM_WHSZ_yan_close_case_effect = yes } }
+	}
+}
+
+DM_WHSZ_yan_finish_term_effect = {
+	save_scope_as = yan_case DM_WHSZ_yan_migrate_case_effect = yes DM_WHSZ_yan_reconcile_custody_effect = yes
+	if = { limit = { var:DM_WHSZ_yan_state = 2 var:DM_WHSZ_yan_punishment >= 1 var:DM_WHSZ_yan_punishment <= 3 var:DM_WHSZ_yan_due <= current_date }
+		DM_WHSZ_yan_capture_scopes_effect = yes set_variable = { name = DM_WHSZ_yan_state value = 4 }
+		scope:yan_defendant = { release_from_prison = yes add_character_modifier = { modifier = DM_WHSZ_yan_disgraced years = 3 }
+			create_character_memory = { type = DM_WHSZ_yan_term_completed participants = { judge = scope:yan_judge } }
+		}
+		var:DM_WHSZ_yan_jailer = { if = { limit = { is_alive = yes is_ai = no } trigger_event = DM_WHSZ_yan.0201 }
+			create_character_memory = { type = DM_WHSZ_yan_term_completed_judge participants = { defendant = scope:yan_defendant } }
+		}
+		DM_WHSZ_yan_close_case_effect = yes
+	}
+}
+
+DM_WHSZ_yan_native_book_content_quality_effect = {
+	$SKILL_BASE$ = { save_scope_as = skill_base }
+	save_scope_value_as = { name = book_content_quality value = {
+			if = {
+				limit = {
+					has_artifact_feature = book_subject_stewardship
+				}
+				add = {
+					value = average_skill_rating
+					subtract = scope:skill_base.stewardship
+					multiply = -6
+				}
+				add = scope:owner.stewardship
+				scope:skill_base = {
+					if = {
+						limit = {
+							has_trait = education_stewardship_1
+						}
+						add = 20
+					}
+					else_if = {
+						limit = {
+							has_trait = education_stewardship_2
+						}
+						add = 40
+					}
+					else_if = {
+						limit = {
+							has_trait = education_stewardship_3
+						}
+						add = 60
+					}
+					else_if = {
+						limit = {
+							has_trait = education_stewardship_4
+						}
+						add = 80
+					}
+					else_if = {
+						limit = {
+							has_trait = education_stewardship_5
+						}
+						add = 100
+					}
+				}
+			}
+			add = {
+				value = scope:quality
+				multiply = 0.25
+			}
+		} }
+}
+
+DM_WHSZ_yan_native_book_effect = {
+	clear_saved_scope = topic
+	save_scope_as = owner save_scope_as = author
+	create_artifact_book_base_effect = { TYPE = journal }
+	if = { limit = { exists = scope:newly_created_artifact }
+		scope:newly_created_artifact = {
+			set_artifact_feature = book_subject_stewardship set_artifact_feature_group = book_cover_material
+			random_list = { 1 = { trigger = { has_artifact_feature = book_subject_stewardship }
+					modifier = { factor = DM_WHSZ_yan_book_trade_routes_weight } set_artifact_feature = book_topic_stewardship_trade_routes }
+				1 = { trigger = { has_artifact_feature = book_subject_stewardship }
+					modifier = { factor = DM_WHSZ_yan_book_lawmaking_weight } set_artifact_feature = book_topic_stewardship_lawmaking }
+				1 = { trigger = { has_artifact_feature = book_subject_stewardship }
+					modifier = { factor = DM_WHSZ_yan_book_best_practices_tax_collectors_weight } set_artifact_feature = book_topic_stewardship_best_practices_tax_collectors }
+				1 = { trigger = { has_artifact_feature = book_subject_stewardship }
+					modifier = { factor = DM_WHSZ_yan_book_architect_weight } set_artifact_feature = book_topic_stewardship_architect }
+				1 = { trigger = { has_artifact_feature = book_subject_stewardship
+						OR = {
+							AND = {
+								scope:owner.culture = {
+									OR = {
+										has_cultural_pillar = heritage_byzantine
+										has_cultural_pillar = heritage_caucasian
+										has_cultural_pillar = heritage_syriac
+									}
+								}
+								trigger_if = {
+									limit = {
+										exists = scope:author
+									}
+									scope:author.culture = {
+										has_cultural_pillar = heritage_byzantine
+									}
+								}
+							}
+							AND = {
+								scope:owner.culture = {
+									has_cultural_pillar = heritage_latin
+								}
+								trigger_if = {
+									limit = {
+										exists = scope:author
+									}
+									scope:author.culture = {
+										has_cultural_pillar = heritage_latin
+									}
+								}
+							}
+						} }
+					modifier = { factor = DM_WHSZ_yan_book_digest_weight } set_artifact_feature = book_topic_stewardship_digest }
+				1 = { trigger = { has_artifact_feature = book_subject_stewardship
+						scope:owner.culture = {
+							has_cultural_pillar = heritage_latin
+						}
+						trigger_if = {
+							limit = {
+								exists = scope:author
+							}
+							scope:author.culture = {
+								has_cultural_pillar = heritage_latin
+							}
+						} }
+					modifier = { factor = DM_WHSZ_yan_book_speculum_weight } set_artifact_feature = book_topic_stewardship_speculum }
+				1 = { trigger = { has_artifact_feature = book_subject_stewardship }
+					modifier = { factor = DM_WHSZ_yan_book_admin_weight } set_artifact_feature = book_topic_stewardship_admin } }
+			set_artifact_feature_group = book_title set_artifact_feature_group = book_decoration set_artifact_feature_group = decoration_pattern
+			get_artifact_feature_references_effect = yes
+			DM_WHSZ_yan_native_book_content_quality_effect = { SKILL_BASE = scope:author }
+			if = {
+				limit = {
+					has_artifact_feature = book_subject_stewardship
+				}
+				if = {
+					limit = {
+						rarity = illustrious
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_4_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = famed
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_3_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = masterwork
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_2_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = common
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_1_modifier
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							exists = scope:topic
+						}
+						OR = {
+							scope:topic = flag:digest
+							scope:topic = flag:admin
+						}
+					}
+					trigger_else = {
+						OR = {
+							has_artifact_feature = book_topic_stewardship_digest
+							has_artifact_feature = book_topic_stewardship_admin
+						}
+					}
+				}
+				if = {
+					limit = {
+						rarity = illustrious
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_4_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = famed
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_3_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = masterwork
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_2_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = common
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_1_modifier
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							exists = scope:topic
+						}
+						scope:topic = flag:architect
+					}
+					trigger_else = {
+						has_artifact_feature = book_topic_stewardship_architect
+					}
+				}
+				if = {
+					limit = {
+						rarity = illustrious
+					}
+					add_artifact_modifier = artifact_build_time_4_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = famed
+					}
+					add_artifact_modifier = artifact_build_time_3_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = masterwork
+					}
+					add_artifact_modifier = artifact_build_time_2_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = common
+					}
+					add_artifact_modifier = artifact_build_time_1_modifier
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							exists = scope:topic
+						}
+						OR = {
+							scope:topic = flag:kalila
+							scope:topic = flag:hitopadesa
+							scope:topic = flag:speculum
+						}
+					}
+					trigger_else = {
+						OR = {
+							has_artifact_feature = book_topic_diplomacy_kalila
+							has_artifact_feature = book_topic_diplomacy_hitopadesa
+							has_artifact_feature = book_topic_stewardship_speculum
+						}
+					}
+				}
+				add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_1_modifier
+				add_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_1_modifier
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							exists = scope:topic
+						}
+						scope:topic = flag:stewardship_trade_routes
+					}
+					trigger_else = {
+						has_artifact_feature = book_topic_stewardship_trade_routes
+					}
+				}
+
+				if = {
+					limit = {
+						rarity = illustrious
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_4_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = famed
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_3_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = masterwork
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_2_modifier
+				} 
+				else_if = {
+					limit = {
+						rarity = common
+					}
+					add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_1_modifier
+				}
+				if = {
+					limit = { scope:owner = { gdp_is_trade_ruler_trigger = yes } }
+					if = {
+						limit = {
+							rarity = illustrious
+						}
+						add_artifact_modifier = gdp_tgf_artifact_capacity_4_modifier
+					}
+					else_if = {
+						limit = {
+							rarity = famed
+						}
+						add_artifact_modifier = gdp_tgf_artifact_capacity_3_modifier
+					}
+					else_if = {
+						limit = {
+							rarity = masterwork
+						}
+						add_artifact_modifier = gdp_tgf_artifact_capacity_2_modifier
+					}
+					else_if = {
+						limit = {
+							rarity = common
+						}
+						add_artifact_modifier = gdp_tgf_artifact_capacity_1_modifier
+					}
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							exists = scope:topic
+						}
+						scope:topic = flag:stewardship_best_practices_tax_collectors
+					}
+					trigger_else = {
+						has_artifact_feature = book_topic_stewardship_best_practices_tax_collectors
+					}
+				}
+
+				if = {
+					limit = {
+						rarity = illustrious
+					}
+					add_artifact_modifier = artifact_stewardship_3_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = famed
+					}
+					add_artifact_modifier = artifact_stewardship_2_modifier
+				}
+			}
+			if = {
+				limit = {
+					trigger_if = {
+						limit = {
+							exists = scope:topic
+						}
+						scope:topic = flag:stewardship_lawmaking
+					}
+					trigger_else = {
+						has_artifact_feature = book_topic_stewardship_lawmaking
+					}
+				}
+				if = {
+					limit = {
+						rarity = illustrious
+					}
+					add_artifact_modifier = artifact_vassal_limit_4_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = famed
+					}
+					add_artifact_modifier = artifact_vassal_limit_3_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = masterwork
+					}
+					add_artifact_modifier = artifact_vassal_limit_2_modifier
+				}
+				else_if = {
+					limit = {
+						rarity = common
+					}
+					add_artifact_modifier = artifact_vassal_limit_1_modifier
+				}
+			}
+			remove_artifact_modifier = artifact_placeholder_modifier
+			set_variable = { name = quality value = scope:quality }
+			set_variable = { name = wealth value = scope:wealth }
+			set_variable = { name = book_content_quality value = scope:book_content_quality }
+		}
+	}
+}
+
+DM_WHSZ_yan_award_book_effect = {
+	if = { limit = { var:DM_WHSZ_yan_correct_count >= 3 NOT = { has_variable = DM_WHSZ_yan_book_awarded } }
+		set_variable = { name = DM_WHSZ_yan_book_pending value = yes }
+		if = { limit = { NOT = { exists = var:DM_WHSZ_yan_book } }
+			clear_saved_scope = newly_created_artifact
+			save_scope_value_as = { name = quality value = 100 } save_scope_value_as = { name = wealth value = 100 }
+			DM_WHSZ_yan_native_book_effect = yes
+			if = { limit = { exists = scope:newly_created_artifact }
+				scope:newly_created_artifact = { set_variable = { name = DM_WHSZ_yan_author value = scope:owner } set_artifact_name = DM_WHSZ_yan_book_name set_artifact_description = DM_WHSZ_yan_book_desc }
+				set_variable = { name = DM_WHSZ_yan_book value = scope:newly_created_artifact }
+			} }
+		if = { limit = { exists = var:DM_WHSZ_yan_book }
+			set_variable = { name = DM_WHSZ_yan_book_awarded value = yes } remove_variable = DM_WHSZ_yan_book_pending
+			create_character_memory = { type = DM_WHSZ_yan_book_compiled }
+			if = { limit = { is_ai = no } trigger_event = DM_WHSZ_yan.0400 }
+		}
+	}
+}
+
+DM_WHSZ_yan_reward_effect = {
+	scope:yan_judge = {
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_category = 0 } }
+			add_prestige = 100 add_character_modifier = { modifier = DM_WHSZ_yan_correct years = 1 }
+			if = { limit = { NOT = { has_variable = DM_WHSZ_yan_correct_count } } set_variable = { name = DM_WHSZ_yan_correct_count value = 0 } }
+			change_variable = { name = DM_WHSZ_yan_correct_count add = 1 } DM_WHSZ_yan_award_book_effect = yes
+		}
+		else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_category = 2 } }
+			add_prestige = -100 add_dread = 15 add_character_modifier = { modifier = DM_WHSZ_yan_harsh years = 1 }
+		}
+		else = { add_prestige = -50 add_dread = -10 add_character_modifier = { modifier = DM_WHSZ_yan_lenient years = 1 } }
+		if = { limit = { is_ai = yes }
+			if = { limit = { OR = { NOT = { has_variable = DM_WHSZ_yan_ai_year } NOT = { has_variable = DM_WHSZ_yan_ai_count } var:DM_WHSZ_yan_ai_year != current_year } } set_variable = { name = DM_WHSZ_yan_ai_year value = current_year } set_variable = { name = DM_WHSZ_yan_ai_count value = 0 } }
+			change_variable = { name = DM_WHSZ_yan_ai_count add = 1 }
+		}
+	} DM_WHSZ_yan_opinions_effect = yes DM_WHSZ_yan_memories_effect = yes
+}
+
+DM_WHSZ_yan_commit_effect = {
+	save_scope_value_as = { name = yan_choice value = $ID$ }
+	if = { limit = { DM_WHSZ_yan_window_trigger = { STAGE = $STAGE$ } }
+		if = { limit = { scope:yan_case = { has_variable = DM_WHSZ_yan_bribe_accepted } scope:yan_defendant = { gold < scope:yan_case.DM_WHSZ_yan_payment_value } }
+			scope:yan_case = { remove_variable = DM_WHSZ_yan_bribe_accepted remove_variable = DM_WHSZ_yan_lenient set_variable = { name = DM_WHSZ_yan_stage value = 20 } } trigger_event = DM_WHSZ_yan.0010
+		}
+		else_if = { limit = { scope:yan_case = { DM_WHSZ_yan_$PUNISHMENT$_category_$CATEGORY$_trigger = yes } OR = { AND = { scope:yan_choice != 4 scope:yan_choice != 5 scope:yan_case = { NOT = { has_variable = DM_WHSZ_yan_bribe_accepted } } } scope:yan_defendant = { gold >= scope:yan_case.DM_WHSZ_yan_payment_value } } OR = { scope:yan_judge = { OR = { is_ai = no NOT = { has_trait = compassionate } } } scope:yan_choice < 6 scope:yan_choice >= 10 } }
+			scope:yan_case = {
+				# Freeze the displayed standard at judgment, before age/penalties change.
+				remove_variable = DM_WHSZ_yan_minor_at_judgment remove_variable = DM_WHSZ_yan_mo_substitute
+				if = { limit = { scope:yan_defendant = { is_adult = no } } set_variable = { name = DM_WHSZ_yan_minor_at_judgment value = yes } }
+				if = { limit = { var:DM_WHSZ_yan_crime = 12 scope:yan_defendant = { has_character_modifier = DM_WHSZ_yan_mo_punished } } set_variable = { name = DM_WHSZ_yan_mo_substitute value = yes } }
+				set_variable = { name = DM_WHSZ_yan_state value = 5 } set_variable = { name = DM_WHSZ_yan_punishment value = $ID$ } set_variable = { name = DM_WHSZ_yan_category value = $CATEGORY$ } } DM_WHSZ_yan_collect_relations_effect = yes
+			if = { limit = { scope:yan_case = { has_variable = DM_WHSZ_yan_bribe_accepted } } scope:yan_defendant = { add_gold = { value = scope:yan_case.var:DM_WHSZ_yan_bribe multiply = -1 } } scope:yan_judge = { add_gold = scope:yan_case.var:DM_WHSZ_yan_bribe } }
+			if = { limit = { OR = { AND = { scope:yan_choice >= 1 scope:yan_choice <= 3 } scope:yan_choice = 10 } } DM_WHSZ_yan_sentence_arrest_effect = yes }
+			else = { scope:yan_case = { if = { limit = { has_variable = DM_WHSZ_yan_punishment }
+						if = { limit = { var:DM_WHSZ_yan_punishment = 11 } DM_WHSZ_yan_execute_punishment_effect = yes }
+						else = { DM_WHSZ_yan_execute_punishment_effect = yes DM_WHSZ_yan_finalize_sentence_effect = yes }
+					} } }
+		}
+		else = { scope:yan_case = { set_variable = { name = DM_WHSZ_yan_state value = 1 } set_variable = { name = DM_WHSZ_yan_stage value = 20 } } trigger_event = DM_WHSZ_yan.0010 }
+	}
+	else_if = { limit = { exists = scope:yan_case scope:yan_case = { var:DM_WHSZ_yan_state = 1 DM_WHSZ_yan_case_valid_trigger = no } } scope:yan_case = { DM_WHSZ_yan_close_case_effect = yes } }
+}
+
+DM_WHSZ_yan_sentence_arrest_effect = {
+	# CK3 does not accept else_if / else after an inline effect in this scripted effect.
+	# Keep these conditions mutually exclusive so a native imprisonment request is the only pending branch.
+	if = { limit = { scope:yan_case = { has_variable = DM_WHSZ_yan_punishment var:DM_WHSZ_yan_state = 5 OR = { var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_punishment = 10 } } scope:yan_defendant = { is_alive = yes is_imprisoned_by = scope:yan_judge } }
+		DM_WHSZ_yan_complete_sentence_effect = yes
+	}
+	if = { limit = { scope:yan_case = { has_variable = DM_WHSZ_yan_punishment var:DM_WHSZ_yan_state = 5 OR = { var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_punishment = 10 } } scope:yan_defendant = { is_alive = yes is_imprisoned = no } }
+		scope:yan_defendant = { set_variable = { name = DM_WHSZ_yan_sentence_pending value = yes } }
+		scope:yan_judge = { run_interaction = { interaction = imprison_interaction actor = scope:yan_judge recipient = scope:yan_defendant send_threshold = decline } }
+	}
+	if = { limit = { scope:yan_case = { has_variable = DM_WHSZ_yan_punishment var:DM_WHSZ_yan_state = 5 OR = { var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_punishment = 10 } } OR = { scope:yan_defendant = { is_alive = no } scope:yan_defendant = { is_alive = yes is_imprisoned = yes NOT = { is_imprisoned_by = scope:yan_judge } } } }
+		DM_WHSZ_yan_fail_sentence_effect = yes
+	}
+	
+}
+
+DM_WHSZ_yan_complete_sentence_effect = {
+	save_scope_as = yan_sentence_judge
+	if = { limit = { exists = var:DM_WHSZ_yan_pending var:DM_WHSZ_yan_pending = { var:DM_WHSZ_yan_state = 5 var:DM_WHSZ_yan_judge = scope:yan_sentence_judge } }
+		var:DM_WHSZ_yan_pending = { save_scope_as = yan_case }
+		# Native on_imprison / interaction callbacks need not inherit the hearing's saved scopes or lists.
+		DM_WHSZ_yan_capture_scopes_effect = yes
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_defendant = { is_alive = yes is_imprisoned_by = scope:yan_sentence_judge } } } DM_WHSZ_yan_collect_relations_effect = yes scope:yan_defendant = { remove_variable = DM_WHSZ_yan_sentence_pending } scope:yan_case = { DM_WHSZ_yan_execute_punishment_effect = yes DM_WHSZ_yan_finalize_sentence_effect = yes } }
+		else = { DM_WHSZ_yan_fail_sentence_effect = yes }
+	}
+	
+}
+
+DM_WHSZ_yan_fail_sentence_effect = {
+	save_scope_as = yan_sentence_judge
+	if = { limit = { exists = var:DM_WHSZ_yan_pending var:DM_WHSZ_yan_pending = { var:DM_WHSZ_yan_state = 5 var:DM_WHSZ_yan_judge = scope:yan_sentence_judge } }
+		var:DM_WHSZ_yan_pending = { save_scope_as = yan_case }
+		scope:yan_case = { var:DM_WHSZ_yan_defendant = { remove_variable = DM_WHSZ_yan_sentence_pending } DM_WHSZ_yan_close_case_effect = yes }
+	}
+}
+
+DM_WHSZ_yan_finalize_sentence_effect = {
+	if = {
+		limit = { var:DM_WHSZ_yan_state = 5 has_variable = DM_WHSZ_yan_punishment NOT = { has_variable = DM_WHSZ_yan_rewarded } exists = var:DM_WHSZ_yan_judge exists = var:DM_WHSZ_yan_defendant }
+		save_scope_as = yan_case save_scope_value_as = { name = yan_choice value = var:DM_WHSZ_yan_punishment }
+		DM_WHSZ_yan_capture_scopes_effect = yes
+		if = {
+			limit = { DM_WHSZ_yan_punishment_succeeded_trigger = yes }
+			if = {
+				limit = { scope:yan_defendant = { is_alive = yes } }
+				scope:yan_case = { DM_WHSZ_yan_settle_groups_effect = yes set_variable = { name = DM_WHSZ_yan_rewarded value = yes } }
+				DM_WHSZ_yan_reward_effect = yes
+				scope:yan_judge = { if = { limit = { var:DM_WHSZ_yan_pending = scope:yan_case } remove_variable = DM_WHSZ_yan_pending } }
+				if = {
+					limit = { OR = { AND = { var:DM_WHSZ_yan_punishment >= 1 var:DM_WHSZ_yan_punishment <= 3 } var:DM_WHSZ_yan_punishment = 10 } }
+					scope:yan_case = { set_variable = { name = DM_WHSZ_yan_state value = 2 } set_variable = { name = DM_WHSZ_yan_started value = current_date } set_variable = { name = DM_WHSZ_yan_due value = { value = current_date add = { value = var:DM_WHSZ_yan_punishment multiply = 365 } } } set_variable = { name = DM_WHSZ_yan_due_year value = { value = current_year add = var:DM_WHSZ_yan_punishment } } set_variable = { name = DM_WHSZ_yan_due_month value = current_month } set_variable = { name = DM_WHSZ_yan_due_day value = current_day } }
+					DM_WHSZ_yan_schedule_term_effect = yes
+				}
+				else_if = { limit = { scope:yan_defendant = { is_alive = yes } } scope:yan_case = { DM_WHSZ_yan_close_case_effect = yes } }
+			}
+			else = { DM_WHSZ_yan_close_case_effect = yes }
+		}
+	}
+}
+
+DM_WHSZ_yan_execute_punishment_effect = {
+	# This effect always runs in the case story scope. Select the sentence there before entering the defendant scope.
+	if = { limit = { has_variable = DM_WHSZ_yan_punishment }
+		if = { limit = { OR = { AND = { var:DM_WHSZ_yan_punishment >= 1 var:DM_WHSZ_yan_punishment <= 3 } var:DM_WHSZ_yan_punishment = 10 } } scope:yan_defendant = { change_prison_type = house_arrest } }
+		if = { limit = { OR = { var:DM_WHSZ_yan_punishment = 4 var:DM_WHSZ_yan_punishment = 5 } } scope:yan_defendant = {
+				save_scope_value_as = { name = yan_fine value = DM_WHSZ_yan_light_fine_value }
+				if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_punishment = 5 } } save_scope_value_as = { name = yan_fine value = DM_WHSZ_yan_medium_fine_value } }
+				if = { limit = { gold >= scope:yan_fine scope:yan_case = { NOT = { has_variable = DM_WHSZ_yan_fine_settled } } }
+					remove_short_term_gold = scope:yan_fine
+					scope:yan_judge = { add_gold = scope:yan_fine }
+					scope:yan_case = { set_variable = { name = DM_WHSZ_yan_fine_settled value = yes } }
+					add_character_modifier = { modifier = DM_WHSZ_yan_redeemed years = 3 }
+				}
+			} }
+		if = { limit = { var:DM_WHSZ_yan_punishment = 6 } scope:yan_defendant = { add_character_modifier = DM_WHSZ_yan_mo_punished } }
+		if = { limit = { var:DM_WHSZ_yan_punishment = 7 } scope:yan_defendant = { add_trait = disfigured add_character_modifier = DM_WHSZ_yan_yi_punished } }
+		if = { limit = { var:DM_WHSZ_yan_punishment = 8 } scope:yan_defendant = { add_trait = one_legged add_character_modifier = DM_WHSZ_yan_yue_punished } }
+		if = { limit = { var:DM_WHSZ_yan_punishment = 9 } scope:yan_defendant = { add_trait = eunuch_1 add_character_modifier = DM_WHSZ_yan_gong_punished } }
+		if = { limit = { var:DM_WHSZ_yan_punishment = 10 } scope:yan_defendant = { add_character_modifier = DM_WHSZ_yan_confinement } }
+		if = { limit = { var:DM_WHSZ_yan_punishment = 11 } DM_WHSZ_yan_execute_death_effect = yes }
+	}
+	
+}
+
+DM_WHSZ_yan_execute_death_effect = {
+	# State 5 is already committed. Never reuse the state-1 window check here.
+	if = { limit = { var:DM_WHSZ_yan_state = 5 var:DM_WHSZ_yan_punishment = 11 NOT = { has_variable = DM_WHSZ_yan_rewarded } }
+		if = { limit = { DM_WHSZ_yan_death_execution_valid_trigger = yes }
+			# Preserve the case through death callbacks; the existing flag isolates this execution only.
+			make_story_owner = scope:yan_judge
+			scope:yan_defendant = {
+				add_character_flag = { flag = DM_WHSZ_yan_execution days = 2 }
+				add_character_flag = { flag = clerical_kill_consequences_applied_on_execution days = 2 }
+				death = { death_reason = death_execution killer = scope:yan_judge }
+			}
+			if = { limit = { scope:yan_defendant = { is_alive = no } }
+				DM_WHSZ_yan_settle_groups_effect = yes set_variable = { name = DM_WHSZ_yan_rewarded value = yes }
+				DM_WHSZ_yan_reward_effect = yes
+			}
+		}
+		# Existing invalidation cleanup, without a sentence reward or settled crime on failure.
+		DM_WHSZ_yan_close_case_effect = yes
+	}
+}
+
+DM_WHSZ_yan_draw_pretrial_effect = {
+	# The only pretrial draw. Candidate weighting and outcome are saved on this story.
+	DM_WHSZ_yan_collect_relations_effect = yes clear_saved_scope = yan_petitioner
+	random_in_list = { list = yan_relations limit = { DM_WHSZ_yan_petitioner_trigger = yes }
+		weight = { base = 1 modifier = { factor = 2 has_trait = compassionate } modifier = { factor = 0.5 has_trait = callous }
+			modifier = { factor = 2 OR = { has_relation_friend = scope:yan_defendant has_relation_lover = scope:yan_defendant has_relation_soulmate = scope:yan_defendant has_relation_best_friend = scope:yan_defendant } } }
+		save_scope_as = yan_petitioner }
+	scope:yan_case = { if = { limit = { exists = scope:yan_petitioner } set_variable = { name = DM_WHSZ_yan_petitioner value = scope:yan_petitioner } }
+		random_list = {
+			70 = { set_variable = { name = DM_WHSZ_yan_draw value = 0 } }
+			10 = { trigger = { scope:yan_defendant = { is_adult = yes gold >= DM_WHSZ_yan_bribe_value } DM_WHSZ_yan_category_1_trigger = yes }
+				modifier = { factor = 2 scope:yan_defendant = { has_trait = deceitful } } modifier = { factor = 2 scope:yan_defendant = { has_trait = craven } }
+				modifier = { factor = 1.5 scope:yan_defendant = { has_trait = arbitrary } } modifier = { factor = 0.25 scope:yan_defendant = { has_trait = honest } }
+				modifier = { factor = 0.25 scope:yan_defendant = { has_trait = just } } modifier = { factor = 2 OR = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_crime = 8 } }
+				set_variable = { name = DM_WHSZ_yan_draw value = 1 } }
+			10 = { trigger = { exists = var:DM_WHSZ_yan_petitioner DM_WHSZ_yan_category_1_trigger = yes }
+				modifier = { factor = 2 var:DM_WHSZ_yan_petitioner = { has_trait = compassionate } } modifier = { factor = 0.5 var:DM_WHSZ_yan_petitioner = { has_trait = callous } }
+				modifier = { factor = 2 var:DM_WHSZ_yan_petitioner = { OR = { has_relation_friend = scope:yan_defendant has_relation_lover = scope:yan_defendant has_relation_soulmate = scope:yan_defendant has_relation_best_friend = scope:yan_defendant } } }
+				set_variable = { name = DM_WHSZ_yan_draw value = 2 } }
+			10 = { trigger = { DM_WHSZ_yan_category_1_trigger = yes scope:yan_defendant = { NOT = { has_relation_rival = scope:yan_judge } } }
+				modifier = { factor = 2 scope:yan_defendant = { has_trait = honest } } modifier = { factor = 2 scope:yan_defendant = { has_trait = humble } }
+				modifier = { factor = 1.5 scope:yan_defendant = { has_trait = craven } } modifier = { factor = 0.25 scope:yan_defendant = { has_trait = arrogant } }
+				modifier = { factor = 0.5 scope:yan_defendant = { has_trait = vengeful } } set_variable = { name = DM_WHSZ_yan_draw value = 3 } }
+		} }
+}
+
+DM_WHSZ_yan_dispatch_pretrial_effect = {
+	if = { limit = { scope:yan_case = { OR = { var:DM_WHSZ_yan_draw = 0 has_variable = DM_WHSZ_yan_pretrial_skipped DM_WHSZ_yan_pretrial_available_trigger = no } } }
+		scope:yan_case = { set_variable = { name = DM_WHSZ_yan_pretrial_skipped value = yes } }
+		scope:yan_case = { set_variable = { name = DM_WHSZ_yan_stage value = 20 } } trigger_event = DM_WHSZ_yan.0010
+	}
+	else = {
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_draw = 2 } } scope:yan_case.var:DM_WHSZ_yan_petitioner = { save_scope_as = yan_respondent } }
+		else = { scope:yan_defendant = { save_scope_as = yan_respondent } }
+		if = { limit = { NOT = { scope:yan_case = { has_variable = DM_WHSZ_yan_consent } } scope:yan_respondent = { is_ai = no } }
+			scope:yan_case = { set_variable = { name = DM_WHSZ_yan_stage value = 40 } }
+			scope:yan_respondent = { trigger_event = DM_WHSZ_yan.0140 }
+		}
+		else = {
+			scope:yan_case = { set_variable = { name = DM_WHSZ_yan_consent value = yes } }
+			if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_draw = 1 } } trigger_event = DM_WHSZ_yan.0100 }
+			else_if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_draw = 2 } }
+				scope:yan_case.var:DM_WHSZ_yan_petitioner = { save_scope_as = yan_petitioner } trigger_event = DM_WHSZ_yan.0110 }
+			else = { trigger_event = DM_WHSZ_yan.0120 }
+		}
+	}
+}
+
+DM_WHSZ_yan_schedule_term_effect = {
+	scope:yan_defendant = {
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_punishment = 1 } }
+			trigger_event = {
+				id = DM_WHSZ_yan.0200
+				days = 365
+			}
+		}
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_punishment = 2 } }
+			trigger_event = {
+				id = DM_WHSZ_yan.0200
+				days = 730
+			}
+		}
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_punishment = 3 } }
+			trigger_event = {
+				id = DM_WHSZ_yan.0200
+				days = 1095
+			}
+		}
+	}
+}
+
+DM_WHSZ_yan_memories_effect = {
+	# Tooltips evaluate hidden option effects before a sentence is selected.
+	if = { limit = { scope:yan_case = { has_variable = DM_WHSZ_yan_crime has_variable = DM_WHSZ_yan_punishment has_variable = DM_WHSZ_yan_category } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_1_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_1_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_1_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 4 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_1_fine_light participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 4 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_fine_light_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 4 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_fine_light_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 1 var:DM_WHSZ_yan_punishment = 4 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_1_fine_light_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_2_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_2_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_2_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_2_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 5 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_2_fine_medium participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 5 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_fine_medium_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 5 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_fine_medium_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 5 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_fine_medium_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 9 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_2_gong participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 9 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_gong_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 9 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_gong_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 9 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_gong_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 10 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_2_confinement participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 10 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_confinement_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 10 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_confinement_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 2 var:DM_WHSZ_yan_punishment = 10 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_2_confinement_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_3_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_3_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_3_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_3_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 9 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_3_gong participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 9 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_gong_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 9 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_gong_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 9 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_gong_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 10 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_3_confinement participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 10 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_confinement_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 10 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_confinement_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 3 var:DM_WHSZ_yan_punishment = 10 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_3_confinement_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_4_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_4_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_4_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 4 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_4_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_5_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_5_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_5_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_5_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 8 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_5_yue participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_yue_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_yue_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_yue_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_death_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_death_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 5 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_5_death_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_6_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_6_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_6_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_6_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 8 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_6_yue participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_yue_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_yue_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_yue_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_death_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_death_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 6 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_6_death_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_7_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_7_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_7_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_7_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_death_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_death_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 7 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_7_death_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_8_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_8_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_8_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_8_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_death_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_death_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 8 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_8_death_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_9_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_9_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_9_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_9_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 8 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_9_yue participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_yue_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_yue_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 8 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_yue_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_death_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_death_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 9 var:DM_WHSZ_yan_punishment = 11 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_9_death_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_10_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_10_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_10_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_10_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 10 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_10_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_11_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_11_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_11_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 4 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_11_fine_light participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 4 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_fine_light_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 4 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_fine_light_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 4 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_fine_light_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 6 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_11_mo participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 6 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_mo_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 6 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_mo_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 11 var:DM_WHSZ_yan_punishment = 6 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_11_mo_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_12_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_12_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 2 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_12_prison_2 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_2_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_2_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 2 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_2_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 3 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_12_prison_3 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_3_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_3_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 3 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_prison_3_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 5 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_12_fine_medium participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 5 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_fine_medium_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 5 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_fine_medium_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 5 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_fine_medium_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 6 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_12_mo participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 6 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_mo_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 6 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_mo_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 6 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_mo_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 7 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_12_yi participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 7 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_yi_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 7 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_yi_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 12 var:DM_WHSZ_yan_punishment = 7 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_12_yi_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 0 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_13_pardon participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_13_pardon_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_13_pardon_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 0 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_13_pardon_2 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 1 } scope:yan_defendant = { is_alive = yes } } scope:yan_defendant = { create_character_memory = { type = DM_WHSZ_yan_defendant_13_prison_1 participants = { judge = scope:yan_judge } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 0 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_13_prison_1_0 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 1 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_13_prison_1_1 participants = { defendant = scope:yan_defendant } } } }
+		if = { limit = { scope:yan_case = { var:DM_WHSZ_yan_crime = 13 var:DM_WHSZ_yan_punishment = 1 var:DM_WHSZ_yan_category = 2 } } scope:yan_judge = { create_character_memory = { type = DM_WHSZ_yan_judge_13_prison_1_2 participants = { defendant = scope:yan_defendant } } } }
+	}
+}
+
+DM_WHSZ_yan_refresh_roster_effect = {
+	clear_variable_list = DM_WHSZ_yan_roster_entries
+	save_scope_as = yan_roster_jailer
+	every_prisoner = { limit = { DM_WHSZ_yan_locked_trigger = yes }
+		save_scope_as = yan_roster_prisoner
+		scope:yan_roster_jailer = { add_to_variable_list = { name = DM_WHSZ_yan_roster_entries target = scope:yan_roster_prisoner } }
+	}
+}
+
+DM_WHSZ_yan_roster_effect = {
+	DM_WHSZ_yan_refresh_roster_effect = yes
+	remove_variable = DM_WHSZ_yan_page_1
+	remove_variable = DM_WHSZ_yan_page_2
+	remove_variable = DM_WHSZ_yan_page_3
+	remove_variable = DM_WHSZ_yan_page_4
+	remove_variable = DM_WHSZ_yan_page_5
+	remove_variable = DM_WHSZ_yan_page_6
+	remove_variable = DM_WHSZ_yan_page_7
+	remove_variable = DM_WHSZ_yan_page_8
+	remove_variable = DM_WHSZ_yan_page_9
+	remove_variable = DM_WHSZ_yan_page_10
+	if = { limit = { NOT = { has_variable = DM_WHSZ_yan_page } } set_variable = { name = DM_WHSZ_yan_page value = 0 } }
+	set_variable = { name = DM_WHSZ_yan_page_count value = 0 }
+	save_scope_as = yan_roster_jailer
+	ordered_in_list = { variable = DM_WHSZ_yan_roster_entries order_by = age min = DM_WHSZ_yan_roster_page_min_value max = DM_WHSZ_yan_roster_page_max_value check_range_bounds = no
+		limit = { is_imprisoned_by = scope:yan_roster_jailer DM_WHSZ_yan_locked_trigger = yes }
+		save_scope_as = yan_roster_prisoner
+		scope:yan_roster_jailer = { change_variable = { name = DM_WHSZ_yan_page_count add = 1 }
+			if = { limit = { var:DM_WHSZ_yan_page_count = 1 } set_variable = { name = DM_WHSZ_yan_page_1 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 2 } set_variable = { name = DM_WHSZ_yan_page_2 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 3 } set_variable = { name = DM_WHSZ_yan_page_3 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 4 } set_variable = { name = DM_WHSZ_yan_page_4 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 5 } set_variable = { name = DM_WHSZ_yan_page_5 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 6 } set_variable = { name = DM_WHSZ_yan_page_6 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 7 } set_variable = { name = DM_WHSZ_yan_page_7 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 8 } set_variable = { name = DM_WHSZ_yan_page_8 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 9 } set_variable = { name = DM_WHSZ_yan_page_9 value = scope:yan_roster_prisoner } }
+			else_if = { limit = { var:DM_WHSZ_yan_page_count = 10 } set_variable = { name = DM_WHSZ_yan_page_10 value = scope:yan_roster_prisoner } }
+		}
+	}
+}
+
+DM_WHSZ_yan_annual_effect = {
+	# Build a cheap list from this jailer's prisoners; sample at most ten distinct entries.
+	if = { limit = { exists = var:DM_WHSZ_yan_pending } DM_WHSZ_yan_resume_effect = yes }
+	if = { limit = { has_variable = DM_WHSZ_yan_book_pending } DM_WHSZ_yan_award_book_effect = yes }
+	if = { limit = { DM_WHSZ_yan_ruler_trigger = yes is_ai = yes DM_WHSZ_yan_ai_budget_trigger = yes NOT = { exists = var:DM_WHSZ_yan_pending } }
+		save_scope_as = yan_judge
+		every_in_list = { list = yan_ai_pool remove_from_list = yan_ai_pool }
+		every_in_list = { list = yan_ai_seen remove_from_list = yan_ai_seen }
+		every_prisoner = { add_to_list = yan_ai_pool }
+		while = { count = 10 limit = { NOT = { exists = var:DM_WHSZ_yan_pending } DM_WHSZ_yan_ai_budget_trigger = yes }
+			random_in_list = { list = yan_ai_pool limit = { NOT = { is_in_list = yan_ai_seen } }
+				add_to_list = yan_ai_seen
+				if = { limit = { DM_WHSZ_yan_candidate_trigger = { JUDGE = scope:yan_judge } }
+					save_scope_as = yan_defendant scope:yan_judge = { DM_WHSZ_yan_open_case_effect = { DEFENDANT = scope:yan_defendant } }
+				}
+			} }
+	}
+}
+
+DM_WHSZ_yan_custody_change_effect = {
+	# Root is the newly imprisoned character; scope:imprisoner is the actual jailer.
+	if = {
+		limit = { exists = var:DM_WHSZ_yan_case }
+		var:DM_WHSZ_yan_case = {
+			DM_WHSZ_yan_migrate_case_effect = yes
+			if = { limit = { var:DM_WHSZ_yan_state = 5 var:DM_WHSZ_yan_judge = scope:imprisoner } scope:imprisoner = { DM_WHSZ_yan_complete_sentence_effect = yes } }
+			else_if = { limit = { var:DM_WHSZ_yan_state = 5 } var:DM_WHSZ_yan_judge = { DM_WHSZ_yan_fail_sentence_effect = yes } }
+			else_if = { limit = { var:DM_WHSZ_yan_state = 2 } DM_WHSZ_yan_reconcile_custody_effect = yes }
+			else_if = { limit = { var:DM_WHSZ_yan_state = 1 DM_WHSZ_yan_case_valid_trigger = no } DM_WHSZ_yan_close_case_effect = yes }
+		}
+	}
+}
+
+DM_WHSZ_yan_debug_case_effect = {
+	clear_saved_scope = yan_defendant
+	if = { limit = { NOT = { exists = var:DM_WHSZ_yan_pending } }
+		save_scope_as = yan_judge
+		create_character = { age = 30 gender = $SEX$ culture = root.culture faith = root.faith location = root.capital_province save_scope_as = yan_defendant }
+		add_courtier = scope:yan_defendant
+		scope:yan_defendant = { add_gold = 300 } scope:yan_judge = { imprison = { target = scope:yan_defendant type = house_arrest } }
+	}
+}
+
+DM_WHSZ_yan_debug_open_effect = {
+	if = { limit = { exists = scope:yan_defendant } DM_WHSZ_yan_open_case_effect = { DEFENDANT = scope:yan_defendant }
+		if = { limit = { scope:yan_defendant = { exists = var:DM_WHSZ_yan_case } } scope:yan_defendant.var:DM_WHSZ_yan_case = { set_variable = { name = DM_WHSZ_yan_debug value = yes } } }
+		else = { trigger_event = DM_WHSZ_yan.9002 } }
+}

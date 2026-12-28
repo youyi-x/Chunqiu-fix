@@ -1,0 +1,260 @@
+﻿##### d_nanzengshi ############################
+
+### c_zengguan
+# ZENGGUAN
+1703 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				syrup_boiling_vats_1
+			}
+		}
+	}
+}
+
+
+### c_juan2
+# JUAN2
+1704 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = mine_district
+			level = 6
+			buildings = {
+				artillery_works_1
+			}
+		}
+		district = {
+			type = ceramics_district
+			level = 6
+			buildings = {
+				fuel_charcoal_burners_1
+				ceramics_glazeworks_1
+				luxury_ceramics_workshops_1
+			}
+		}
+	}
+}
+
+
+### c_yangqiu
+# YANGQIU
+1705 = {
+  holding = none
+}
+
+
+### c_zeng3
+# ZENG3
+1706 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = ceramics_district
+			level = 6
+			buildings = {
+				fuel_charcoal_burners_1
+				ceramics_glazeworks_1
+				luxury_ceramics_workshops_1
+			}
+		}
+	}
+}
+
+
+### c_zhong
+# ZHONG
+1710 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = tea_district
+			level = 6
+			buildings = {
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = hemp_district
+			level = 6
+			buildings = {
+				hemp_thatching_1
+				ropeworks_1
+				# DM Fix: no free slot, hemp_weaving_1
+			}
+		}
+	}
+}
+
+
+### c_ciqiu
+# CIQIU
+1713 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				syrup_boiling_vats_1
+			}
+		}
+		district = {
+			type = medicaments_district
+			level = 6
+			buildings = {
+				apothecary_1
+				theriac_workshop_1
+				perfumery_1
+			}
+		}
+	}
+}
+
+
+### c_zengqiu
+# ZENGQIU
+1714 = {
+  holding = none
+}
+
+
+### c_bi3
+# BI3
+1716 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = mine_district
+			level = 6
+			buildings = {
+				artillery_works_1
+			}
+		}
+	}
+}

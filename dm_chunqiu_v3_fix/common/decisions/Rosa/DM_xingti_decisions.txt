@@ -1,0 +1,482 @@
+﻿# =============================================================================
+# 王朝兴替决议（我蛮夷也、僭越称王、守祖方伯、分家、改宗周礼）（GLM）
+# 复兴大商 / 复兴大夏已移植到「复兴三代」主/分决议，旧决议已删除。
+# 原 DM_SG_decisions.txt 全部决议逐字迁移
+# =============================================================================
+
+DM_wo_manyi_ye_decision = { #蛮夷称王
+    picture = { reference = "gfx/interface/illustrations/decisions/DM_decisions_8.dds" }
+	decision_group_type = DM_decision_group        # 归类为模组自定义决策组
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 60                   # 仅国王级AI每60个月评估一次
+		empire = 0
+		hegemony = 0
+	}
+
+	desc = DM_wo_manyi_ye_decision_desc   # 决策描述文本
+
+	is_shown = {
+        faith.religion != religion:lijiao_religion
+		is_independent_ruler = yes
+        highest_held_title_tier = tier_kingdom 
+		sub_realm_size >= 20
+	}
+
+	is_valid = {
+       OR = {
+           custom_tooltip = {
+               text = DM_wo_manyi_ye_faith_not_lijiao_tooltip   # 提示键：信仰不属于礼教
+               faith.religion != religion:lijiao_religion
+           }
+           culture = culture:gouwu
+           culture = culture:yuyue
+           culture = culture:chu
+           culture = culture:xu
+       }
+	   prestige_level >= 4
+       OR = {
+           sub_realm_size >= 60
+           AND = {
+               custom_description = {
+                   text = found_empire_decision_three_kingdoms_held   # 沿用原版提示键
+                   any_held_title = {
+                       count >= 2
+                       title_tier = kingdom
+                   }
+               }
+               sub_realm_size >= 40
+           }
+       }
+	}
+
+	is_valid_showing_failures_only = {
+		top_liege = this
+		is_available_adult = yes
+		is_at_war = no
+	}
+
+	cost = {
+		gold = {
+			value = 800
+			if = {
+				limit = {
+					OR = {
+						government_has_flag = government_is_nomadic
+						has_treasury = yes
+					}
+				}
+				multiply = 0
+			}
+		}
+		treasury = {
+			value = 1200
+			if = {
+				limit = {
+					has_treasury = no
+				}
+				multiply = 0
+			}
+		}
+		prestige = 1200
+		piety = {
+			value = 600
+			if = {
+				limit = {
+					government_has_flag = government_is_nomadic
+				}
+				multiply = 0
+			}
+		}
+	}
+
+	effect = {
+        save_scope_as = manyi
+		#create_custom_empire_effect = yes
+		dm_create_custom_empire_effect = yes
+        gain_heroic_legend_seed_tooltip_effect = yes
+        hidden_effect = {
+            legend_seed_new_title_effect = yes
+        }
+        # 周天子信仰狂热度 -10（两个天子头衔各查一次）
+        if = {
+            limit = { exists = title:e_zhoutianzi.holder }
+            title:e_zhoutianzi.holder.faith = {
+                change_fervor = { value = -10 desc = DM_wo_manyi_ye_decision }
+            }
+        }
+        if = {
+            limit = { exists = title:e_zhoutianzi1.holder }
+            title:e_zhoutianzi1.holder.faith = {
+                change_fervor = { value = -10 desc = DM_wo_manyi_ye_decision }
+            }
+        }
+        every_player = {
+            trigger_event = { id = DM_lizhi_event.2001 days = 3 }
+        }
+	}
+
+	ai_potential = { always = yes }
+	ai_will_do = { base = 100 }
+}
+
+#DM_jianyue_chengwang_decision = { #诸侯称王
+#    picture = { reference = "gfx/interface/illustrations/decisions/SanGong_decisions_illustrations_13.dds" }
+#	decision_group_type = DM_decision_group       
+#	desc = DM_jianyue_chengwang_decision_desc   # 决策描述文本
+#
+#    is_shown = { 
+#        faith.religion = religion:lijiao_religion
+#        highest_held_title_tier = tier_kingdom 
+#		sub_realm_size >= 30
+#        NOT = { exists = global_var:DM_erwangbingli }
+#    }
+#    is_valid = {
+#		
+#		is_independent_ruler = yes
+#        prestige_level >= 3
+#		trigger_if = {
+#            limit = { 
+#				AND = {
+#                    NOT = {
+#						exists = global_var:jianyue_chengwang
+#					}
+#					title:e_zhoutianzi ?= { is_title_created = yes }
+#				}
+#            }
+#            custom_tooltip = {
+#                text = DM_jianyue_chengwang_first_king_military_check
+#                current_military_strength >= title:e_zhoutianzi.holder.current_military_strength
+#            }
+#			sub_realm_size >= 100
+#        }
+#        trigger_else = {
+#            custom_tooltip = {
+#				text = become_conqueror_decision_enough_troops
+#				current_military_strength >= 4000
+#			}
+#			sub_realm_size >= 60
+#        }
+#	}	
+#
+#	is_valid_showing_failures_only = {
+#		top_liege = this
+#		is_available_adult = yes
+#		is_at_war = no
+#	}
+#
+#	cost = {
+#		gold = {
+#			value = 800
+#			if = {
+#				limit = {
+#					OR = {
+#						government_has_flag = government_is_nomadic
+#						has_treasury = yes
+#					}
+#				}
+#				multiply = 0
+#			}
+#		}
+#		treasury = {
+#			value = 1200
+#			if = {
+#				limit = {
+#					has_treasury = no
+#				}
+#				multiply = 0
+#			}
+#		}
+#		prestige = 1200
+#		piety = {
+#			value = 600
+#			if = {
+#				limit = {
+#					government_has_flag = government_is_nomadic
+#				}
+#				multiply = 0
+#			}
+#		}
+#	}
+#
+#    effect = {
+#        set_global_variable = jianyue_chengwang
+#        save_scope_as = wang
+#       # create_custom_empire_effect = yes
+#	   	dm_create_custom_empire_effect = yes
+#        gain_heroic_legend_seed_tooltip_effect = yes
+#        hidden_effect = {
+#            legend_seed_new_title_effect = yes
+#        }
+#        if = {
+#            limit = { exists = title:e_zhoutianzi.holder }
+#            title:e_zhoutianzi.holder.faith = {
+#                change_fervor = { value = -30 }
+#            }
+#        }
+#        if = {
+#            limit = { exists = title:e_zhoutianzi1.holder }
+#            title:e_zhoutianzi1.holder.faith = {
+#                change_fervor = { value = -30 }
+#            }
+#        }
+#        every_player = {
+#            send_interface_toast = {
+#                type = event_religious_bad_with_text
+#                title = DM_lizhi_liyuebenghuai_toast_t
+#                desc = DM_lizhi_liyuebenghuai_toast_d
+#            }
+#        }
+#		DM_cycle_libengyuehuai_effect = yes
+#    }
+#	ai_check_interval_by_tier = {
+#		barony = 0
+#		county = 0
+#		duchy = 0
+#		kingdom = 6                   # 仅国王级AI每60个月评估一次
+#		empire = 0
+#		hegemony = 0
+#	}
+#	ai_potential = { always = yes }
+#	ai_will_do = { base = 100 }
+#}
+
+DM_ShouZuFangBo = {#受胙方伯
+    picture = { reference = "gfx/interface/illustrations/decisions/DM_decisions_5.dds" }
+    decision_group_type = DM_decision_group
+    desc = DM_ShouZuFangBo_desc
+    should_create_alert = { always = no }
+    sort_order = 6000
+	cooldown = { years = 50 }
+    is_shown = { 
+		NOT = { situation:dynastic_cycle ?= { situation_current_phase = DM_situation_dynastic_cycle_phase_LiBengLeHuai } }
+		DM_has_juewei_trigger = yes
+        # 与朝贡同一口径：礼教，或持「郊社宗庙」教义者（夷礼 / 楚巫等）
+        dm_lizhi_faith_trigger = yes
+        is_independent_ruler = yes
+        highest_held_title_tier = tier_kingdom 
+        NOT = { 
+            has_title = title:e_zhoutianzi 
+            exists = global_var:DM_erwangbingli
+        }
+		house = { NOT = { has_house_modifier = dm_Jianyue_house_modifier } }
+    }
+	is_valid_showing_failures_only = {
+		NOT = {
+			has_trait = incapable
+		}
+	}
+
+    is_valid = { 
+        custom_tooltip = {
+            text = DM_ShouZuFangBo_no_fangbo_tooltip
+            NOT = { 
+                any_ruler = {
+					is_alive = yes
+        			highest_held_title_tier = tier_kingdom 
+                    has_character_flag = DM_fangbo
+                }
+            }
+        }
+		calc_true_if = {
+			amount >= 4
+			martial >= 15
+			prestige_level >= 4
+			AND = {
+				has_trait = strategist
+				has_trait = gallant
+			}
+
+			calc_true_if = {
+				amount >= 1
+				custom_tooltip = {
+					text = become_conqueror_decision_two_commander_traits
+					any_character_trait = {
+						count >= 2
+						has_trait_category = commander
+					}
+				}
+				martial >= 22
+			}
+			
+			custom_tooltip = {
+				text = become_conqueror_decision_enough_troops
+				current_military_strength >= 4000
+			}
+			#custom_tooltip = {
+			#	text = become_conqueror_decision_enough_battle_kills
+			#	any_killed_character = {
+			#		count >= 12
+			#	}
+			#}
+			#custom_tooltip = {
+			#	text = become_conqueror_decision_enough_war_contracts
+			#	has_variable = war_contract_tracker
+			#	var:war_contract_tracker >= 20
+			#}
+			calc_true_if = {
+				amount >= 1
+				custom_tooltip = {
+					text = become_conqueror_decision_enough_high_level_knights
+					any_knight = {
+						count >= 6
+						prowess >= 18
+					}
+				}
+				custom_tooltip = {
+					text = become_conqueror_decision_enough_mediocre_knights
+					any_knight = {
+						count >= 12
+						prowess >= 12
+					}
+				}
+			}
+			sub_realm_size >= 30
+			
+		}		
+    }
+    effect = {
+        save_scope_as = zhuhou
+        title:e_zhoutianzi.holder = { 
+            save_scope_as = tianzi 
+        }
+        custom_tooltip = {
+            text = DM_ShouZuFangBo_tt
+            start_travel_plan = {
+                destination = scope:tianzi.capital_province
+                on_start_on_action = pay_homage_start
+                on_travel_planner_cancel_on_action = pay_homage_travel_planner_exit
+                on_arrival_event = DM_lizhi_event.004
+                on_arrival_destinations = all_but_last
+            }
+        }
+    }
+}
+
+DM_fenjia_decision = { # 卿大夫分家
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/DM_decisions_1.dds"
+	}
+	decision_group_type = DM_decision_group # 重大决议类别
+	desc = DM_fenjia_decision_desc
+
+	is_shown = { # 显示条件
+		is_playable_character = yes
+		exists = house.house_head
+		is_house_head = no
+		#highest_held_title_tier = tier_duchy
+	}
+
+	is_valid = { # 有效性检查
+		exists = house.house_head
+		trigger_if = {
+			limit = {
+				is_ai = yes
+			}
+			highest_held_title_tier = tier_duchy
+		}
+		trigger_else = {
+			highest_held_title_tier >= tier_duchy
+		}
+		is_adult = yes
+		exists = house.house_head
+		is_house_head = no
+		dm_lizhi_faith_trigger = yes
+		custom_tooltip = {
+			text = DM_fenjia_need_3_sons
+			any_child = {
+				count >= 3
+				is_alive = yes
+				is_male = yes
+				house ?= root.house
+			}
+		}
+		custom_tooltip = {
+			text = create_cadet_branch_decision_liege_is_descendant
+			any_liege_or_above_is_descendant = no
+		}
+		custom_description = {
+			text = create_cadet_branch_decision_succession_line
+			house.house_head = {
+				NOT = {
+					any_held_title = {
+						place_in_line_of_succession = {
+							target = root
+							value <= 3
+						}
+					}
+				}
+			}
+		}
+		trigger_if = { # 男性：需父系婚姻
+			limit = { is_male = yes }
+			trigger_if = {
+				limit = {
+					OR = {
+						is_married = yes
+						faith = { has_doctrine = doctrine_gender_female_dominated }
+					}
+				}
+				patrilinear_marriage = yes
+			}
+		}
+		trigger_else = { # 女性：需母系婚姻
+			trigger_if = {
+				limit = {
+					OR = {
+						is_married = yes
+						faith = { has_doctrine = doctrine_gender_male_dominated }
+					}
+				}
+				matrilinear_marriage = yes
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		is_playable_character = yes
+	}
+
+	effect = {
+		custom_tooltip = DM_fenjia_decision_effect
+		trigger_event = DM_Jiazu.003
+	}
+
+	ai_potential = {
+		exists = house.house_head
+		is_adult = yes
+		highest_held_title_tier >= tier_duchy
+		any_child = { is_alive = yes }
+	}
+	ai_check_interval_by_tier = { # AI 检查间隔（月）
+		barony = 0
+		county = 0
+		duchy = 6
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	ai_will_do = {
+		base = 30
+		modifier = { # 公爵级以上 +70
+			add = 70
+			exists = primary_title
+			primary_title.tier >= tier_duchy
+		}
+		modifier = { # 开局5年内 -250
+			add = -250
+			years_from_game_start < 5
+		}
+		modifier = { # 忠诚/害羞/怯懦 -2500
+			add = -2500
+			OR = {
+				has_trait = loyal
+				has_trait = shy
+				has_trait = craven
+			}
+		}
+	}
+}

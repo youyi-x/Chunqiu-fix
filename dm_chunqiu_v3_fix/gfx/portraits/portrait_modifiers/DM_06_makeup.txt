@@ -1,0 +1,449 @@
+﻿# 大梦春秋 · 女性容貌 —— 妆容层（原版 06_makeup 的移植版）
+# 【三档互斥，由设置窗的全局开关决定】
+#   素颜朝天（默认）  不设任何变量 ⇒ 中华 / 日本妆容一条都不给
+#   妆容如常          DM_RM_huazhuang_on ⇒ 恢复原版按文化判定的妆容
+#   日式妆容          DM_RM_rihua_on     ⇒ japanese_makeup_all 权重 500，全球女性一律日式
+# 【本文件做什么】把原版 gfx/portraits/portrait_modifiers/06_makeup.txt 整组搬过来，
+#   并在**中华 / 日本**三条妆容的权重里加一道全局开关判定：
+#
+#     has_global_variable = DM_RM_huazhuang_on
+#
+#   ⇒ 不设这个变量就一条妆容都不给 = **素颜朝天（默认档）**；
+#     在「简易设置 → 女性容貌」里点「妆容如常」设上变量，中华 / 日本妆容才恢复。
+#
+# 【为什么这么写】原版 no_makeup 那条 entry 带 outfit_tags = { no_clothes nightgown }，
+#   只对裸体 / 睡衣 outfit 生效，靠给它加权重来做"素颜"是压不住穿常服的人的；
+#   反过来"把妆容条目关掉"才是真正全局生效的做法，且天然满足"默认素颜"。
+#
+# 【原文件的两处坑，本次一并修掉】
+#   1) 旧版把 chinese_01/02 的 range 写成 {0.0 0.0}、年龄门槛写成 age >= 1000，
+#      等于永久关掉中华妆容，和"妆容如常"要能恢复相冲突 —— 现在恢复原版
+#      range {0.4 0.7} / age >= 10，改由上面的全局开关统一控制。
+#   2) 旧版 japanese 的妆容年龄门槛写成 age > 1000，同样永久失效 —— 恢复 age > 12。
+#
+# 【与原版差异】只有上面两处数值回正 + 三道 has_global_variable 判定；
+#   东南亚 / 阿伊努妆容不属于"中华 / 日本"，保持原版不动。
+
+special_makeup = {
+
+	# usage = customization
+	priority = 6
+
+	# 正面容貌女性优先点唇，不受三档妆容开关限制。首个权重达到 100 的条目直接入选，须放在 no_makeup 前。
+	dm_zhanguo_dianchun = {
+		usage = both
+		is_valid_custom = { is_female = yes }
+		ignore_outfit_tags = yes
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = dm_zhanguo_dianchun
+				value = 1.0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 2000
+				is_female = yes
+				is_adult = yes
+				# ★ 年龄门槛：50 岁以下；红颜祸水 / 大梦永生 者容貌不老，按脸算，不受此限
+				OR = {
+					age < 50
+					has_trait = DM_HyhuoShui
+					has_trait = DM_mmortal
+				}
+				OR = {
+					has_trait = beauty_good_1
+					has_trait = beauty_good_2
+					has_trait = beauty_good_3
+				}
+			}
+		}
+	}
+
+	no_makeup = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = no_makeup
+				range = {0 1}
+			}
+		}
+		outfit_tags = { no_clothes nightgown }
+		weight = {
+			base = 0
+			modifier = {
+				add = 1000
+				should_be_fully_naked_portrait_trigger = yes
+			}
+			modifier = {
+				add = 1000
+				should_be_topless_portrait_trigger = yes
+			}
+			modifier = { #
+				add = 50
+				is_male = yes
+				# Japanese gfx
+				portrait_shared_clothing_contents_trigger = {
+					CULTURE_SCOPE = culture
+					CULTURE_FLAG = japanese
+				}
+			}
+		}
+
+		# Skip the original portrait from game logic if there is an override from the same group.
+		skip_if_overridden = yes
+	}
+
+	chinese_makeup_01 = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = chinese_01
+				range = {0.4 0.7}
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_shape
+				template = no_eyebrows
+				value = 0
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_fullness
+				template = no_eyebrows
+				value = 0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				age >= 10
+				is_female = yes
+				# ★ 素颜朝天（默认）时不给中华妆容；只有「妆容如常」才放行
+				has_global_variable = DM_RM_huazhuang_on
+				OR = {
+					portrait_low_nobles_clothing_trigger = {
+						CULTURE_INPUT = chinese
+					}
+					portrait_high_nobles_clothing_trigger = {
+						CULTURE_INPUT = chinese
+					}
+				}
+				# General makeup triggers (clergy, naked, sickness, armor, etc.)
+				portrait_shared_makeup_trigger = yes
+				NOR = {
+					culture = { has_cultural_pillar = heritage_korean }
+					has_trait = devoted
+					government_has_flag = government_is_theocracy
+					has_council_position = councillor_court_chaplain
+				}
+			}
+		}
+	}
+
+	#chinese_makeup_02 = {
+	#	dna_modifiers = {
+	#		morph = {
+	#			mode = add
+	#			gene = gene_makeup
+	#			template = chinese_02
+	#			range = {0.4 0.7}
+	#		}
+	#		morph = {
+	#			mode = modify
+	#			gene = gene_eyebrows_shape
+	#			template = no_eyebrows
+	#			value = 0
+	#		}
+	#		morph = {
+	#			mode = modify
+	#			gene = gene_eyebrows_fullness
+	#			template = no_eyebrows
+	#			value = 0
+	#		}
+	#	}
+	#	weight = {
+	#		base = 0
+	#		modifier = {
+	#			add = 50
+	#			age >= 10
+	#			is_female = yes
+	#			has_global_variable = DM_RM_huazhuang_on
+	#			OR = {
+	#				portrait_low_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = chinese
+	#				}
+	#				portrait_high_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = chinese
+	#				}
+	#			}
+	#			# General makeup triggers (clergy, naked, sickness, armor, etc.)
+	#			portrait_shared_makeup_trigger = yes
+	#			NOR = {
+	#				culture = { has_cultural_pillar = heritage_korean }
+	#				has_trait = devoted
+	#				government_has_flag = government_is_theocracy
+	#				has_council_position = councillor_court_chaplain
+	#			}
+	#		}
+	#	}
+	#}
+
+	japanese_makeup = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = japanese_01
+				range = {0.4 0.7}
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_shape
+				template = no_eyebrows
+				value = 0
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_fullness
+				template = no_eyebrows
+				value = 0
+			}
+			accessory = {
+				mode = modify
+				gene = teeth_accessory
+				template = ohaguro_teeth
+				value = 1
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = no_beard
+				range = {0 1}
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 50
+				age > 12
+				# ★ 素颜朝天（默认）时不给日本妆容；只有「妆容如常」才放行
+				has_global_variable = DM_RM_huazhuang_on
+				# Japanese gfx
+				portrait_shared_clothing_contents_trigger = {
+					CULTURE_SCOPE = culture
+					CULTURE_FLAG = japanese
+				}
+				# General makeup triggers (clergy, naked, sickness, armor, etc.)
+				portrait_shared_makeup_trigger = yes
+				# Only married
+				OR = {
+					AND = {
+						OR = {
+							is_male = yes
+							AND = {
+								is_female = yes
+								OR = {
+									is_married = yes
+									is_concubine = yes
+								}
+							}
+						}
+						# Only Ritsuryo nobility
+						OR = {
+							government_has_mechanic = administrative
+							court_owner ?= { government_has_mechanic = administrative }
+							primary_spouse ?= { government_has_mechanic = administrative }
+						}
+						OR = {
+							highest_held_title_tier >= main_administrative_tier
+							court_owner ?= { highest_held_title_tier >= main_administrative_tier }
+							primary_spouse ?= { highest_held_title_tier >= main_administrative_tier }
+							house.house_head ?= { highest_held_title_tier >= main_administrative_tier }
+						}
+					}
+				}
+			}
+			modifier = {
+				add = -75
+				tgp_japanese_high_nobility_clothing_family_trigger = no
+			}
+			modifier = {
+				add = -250
+				age > 60
+				is_male = yes
+			}
+			modifier = {
+				add = 250
+				always = no
+			}
+		}
+	}
+
+	# ★ 日式妆容（全局档）—— 选「日式妆容」后全世界女性一律日式
+	#   只换面部妆容 + 隐去原眉（原版日式妆容同款处理）；**不加黑齿（ohaguro）**：
+	#   黑齿史实上限于已婚贵族，全局铺开太出戏，需要时另开一条即可。
+	#   权重 500 ≫ 原版中华 / 日本妆容的 50 ⇒ 压过一切文化分支，真正做到「全换」。
+	japanese_makeup_all = {
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = japanese_01
+				range = {0.4 0.7}
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_shape
+				template = no_eyebrows
+				value = 0
+			}
+			morph = {
+				mode = modify
+				gene = gene_eyebrows_fullness
+				template = no_eyebrows
+				value = 0
+			}
+		}
+		weight = {
+			base = 0
+			modifier = {
+				add = 500
+				age >= 10
+				is_female = yes
+				has_global_variable = DM_RM_rihua_on
+			}
+		}
+	}
+
+	#southeast_asian_makeup = {
+	#	dna_modifiers = {
+	#		morph = {
+	#			mode = add
+	#			gene = gene_makeup
+	#			template = malay_01
+	#			range = {0.2 0.8}
+	#		}
+	#	}
+	#	weight = {
+	#		base = 0
+	#		modifier = {
+	#			add = 200
+	#			age >= 10
+	#			is_female = yes
+	#			OR = {
+	#				portrait_low_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = southeast_asian
+	#				}
+	#				portrait_high_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = southeast_asian
+	#				}
+	#				portrait_low_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = malay
+	#				}
+	#				portrait_high_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = malay
+	#				}
+	#			}
+	#		}
+	#	}
+	#}
+
+	#southeast_asian_blackened_teeth = {
+	#	dna_modifiers = {
+	#		accessory = {
+	#			mode = modify
+	#			gene = teeth_accessory
+	#			template = ohaguro_teeth
+	#			value = 1
+	#		}
+	#		morph = {
+	#			mode = add
+	#			gene = gene_makeup
+	#			template = malay_01
+	#			range = {0.2 0.8}
+	#		}
+	#	}
+	#	weight = {
+	#		base = 0
+	#		modifier = {
+	#			add = 200
+	#			age >= 10
+	#			OR = {
+	#				portrait_low_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = viet
+	#				}
+	#				portrait_high_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = viet
+	#				}
+	#				portrait_low_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = tai
+	#				}
+	#				portrait_high_nobles_clothing_trigger = {
+	#					CULTURE_INPUT = tai
+	#				}
+	#			}
+	#		}
+	#	}
+	#}
+
+	#ainu_lip_paint_01 = {
+	#	dna_modifiers = {
+	#		morph = {
+	#			mode = add
+	#			gene = gene_makeup
+	#			template = ainu_01
+	#			range = {0.9 1.0}
+	#		}
+	#	}
+	#	weight = {
+	#		base = 0
+	#		modifier = {
+	#			add = 50
+	#			age >= 10
+	#			is_female = yes
+	#			portrait_ainu_clothing_trigger = yes
+	#		}
+	#	}
+	#}
+#
+	#ainu_lip_paint_02 = {
+	#	dna_modifiers = {
+	#		morph = {
+	#			mode = add
+	#			gene = gene_makeup
+	#			template = ainu_02
+	#			range = {0.9 1.0}
+	#		}
+	#	}
+	#	weight = {
+	#		base = 0
+	#		modifier = {
+	#			add = 50
+	#			age >= 10
+	#			is_female = yes
+	#			portrait_ainu_clothing_trigger = yes
+	#		}
+	#	}
+	#}
+
+	# 吴越断发文身：仅供理发店手选，不改变原有自动妆容。
+	dm_wuyue_snake = {
+		usage = customization
+		dna_modifiers = {
+			morph = {
+				mode = add
+				gene = gene_makeup
+				template = dm_wuyue_snake
+				value = 1.0
+			}
+		}
+		weight = { base = 0 }
+	}
+}

@@ -1,0 +1,79 @@
+﻿##### d_boduoshi ############################
+3533 = {
+	culture = shengwenren
+	rite = gushendao_rite
+	holding = tribal_holding
+	districts = {
+		district = {
+			type = tribal_holding_district
+			level = 2 # DM Fix: tribe_02 is final (was 3)
+		}
+		district = {
+			type = grain_district
+			level = 3
+		}
+	}
+}
+4028 = {
+	holding = none
+}
+2925 = {
+	holding = none
+}
+3534 = {
+	culture = shengwenren
+	rite = gushendao_rite
+	holding = tribal_holding
+	districts = {
+		district = {
+			type = tribal_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 2
+		}
+	}
+}
+4030 = {
+	holding = none
+}
+2870 = {
+	culture = shengwenren
+	rite = gushendao_rite
+	holding = tribal_holding
+	districts = {
+		district = {
+			type = tribal_holding_district
+			level = 2
+		}
+		district = {
+			type = hemp_district
+			level = 2
+		}
+	}
+}
+4031 = {
+	holding = none
+}
+4032 = {
+	culture = shengwenren
+	rite = gushendao_rite
+	holding = tribal_holding
+	districts = {
+		district = {
+			type = tribal_holding_district
+			level = 2
+		}
+		district = {
+			type = fish_district
+			level = 2
+		}
+	}
+}
+2923 = {
+	holding = none
+}
+4033 = {
+	holding = none
+}

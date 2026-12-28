@@ -1,0 +1,1085 @@
+﻿# ==============================================
+# 姜姓补国世系  共54位君主
+# 纪年规则：公元前770年 = 代码3850
+# ==============================================
+jiangxingbuguo1={
+	sexuality = heterosexual
+	name="nanming791"
+	dynasty=xin923
+	rite = "xiali"
+	culture="shennongshi"
+	father=han3194
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2295.1.1 = {
+		birth = yes
+	}
+	2345.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo2={
+	sexuality = heterosexual
+	name="lie2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo1
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2320.1.1 = {
+		birth = yes
+	}
+	2370.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo3={
+	sexuality = heterosexual
+	name="nanming372"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo2
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2345.1.1 = {
+		birth = yes
+	}
+	2395.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo4={
+	sexuality = heterosexual
+	name="yi1"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo3
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2370.1.1 = {
+		birth = yes
+	}
+	2420.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo5={
+	sexuality = heterosexual
+	name="feng"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo4
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2395.1.1 = {
+		birth = yes
+	}
+	2445.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo6={
+	sexuality = heterosexual
+	name="qiu2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo5
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2420.1.1 = {
+		birth = yes
+	}
+	2470.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo7={
+	sexuality = heterosexual
+	name="ming"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo6
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2445.1.1 = {
+		birth = yes
+	}
+	2495.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo8={
+	sexuality = heterosexual
+	name="nanming389"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo7
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2470.1.1 = {
+		birth = yes
+	}
+	2520.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo9={
+	sexuality = heterosexual
+	name="nanming847"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo8
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2495.1.1 = {
+		birth = yes
+	}
+	2550.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo10={
+	sexuality = heterosexual
+	name="shen"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo9
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2525.1.1 = {
+		birth = yes
+	}
+	2579.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo11={
+	sexuality = heterosexual
+	name="huang1"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo10
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2554.1.1 = {
+		birth = yes
+	}
+	2608.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo12={
+	sexuality = heterosexual
+	name="cheng2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo11
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2583.1.1 = {
+		birth = yes
+	}
+	2637.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo13={
+	sexuality = heterosexual
+	name="nanming315"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo11
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2586.1.1 = {
+		birth = yes
+	}
+	2666.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo14={
+	sexuality = heterosexual
+	name="dian"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo13
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2641.1.1 = {
+		birth = yes
+	}
+	2695.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo15={
+	sexuality = heterosexual
+	name="yang"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo14
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2670.1.1 = {
+		birth = yes
+	}
+	2724.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo16={
+	sexuality = heterosexual
+	name="dan4"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo15
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2699.1.1 = {
+		birth = yes
+	}
+	2753.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo17={
+	sexuality = heterosexual
+	name="anshu"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo16
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2728.1.1 = {
+		birth = yes
+	}
+	2782.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo18={
+	sexuality = heterosexual
+	name="he"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo17
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2757.1.1 = {
+		birth = yes
+	}
+	2811.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo19={
+	sexuality = heterosexual
+	name="nanming459"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo18
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2786.1.1 = {
+		birth = yes
+	}
+	2840.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo20={
+	sexuality = heterosexual
+	name="ji1"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo19
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2815.1.1 = {
+		birth = yes
+	}
+	2869.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo21={
+	sexuality = heterosexual
+	name="sang"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo20
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2844.1.1 = {
+		birth = yes
+	}
+	2898.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo22={
+	sexuality = heterosexual
+	name="yu5"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo21
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2873.1.1 = {
+		birth = yes
+	}
+	2927.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo23={
+	sexuality = heterosexual
+	name="ren"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo22
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2902.1.1 = {
+		birth = yes
+	}
+	2956.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo24={
+	sexuality = heterosexual
+	name="yan2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo23
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2931.1.1 = {
+		birth = yes
+	}
+	2985.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo25={
+	sexuality = heterosexual
+	name="da"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo24
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2960.1.1 = {
+		birth = yes
+	}
+	3020.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo26={
+	sexuality = heterosexual
+	name="jia3"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo25
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	2995.1.1 = {
+		birth = yes
+	}
+	3049.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo27={
+	sexuality = heterosexual
+	name="nanming734"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo26
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3024.1.1 = {
+		birth = yes
+	}
+	3078.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo28={
+	sexuality = heterosexual
+	name="nanming100"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo27
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3053.1.1 = {
+		birth = yes
+	}
+	3107.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo29={
+	sexuality = heterosexual
+	name="yong"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo28
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3082.1.1 = {
+		birth = yes
+	}
+	3136.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo30={
+	sexuality = heterosexual
+	name="mi"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo29
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3111.1.1 = {
+		birth = yes
+	}
+	3165.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo31={
+	sexuality = heterosexual
+	name="nanming1178"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo30
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3140.1.1 = {
+		birth = yes
+	}
+	3194.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo32={
+	sexuality = heterosexual
+	name="nanming123"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo31
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3169.1.1 = {
+		birth = yes
+	}
+	3223.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo33={
+	sexuality = heterosexual
+	name="dun2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo32
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3198.1.1 = {
+		birth = yes
+	}
+	3252.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo34={
+	sexuality = heterosexual
+	name="hei"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo33
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3227.1.1 = {
+		birth = yes
+	}
+	3281.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo35={
+	sexuality = heterosexual
+	name="nanming725"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo34
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3256.1.1 = {
+		birth = yes
+	}
+	3310.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo36={
+	sexuality = heterosexual
+	name="liang1"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo35
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3285.1.1 = {
+		birth = yes
+	}
+	3339.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo37={
+	sexuality = heterosexual
+	name="jie2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo36
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3314.1.1 = {
+		birth = yes
+	}
+	3368.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo38={
+	sexuality = heterosexual
+	name="lu2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo37
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3343.1.1 = {
+		birth = yes
+	}
+	3397.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo39={
+	sexuality = heterosexual
+	name="yao2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo38
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3372.1.1 = {
+		birth = yes
+	}
+	3426.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo40={
+	sexuality = heterosexual
+	name="zhuang1"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo39
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3401.1.1 = {
+		birth = yes
+	}
+	3455.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo41={
+	sexuality = heterosexual
+	name="dai3"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo40
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3430.1.1 = {
+		birth = yes
+	}
+	3484.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo42={
+	sexuality = heterosexual
+	name="xu2"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo41
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3459.1.1 = {
+		birth = yes
+	}
+	3513.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo43={
+	sexuality = heterosexual
+	name="jiu1"
+	dynasty_house=house_xin924
+	rite = "xiali"
+	culture="shennongshi"
+	father=jiangxingbuguo42
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3488.1.1 = {
+		birth = yes
+	}
+	3542.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo44={
+	sexuality = heterosexual
+	name="nanming28"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo43
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3517.1.1 = {
+		birth = yes
+	}
+	3574.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo45={
+	sexuality = heterosexual
+	name="nanming41"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo44
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3549.1.1 = {
+		birth = yes
+	}
+	3604.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo46={
+	sexuality = heterosexual
+	name="nanming53"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo45
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3579.1.1 = {
+		birth = yes
+	}
+	3634.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo47={
+	sexuality = heterosexual
+	name="nanming51"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo46
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3609.1.1 = {
+		birth = yes
+	}
+	3664.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo48={
+	sexuality = heterosexual
+	name="nanming69"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo47
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3639.1.1 = {
+		birth = yes
+	}
+	3694.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo49={
+	sexuality = heterosexual
+	name="nanming84"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo48
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3669.1.1 = {
+		birth = yes
+	}
+	3724.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo50={
+	sexuality = heterosexual
+	name="kui3"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo48
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3672.1.1 = {
+		birth = yes
+	}
+	3754.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo51={
+	sexuality = heterosexual
+	name="xing3"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo50
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3729.1.1 = {
+		birth = yes
+	}
+	3784.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo52={
+	sexuality = heterosexual
+	name="hu8"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo51
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3759.1.1 = {
+		birth = yes
+	}
+	3814.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo53={
+	sexuality = heterosexual
+	name="nanming461"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo52
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3789.1.1 = {
+		birth = yes
+	}
+	3849.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+	}
+}
+jiangxingbuguo54={
+	sexuality = heterosexual
+	name="nanming478"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo53
+  trait = DM_Xing_Jiang
+  trait = Dm_Juewei_ZiJue
+
+	3825.1.1 = {
+		birth = yes
+	}
+	3880.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+jiangxingbuguo55={
+	sexuality = heterosexual
+	name="nanming523"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo54
+	trait = DM_Xing_Jiang
+
+	3843.1.1 = {
+		birth = yes
+	}
+	3880.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+jiangxingbuguo56={
+	sexuality = heterosexual
+	name="nvming126"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo54
+	female=yes
+	trait = DM_Xing_Jiang
+
+	3844.1.1 = {
+		birth = yes
+	}
+	3880.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}
+jiangxingbuguo57={
+	sexuality = heterosexual
+	name="nanming539"
+	dynasty_house=house_xin924
+	rite = "xizhouli"
+	culture="zhou"
+	father=jiangxingbuguo54
+	trait = DM_Xing_Jiang
+
+	3845.1.1 = {
+		birth = yes
+	}
+	3880.1.1 = {
+		death = {
+			death_reason = death_battle
+		}
+	}
+}

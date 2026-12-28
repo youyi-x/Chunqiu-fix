@@ -1,0 +1,278 @@
+﻿##### d_huhai ############################
+
+
+3808 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 1
+# 		}
+	}
+}
+
+3825 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = salt_district
+# 			level = 1
+# 		}
+	}
+}
+
+7297 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+7275 = {
+	holding = none
+}
+
+
+7282 = {
+	holding = none
+}
+
+
+7269 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+7262 = {
+	holding = none
+}
+
+
+7284 = {
+	holding = none
+}
+
+7270 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 2
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = salt_district
+# 			level = 2
+# 		}
+	}
+}
+
+7292 = {
+	holding = none
+}
+
+7315 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 2
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = fish_district
+# 			level = 2
+# 		}
+	}
+}
+
+7261 = {
+	holding = none
+}
+
+7320 = {
+	holding = none
+}
+
+
+3807 = {
+	holding = none
+}
+
+
+3806 = {
+	holding = none
+}
+
+3805 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = fish_district
+# 			level = 2
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = salt_district
+# 			level = 2
+# 		}
+	}
+}
+
+
+3809 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+3810 = {
+	holding = none
+}
+
+3812 = {
+	holding = none
+}
+
+
+3829 = {
+	holding = none
+}
+
+
+3814 = {
+	holding = none
+}
+
+
+3816 = {
+	holding = none
+}
+
+
+3817 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = stone_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+3818 = {
+	holding = none
+}
+
+
+3815 = {
+	holding = none
+}
+
+
+3820 = {
+	holding = none
+}
+
+
+# JIJIE
+3821 = {
+	culture = donghu
+	rite = saman
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = forestry_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+3819 = {
+	holding = none
+}

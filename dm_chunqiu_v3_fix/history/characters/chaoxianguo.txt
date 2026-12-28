@@ -1,0 +1,1025 @@
+﻿#####################箕子朝鲜 子姓############
+han1241={
+  sexuality = heterosexual
+  name="nanming133"#箕子
+  dynasty=xin1119
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han1239
+  trait = DM_Xing_Zi
+
+  3514.1.1 = {
+		birth = yes
+	}
+  3608.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+    give_nickname=nick_wenshengwang
+  }
+}
+han5919={
+  sexuality = heterosexual
+  name="nanming1020"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han1241
+  trait = DM_Xing_Zi
+
+  3585.1.1 = {
+		birth = yes
+	}
+  3633.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5920={
+  sexuality = heterosexual
+  name="nanming1021"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5919
+  trait = DM_Xing_Zi
+
+  3606.1.1 = {
+		birth = yes
+	}
+  3660.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5921={
+  sexuality = heterosexual
+  name="bo"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5920
+  trait = DM_Xing_Zi
+
+  3631.1.1 = {
+		birth = yes
+	}
+  3690.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5922={
+  sexuality = heterosexual
+  name="nanming1022"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5921
+  trait = DM_Xing_Zi
+
+  3666.1.1 = {
+		birth = yes
+	}
+  3718.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5923={
+  sexuality = heterosexual
+  name="nanming348"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5922
+  trait = DM_Xing_Zi
+
+  3685.1.1 = {
+		birth = yes
+	}
+  3723.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5924={
+  sexuality = heterosexual
+  name="zhuang1"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5923
+  trait = DM_Xing_Zi
+
+  3704.1.1 = {
+		birth = yes
+	}
+  3734.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5925={
+  sexuality = heterosexual
+  name="nanming1023"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5924
+  trait = DM_Xing_Zi
+
+  3722.1.1 = {
+		birth = yes
+	}
+  3748.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5926={
+  sexuality = heterosexual
+  name="nanming682"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5925
+  trait = DM_Xing_Zi
+
+  3741.1.1 = {
+		birth = yes
+	}
+  3766.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5927={
+  sexuality = heterosexual
+  name="nanming889"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5926
+  trait = DM_Xing_Zi
+
+  3760.1.1 = {
+		birth = yes
+	}
+  3795.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5928={
+  sexuality = heterosexual
+  name="shi3"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5927
+  trait = DM_Xing_Zi
+
+  3787.1.1 = {
+		birth = yes
+	}
+  3848.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5929={
+  sexuality = heterosexual
+  name="nanming332"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5928
+  trait = DM_Xing_Zi
+
+  3809.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5930={
+  sexuality = heterosexual
+  name="nanming151"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5929
+  trait = DM_Xing_Zi
+
+  3828.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5931={
+  sexuality = heterosexual
+  name="zhi9"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5930
+  trait = DM_Xing_Zi
+
+  3847.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5932={
+  sexuality = heterosexual
+  name="chu6"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5929
+  trait = DM_Xing_Zi
+
+  3830.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5933={
+  sexuality = heterosexual
+  name="yu7"
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5929
+  trait = DM_Xing_Zi
+
+  3831.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5934={
+  sexuality = heterosexual
+  name="nvming57"#女1号
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5929
+  female=yes
+  trait = DM_Xing_Zi
+  
+  3832.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han5935={
+  sexuality = heterosexual
+  name="nvming62"#女2号
+  dynasty_house=house_xin322
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5929
+  female=yes
+  trait = DM_Xing_Zi
+  
+  3833.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+################鲜于氏
+chaoxian1={
+  sexuality = heterosexual
+  name="zhong"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han1241
+  trait = DM_Xing_Zi
+
+  3600.1.1 = {
+		birth = yes
+	}
+  3661.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian2={
+  sexuality = heterosexual
+  name="nanming190"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian1
+  trait = DM_Xing_Zi
+  
+  3651.1.1 = {
+		birth = yes
+	}
+  3699.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian3={
+  sexuality = heterosexual
+  name="nanming211"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian2
+  trait = DM_Xing_Zi
+  
+  3678.1.1 = {
+		birth = yes
+	}
+  3726.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian4={
+  sexuality = heterosexual
+  name="nanming229"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian3
+  trait = DM_Xing_Zi
+  
+  3704.1.1 = {
+		birth = yes
+	}
+  3753.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian5={
+  sexuality = heterosexual
+  name="nanming245"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian4
+  trait = DM_Xing_Zi
+  
+  3729.1.1 = {
+		birth = yes
+	}
+  3784.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian6={
+  sexuality = heterosexual
+  name="nanming270"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian5
+  trait = DM_Xing_Zi
+  
+  3757.1.1 = {
+		birth = yes
+	}
+  3808.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian7={
+  sexuality = heterosexual
+  name="nanming290"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian6
+  trait = DM_Xing_Zi
+  
+  3781.1.1 = {
+		birth = yes
+	}
+  3837.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian8={
+  sexuality = heterosexual
+  name="nanming308"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian7
+  trait = DM_Xing_Zi
+  
+  3809.1.1 = {
+		birth = yes
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian9={
+  sexuality = heterosexual
+  name="nanming323"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian8
+  trait = DM_Xing_Zi
+  
+  3827.1.1 = {
+		birth = yes
+	}
+  3889.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian10={
+  sexuality = heterosexual
+  name="nanming341"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian8
+  trait = DM_Xing_Zi
+  
+  3829.1.1 = {
+		birth = yes
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian11={
+  sexuality = heterosexual
+  name="yang4"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian8
+  female=yes
+  trait = DM_Xing_Zi
+  
+  3830.1.1 = {
+		birth = yes
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian12={
+  sexuality = heterosexual
+  name="ping2"
+  dynasty_house=house_baijia437
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian8
+  female=yes
+  trait = DM_Xing_Zi
+  
+  3831.1.1 = {
+		birth = yes
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+################傅氏
+chaoxian13={ 
+  sexuality = heterosexual
+  name="nanming99"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="yinshang"
+
+  3384.1.1 = {
+		birth = yes
+	}
+  3441.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian14={
+  sexuality = heterosexual
+  name="nanming115"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="yinshang"
+	father=chaoxian13
+	
+  3408.1.1 = {
+		birth = yes
+	}
+  3464.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian15={
+  sexuality = heterosexual
+  name="nanming125"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="yinshang"
+	father=chaoxian14
+	
+  3434.1.1 = {
+		birth = yes
+	}
+  3487.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian16={
+  sexuality = heterosexual
+  name="nanming158"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="yinshang"
+	father=chaoxian15
+	
+  3457.1.1 = {
+		birth = yes
+	}
+  3514.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian17={
+  sexuality = heterosexual
+  name="nanming194"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="yinshang"
+	father=chaoxian16
+	
+  3485.1.1 = {
+		birth = yes
+	}
+  3539.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian18={
+  sexuality = heterosexual
+  name="nanming233"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="yinshang"
+	father=chaoxian17
+	
+  3509.1.1 = {
+		birth = yes
+	}
+  3567.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian19={
+  sexuality = heterosexual
+  name="nanming254"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian18
+	
+  3537.1.1 = {
+		birth = yes
+	}
+  3592.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian20={
+  sexuality = heterosexual
+  name="nanming275"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian19
+	
+  3562.1.1 = {
+		birth = yes
+	}
+  3618.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian21={
+  sexuality = heterosexual
+  name="nanming293"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian20
+	
+  3589.1.1 = {
+		birth = yes
+	}
+  3645.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian22={
+  sexuality = heterosexual
+  name="nanming306"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian21
+	
+  3616.1.1 = {
+		birth = yes
+	}
+  3670.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian23={
+  sexuality = heterosexual
+  name="nanming324"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian22
+	
+  3641.1.1 = {
+		birth = yes
+	}
+  3698.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian24={
+  sexuality = heterosexual
+  name="nanming345"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian23
+	
+  3664.1.1 = {
+		birth = yes
+	}
+  3719.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+
+chaoxian25={
+  sexuality = heterosexual
+  name="nanming366"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian24
+	
+  3688.1.1 = {
+		birth = yes
+	}
+  3745.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+
+chaoxian26={
+  sexuality = heterosexual
+  name="nanming387"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian25
+	
+  3714.1.1 = {
+		birth = yes
+	}
+  3770.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian27={
+  sexuality = heterosexual
+  name="nanming401"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian26
+	
+  3737.1.1 = {
+		birth = yes
+	}
+  3794.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian28={
+  sexuality = heterosexual
+  name="nanming424"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian27
+	
+  3763.1.1 = {
+		birth = yes
+	}
+  3818.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian29={
+  sexuality = heterosexual
+  name="nanming439"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian28
+	
+  3786.1.1 = {
+		birth = yes
+	}
+  3843.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian30={
+  sexuality = heterosexual
+  name="nanming1209"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian29
+	trait = education_stewardship_5
+  trait = lifestyle_blademaster
+  trait = lustful
+  trait = diligent
+  trait = calm
+  trait = brave
+  trait = ambitious
+  trait = beauty_good_3
+  trait = intellect_good_3
+  trait = physique_good_3
+  trait = pure_blooded
+  trait = strong
+  trait = shrewd
+  trait = military_engineer
+  trait = aggressive_attacker
+  trait = forder
+  trait = reaver
+  trait = organizer
+  diplomacy=20
+	martial=20
+	intrigue=20
+	stewardship=20
+	learning=20
+	
+  3830.1.1 = {
+		birth = yes
+		effect = { add_character_flag = dm_chuangjieren add_trait_xp = { trait = lifestyle_blademaster value = 100 } }#制作组
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian31={
+  sexuality = heterosexual
+  name="nanming1210"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian30
+	
+  3848.1.1 = {
+		birth = yes
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian32={
+  sexuality = heterosexual
+  name="nvming38"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian30
+	female=yes
+	
+  3849.1.1 = {
+		birth = yes
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian33={
+  sexuality = heterosexual
+  name="bfyznv11"
+  dynasty=baijia84
+	rite = "jizi_rite" 
+	culture="chaoxian"
+	father=chaoxian30
+	female=yes
+	
+  3832.1.1 = {
+		birth = yes
+	}
+  3880.12.31 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+############################
+chaoxian34={
+  sexuality = heterosexual
+  name="nanming716"
+  dynasty_house=house_xin1120
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=han5928
+  trait = DM_Xing_Zi
+
+  3810.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian35={
+  sexuality = heterosexual
+  name="nanming770"
+  dynasty_house=house_xin1120
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian34
+  trait = DM_Xing_Zi
+
+  3828.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian36={
+  sexuality = heterosexual
+  name="nanming1157"
+  dynasty_house=house_xin1120
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian34
+  trait = DM_Xing_Zi
+
+  3829.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian37={
+  sexuality = heterosexual
+  name="nvming6"
+  dynasty_house=house_xin1120
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian34
+  female=yes
+  trait = DM_Xing_Zi
+
+  3831.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+chaoxian38={
+  sexuality = heterosexual
+  name="nvming26"
+  dynasty_house=house_xin1120
+	rite = "jizi_rite" 
+	culture="chaoxian"
+  father=chaoxian34
+  female=yes
+  trait = DM_Xing_Zi
+
+  3832.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}

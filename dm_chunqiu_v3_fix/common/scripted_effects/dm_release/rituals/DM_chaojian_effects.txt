@@ -1,0 +1,392 @@
+﻿# DM_chaojian 朝觐周天子 —— 效果
+# 流程：决议入口 → 选贡（widget/隐藏互动）→ 备贡扣金 → 旅行 → 抵达事件链结算。
+
+dm_chaojian_clean_up_effect = {
+	remove_variable = dm_chaojian_target_scope
+	remove_variable = dmcf_chaojian_destination
+	remove_variable = dm_chaojian_type
+	remove_variable = offered_gold_value
+	remove_variable = offered_artifact
+	remove_variable = offered_nvle
+	remove_variable = offered_siren
+	if = {
+		limit = { has_character_flag = dm_chaojian_character_flag }
+		remove_character_flag = dm_chaojian_character_flag
+	}
+	if = {
+		limit = { has_character_flag = dm_chaojian_interruption_pending }
+		remove_character_flag = dm_chaojian_interruption_pending
+	}
+	if = {
+		limit = { has_character_flag = dm_chaojian_pushed_on }
+		remove_character_flag = dm_chaojian_pushed_on
+	}
+}
+
+dm_chaojian_journey_invalidation_effect = {
+	# 途中失效检查：挂接引擎 travel_events_on_action（行程节点触发，仿原版 tribute_mission_invalidation_effect）。
+	# 天子驾崩或与天子开战 → 出 dm_chaojian.0100 选择事件（继续/返国）。
+	# 旗标防重入：事件待决期间不重复触发；「继续」后战争不再重复过问（dm_chaojian_pushed_on）。
+	if = {
+		limit = {
+			has_character_flag = dm_chaojian_character_flag
+			dm_chaojian_is_on_mission_trigger = yes
+			NOT = { has_character_flag = dm_chaojian_interruption_pending }
+		}
+		if = {
+			limit = { var:dm_chaojian_target_scope ?= { is_alive = no } }
+			add_character_flag = dm_chaojian_interruption_pending
+			trigger_event = dm_chaojian.0100
+		}
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = dm_chaojian_pushed_on }
+				is_at_war_with = var:dm_chaojian_target_scope
+			}
+			add_character_flag = dm_chaojian_interruption_pending
+			trigger_event = dm_chaojian.0100
+		}
+	}
+}
+
+dm_chaojian_set_or_change_offered_gold_effect = {
+	if = {
+		limit = { has_variable = offered_gold_value }
+		change_variable = {
+			name = offered_gold_value
+			add = $VALUE$
+		}
+	}
+	else = {
+		set_variable = {
+			name = offered_gold_value
+			value = $VALUE$
+		}
+	}
+}
+
+dm_chaojian_decision_effect = {
+	# 入口安全闸：天子头衔全局变量不成立时整体空转（is_valid 已含判定，此处双保险）
+	if = {
+		limit = { dm_chaojian_tianzi_valid_trigger = yes }
+		dm_chaojian_decision_effect_inner = { TIANZI = $TIANZI$ }
+	}
+}
+
+dm_chaojian_decision_effect_inner = {
+	# $TIANZI$ = title:e_zhoutianzi.holder（由决议传入，入口已过安全闸）
+	custom_tooltip = dm_chaojian_anticipated_rewards_tt
+	hidden_effect = {
+		dm_chaojian_clean_up_effect = yes
+		$TIANZI$ = { save_scope_as = tianzi }
+		set_variable = {
+			name = dm_chaojian_target_scope
+			value = scope:tianzi
+		}
+	}
+	if = {
+		limit = { is_ai = yes }
+		switch = {
+			trigger = yes
+			scope:dm_chaojian_gold = {
+				run_interaction = {
+					interaction = dm_chaojian_gold_interaction
+					actor = root
+					recipient = scope:tianzi
+					execute_threshold = accept
+				}
+			}
+			scope:dm_chaojian_artifact = {
+				random_character_artifact = {
+					limit = { dm_chaojian_suitable_artifact_trigger = yes }
+					save_scope_as = dm_chaojian_predetermined_artifact
+				}
+				set_variable = {
+					name = dm_chaojian_type
+					value = flag:dm_chaojian_artifact_tribute
+				}
+				set_variable = {
+					name = offered_artifact
+					value = scope:dm_chaojian_predetermined_artifact
+				}
+				dm_chaojian_set_up_travel_effect = yes
+			}
+			scope:dm_chaojian_nvle = {
+				every_courtier_or_guest = {
+					limit = { dm_chaojian_nvle_candidate_trigger = yes }
+					add_to_list = dm_chaojian_nvle_candidates
+				}
+				random_in_list = {
+					list = dm_chaojian_nvle_candidates
+					weight = {
+						base = 0
+						modifier = {
+							add = 10
+							NOR = {
+								is_councillor = yes
+								has_any_court_position = yes
+							}
+						}
+						modifier = {
+							add = 5
+							is_knight = no
+						}
+						modifier = {
+							add = 20
+							NOT = { exists = inspiration }
+						}
+						modifier = {
+							add = 15
+							NOT = { is_close_or_extended_family_of = root }
+						}
+						modifier = {
+							add = 20
+							NOT = { has_relation_friend = root }
+						}
+						modifier = {
+							add = 25
+							NOT = { is_child_of = root }
+						}
+					}
+					save_scope_as = dm_chaojian_predetermined_nvle
+				}
+				if = {
+					limit = { exists = scope:dm_chaojian_predetermined_nvle }
+					run_interaction = {
+						interaction = dm_chaojian_nvle_interaction
+						actor = root
+						recipient = scope:tianzi
+						secondary_recipient = scope:dm_chaojian_predetermined_nvle
+						execute_threshold = accept
+					}
+				}
+			}
+			scope:dm_chaojian_siren = {
+				every_courtier = {
+					limit = { dm_chaojian_siren_candidate_trigger = yes }
+					add_to_list = dm_chaojian_siren_candidates
+				}
+				random_in_list = {
+					list = dm_chaojian_siren_candidates
+					weight = {
+						base = 0
+						modifier = {
+							add = 10
+							NOR = {
+								is_councillor = yes
+								has_any_court_position = yes
+							}
+						}
+						modifier = {
+							add = 5
+							is_knight = no
+						}
+						modifier = {
+							add = 20
+							NOT = { exists = inspiration }
+						}
+						modifier = {
+							add = 15
+							NOT = { is_close_or_extended_family_of = scope:tianzi }
+						}
+						modifier = {
+							add = 20
+							NOT = { has_relation_friend = scope:tianzi }
+						}
+						modifier = {
+							add = 25
+							NOT = { is_child_of = scope:tianzi }
+						}
+					}
+					save_scope_as = dm_chaojian_predetermined_siren
+				}
+				if = {
+					limit = { exists = scope:dm_chaojian_predetermined_siren }
+					run_interaction = {
+						interaction = dm_chaojian_siren_interaction
+						actor = root
+						recipient = scope:tianzi
+						secondary_recipient = scope:dm_chaojian_predetermined_siren
+						execute_threshold = accept
+					}
+				}
+			}
+			scope:dm_chaojian_chengren = {
+				set_variable = {
+					name = dm_chaojian_type
+					value = flag:dm_chaojian_chengren_tribute
+				}
+				dm_chaojian_set_up_travel_effect = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { is_ai = no }
+		switch = {
+			trigger = yes
+			scope:dm_chaojian_gold = {
+				open_interaction_window = {
+					interaction = dm_chaojian_gold_interaction
+					actor = root
+					recipient = scope:tianzi
+				}
+			}
+			scope:dm_chaojian_artifact = {
+				open_interaction_window = {
+					interaction = dm_chaojian_artifact_interaction
+					actor = root
+					recipient = scope:tianzi
+				}
+			}
+			scope:dm_chaojian_nvle = {
+				open_interaction_window = {
+					interaction = dm_chaojian_nvle_interaction
+					actor = root
+					recipient = scope:tianzi
+				}
+			}
+			scope:dm_chaojian_siren = {
+				open_interaction_window = {
+					interaction = dm_chaojian_siren_interaction
+					actor = root
+					recipient = scope:tianzi
+				}
+			}
+			scope:dm_chaojian_chengren = {
+				set_variable = {
+					name = dm_chaojian_type
+					value = flag:dm_chaojian_chengren_tribute
+				}
+				custom_tooltip = dm_chaojian_chengren_prepare_tt
+				dm_chaojian_set_up_travel_effect = yes
+			}
+		}
+	}
+}
+
+dm_chaojian_set_up_travel_effect = {
+	# 从变量恢复目标 scope；恢复失败则整体空转并记日志，不触碰空 scope
+	if = {
+		limit = { exists = var:dm_chaojian_target_scope }
+		var:dm_chaojian_target_scope = {
+			save_scope_as = tianzi
+		}
+		if = {
+            limit = { scope:tianzi = { is_alive = yes exists = capital_province } }
+            set_variable = { name = dmcf_chaojian_destination value = scope:tianzi.capital_province }
+            dm_chaojian_set_up_travel_effect_inner = yes
+        }
+        else = {
+            remove_variable = dm_chaojin_decision_cooldown
+            dm_chaojian_clean_up_effect = yes
+        }
+	}
+	else = {
+		error_log = "DM_chaojian: target scope variable missing when setting up travel!"
+	}
+}
+
+dm_chaojian_set_up_travel_effect_inner = {
+	hidden_effect = {
+		# 先扣贡金（取消旅行时由 on_action 退款）
+		if = {
+			limit = { has_variable = offered_gold_value }
+			remove_short_term_gold = var:offered_gold_value
+		}
+		# 请求天子承认：预扣重金与威望（消耗不变；天子实收另按固定值，余款作礼仪耗费）
+		if = {
+			limit = {
+				has_variable = dm_chaojian_type
+				var:dm_chaojian_type ?= flag:dm_chaojian_chengren_tribute
+			}
+			remove_short_term_gold = dm_chaojian_chengren_gold_value
+			add_prestige = dm_chaojian_chengren_prestige_delta
+		}
+	}
+	trigger_event = { on_action = dm_chaojian_start }
+	if = {
+		limit = { location = scope:tianzi.capital_province }
+		trigger_event = dm_chaojian.0001
+	}
+	else_if = {
+		limit = { has_variable = offered_nvle }
+		start_travel_plan = {
+			destination = scope:tianzi.capital_province
+			companion = var:offered_nvle
+			on_travel_planner_cancel_on_action = dm_chaojian_travel_planner_exit
+			on_arrival_event = dm_chaojian.0001
+		}
+	}
+	else_if = {
+		limit = { has_variable = offered_siren }
+		start_travel_plan = {
+			destination = scope:tianzi.capital_province
+			companion = var:offered_siren
+			on_travel_planner_cancel_on_action = dm_chaojian_travel_planner_exit
+			on_arrival_event = dm_chaojian.0001
+		}
+	}
+	else = {
+		custom_tooltip = dm_chaojian_travel_to_tt
+		start_travel_plan = {
+			destination = scope:tianzi.capital_province
+			on_travel_planner_cancel_on_action = dm_chaojian_travel_planner_exit
+			on_arrival_event = dm_chaojian.0001
+		}
+	}
+}
+
+dm_chaojian_ai_reward_effect = {
+	# AI 天子抽选赏赐。调用处：dm_chaojian.0002 immediate（root = 朝觐诸侯）
+	random_list = {
+		35 = { # 锡命
+			modifier = {
+				add = 25
+				root = { has_variable = dm_chaojian_favor }
+			}
+			modifier = {
+				add = 15
+				root = { var:dm_chaojian_favor >= 3 }
+			}
+			root = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dm_chaojian_reward_wangming_title
+					custom_tooltip = dm_chaojian_reward_wangming_desc
+					left_icon = scope:tianzi
+					right_icon = this
+					add_character_modifier = {
+						modifier = dm_chaojian_wangming_modifier
+						years = 5
+					}
+					add_prestige = medium_prestige_gain
+				}
+			}
+		}
+		35 = { # 金帛回赐
+			root = {
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = dm_chaojian_reward_gold_title
+					custom_tooltip = dm_chaojian_reward_gold_desc
+					left_icon = scope:tianzi
+					add_gold = dm_chaojian_reward_gold_value
+				}
+			}
+		}
+		30 = { # 礼成遣归
+			root = {
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = dm_chaojian_reward_courtesy_title
+					custom_tooltip = dm_chaojian_reward_courtesy_desc
+					left_icon = scope:tianzi
+					add_prestige = minor_prestige_gain
+				}
+			}
+		}
+	}
+	root = {
+		dm_chaojian_clean_up_effect = yes
+	}
+}

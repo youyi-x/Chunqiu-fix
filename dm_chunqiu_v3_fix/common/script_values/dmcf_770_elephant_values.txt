@@ -1,0 +1,6 @@
+﻿dmcf_770_bashu_elephant_soldiers = {
+    value = 0
+    add = "number_maa_soldiers_of_type(dmqbz_bashu_jiantaxiang)"
+    add = "number_maa_soldiers_of_type(dmqbz_bashu_zhangguxiang)"
+    add = "number_maa_soldiers_of_type(dmqbz_bashu_zhanxiang)"
+}

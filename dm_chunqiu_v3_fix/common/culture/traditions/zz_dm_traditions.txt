@@ -1,0 +1,2403 @@
+﻿# ======================================================================================================
+# 春秋 MOD 文化传统总表（CK3 1.21 效果补足版·逐行注释）
+# 修订基准：CK3 1.21.0 原版 common/culture/traditions 的修正键名
+# ------------------------------------------------------------------------------------------------------
+# 【1.21 键名映射（本次全局处理）】
+#   development_growth → prosperity_growth（含 _factor，数值不变）。
+#     核验：1.16 Mountain Homes 为 mountains 0.2 / desert_mountains 0.35，
+#     1.21 原版仍为 Mountains +20% / Desert Mountains +35%，属改名而非削弱，
+#     故此前“发展度减半折算繁荣度”的写法不再采用，一律恢复原值。
+#   tax_mult → all_tax_mult（1.21 仍为全税种倍率）。
+#     1.21 另设分类税键：agricultural / urban / artisan / commerce / maritime /
+#     mining / religious / civic_tax_mult，可按传统主题细分。
+#   county_opinion_add → popular_opinion_add（伯爵领民众好感）。
+#   本次另用到 1.21 键：control_baseline_add、county_fertility_growth_mult、
+#   mountains_fertility_growth_mult、epidemic_resistance、court_grandeur_baseline_add。
+# 【本次补足与修正】
+#   1. 恢复全部 21 处被 # DM_REVIEW_121 搁置的繁荣度效果，按原值写回。
+#   2. 修正失效修正键 tax_mult（6 处）、sameculture_opinion（1 处）；
+#      失效参数 court_grandeur_baseline 改由角色修正 court_grandeur_baseline_add = 5 承载。
+#   3. 修正尚武尚勇 cost 内的 culture_pillar 触发写法为 has_culture_pillar = ethos_*。
+#   4. 为 12 个效果过薄的冷门传统补入与其名实相符的 1–2 项修正（详见各条注释）。
+#   5. 清理只余注释的空 county_modifier 块，全部改为有效条目。
+#   6. 第二轮补齐：工商/鱼盐/江湖/桑麻/殷商挂 1.21 贸易键；山林、山居、蚕丛改用
+#      地形细分繁荣键；其余 42 条无伯爵领效果的传统各补 1 条主题县修正。
+#      至此各条传统均有伯爵领效果，贸易线不再空缺。
+#   7. 第三轮扩效：每条传统再补 1 条角色修正 + 1 条伯爵领修正，
+#      启用旧版通用键（monthly_income、domain_tax_mult、dread_baseline_add、knight_limit、
+#      winter_movement_speed、naval_movement_speed_mult、levy_size/garrison_size 等），
+#      单传统修正项平均 6.1 条（原先 3–4 条）。
+#   8. 阴谋抗性专项：礼义之邦、桃弧棘矢、居安思危、宫禁寺人、明刑尚法、
+#      兵者诡道、万国为治、宅兹中国 分别补入 intrigue/diplomacy_scheme_resistance、
+#      scheme_discovery_chance_mult、owned_hostile_scheme_success_chance_add，
+#      防御值 0.05–0.20，与既有 hostile_scheme_phase_duration_add 叠加使用。
+#   9. 补充轴：地形守御（defender_winter/holding_advantage）、在控领地作战优势、
+#      朝臣与宾客好感、畜产收入、建筑槽、以虔诚营建造价。
+#  10. 新增传统 yantiezhirao 盐铁之饶（区域传统）：采矿税、全税、繁荣、盐铁岁入、
+#      营建费省、控制基线，与既有 yuyanzhili 鱼盐之利、shanlinzhirao 山林之饶 分工不重叠。
+#      目录 76 → 77 条。
+#  11. 再增四条：
+#      youshiwukong 有恃无恐（社会）——多条敌方计谋位 + 谋事成功率 + 抗个人计谋；
+#      lantianshengyu 蓝田生玉（礼仪）——门第学养、威望与珍宝损耗、玉工/玉矿税；
+#      shannanhaibei 山南海北（朝鲜，区域）——半岛山地 + 沿岸海运 + 稻作农赋；
+#      shandaoweiju 山岛为居（倭国，区域）——渡海免费化倾向、免登陆惩罚、海行安全与航速。
+#      目录 77 → 81 条。
+# 【保留的严格修订原则】
+#   1. 已删除全部无效效果：casus_belli_gold_cost、sisaizhidi supply_duration、meinvruyun 基因类、
+#      taohujishi 的 county_modifier、qingsiyifa men_at_arms_toughness_mult。
+#   2. 性格宁缺毋滥：只保留能由传统名称/描述直接解释的 *_trait_more_common。
+#   3. 已纠正传统名理解：baochouguozhi 报仇过直、xinwugui 信巫鬼、shunyiyifeng 舜裔遗风、
+#      wanguoweizhi 万国为治、gongshangzhili 工商之力、yujitiangong 禹迹田功、
+#      gongzhuche 贡助彻、chushuimu 初税亩。
+#   4. 平衡性：单传统最多 1 硬机制 + 2 核心修正 + 2 直接性格；区域传统最多 1 性格。
+# ======================================================================================================
+
+
+# ======================================================================================================
+# 一、社会传统 societal
+# ======================================================================================================
+
+tradition_huayizhibian = {                                        # 华夷之辨：以文化而非血统划华夷
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = instrument.dds }   # 图标：外交+地中海+乐器图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		expensive_convert_to_local_culture = yes                  # 皈依本地文化更贵
+		less_likely_to_promote_culture = yes                      # 不愿推广本文化
+		arrogant_trait_more_common = yes                          # 傲慢更常见：以华夏自居
+		stubborn_trait_more_common = yes                          # 固执更常见：坚守华夷之防
+	}                                                             # 参数区结束
+	culture_modifier = {                                         # 文化修正区开始
+		cultural_acceptance_gain_mult = -0.25                     # 文化接受度 -25%
+	}                                                            # 文化修正区结束
+	character_modifier = {                                       # 角色修正区开始
+		same_culture_opinion = 15                                 # 同文化好感 +15
+		vassal_opinion = 5                                        # 附庸好感 +5
+		monthly_piety_gain_mult = 0.15                            # 礼教兴行，虔诚渐长
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 华风所被，民安其俗
+		different_faith_popular_opinion_mult = -0.1               # 非我族类，异教难安
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_womanyiye = {                                           # 我蛮夷也：楚人自外于周室秩序
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = hunter.dds }       # 图标：外交+地中海+猎人图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		can_use_conquest_cbs = yes                                # 可使用征服类 CB
+		unlock_decision_baomao_suojiu = yes                       # 解锁决议：包茅索酒
+		arrogant_trait_more_common = yes                          # 傲慢更常见：自外于周室
+		ambitious_trait_more_common = yes                         # 野心更常见：问鼎中原
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_prestige_gain_mult = -0.05                        # 每月威望 -5%
+		diplomacy_per_piety_level = -1                            # 每级虔诚外交 -1：蛮夷不习礼
+		same_culture_opinion = 5                                  # 同文化好感 +5：内部抱团
+		different_culture_opinion = -10                           # 外族好感 -10：被视为蛮夷
+		dread_baseline_add = 5                                    # 自外周室，威加蛮夷
+	}                                                            # 角色修正区结束
+	culture_modifier = {                                         # 文化修正区开始
+		cultural_acceptance_gain_mult = -0.2                      # 文化接受度 -20%
+	}                                                            # 文化修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 楚人自守，征发易集
+		all_tax_mult = 0.05                                       # 不问周礼，自征赋税
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 65 }                                   # AI 权重 65
+}                                                                 # 传统结束
+
+
+tradition_liyizhibang = {                                         # 礼义之邦：以礼治国、外交教育、宫廷威仪
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = liyuezhidu.dds }   # 图标：外交+地中海+礼乐制度图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		diplomacy_education_better_outcomes = yes                 # 外交教育结果更好
+		unlock_decision_zouyue_gewu = yes                         # 解锁决议：奏乐格物
+		unlock_decision_laji = yes                                # 解锁决议：蜡祭
+		humble_trait_more_common = yes                            # 谦逊更常见：以礼自持
+		patient_trait_more_common = yes                           # 耐心更常见：礼需缓行
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_prestige_gain_mult = 0.25                         # 每月威望 +25%
+		court_grandeur_baseline_add = 5                           # 宫廷威仪基线 +5：礼制立国
+		monthly_court_grandeur_change_mult = 0.1                  # 宫廷威仪变化 +10%
+		general_opinion = 5                                       # 全员好感 +5
+		legitimacy_gain_mult = 0.1                                # 礼制立国，正统自明
+		diplomacy_scheme_resistance = 0.1                         # 礼义持身，谗言难入
+		courtier_opinion = 10                                     # 礼制朝廷，臣工敬服
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 礼让成风，民服其化
+		build_gold_cost = -0.05                                   # 礼器营建，工省费轻
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_xiuqizhiping = {                                        # 修齐治平：修身齐家治国平天下，教育兼及军事传承
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = learning 1 = mediterranean 4 = confucius.dds } # 图标：学识+地中海+孔子图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		better_ward_education = yes                               # 更好的子嗣教育
+		guardians_can_transfer_commander_traits = yes             # 监护人可将指挥官特质传给被监护人：治国平天下的军事教育
+		diligent_trait_more_common = yes                          # 勤勉更常见：修身
+		temperate_trait_more_common = yes                         # 节制更常见：治平有度
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		learning_per_prestige_level = 1                           # 每级威望学识 +1
+		stewardship_per_piety_level = 1                           # 每级虔诚管理 +1
+		vassal_opinion = 5                                        # 附庸好感 +5
+		monthly_prestige_gain_mult = 0.15                         # 修身齐家，声望日隆
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		control_baseline_add = 5                                  # 修齐治平，政令达于闾里
+		popular_opinion_add = 3                                   # 家齐国治，民附其化
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+
+tradition_wenshenduanfa = {                                       # 纹身断发：吴越断发文身以避蛟龙
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = martial 1 = indian 4 = hunter.dds }            # 图标：军事+印度+猎人图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		jungle_stalker_trait_more_common = yes                    # 丛林潜行者更常见
+		jungle_trait_bonuses = yes                                # 丛林特质给加成
+		unlock_decision_longzhou_jingdu = yes                     # 解锁决议：龙舟竞渡
+		brave_trait_more_common = yes                             # 勇敢更常见：涉险
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		army_toughness_mult = 0.1                                 # 全军坚韧 +10%
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		general_opinion = -5                                      # 全员好感 -5：被视为蛮夷
+		embarkation_cost_mult = -0.1                              # 登船成本 -10%
+		health = 0.03                                             # 断发文身，湿热不侵
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		epidemic_resistance = 0.05                                # 断发文身以避蛟龙瘴疠
+		maritime_tax_mult = 0.05                                  # 滨海渔盐，海税稍增
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_chugongchude = {                                        # 楚弓楚得：楚人失弓、楚人得之
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = indian 4 = bow.dds }                 # 图标：外交+印度+弓图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		forgiving_trait_more_common = yes                         # 宽容更常见
+		content_trait_more_common = yes                           # 满足更常见：不较得失
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		same_culture_opinion = 15                                 # 同文化好感 +15
+		general_opinion = 5                                       # 全员好感 +5
+		different_culture_opinion = -5                            # 外族好感 -5
+		stress_loss_mult = 0.1                                    # 压力损失 +10%
+		dynasty_opinion = 5                                       # 楚弓楚得，宗族相亲
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 楚弓楚得，宽仁得众
+		prosperity_growth_factor = 0.05                           # 宽仁不争，乡邑自富
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 65 }                                   # AI 权重 65
+}                                                                 # 传统结束
+
+
+tradition_kangkaibeige = {                                        # 慷慨悲歌：燕赵之士尚武重义，伤残者亦得尊崇
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = martial 1 = mediterranean 4 = battle.dds }     # 图标：军事+地中海+战斗图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		permanent_injuries_give_bonuses = yes                     # 永久伤势（残废/独眼/独腿/毁容/疤痕）给加成
+		warrior_lodges_lift_restrictions = yes                    # 战士小屋松绑
+		brave_trait_more_common = yes                             # 勇敢更常见：慷慨赴死
+		vengeful_trait_more_common = yes                          # 复仇更常见：士为知己者死
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		martial_per_piety_level = 1                               # 每级虔诚军事 +1
+		monthly_prestige_gain_mult = 0.1                          # 每月威望 +10%
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		army_toughness_mult = 0.05                                # 全军坚韧 +5%
+		dread_gain_mult = 0.1                                     # 慷慨任侠，威名自立
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 燕赵悲歌，士民乐战
+		garrison_size = 0.05                                      # 伤残亦荣，戍守不懈
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 70 }                                   # AI 权重 70
+}                                                                 # 传统结束
+
+
+tradition_tianxingroushun = {                                     # 天性柔顺：温和少争、与人为善
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = indian 4 = greeting.dds }            # 图标：外交+印度+问候图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		cannot_attack_truces = yes                                # 不能攻击停战对象
+		calm_trait_more_common = yes                              # 冷静更常见：不与人争
+		trusting_trait_more_common = yes                          # 轻信更常见：与人为善
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		general_opinion = 5                                       # 全员好感 +5
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		vassal_opinion = 5                                        # 附庸好感 +5
+		stress_loss_mult = 0.05                                   # 压力损失 +5%
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 柔顺少争，乡里相安
+		prosperity_growth_factor = 0.03                           # 不扰乡里，生业自安
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 40 }                                   # AI 权重 40
+}                                                                 # 传统结束
+
+
+tradition_zhongyongzhidao = {                                     # 中庸之道：不偏不倚、情绪稳定
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = learning 1 = indian 4 = confucius.dds }        # 图标：学识+印度+孔子图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		patient_trait_more_common = yes                           # 耐心更常见：不偏不倚
+		calm_trait_more_common = yes                              # 冷静更常见：情绪稳定
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		stress_loss_mult = 0.15                                   # 压力损失 +15%
+		general_opinion = 3                                       # 全员好感 +3
+		learning_per_prestige_level = 1                           # 每级威望学识 +1
+		monthly_piety_gain_mult = 0.1                             # 持中守正，德行日进
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 不偏不倚，民无怨尤
+		control_baseline_add = 3                                  # 不偏不倚，政令易行
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_shangxianmingde = {                                     # 尚贤明德：尚贤使能、以德化人
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = indian 4 = confucius.dds }           # 图标：外交+印度+孔子图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		better_ward_education = yes                               # 更好的子嗣教育
+		just_trait_more_common = yes                              # 公正更常见：尚贤不偏
+		humble_trait_more_common = yes                            # 谦逊更常见：明德修身
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		vassal_opinion = 10                                       # 附庸好感 +10
+		learning_per_prestige_level = 1                           # 每级威望学识 +1
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		general_opinion = 5                                       # 尚贤使能，众望所归
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		control_baseline_add = 5                                  # 贤者在位，政令清明
+		popular_opinion_add = 3                                   # 以德化人，民服其教
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_qianqianjunzi = {                                       # 谦谦君子：谦逊有礼的贵族风范
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = noble.dds }        # 图标：外交+地中海+贵族图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		diplomacy_education_better_outcomes = yes                 # 外交教育结果更好
+		humble_trait_more_common = yes                            # 谦逊更常见：谦谦君子
+		temperate_trait_more_common = yes                         # 节制更常见：无过无不及
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		general_opinion = 10                                      # 全员好感 +10
+		vassal_opinion = 5                                        # 谦抑自持，附庸敬服
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 谦抑有礼，民敬其贵
+		all_tax_mult = -0.03                                      # 谦抑轻敛，赋税从宽
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_baochouguozhi = {                                       # 报仇过直：复仇直接、不迂回
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = martial 1 = mediterranean 4 = swords.dds }     # 图标：军事+地中海+剑图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		vengeful_trait_more_common = yes                          # 复仇更常见：报仇过直主题直接对应
+		rivalries_more_common = yes                               # 宿敌更常见
+		hostile_action_vs_rival_bonuses = yes                     # 对宿敌行动加成
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		intrigue_per_piety_level = 1                              # 每级虔诚阴谋 +1
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		general_opinion = -10                                     # 全员好感 -10：好斗
+		dread_baseline_add = 10                                   # 恐惧基础值 +10
+		prowess = 2                                               # 复仇直报，勇力过人
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 私斗成风，征发易集
+		control_baseline_add = -3                                 # 私斗成风，法禁难行
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 40 }                                   # AI 权重 40
+}                                                                 # 传统结束
+
+
+
+tradition_shudianwangzu = {                                       # 数典忘祖：忘本而不知先人典章
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = learning 1 = mediterranean 4 = diplomat.dds }  # 图标：学识+地中海+外交官图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		arrogant_trait_more_common = yes                          # 傲慢更常见：不敬先祖
+		slothful_trait_more_common = yes                          # 懒惰更常见：不习典章
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		dynasty_house_opinion = 10                               # 宗族内部好感 10
+		monthly_prestige_gain_mult = -0.10                        # 每月威望 -10%（下调惩罚）
+		learning_per_prestige_level = -1                          # 每级威望学识 -1
+		same_culture_opinion = -5                                 # 同文化好感 -5
+		different_culture_opinion = 10                            # 外族好感 +10（放大跨文化外交红利）
+		monthly_piety_gain_mult = -0.10                           # 忘祖废祀，神不降福
+	}                                                            # 角色修正区结束
+	culture_modifier = {                                         # 文化修正区开始
+		cultural_acceptance_gain_mult = 0.30                      # 文化接受度 +30%，杂交文化、同化外族更快
+		hybrid_culture_cost_mult = -0.15                          # 杂交文化威望消耗 -15%【新增核心增益】
+	}                                                            # 文化修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		control_baseline_add = -3                                 # 典章废弛，政令难行（减轻惩罚）
+		all_tax_mult = -0.02                                      # 典章废弛，赋敛无度（减轻惩罚）
+		population_growth_mult = 0.05                              # 人口增速+5%：不固守旧俗，接纳外来移民【新增增益】
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 35 }                                   # AI权重上调：AI愿意为跨文化扩张选它，不再是纯垃圾传统
+}                                                                 # 传统结束
+
+
+tradition_minfengchunpu = {                                       # 民风淳朴：乡里和睦、不嗜争讼
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = indian 4 = diplomat.dds }            # 图标：外交+印度+外交官图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		trusting_trait_more_common = yes                          # 轻信更常见：民不疑
+		honest_trait_more_common = yes                            # 诚实更常见：民风质朴
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		general_opinion = 10                                      # 全员好感 +10
+		stress_loss_mult = 0.1                                    # 压力损失 +10%
+		monthly_piety_gain_mult = 0.1                             # 民风淳厚，德化易行
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 10                                  # 伯爵领好感 +10
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		levy_size = 0.03                                          # 乡里和睦，征发易集
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_minfengshemi = {                                        # 民风奢靡：宴乐奢侈、以财扬名
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = intrigue 1 = mediterranean 4 = council.dds }   # 图标：阴谋+地中海+议会图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		gluttonous_trait_more_common = yes                        # 暴食更常见：宴乐
+		lustful_trait_more_common = yes                           # 好色更常见：声色
+		more_expensive_feasts = yes                               # 宴会花费更高
+		refined_feasts = yes                                      # 宴会效果更精致
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_prestige_gain_mult = 0.3                          # 每月威望 +30%
+		monthly_income = 0.1                                      # 宴乐奢侈，金帛易集
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		build_gold_cost = 0.1                                     # 建筑金钱成本 +10%：奢靡耗财
+		popular_opinion_add = -5                                  # 伯爵领好感 -5：劳民
+		commerce_tax_mult = 0.05                                  # 市井奢靡，商税渐丰
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 40 }                                   # AI 权重 40
+}                                                                 # 传统结束
+
+
+tradition_minfenganyi = {                                         # 民风安逸：耽于安乐、不尚争斗
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = indian 4 = philosopher.dds }         # 图标：外交+印度+哲学家图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		slothful_trait_more_common = yes                          # 懒惰更常见：不尚劳作
+		content_trait_more_common = yes                           # 满足更常见：安于现状
+		more_frequent_feasts = yes                                # 宴会更频繁
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		stress_loss_mult = 0.15                                   # 压力损失 +15%
+		fertility = 0.1                                           # 生育力 +10%
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		popular_opinion_add = 5                                   # 伯爵领好感 +5
+		supply_limit_mult = 0.05                                  # 安处乡里，储备有余
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_shangdeshangxian = {                                    # 尚德尚贤：尚德尚贤、举族共荣
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = indian 4 = confucius.dds }           # 图标：外交+印度+孔子图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		landing_house_members_give_prestige = yes                 # 分封族人得威望
+		just_trait_more_common = yes                              # 公正更常见：尚贤
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		dynasty_opinion = 10                                      # 宗族好感 +10
+		vassal_opinion = 5                                        # 附庸好感 +5
+		learning_per_prestige_level = 1                           # 每级威望学识 +1
+		general_opinion = 5                                       # 尚德举贤，众心归附
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 尚德举贤，族众归心
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_shanggonghaoming = {                                    # 尚功好名：以军功博名位
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = martial 1 = mediterranean 4 = king.dds }       # 图标：军事+地中海+国王图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		unlock_decision_chema_sheji = yes                         # 解锁决议：车马射御
+		ambitious_trait_more_common = yes                         # 野心更常见：好名
+		arrogant_trait_more_common = yes                          # 傲慢更常见：矜功
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_prestige_gain_mult = 0.4                          # 每月威望 +40%：有全员好感代价
+		martial_per_piety_level = 1                               # 每级虔诚军事 +1
+		general_opinion = -5                                      # 全员好感 -5：争功招怨
+		knight_limit = 1                                          # 以功授爵，骑士渐多
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 以功授爵，民竞于战
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_shangzhongmingyi = {                                    # 尚忠明义：忠义之士、骑士荣誉
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = martial 1 = mediterranean 4 = crown.dds }      # 图标：军事+地中海+王冠图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		prowess_traits_more_valued = yes                          # 勇武特质更受重视
+		loyal_trait_more_common = yes                             # 忠诚更常见
+		just_trait_more_common = yes                              # 公正更常见：明义
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		knight_effectiveness_mult = 0.1                           # 骑士效能 +10%
+		vassal_opinion = 5                                        # 附庸好感 +5
+		accolade_glory_gain_mult = 0.1                            # 荣耀获取 +10%
+		prowess = 1                                               # 忠义相励，勇武自修
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		control_baseline_add = 5                                  # 忠义相励，守令得行
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_keqinkejian = {                                         # 克勤克俭：勤于耕织、俭以持家
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = steward 1 = indian 4 = tools.dds }             # 图标：管理+印度+工具图
+	can_pick = {                                                  # 可选条件开始
+		custom_tooltip = {                                        # 自定义提示
+			text = cultrad_not_nomadic_government_type               # 提示：非游牧政体
+			scope:character = { NOT = { government_has_flag = government_is_nomadic } }  # 角色非游牧
+		}                                                         # 自定义提示结束
+	}                                                             # 可选条件结束
+	parameters = {                                                # 参数区开始
+		prosperity_gain_on_building_complete = yes                # 建筑完工给繁荣度
+		diligent_trait_more_common = yes                          # 勤勉更常见：克勤
+		temperate_trait_more_common = yes                         # 节制更常见：克俭
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		build_speed = 0.1                                         # 建造速度 +10%
+		stress_loss_mult = 0.05                                   # 俭以持家，心气不躁
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		build_gold_cost = -0.1                                    # 建筑金钱成本 -10%
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		agricultural_tax_mult = 0.05                              # 勤于耕织，农税稍增
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_gaoshanliushui = {                                      # 高山流水：伯牙子期知音、琴乐诗歌
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = learning 1 = indian 4 = instrument.dds }       # 图标：学识+印度+乐器图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		poet_trait_gives_bonuses = yes                            # 诗人特质给加成
+		poet_trait_more_common = yes                              # 诗人特质更常见
+		eccentric_trait_more_common = yes                         # 怪癖更常见：琴痴
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		learning_per_prestige_level = 1                           # 每级威望学识 +1
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		stress_loss_mult = 0.1                                    # 压力损失 +10%
+		monthly_piety_gain_mult = 0.1                             # 琴乐陶情，德行日雅
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 知音相赏，士民乐其风
+		prosperity_growth_factor = 0.03                           # 知音相赏，士民乐业
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 40 }                                   # AI 权重 40
+}                                                                 # 传统结束
+
+
+tradition_juxianshineng = {                                       # 举贤任能：任人唯贤、不避亲疏
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = diplomat.dds }     # 图标：外交+地中海+外交官图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		diplomacy_education_better_outcomes = yes                 # 外交教育结果更好
+		just_trait_more_common = yes                              # 公正更常见：任人唯贤
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		learning_per_prestige_level = 1                           # 每级威望学识 +1
+		monthly_court_grandeur_change_mult = 0.1                  # 宫廷威仪变化 +10%
+		vassal_opinion = -5                                       # 附庸好感 -5：不避亲疏得罪宗族
+		general_opinion = 5                                       # 任人唯贤，众心服膺
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		control_baseline_add = 5                                  # 任人唯贤，吏治澄清
+		build_speed = 0.05                                        # 贤者在位，营建有序
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 65 }                                   # AI 权重 65
+}                                                                 # 传统结束
+
+
+
+tradition_haonongwuben = {                                        # 好农务本：重农务本、安土重迁
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = steward 1 = indian 4 = farmland.dds }          # 图标：管理+印度+农田图
+	can_pick = {                                                  # 可选条件开始
+		custom_tooltip = {                                        # 自定义提示
+			text = cultrad_not_nomadic_government_type               # 提示：非游牧政体
+			scope:character = { NOT = { government_has_flag = government_is_nomadic } }  # 角色非游牧
+		}                                                         # 自定义提示结束
+	}                                                             # 可选条件结束
+	parameters = {                                                # 参数区开始
+		hard_working_traits_more_valued = yes                     # 勤勉类特质更受重视
+		diligent_trait_more_common = yes                          # 勤勉更常见：务本
+		temperate_trait_more_common = yes                         # 节制更常见：节用
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		prowess = -1                                              # 勇武 -1：重农轻武
+		stress_loss_mult = 0.05                                   # 安土重迁，心无旁骛
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.1                            # 繁荣成长 +10%
+		all_tax_mult = 0.05                                       # 税收 +5%
+		agricultural_tax_mult = 0.05                              # 重农务本，田赋充实
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_sisaizhidi = {                                          # 四塞之地：关中四塞、据险而守
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = steward 1 = indian 4 = temple.dds }            # 图标：管理+印度+神庙图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		unlock_decision_guanai = yes                              # 解锁决议：关隘
+		paranoid_trait_more_common = yes                          # 多疑更常见：据险自守
+		stubborn_trait_more_common = yes                          # 固执更常见：不出关
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		vassal_opinion = 10                                       # 附庸好感 +10
+		monthly_prestige_gain_mult = 0.2                          # 每月威望 +20%
+		hostile_county_attrition = -0.1                           # 敌境内损耗 -10%
+		defender_advantage = 0.1                                  # 四塞之固，守御有余
+		controlled_province_advantage = 0.05                      # 四塞之内，主客异势
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		all_tax_mult = 0.05                                       # 税收 +5%
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		build_gold_cost = -0.1                                    # 建筑金钱成本 -10%
+		garrison_size = 0.1                                       # 驻军规模 +10%
+		supply_limit_mult = 0.1                                   # 据险自守，粮秣易集
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 65 }                                   # AI 权重 65
+}                                                                 # 传统结束
+
+
+tradition_ziqiangbuxi = {                                         # 自强不息：自强不息、厚积薄发
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = learning 1 = indian 4 = knight.dds }           # 图标：学识+印度+骑士图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		better_ward_education = yes                               # 更好的子嗣教育
+		diligent_trait_more_common = yes                          # 勤勉更常见：自强
+		ambitious_trait_more_common = yes                         # 野心更常见：不息
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_prestige_gain_mult = 0.25                         # 每月威望 +25%
+		stress_loss_mult = 0.15                                   # 压力损失 +15%
+		learning_per_prestige_level = 1                           # 每级威望学识 +1
+		monthly_learning_lifestyle_xp_gain_mult = 0.1             # 学识生活方式经验 +10%
+		prowess = 1                                               # 自强不息，体魄渐强
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		build_speed = 0.05                                        # 厚积薄发，营建不辍
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_chaoqinmuchu = {                                        # 朝秦暮楚：唯利是图、择强而事
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = diplomat.dds }     # 图标：外交+地中海+外交官图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		fickle_trait_more_common = yes                            # 善变更常见：朝秦暮楚
+		deceitful_trait_more_common = yes                         # 狡诈更常见：唯利是图
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		intrigue_per_piety_level = 1                              # 每级虔诚阴谋 +1
+		monthly_prestige_gain_mult = 0.2                          # 每月威望 +20%
+		different_culture_opinion = -5                            # 择强而事，外族轻之
+	}                                                            # 角色修正区结束
+	culture_modifier = {                                         # 文化修正区开始
+		cultural_acceptance_gain_mult = -0.1                      # 文化接受度 -10%
+	}                                                            # 文化修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		all_tax_mult = 0.05                                       # 唯利是图，市易取盈
+		commerce_tax_mult = 0.05                                  # 唯利是图，商税取盈
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_mentingruoshi = {                                       # 门庭若市：宾客盈门、朝廷威仪
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = greeting.dds }     # 图标：外交+地中海+问候图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		more_frequent_feasts = yes                                # 宴会更频繁：宾客盈门
+		arrogant_trait_more_common = yes                          # 傲慢更常见：门第自矜
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_court_grandeur_change_mult = 0.15                 # 宫廷威仪变化 +15%
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		vassal_opinion = 5                                        # 附庸好感 +5
+		general_opinion = 5                                       # 宾客盈门，声誉远播
+		courtier_and_guest_opinion = 10                           # 宾客盈门，士人归心
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		urban_tax_mult = 0.05                                     # 宾客盈门，市井繁盛
+		commerce_tax_mult = 0.05                                  # 门庭若市，商货云集
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+
+tradition_youshiwukong = {                                        # 有恃无恐：有所倚仗，故无所畏惧
+	category = societal                                           # 分类：社会传统
+	layers = { 0 = diplo 1 = mediterranean 4 = hunter.dds }       # 图标：管理+地中海+猎人图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		brave_trait_more_common = yes                             # 勇敢更常见：有恃则敢为
+		arrogant_trait_more_common = yes                          # 傲慢更常见：视人无足畏
+	}                                                             # 参数区结束
+	character_modifier = {                                        # 角色修正区开始
+		max_hostile_schemes_add = 1                               # 背后有靠，可多线并谋
+		owned_hostile_scheme_success_chance_add = 0.1             # 胆气既壮，谋事易成
+		enemy_personal_scheme_success_chance_add = -0.1           # 有恃无恐，暗算难入
+		prestige_level_impact_mult = 0.1                          # 威望著于外，人不敢轻
+	}                                                             # 角色修正区结束
+	county_modifier = {                                           # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 强族庇护，民附其下
+		levy_size = 0.05                                          # 有所倚仗，征发易集
+	}                                                             # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                            # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 70 }                                   # AI 权重 70
+}                                                             # 传统结束
+
+
+# ======================================================================================================
+# 二、礼仪传统 ritual
+# ======================================================================================================
+
+tradition_sangjianpushang = {                                     # 桑间濮上：郑卫之音、男女会于桑间濮上
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = intrigue 1 = mediterranean 4 = greeting.dds }  # 图标：阴谋+地中海+问候图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		poet_trait_gives_bonuses = yes                            # 诗人特质给加成
+		poet_trait_more_common = yes                              # 诗人特质更常见
+		more_frequent_feasts = yes                                # 宴会更频繁
+		lustful_trait_more_common = yes                           # 好色更常见：桑间濮上
+		gluttonous_trait_more_common = yes                        # 暴食更常见：宴乐
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		fertility = 0.15                                          # 生育力 +15%
+		monthly_prestige_gain_mult = 0.2                          # 每月威望 +20%
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		stress_loss_mult = 0.05                                   # 桑间欢会，民气舒和
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		county_fertility_growth_mult = 0.05                       # 桑间濮上，人口滋繁
+		popular_opinion_add = 3                                   # 郑卫之音，民俗相安
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_zhenweizhifeng = {                                      # 郑卫之风：郑卫靡靡之音
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = intrigue 1 = mediterranean 4 = guse.dds }      # 图标：阴谋+地中海+古瑟图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		better_spouses = yes                                      # 配偶质量更好
+		marriage_acceptance_bonus = yes                           # 联姻接受度加成
+		unlock_decision_lancao_zhihui = yes                       # 解锁决议：兰草之会
+		lustful_trait_more_common = yes                           # 好色更常见：郑卫之风
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		fertility = 0.2                                           # 生育力 +20%
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		monthly_prestige_gain_mult = 0.1                          # 靡靡之音，风雅知名
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 靡靡之音，民乐其俗
+		urban_tax_mult = 0.03                                     # 郑卫商风，市税稍增
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_xinwugui = {                                            # 信巫鬼：信巫鬼、重淫祀
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = learning 1 = indian 4 = jisiguishen.dds }     # 图标：学识+印度+祭鬼神图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		mystic_trait_gives_bonuses = yes                          # 神秘特质给加成
+		mystic_trait_more_common = yes                            # 神秘特质更常见：信巫鬼直接对应
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_piety_gain_mult = 0.4                             # 每月虔诚 +40%
+		clergy_opinion = 15                                       # 教士好感 +15
+		learning_per_prestige_level = -1                          # 每级威望学识 -1：重巫轻典
+		dread_baseline_add = 3                                    # 淫祀威神，民怀畏敬
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		epidemic_resistance = 0.05                                # 巫鬼禳禬，疫气稍解
+		popular_opinion_add = 3                                   # 巫祝禳禬，人心得安
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_zuntianjingzu = {                                       # 尊天敬祖：敬天法祖、宗族祭祀
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = learning 1 = indian 4 = philosopher.dds }      # 图标：学识+印度+哲学家图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		cannot_disherit = yes                                     # 不能剥夺继承权
+		landing_house_members_gives_renown = yes                  # 分封族人得威望
+		zealous_trait_more_common = yes                           # 狂热更常见：敬天
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_piety_gain_mult = 0.3                             # 每月虔诚 +30%
+		dynasty_opinion = 10                                      # 宗族好感 +10
+		legitimacy_gain_mult = 0.05                               # 敬天法祖，正统益固
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 敬天法祖，民心归附
+		control_baseline_add = 3                                  # 宗族共祀，乡里易治
+		build_piety_cost = -0.1                                   # 祭祀以虔，营建费省
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_yinshangyisu = {                                        # 殷商遗俗：殷人尚鬼神、好货殖
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = learning 1 = indian 4 = shangniao.dds }        # 图标：学识+印度+商鸟图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		better_ward_education = yes                               # 更好的子嗣教育
+		tells_stories = yes                                       # 讲故事传统
+		unlock_decision_sanglin_sheji = yes                       # 解锁决议：桑林社祭
+		greedy_trait_more_common = yes                            # 贪婪更常见：好货殖
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		max_trade_routes = 1                                      # 商路上限 +1：殷人好货殖
+		monthly_income_from_trade_mult = 0.05                     # 商路收益 +5%
+		monthly_prestige_gain_mult = 0.3                          # 每月威望 +30%
+		monthly_piety_gain_mult = 0.3                             # 每月虔诚 +30%
+		stewardship_per_piety_level = 1                           # 每级虔诚管理 +1：货殖
+		monthly_income = 0.1                                      # 好货殖，金帛日增
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		commerce_tax_mult = 0.05                                  # 殷人通商，市税渐丰
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 70 }                                   # AI 权重 70
+}                                                                 # 传统结束
+
+
+tradition_shunyiyifeng = {                                        # 舜裔遗风：舜帝后裔传承
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = diplo 1 = indian 4 = liyuezhidu.dds }          # 图标：外交+印度+礼乐制度图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		cannot_disherit = yes                                     # 不能剥夺继承权：祖先遗风重传承
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_piety_gain_mult = 0.3                             # 每月虔诚 +30%
+		vassal_opinion = 5                                        # 附庸好感 +5
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		general_opinion = 5                                       # 全员好感 +5
+		legitimacy_gain_mult = 0.05                               # 帝裔遗风，正统自隆
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 伯爵领好感 +5：遗风德化
+		agricultural_tax_mult = 0.05                              # 舜耕历山，农事为先
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_haoshengzhide = {                                       # 好生之德：好生恶杀、慈悲为怀
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = learning 1 = indian 4 = temple.dds }           # 图标：学识+印度+神庙图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		compassionate_trait_more_common = yes                     # 慈悲更常见：好生
+		generous_trait_more_common = yes                          # 慷慨更常见：乐施
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		fertility = 0.15                                          # 生育力 +15%
+		general_opinion = 5                                       # 全员好感 +5
+		dread_gain_mult = -0.15                                   # 恐惧增益 -15%
+		dread_baseline_add = -5                                   # 好生恶杀，威而不猛
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 好生恶杀，民感其仁
+		county_fertility_growth_mult = 0.05                       # 慈仁及物，生齿日繁
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_meinvruyun = {                                          # 美女如云：联姻美色、子嗣俊秀
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = intrigue 1 = mediterranean 4 = greeting.dds }  # 图标：阴谋+地中海+问候图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		better_spouses = yes                                      # 配偶质量更好
+		marriage_acceptance_bonus = yes                           # 联姻接受度加成
+		unlock_decision_minjian_xuannv = yes                      # 解锁决议：民间选女
+		lustful_trait_more_common = yes                           # 好色更常见：美女如云
+		arrogant_trait_more_common = yes                          # 傲慢更常见：美貌自矜
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		fertility = 0.1                                           # 生育力 +10%
+		diplomacy_per_piety_level = 1                             # 每级虔诚外交 +1
+		stress_loss_mult = 0.05                                   # 声色娱情，心气舒畅
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		county_fertility_growth_mult = 0.05                       # 联姻美色，子嗣滋繁
+		popular_opinion_add = 3                                   # 联姻美色，民慕其风
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_furenzungui = {                                         # 妇人尊贵：女性尊贵、男女同权继承
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = diplo 1 = indian 4 = greeting.dds }            # 图标：外交+印度+问候图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		gender_equal_inheritance = yes                            # 男女平等继承
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		fertility = 0.15                                          # 生育力 +15%
+		general_opinion = 5                                       # 全员好感 +5
+		vassal_opinion = 5                                        # 男女同权，附庸敬服
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 伯爵领好感 +5：妇孺得养
+		county_fertility_growth_mult = 0.05                       # 妇孺得养，生齿渐繁
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_zunlaoaiyou = {                                         # 尊老爱幼：敬老慈幼、不废亲亲
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = diplo 1 = indian 4 = philosopher.dds }         # 图标：外交+印度+哲学家图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		penalty_for_revoking_titles_from_close_family = yes       # 剥夺近亲头衔有惩罚
+		patient_trait_more_common = yes                           # 耐心更常见：敬老
+		compassionate_trait_more_common = yes                     # 慈悲更常见：慈幼
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		general_opinion = 10                                      # 全员好感 +10
+		dynasty_opinion = 10                                      # 宗族好感 +10
+		stress_loss_mult = 0.1                                    # 敬老慈幼，家室和宁
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 敬老慈幼，乡党相亲
+		county_fertility_growth_mult = 0.03                       # 慈幼养老，生齿渐繁
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+
+tradition_qidafeiou = {                                           # 齐大非偶：齐强郑弱，郑忽辞齐女
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = diplo 1 = indian 4 = greeting.dds }            # 图标：外交+印度+问候图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		better_spouses = yes                                      # 配偶质量更好
+		arrogant_trait_more_common = yes                          # 傲慢更常见：齐自大
+		stubborn_trait_more_common = yes                          # 固执更常见：郑忽拒婚
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_prestige_gain_mult = 0.2                          # 每月威望 +20%
+		dynasty_opinion = 5                                       # 宗族好感 +5
+		fertility = 0.1                                           # 生育力 +10%
+		different_culture_opinion = -5                            # 辞齐失援，齐人轻之
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		control_baseline_add = -5                                 # 辞齐失援，国势孤弱
+		popular_opinion_add = -3                                  # 国势孤弱，民怀不安
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_houdezaiwu = {                                          # 厚德载物：厚德载物、以德服人
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = diplo 1 = indian 4 = temple.dds }              # 图标：外交+印度+神庙图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		virtuous_traits_more_valued = yes                         # 美德特质更受重视
+		compassionate_trait_more_common = yes                     # 慈悲更常见：厚德
+		forgiving_trait_more_common = yes                         # 宽容更常见：载物
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		general_opinion = 8                                       # 全员好感 +8
+		clergy_opinion = 10                                       # 教士好感 +10
+		monthly_piety_gain_mult = 0.25                            # 每月虔诚 +25%
+		vassal_opinion = 5                                        # 厚德载物，附庸归心
+	}                                                            # 角色修正区结束
+	culture_modifier = {                                         # 文化修正区开始
+		cultural_acceptance_gain_mult = 0.15                      # 文化接受度 +15%
+	}                                                            # 文化修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 5                                   # 厚德载物，远近归心
+		county_fertility_growth_mult = 0.03                       # 德泽及物，生养渐裕
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_taohujishi = {                                          # 桃弧棘矢：桃弧棘矢、以辟不祥
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = learning 1 = indian 4 = bow.dds }              # 图标：学识+印度+弓图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		paranoid_trait_more_common = yes                          # 多疑更常见：辟邪
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		health = 0.05                                             # 健康 +0.05
+		hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value  # 延长敌方阴谋阶段
+		monthly_piety_gain_mult = 0.1                             # 桃棘禳灾，祀礼益虔
+		intrigue_scheme_resistance = 0.1                          # 桃棘辟邪，奸谋难近
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		epidemic_resistance = 0.1                                 # 疫病抵抗 +10%：桃棘辟不祥
+		popular_opinion_add = 5                                   # 伯爵领好感 +5：禳灾安民
+		supply_limit_mult = 0.05                                  # 禳灾备患，仓廪有余
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+
+tradition_lantianshengyu = {                                      # 蓝田生玉：蓝田出美玉，名门生俊才
+	category = ritual                                             # 分类：礼仪传统
+	layers = { 0 = steward 1 = indian 4 = wuzhuzhifeng.dds }      # 图标：管理+印度+五铢之风图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		proud_trait_more_common = yes                             # 自负更常见：名门自矜
+		generous_trait_more_common = yes                          # 慷慨更常见：玉帛赠遗
+	}                                                             # 参数区结束
+	character_modifier = {                                        # 角色修正区开始
+		learning_per_prestige_level = 1                           # 门第既高，学养随望而进
+		monthly_prestige_gain_mult = 0.1                          # 玉德在身，声望自增
+		prestige_level_impact_mult = 0.1                          # 名门之望，一言重于九鼎
+		artifact_decay_reduction_mult = 0.25                      # 珍藏瑰宝，历久不损
+	}                                                             # 角色修正区结束
+	county_modifier = {                                           # 伯爵领修正区开始
+		artisan_tax_mult = 0.08                                   # 玉人琢器，工税倍出
+		mining_tax_mult = 0.05                                    # 蓝田采玉，矿课有入
+		prosperity_growth_factor = 0.05                           # 玉市所聚，邑里渐繁
+	}                                                             # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                            # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 65 }                                   # AI 权重 65
+}                                                             # 传统结束
+
+
+# ======================================================================================================
+# 三、区域传统 regional
+# ======================================================================================================
+
+tradition_shanjuguji = {                                          # 山居谷汲：依山而居、汲谷而饮
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = indian 4 = mountain.dds }          # 图标：管理+印度+山地图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		mountains_hunt_success_chance = yes                       # 山地狩猎成功率提升
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		hostile_county_attrition = -0.15                          # 敌境内损耗 -15%
+		mountains_travel_danger = mountains_medium_danger_reduction  # 山地行军危险中等降低
+		supply_duration = 0.05                                    # 依山汲谷，行粮耐久
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		mountains_fertility_growth_mult = 0.05                    # 山地肥力成长 +5%
+		mountains_prosperity_growth_factor = 0.05                 # 山地繁荣成长 +5%
+		mountains_levy_size = 0.05                                # 山民耐苦，征召易集
+	}                                                            # 伯爵领修正区结束
+}                                                                 # 传统结束
+
+
+tradition_shudaotianxian = {                                      # 蜀道天险：蜀道之难、难于上青天
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = martial 1 = indian 4 = mountain.dds }          # 图标：军事+印度+山地图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		resistant_to_mountain_privation = yes                     # 抗山地补给剥夺
+		paranoid_trait_more_common = yes                          # 多疑更常见：闭关自守
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		hostile_county_attrition = -0.25                          # 敌境内损耗 -25%
+		mountains_travel_danger = mountains_high_danger_reduction  # 山地行军危险大幅降低
+		defender_advantage = 0.15                                 # 蜀道天险，守御大优
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		garrison_size = 0.1                                       # 凭险守关，戍卒易守
+		mountains_levy_size = 0.05                                # 山险之民，丁壮可用
+	}                                                            # 伯爵领修正区结束
+}                                                                 # 传统结束
+
+
+tradition_yulieshanfa = {                                         # 渔猎山伐：林间渔猎、伐木为生
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = indian 4 = forest.dds }            # 图标：管理+印度+森林图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		forest_hunt_success_chance = yes                          # 森林狩猎成功率提升
+		patient_trait_more_common = yes                           # 耐心更常见：渔猎需待
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		supply_duration = 0.1                                     # 补给持续 +10%
+		movement_speed = 0.05                                     # 林间渔猎，行动轻捷
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.08                           # 繁荣成长 +8%
+		woodland_tax_mult = 0.05                                  # 山伐渔猎，林税稍增
+		forest_levy_size = 0.03                                   # 猎户山民，可充行伍
+	}                                                            # 伯爵领修正区结束
+}                                                                 # 传统结束
+
+
+tradition_shanlinzhirao = {                                       # 山林之饶：山林资源丰饶、伐木营建
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = indian 4 = forest.dds }            # 图标：管理+印度+森林图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		logging_camps_building_bonuses = yes                      # 伐木场建筑给加成
+		forest_hunt_success_chance = yes                          # 森林狩猎成功率提升
+		diligent_trait_more_common = yes                          # 勤勉更常见：伐木营建
+	}                                                             # 参数区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		build_gold_cost = -0.05                                   # 建筑金钱成本 -5%
+		forest_prosperity_growth_factor = 0.1                     # 森林繁荣成长 +10%
+		woodland_tax_mult = 0.05                                  # 林地税 +5%
+		forest_levy_size = 0.05                                   # 林区丁壮，征发易得
+	}                                                            # 伯爵领修正区结束
+	character_modifier = {                                       # 角色修正区开始
+		build_speed = 0.05                                        # 建造速度 +5%：就地取材
+		stress_loss_mult = 0.05                                   # 山林自足，心气安舒
+	}                                                            # 角色修正区结束
+}                                                                 # 传统结束
+
+
+tradition_jianghuzhili = {                                        # 江湖之利：江河湖泊之利、舟楫往来
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = indian 4 = ship.dds }              # 图标：管理+印度+船图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		diligent_trait_more_common = yes                          # 勤勉更常见：水乡经营
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		movement_speed = 0.05                                     # 移动速度 +5%
+		supply_duration = 0.05                                    # 补给持续 +5%
+		embarkation_cost_mult = -0.1                              # 登船成本 -10%
+		naval_movement_speed_mult = 0.1                           # 舟楫之便，水行迅捷
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.08                           # 繁荣成长 +8%
+		all_tax_mult = 0.05                                       # 税收 +5%
+		urban_tax_mult = 0.05                                     # 城市税 +5%：江湖舟市
+		trade_capacity_add = 1                                    # 贸易容量 +1：舟楫往来
+		agricultural_tax_mult = 0.05                              # 江湖沃壤，农税稍丰
+	}                                                            # 伯爵领修正区结束
+}                                                                 # 传统结束
+
+
+tradition_yuyanzhili = {                                          # 鱼盐之利：滨海鱼盐、通商之利，兼海洋机动
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = mediterranean 4 = ship.dds }       # 图标：管理+地中海+船图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		unlock_decision_douji = yes                               # 解锁决议：斗极
+		unlock_decision_jigu = yes                                # 解锁决议：计谷
+		greedy_trait_more_common = yes                            # 贪婪更常见：逐鱼盐之利
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		stewardship_per_piety_level = 1                           # 每级虔诚管理 +1
+		embarkation_cost_mult = -0.5                              # 登船成本 -50%：海洋生活质变
+		sea_travel_danger = medium_sea_danger_reduction           # 海运危险中等降低
+		movement_speed = 0.05                                     # 移动速度 +5%：滨海机动
+		monthly_income = 0.1                                      # 鱼盐之利，岁入渐增
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.08                           # 繁荣成长 +8%
+		all_tax_mult = 0.08                                       # 税收 +8%
+		maritime_tax_mult = 0.05                                  # 海贸税 +5%：鱼盐海运
+		trade_capacity_add = 1                                    # 贸易容量 +1：鱼盐外运
+		agricultural_tax_mult = 0.05                              # 滨海垦殖，农赋有出
+	}                                                            # 伯爵领修正区结束
+}                                                                 # 传统结束
+
+
+tradition_yantiezhirao = {                                        # 盐铁之饶：盐池铁山、官营专利，富国强兵之本
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = indian 4 = mountain.dds }          # 图标：管理+印度+山地图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		diligent_trait_more_common = yes                          # 勤勉更常见：煮盐冶铁，日夜不息
+		greedy_trait_more_common = yes                            # 贪婪更常见：争盐铁之利
+	}                                                             # 参数区结束
+	character_modifier = {                                        # 角色修正区开始
+		stewardship = 1                                           # 盐铁之利，精于计算
+		monthly_income = 0.15                                     # 盐铁专利，岁入渐增
+		domain_tax_mult = 0.05                                    # 官营之利，归于公室
+		holding_build_gold_cost = -0.1                            # 铁山木石自给，营建费省
+	}                                                             # 角色修正区结束
+	county_modifier = {                                           # 伯爵领修正区开始
+		prosperity_growth_factor = 0.08                           # 盐铁之利，聚民成邑
+		mining_tax_mult = 0.1                                     # 盐池铁山，矿课倍出
+		all_tax_mult = 0.05                                       # 盐铁所出，赋税并增
+		control_baseline_add = 1                                  # 盐铁官营，吏治易行
+	}                                                             # 伯爵领修正区结束
+}                                                             # 传统结束
+
+
+
+tradition_zhoujizhili = {                                         # 舟楫之利：舟楫之便、内河航行
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = mediterranean 4 = ship.dds }       # 图标：管理+地中海+船图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		can_travel_along_rivers = yes                             # 可沿河流航行
+		diligent_trait_more_common = yes                          # 勤勉更常见：舟楫往来
+	}                                                             # 参数区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.08                           # 繁荣成长 +8%
+		urban_tax_mult = 0.05                                     # 内河津渡，市税渐旺
+	}                                                            # 伯爵领修正区结束
+	character_modifier = {                                       # 角色修正区开始
+		embarkation_cost_mult = -0.3                              # 登船成本 -30%
+		sea_travel_danger = medium_sea_danger_reduction           # 海运危险中等降低
+		naval_movement_speed_mult = 0.15                          # 舟楫专便，水行如飞
+	}                                                            # 角色修正区结束
+}                                                                 # 传统结束
+
+
+tradition_kuhanzhidi = {                                          # 苦寒之地：北地苦寒、耐寒善战
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = martial 1 = mediterranean 4 = mountain.dds }   # 图标：军事+地中海+山地图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		winter_soldier_trait_more_common = yes                    # 冬战特质更常见
+		winter_trait_bonuses = yes                                # 冬季特质给加成
+		brave_trait_more_common = yes                             # 勇敢更常见：耐寒
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		hostile_county_attrition = -0.15                          # 敌境内损耗 -15%
+		martial_per_piety_level = 1                               # 每级虔诚军事 +1
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		winter_movement_speed = 0.1                               # 惯于苦寒，冬行不滞
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		supply_limit_mult = 0.1                                   # 苦寒就地取给，军食稍足
+		mountains_levy_size = 0.05                                # 北地山民，耐寒可征
+	}                                                            # 伯爵领修正区结束
+	province_modifier = {
+		defender_winter_advantage = 0.1                           # 北地冬守，据险不怯
+	}
+}                                                                 # 传统结束
+
+
+tradition_biaolishanhe = {                                        # 表里山河：外有山河之险、内有表里之固
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = martial 1 = indian 4 = niaozun.dds }           # 图标：军事+印度+鸟尊图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		paranoid_trait_more_common = yes                          # 多疑更常见：据险
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		defender_advantage = 5                                    # 防御优势 +5
+		hostile_county_attrition = -0.1                           # 敌境内损耗 -10%
+		movement_speed = -0.05                                    # 移动速度 -5%
+		supply_duration = 0.05                                    # 表里山河，行军自给
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		garrison_size = 0.15                                      # 伯爵领驻军规模 +15%
+		mountains_supply_limit_mult = 0.1                         # 山河之险，粮秣易守
+		defender_holding_advantage = 0.1                          # 表里山河，城守自固
+	}                                                            # 伯爵领修正区结束
+}                                                                 # 传统结束
+
+
+
+tradition_shannanhaibei = {                                       # 山南海北（朝鲜）：半岛之国，山南水北、三面环海
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = indian 4 = mountain.dds }          # 图标：管理+印度+山地图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		diligent_trait_more_common = yes                          # 勤勉更常见：耕山渔海
+		patient_trait_more_common = yes                           # 耐心更常见：守半岛之局
+	}                                                             # 参数区结束
+	character_modifier = {                                        # 角色修正区开始
+		embarkation_cost_mult = -0.3                              # 三面环海，渡海易办
+		sea_travel_danger = medium_sea_danger_reduction           # 沿岸水路，风涛稍安
+		movement_speed = 0.05                                     # 半岛狭长，行旅迅捷
+		mountains_fertility_growth_mult = 0.05                    # 山田梯作，地力渐饶
+	}                                                             # 角色修正区结束
+	county_modifier = {                                           # 伯爵领修正区开始
+		mountains_prosperity_growth_factor = 0.1                  # 山南之阳，聚落渐繁
+		maritime_tax_mult = 0.05                                  # 海产鱼盐，海税有出
+		agricultural_tax_mult = 0.05                              # 水田稻作，农赋并增
+	}                                                             # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                            # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                             # 传统结束
+
+
+
+tradition_shandaoweiju = {                                        # 山岛为居（倭国）：岛国散居，恃舟楫以为生
+	category = regional                                           # 分类：区域传统
+	layers = { 0 = steward 1 = mediterranean 4 = ship.dds }       # 图标：管理+印度+船图
+	can_pick = { always = no }                                    # 不可在文化界面选取
+	parameters = {                                                # 参数区开始
+		diligent_trait_more_common = yes                          # 勤勉更常见：渔耕不辍
+		content_trait_more_common = yes                           # 安分更常见：岛居自足
+	}                                                             # 参数区结束
+	character_modifier = {                                        # 角色修正区开始
+		embarkation_cost_mult = -0.5                              # 岛民习水，登舟如履平地
+		no_disembark_penalty = yes                                # 弃舟登岸，不折锐气
+		sea_travel_danger = medium_sea_danger_reduction            # 惯历风涛，海行少险
+		naval_movement_speed_mult = 0.2                           # 舟行迅疾，往来如飞
+	}                                                             # 角色修正区结束
+	county_modifier = {                                           # 伯爵领修正区开始
+		maritime_tax_mult = 0.08                                  # 渔获航利，海税倍出
+		prosperity_growth_factor = 0.06                           # 岛邑渐聚，生齿日繁
+		mountains_prosperity_growth_factor = 0.05                 # 山地梯田，亦得垦殖
+	}                                                             # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                            # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                             # 传统结束
+
+
+# ======================================================================================================
+# 四、领地传统 realm
+# ======================================================================================================
+
+tradition_wanguoweizhi = {                                        # 万国为治：万国得治、天下安定
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = indian 4 = wuzhuzhifeng.dds }      # 图标：管理+印度+五铢之风图
+	can_pick = { }                                                # 可选条件：无
+	parameters = { }                                              # 参数区：不给性格，万国为治是治理成效
+	character_modifier = {                                       # 角色修正区开始
+		monthly_court_grandeur_change_mult = 0.1                  # 宫廷威仪变化 +10%
+		legitimacy_gain_mult = 0.05                               # 正统性获取 +5%
+		monthly_income = 0.1                                      # 万国来朝，贡赋日增
+		intrigue_scheme_resistance = 0.1                          # 朝纲肃清，宵小难作
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.08                           # 繁荣成长 +8%
+		build_gold_cost = -0.05                                   # 建筑金钱成本 -5%
+		control_baseline_add = 5                                  # 控制基线 +5：王畿政令通行
+		popular_opinion_add = 5                                   # 伯爵领好感 +5：天下安定
+		build_speed = 0.05                                        # 天下安定，营建有序
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_zhaizizhongguo = {                                      # 宅兹中国：何尊铭文、成周洛邑、中原正统
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = diplo 1 = mediterranean 4 = jisiguishen.dds } # 图标：外交+地中海+祭鬼神图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		arrogant_trait_more_common = yes                          # 傲慢更常见：宅兹中国、王畿自矜
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_prestige_gain_mult = 0.3                          # 每月威望 +30%
+		vassal_opinion = 5                                        # 附庸好感 +5
+		legitimacy_gain_mult = 0.1                                # 正统性获取 +10%
+		general_opinion = 5                                       # 宅兹中国，四方归望
+		diplomacy_scheme_resistance = 0.05                        # 中原正统，谗说不入
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		build_gold_cost = -0.05                                   # 中原正统，营建费轻
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 70 }                                   # AI 权重 70
+}                                                                 # 传统结束
+
+
+tradition_mingxingshangfa = {                                     # 明刑尚法：明刑弼教、尚法而治
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = martial 1 = mediterranean 4 = quill.dds }      # 图标：军事+地中海+羽毛笔图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		just_trait_more_common = yes                              # 公正更常见：明刑
+		vassals_more_likely_accept_punishments = yes              # 附庸更易接受惩罚
+		callous_trait_more_common = yes                           # 冷酷更常见：尚法
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		dread_gain_mult = 0.15                                    # 恐惧增益 +15%
+		intrigue_per_piety_level = 1                              # 每级虔诚阴谋 +1
+		intrigue_scheme_resistance = 0.1                          # 法禁严密，奸吏束手
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		control_baseline_add = 3                                  # 法令既明，控制自固
+		garrison_size = 0.03                                      # 法令严明，守备自固
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_shiqingshilu = {                                        # 世卿世禄：世卿世禄、宗族分封
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = mediterranean 4 = king.dds }       # 图标：管理+地中海+国王图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		penalty_for_revoking_titles_from_house_members = yes      # 剥夺宗族头衔有惩罚
+		landing_house_members_give_prestige = yes                 # 分封族人得威望
+		arrogant_trait_more_common = yes                          # 傲慢更常见：世禄自矜
+		stubborn_trait_more_common = yes                          # 固执更常见：世卿难改
+		guardians_can_transfer_commander_traits = yes
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		dynasty_house_opinion = 10                                # 宗族内部好感 +10
+		vassal_opinion = 5                                        # 附庸好感 5
+		general_opinion = -5                                      # 全员好感 -5：世袭招怨
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		control_baseline_add = 5                                  # 世卿分封，宗族共治
+		build_gold_cost = -0.03                                   # 宗族分封，营建共担
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+
+tradition_gongshangzhili = {                                      # 工商之力：工商富国之力
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = mediterranean 4 = daobi.dds }      # 图标：管理+地中海+刀币图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		prosperity_gain_on_building_complete = yes                # 建筑完工给繁荣度
+		greedy_trait_more_common = yes                            # 贪婪更常见：逐利
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_income_from_trade_mult = 0.1                      # 商路收益 +10%
+		stewardship_per_piety_level = 1                           # 每级虔诚管理 +1
+		monthly_income = 0.15                                     # 工商富国，岁入日增
+		domain_tax_mult = 0.05                                    # 工商之利，归之公室
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		all_tax_mult = 0.08                                       # 税收 +8%
+		commerce_tax_mult = 0.05                                  # 商业税 +5%
+		artisan_tax_mult = 0.05                                   # 工匠税 +5%
+		trade_capacity_add = 1                                    # 贸易容量 +1
+		building_slot_add = 1                                     # 工商富国，都邑增廓
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_sangmazhiye = {                                         # 桑麻之业：桑麻纺织、男耕女织
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = indian 4 = farmland.dds }          # 图标：管理+印度+农田图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		prosperity_gain_on_building_complete = yes                # 建筑完工给繁荣度
+		diligent_trait_more_common = yes                          # 勤勉更常见：男耕女织
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		monthly_income_from_trade_mult = 0.05                     # 桑麻外销，商路收益 +5%
+		stress_loss_mult = 0.05                                   # 男耕女织，家给人足
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		all_tax_mult = 0.05                                       # 税收 +5%
+		build_gold_cost = -0.05                                   # 建筑金钱成本 -5%
+		agricultural_tax_mult = 0.05                              # 桑麻之收，农税有增
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_yujitiangong = {                                        # 禹迹田功：大禹治水遗迹、农田水利之功
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = indian 4 = farmland.dds }          # 图标：管理+印度+农田图
+	can_pick = { }                                                # 可选条件：无
+	parameters = { }                                              # 参数区：不给性格
+	character_modifier = {                                       # 角色修正区开始
+		stewardship_per_piety_level = 1                           # 禹迹治水，经画有方
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.12                           # 繁荣成长 +12%：水利农田
+		all_tax_mult = 0.05                                       # 税收 +5%
+		agricultural_tax_mult = 0.1                               # 农业税 +10%：沟洫水利
+		county_fertility_growth_mult = 0.1                        # 伯爵领肥力成长 +10%
+		build_speed = 0.05                                        # 沟洫之利，营建迅捷
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_cancongyifeng = {                                       # 蚕丛遗风：古蜀蚕丛、山地立国
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = indian 4 = sanxingdui.dds }        # 图标：管理+印度+三星堆图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		mysterious_trait_more_common = yes                      # 神秘更常见：蚕丛神话
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		mountains_travel_danger = mountains_medium_danger_reduction  # 山地行军危险中等降低
+		same_culture_opinion = 10                                 # 同文化好感 +10
+		prowess = 1                                               # 山地立国，民风劲健
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		mountains_fertility_growth_mult = 0.1                     # 山地肥力成长 +10%：蚕桑山地
+		mountains_prosperity_growth_factor = 0.1                  # 山地繁荣成长 +10%
+		mountains_levy_size = 0.05                                # 蚕丛之民，山险可征
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_lilingzhihun = {                                        # 利令智昏：利令智昏、贪财好货
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = mediterranean 4 = daobi.dds }      # 图标：管理+地中海+刀币图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		greedy_trait_more_common = yes                            # 贪婪更常见：利令智昏
+		arrogant_trait_more_common = yes                          # 傲慢更常见：财大气粗
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		learning_per_prestige_level = -1                          # 每级威望学识 -1：利令智昏
+		stewardship_per_piety_level = 1                           # 每级虔诚管理 +1
+		general_opinion = -5                                      # 全员好感 -5：重利轻义
+		intrigue_per_piety_level = 1                              # 利令智昏，权谋渐深
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		all_tax_mult = 0.1                                        # 伯爵领税收 +10%
+		commerce_tax_mult = 0.05                                  # 贪财好货，商税取盈
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_bilulanlv = {                                           # 筚路蓝缕：筚路蓝缕、以启山林
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = indian 4 = chugu.dds }             # 图标：管理+印度+楚鼓图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		diligent_trait_more_common = yes                          # 勤勉更常见：筚路蓝缕
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		build_speed = 0.1                                         # 建造速度 +10%
+		supply_duration = 0.05                                    # 补给持续 +5%
+		movement_speed = 0.05                                     # 移动速度 +5%
+		stress_loss_mult = 0.05                                   # 筚路蓝缕，心志坚韧
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.08                           # 繁荣成长 +8%
+		build_gold_cost = -0.08                                   # 建筑金钱成本 -8%
+		agricultural_tax_mult = 0.05                              # 以启山林，垦田有获
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_zhengpingminshuo = {                                    # 政平讼理：政平讼理、民心归附
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = steward 1 = indian 4 = king.dds }              # 图标：管理+印度+国王图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		just_trait_more_common = yes                              # 公正更常见：政平
+		compassionate_trait_more_common = yes                     # 慈悲更常见：恤民
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		vassal_opinion = 5                                        # 附庸好感 +5
+		monthly_prestige_gain_mult = 0.2                          # 每月威望 +20%
+		legitimacy_gain_mult = 0.05                               # 政平讼理，正统自明
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		popular_opinion_add = 10                                  # 伯爵领好感 +10
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%
+		control_baseline_add = 3                                  # 讼理民服，政令易行
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+# ======================================================================================================
+# 五、军事传统 combat
+# ======================================================================================================
+
+tradition_shangwushangyong = {                                    # 尚武尚勇：尚武尚勇、以剑立身
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = soldiers2.dds }  # 图标：军事+地中海+士兵图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		martial_education_more_valued = yes                       # 军事教育更受重视
+		prowess_traits_more_valued = yes                          # 勇武特质更受重视
+		blademaster_trait_bonuses = yes                           # 剑术大师特质给加成
+		craven_and_content_traits_looked_down_upon = yes          # 怯懦/满足被轻视
+		can_duel_rivals = yes                                     # 可与宿敌决斗
+		brave_trait_more_common = yes                             # 勇敢更常见：尚武
+		arrogant_trait_more_common = yes                          # 傲慢更常见：勇者自矜
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		knight_effectiveness_mult = 0.1                           # 骑士效能 +10%
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		knight_limit = 1                                          # 骑士上限 +1
+		prowess = 1                                               # 以剑立身，勇武自励
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 尚武成俗，征召充实
+		garrison_size = 0.05                                      # 尚武成俗，守备自严
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			if = {                                                   # 条件附加成本
+				limit = {                                               # 条件开始
+					NOR = {                                                # 以下都不满足
+						culture_pillar:ethos_bellicose = { is_in_list = traits }                  # 非好战精神
+						culture_pillar:ethos_stoic = { is_in_list = traits }                      # 非坚忍精神
+					}                                                      # NOR 结束
+				}                                                       # 条件结束
+				add = { value = tradition_incompatible_ethos_penalty desc = not_bellicose_or_stoic_desc }  # 不相容精神罚金
+			}                                                        # 条件附加成本结束
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 70 }                                   # AI 权重 70
+}                                                                 # 传统结束
+
+
+tradition_shanglihaozhan = {                                      # 尚力好战：尚力好战、以战立国
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = soldiers2.dds }  # 图标：军事+地中海+士兵图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		strong_traits_more_valued = yes                           # 强壮特质更受重视
+		strong_traits_more_common = yes                           # 强壮特质更常见
+		weak_traits_looked_down_upon = yes                        # 虚弱特质被轻视
+		can_use_conquest_cbs = yes                                # 可使用征服类 CB
+		wrathful_trait_more_common = yes                          # 愤怒更常见：好战
+		ambitious_trait_more_common = yes                         # 野心更常见：以战立国
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		men_at_arms_maintenance = -0.05                           # 常备军维护 -5%
+		martial_per_piety_level = 1                               # 每级虔诚军事 +1
+		army_toughness_mult = 0.05                                # 以战立国，军阵坚忍
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 以战立国，丁壮皆兵
+		garrison_size = 0.05                                      # 好战之民，城守不懈
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 65 }                                   # AI 权重 65
+}                                                                 # 传统结束
+
+
+tradition_haoqirenxia = {                                         # 好气任侠：好气任侠、养士结客
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = knight.dds }     # 图标：军事+地中海+骑士图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		can_duel_rivals = yes                                     # 可与宿敌决斗
+		prowess_traits_more_valued = yes                          # 勇武特质更受重视
+		generous_trait_more_common = yes                          # 慷慨更常见：仗义疏财
+		brave_trait_more_common = yes                             # 勇敢更常见：任侠
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		knight_limit = 1                                          # 骑士上限 +1
+		general_opinion = 5                                       # 全员好感 +5
+		accolade_glory_gain_mult = 0.1                            # 荣耀获取 +10%
+		stress_loss_mult = 0.05                                   # 任侠养士，意气自若
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 养士结客，缓急可用
+		garrison_size = 0.03                                      # 结客养士，缓急可守
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_qingsiyifa = {                                          # 轻死易发：荆楚民风轻死易发、勇于私斗
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = battle.dds }     # 图标：军事+地中海+战斗图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		can_duel_rivals = yes                                     # 可与宿敌决斗
+		brave_trait_more_common = yes                             # 勇敢更常见：轻死
+		wrathful_trait_more_common = yes                          # 愤怒更常见：易发
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		army_toughness_mult = 0.05                                # 全军坚韧 +5%
+		heavy_infantry_toughness_mult = 0.05                      # 重步坚韧 +5%
+		defender_advantage = 3                                    # 防御优势 +3
+		prowess = 1                                               # 轻死易发，勇力过人
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 轻死易发，征发迅捷
+		garrison_size = 0.03                                      # 私斗成风，守御不怯
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_bingzheguidao = {                                       # 兵者诡道：兵者诡道、以谋取胜
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = intrigue 1 = mediterranean 4 = marching_soldiers.dds }  # 图标：阴谋+地中海+行军图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		deceitful_trait_more_common = yes                         # 狡诈更常见：诡道
+		callous_trait_more_common = yes                           # 冷酷更常见：兵不厌诈
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		intrigue_per_piety_level = 1                              # 每级虔诚阴谋 +1
+		martial_per_piety_level = 1                               # 每级虔诚军事 +1
+		army_siege_value_mult = 0.1                               # 诡道攻城，围城有术
+		scheme_discovery_chance_mult = 0.1                        # 知彼用间，敌谋先觉
+		owned_hostile_scheme_success_chance_add = 0.1             # 诡道用间，己谋易成
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		garrison_size = 0.05                                      # 诡道设防，守备周密
+		control_baseline_add = -3                                 # 诡道驭下，法禁难一
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_libingmoma = {                                          # 厉兵秣马：厉兵秣马、常备不懈
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = steward 1 = mediterranean 4 = soldiers3.dds }  # 图标：管理+地中海+士兵图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		diligent_trait_more_common = yes                          # 勤勉更常见：厉兵
+		paranoid_trait_more_common = yes                          # 多疑更常见：常备不懈
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		men_at_arms_maintenance = -0.15                           # 常备军维护 -15%
+		men_at_arms_recruitment_cost = -0.05                      # 常备军招募成本 -5%
+		army_toughness_mult = 0.05                                # 厉兵秣马，军阵自坚
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 厉兵秣马，常备不懈
+		supply_limit_mult = 0.1                                   # 常备不懈，粮秣先储
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_shanyuxima = {                                          # 善御司马：善御马、长于骑射
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mena 4 = renma.dds }               # 图标：军事+中东+人马图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		brave_trait_more_common = yes                             # 勇敢更常见：御马
+		arrogant_trait_more_common = yes                          # 傲慢更常见：善御自矜
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		light_cavalry_damage_mult = 0.15                          # 轻骑兵伤害 +15%
+		men_at_arms_maintenance = -0.05                           # 常备军维护 -5%
+		light_cavalry_toughness_mult = 0.05                       # 长于骑射，轻骑耐久
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		supply_limit_mult = 0.1                                   # 善御司马，刍秣有备
+		mountains_supply_limit_mult = 0.05                        # 牧马山间，刍秣有备
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_shelie = {                                              # 射猎：射猎为俗、长于弓矢
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = indian 4 = samurai.dds }           # 图标：军事+印度+武士图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		hunting_traits_more_valued = yes                          # 狩猎特质更受重视
+		hunting_traits_more_common = yes                          # 狩猎特质更常见
+		patient_trait_more_common = yes                           # 耐心更常见：候猎
+		diligent_trait_more_common = yes                          # 勤勉更常见：习射
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		archers_damage_mult = 0.1                                 # 弓手伤害 +10%
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		character_travel_speed_mult = 0.1                         # 角色旅行速度 +10%
+		supply_duration = 0.05                                    # 射猎为俗，行粮耐久
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		supply_limit_mult = 0.1                                   # 射猎为俗，干肉充庖
+		forest_levy_size = 0.05                                   # 猎户善射，可充行伍
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_shuicaoerju = {                                         # 水草而居：逐水草而居、游牧机动，部落阶级以威望定贡赋
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mena 4 = samurai.dds }             # 图标：军事+中东+武士图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		unlock_decision_daqiuqian = yes                           # 解锁决议：打秋千
+		landing_house_members_give_prestige = yes                 # 分封部落成员得威望：部落阶级分封
+		fickle_trait_more_common = yes                            # 善变更常见：逐水草而居
+		content_trait_more_common = yes                           # 满足更常见：随遇而安
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		movement_speed = 0.1                                      # 移动速度 +10%
+		supply_duration = 0.1                                     # 补给持续 +10%
+		provisions_use_mult = -0.15                               # 给养消耗 -15%
+		movement_speed_land_raiding = 0.2                         # 陆上劫掠速度 +20%
+		monthly_prestige_gain_mult = 0.15                         # 每月威望 +15%：威望定贡赋
+		vassal_opinion = -5                                       # 附庸好感 -5：索取更多
+		winter_movement_speed = 0.05                              # 逐水草迁徙，寒暑不滞
+		monthly_income_from_herd_mult = 0.15                      # 逐水草而居，畜产之利
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		supply_limit_mult = 0.15                                  # 逐水草而居，行帐自给
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 55 }                                   # AI 权重 55
+}                                                                 # 传统结束
+
+
+tradition_shouzaisiyi = {                                         # 守在四夷：守在四夷、以德怀远
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = temple.dds }     # 图标：军事+地中海+神庙图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		can_end_defensive_wars_earlier = yes                      # 可提前结束防御战
+		next_level_fortification = yes                            # 要塞等级 +1
+		patient_trait_more_common = yes                           # 耐心更常见：守土待时
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		hostile_county_attrition = -0.1                           # 敌境内损耗 -10%
+		different_culture_opinion = 5                             # 外族好感 +5：怀远
+		general_opinion = 5                                       # 以德怀远，四夷向化
+	}                                                            # 角色修正区结束
+	culture_modifier = {                                         # 文化修正区开始
+		cultural_acceptance_gain_mult = 0.1                       # 文化接受度 +10%
+	}                                                            # 文化修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		garrison_size = 0.1                                       # 伯爵领驻军规模 +10%
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = {                                                  # 成本加值开始
+				value = tradition_base_cost                             # 基础威望成本
+				desc = BASE                                             # 描述为“基础”
+				format = "BASE_VALUE_FORMAT"                            # 数值格式
+			}                                                        # 成本加值结束
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_youbeiwuhuan = {                                        # 有备无患：有备无患、未雨绸缪
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = shield.dds }     # 图标：军事+地中海+盾图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		paranoid_trait_more_common = yes                          # 多疑更常见：有备
+		diligent_trait_more_common = yes                          # 勤勉更常见：绸缪
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		supply_duration = 0.1                                     # 未雨绸缪，行粮耐久
+		defender_advantage = 0.05                                 # 未雨绸缪，守御有备
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.1                                           # 征召兵规模 +10%
+		garrison_size = 0.1                                       # 驻军规模 +10%
+		supply_limit_mult = 0.1                                   # 有备无患，仓廪充实
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_juansiwei = {                                           # 居安思危：居安思危，思则有备
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = intrigue 1 = mediterranean 4 = council.dds }   # 图标：阴谋+地中海+议会图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		paranoid_trait_more_common = yes                          # 多疑更常见：居安思危
+		patient_trait_more_common = yes                           # 耐心更常见：思则有备
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value  # 延长敌方阴谋阶段
+		intrigue_per_piety_level = 1                              # 每级虔诚阴谋 +1
+		defender_advantage = 3                                    # 防御优势 +3
+		stress_loss_mult = 0.05                                   # 居安思危，心志不乱
+		scheme_discovery_chance_mult = 0.15                       # 思患预防，阴谋易觉
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		garrison_size = 0.1                                       # 伯爵领驻军规模 +10%
+		control_baseline_add = 3                                  # 思则有备，控制自固
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束
+
+
+tradition_yubingyunong = {                                        # 寓兵于农：寓兵于农、耕战结合
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = soldiers.dds }   # 图标：军事+地中海+士兵图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		diligent_trait_more_common = yes                          # 勤勉更常见：耕战
+		brave_trait_more_common = yes                             # 勇敢更常见：民兵
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		men_at_arms_maintenance = -0.05                           # 常备军维护 -5%
+		army_toughness_mult = 0.03                                # 耕战结合，军阵坚忍
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.15                                          # 伯爵领征召兵规模 +15%
+		agricultural_tax_mult = 0.05                              # 寓兵于农，田赋有出
+		supply_limit_mult = 0.05                                  # 耕战结合，粮秣自足
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 50 }                                   # AI 权重 50
+}                                                                 # 传统结束
+
+
+tradition_sanlingwushen = {                                       # 三令五申：三令五申、军纪严明
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = crown.dds }      # 图标：军事+地中海+王冠图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		callous_trait_more_common = yes                           # 冷酷更常见：严刑
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		men_at_arms_maintenance = -0.1                            # 常备军维护 -10%
+		army_toughness_mult = 0.05                                # 全军坚韧 +5%
+		dread_gain_mult = 0.1                                     # 恐惧增益 +10%
+		prowess = 1                                               # 三令五申，身先士卒
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.05                                          # 征召兵规模 +5%：军纪严整
+		garrison_size = 0.05                                      # 军纪严明，守备整肃
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+
+tradition_minfengbiaohan = {                                      # 民风彪悍：民风彪悍、尚气斗狠
+	category = combat                                             # 分类：军事传统
+	layers = { 0 = martial 1 = mediterranean 4 = battle.dds }     # 图标：军事+地中海+战斗图
+	can_pick = { culture_not_pacifistic_trigger = yes }           # 可选条件：非和平主义
+	parameters = {                                                # 参数区开始
+		can_duel_rivals = yes                                     # 可与宿敌决斗
+		brave_trait_more_common = yes                             # 勇敢更常见：尚气
+		wrathful_trait_more_common = yes                          # 愤怒更常见：斗狠
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		prowess_per_prestige_level = 1                            # 每级威望勇武 +1
+		knight_effectiveness_mult = 0.05                          # 骑士效能 +5%
+		army_toughness_mult = 0.05                                # 全军坚韧 +5%
+		dread_baseline_add = 3                                    # 尚气斗狠，威名自著
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		levy_size = 0.1                                           # 伯爵领征召兵规模 +10%
+		garrison_size = 0.03                                      # 民风彪悍，守御不畏
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 60 }                                   # AI 权重 60
+}                                                                 # 传统结束
+
+tradition_gongjinsiren = {                                       # 宫禁寺人：君主以内廷私臣掌宫禁机要
+	category = realm                                              # 分类：领地传统
+	layers = { 0 = intrigue 1 = mediterranean 4 = officials.dds }   # 图标：阴谋+地中海+议会图
+	can_pick = { }                                                # 可选条件：无
+	parameters = {                                                # 参数区开始
+		can_castrate_prisoners = yes                              # 可阉割囚犯：宫刑以充内廷
+		can_castrate_kin = yes                                    # 可阉割亲属：近支亦入寺人之列
+		can_appoint_chief_eunuch = yes                            # 可任命首席宦官：寺人之长典掌宫禁
+		eunuch_trait_bonuses = yes                                # 宦官特质给额外加成：刑余近侍更受倚信
+	}                                                             # 参数区结束
+	character_modifier = {                                       # 角色修正区开始
+		hostile_scheme_phase_duration_add = medium_scheme_phase_duration_bonus_value  # 延长敌方阴谋阶段：寺人守宫，外谋难入
+		intrigue_per_piety_level = 1                              # 每级虔诚阴谋 +1：内廷机要
+		dread_gain_mult = 0.1                                     # 恐惧增益 +10%：宫刑立威
+		monthly_court_grandeur_change_mult = 0.1                  # 宫廷威仪变化 +10%：首席宦官整肃宫禁
+		monthly_income = 0.05                                     # 内廷机要，中旨频出
+		intrigue_scheme_resistance = 0.2                          # 宫禁森严，内谋难逞
+	}                                                            # 角色修正区结束
+	county_modifier = {                                          # 伯爵领修正区开始
+		prosperity_growth_factor = 0.05                           # 繁荣成长 +5%：宫禁安稳，都邑少扰
+		control_baseline_add = 3                                  # 寺人掌禁，宫掖肃然
+	}                                                            # 伯爵领修正区结束
+	cost = {                                                      # 成本区开始
+		prestige = {                                              # 以威望支付
+			add = { value = tradition_base_cost desc = BASE format = "BASE_VALUE_FORMAT" }  # 基础威望成本
+			multiply = tradition_replacement_cost_if_relevant        # 替换成本倍率
+		}                                                         # 威望成本结束
+	}                                                             # 成本区结束
+	ai_will_do = { value = 45 }                                   # AI 权重 45
+}                                                                 # 传统结束

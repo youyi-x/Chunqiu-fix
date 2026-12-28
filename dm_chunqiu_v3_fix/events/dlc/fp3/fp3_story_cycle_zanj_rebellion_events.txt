@@ -1,0 +1,34 @@
+﻿namespace = fp3_story_cycle_zanj_rebellion_events
+
+### Ali Ibn Muhammad and Zanj Rebellion Setup
+fp3_story_cycle_zanj_rebellion_events.0001 = {
+	scope = none
+	hidden = yes
+
+	immediate = {
+		spawn_zanj_leader_character_effect = yes
+		
+
+		
+		
+	}
+}
+
+### Ali Ibn Muhammad riling up locals in Basra
+
+
+### Setup to find correct scope for event 0004 and check if Ali is dead or imprisoned
+
+
+### Ali Ibn Muhammad claims divinity
+
+
+### Setup event to find the correct scope and check if Ali or the current Zanj Leader is dead or imprisoned
+
+
+### A Zanj Steps Forth
+
+
+
+
+### The Zanj Rebellion

@@ -1,0 +1,486 @@
+﻿# ============================================================
+# 大梦春秋 · 宗庙（zm）—— scripted_effects·【身后自动入庙 + AI 补庙】
+# 本文件包含（2 个）：
+#   · zm_ai_fill_one_slot_effect
+#   · zm_auto_enshrine_effect
+# ============================================================
+
+# ============================================================
+# AI 补庙（每次只补一位空位）—— 供 zm_ai_fill_decision
+# （common/decisions/ZongMiao/zm_decisions.txt）调用。
+# ★ 只填空位：绝不撤位（remove_slot_*）、绝不改立（覆盖已占位）、
+#   绝不碰永世不祧（bukiao_*）。
+# 补位优先级：
+#   〇、【太祖优先】太祖位虚位，且本家族创始人恰是本人主要头衔的历任同家族
+#      持有者（已故 · 未入庙）→ 直接以创始人立太祖，本次即收工。
+#      put_taizu_effect 会自动带上「永世不祧」（太祖之庙百世不迁）。
+#   一、否则按位序补昭穆最早的空位：昭一 → 穆一 → 昭二 → 穆二 →（七庙）昭三 → 穆三
+# 选人：本人【主要头衔】的历任持有者中，与当国者【同家族（house）】的亡者，取头衔最高者。
+#   ★ 候选须已成年（is_adult = yes）：未成年（夭折）者不入庙 —— GUI 候选同此口径。
+#   ★ 候选池**只有这一条来源**（无其它兜底）——
+#     没有这样的先人、或他们都已经入庙 → 本次**不补**（无法附庙）。
+#     决议侧另以 zm_has_fumiao_candidate_trigger / zm_taizu_candidate_trigger
+#     判「该不该显示」，故不会出现"决议显示着却永远做不成事"的空跑。
+#   · 入祀者不带 saint 特质（zm_mark_venerated_effect 为空实现），故
+#     NOT = { has_trait = saint } 恒为真 —— 它本只是「已入庙者不再重复入庙」的
+#     二次保险，而新亡者不可能已在庙中，故不影响结果；真正的复核靠
+#     zm_is_enshrined_trigger（查家族神位变量）。
+# 前置：this = 当国者（角色作用域）。
+# 注：本效果只改存档数据；AI 家族不开窗，故无需 zm_refresh_view_effect。
+# ============================================================
+zm_ai_fill_one_slot_effect = {
+	house = { save_scope_as = zm_house }
+	# 记下当国者自身：进了迭代器后 this 会变成被遍历者，须显式存档才能取「本家族」
+	save_scope_as = zm_holder
+	# 〇、【太祖优先】太祖位虚位 + 家族创始人是本人主要头衔的历任同家族持有者
+	#    （已故 · 成年 · 未入庙）→ 立为太祖。礼制上「始封之祖」当居太庙；
+	#    put_taizu_effect 会自动写 zm_bukiao_taizu（永世不祧）。
+	#    ★ 与触发器 zm_taizu_candidate_trigger 同口径（决议据此判显示），
+	#      两处必须同步改。此处不调该触发器：它内用 root，而本段须显式作用域链。
+	if = {
+		limit = {
+			house = {
+				NOT = { has_variable = zm_taizu }
+				# 太祖位「置空」→ 不占太祖位，自昭穆诸位补起
+				NOT = { has_variable = zm_taizu_void }
+				# 在祧庙者不入候选（与其「移出祧庙后方恢复候选资格」对称）—— 查家族名录
+				NOT = {
+					is_target_in_variable_list = {
+						name = zm_taomiao_list
+						target = house_founder
+					}
+				}
+				house_founder ?= {
+					is_alive = no
+					is_adult = yes
+					# 女性非「王国级及以上之君」者不预（见 zm_female_barred_trigger）
+					NOT = { zm_female_barred_trigger = yes }
+					NOT = { has_trait = saint }
+				}
+			}
+			# 创始人须确在「本人主要头衔」的历任持有者名单里
+			primary_title ?= {
+				any_past_holder = {
+					this = scope:zm_house.house_founder
+				}
+			}
+		}
+		scope:zm_house.house_founder = { save_scope_as = zm_person }
+		zm_put_taizu_effect = yes
+	}
+	# 一、二、否则按昭穆位序补：先选人，再写最早的空位
+	else = {
+		# 一、本人【主要头衔】的历任持有者中，头衔最高的亡者 · 成年者（position = 0 = 头衔最高者）
+		#     · 同家族（house）是硬条件 —— 旁支、外人一律不进候选池
+		#     · 无 primary_title 时 ?= 直接短路，进不了迭代 → 本次不补
+		primary_title ?= {
+			ordered_past_holder = {
+				limit = {
+					is_alive = no
+					is_adult = yes
+					# 女性非「王国级及以上之君」者不预（与 GUI 候选同口径，见 zm_female_barred_trigger）
+					NOT = { zm_female_barred_trigger = yes }
+					house ?= scope:zm_holder.house
+					NOT = { has_trait = saint }
+					# 在祧庙者不入候选（同 GUI 候选口径）—— 查家族祧庙名录；
+					# prev = 本迭代器当前的历任持有者。
+					NOT = {
+						scope:zm_house = {
+							is_target_in_variable_list = {
+								name = zm_taomiao_list
+								target = prev
+							}
+						}
+					}
+					# ★ 昭穆定向（与 GUI 候选同口径，见 zm_excl_zhao/mu_trigger）：
+					#   带昭特质者须【昭列尚有虚位】、带穆特质者须【穆列尚有虚位】；
+					#   否则本次不选他（免得每 6 个月反复空跑、把补庙卡住）。
+					trigger_if = {
+						limit = { zm_goes_zhao_trigger = yes }
+						scope:zm_holder = { zm_zhao_has_empty_trigger = yes }
+					}
+					trigger_else_if = {
+						limit = { zm_goes_mu_trigger = yes }
+						scope:zm_holder = { zm_mu_has_empty_trigger = yes }
+					}
+                trigger_else = { always = yes }
+				}
+				order_by = highest_held_title_tier
+				position = 0
+				save_scope_as = zm_cand
+			}
+		}
+		# 二、按位序写入最早的空位
+		if = {
+			limit = {
+				exists = scope:zm_cand
+				# 复核：确实不在本庙任何神位（一人不占两庙）
+				NOT = { scope:zm_cand = { zm_is_enshrined_trigger = yes } }
+				# 复核：亦不在祧庙名录中（在祧庙者不入候选；须先移出祧庙）
+				NOT = {
+					scope:zm_house = {
+						is_target_in_variable_list = {
+							name = zm_taomiao_list
+							target = scope:zm_cand
+						}
+					}
+				}
+			}
+			scope:zm_cand = { save_scope_as = zm_person }
+			# ★ 按昭穆定向分流（与 GUI 候选同口径）：
+			#   带昭特质 → 只补【昭列】最早虚位；带穆特质 → 只补【穆列】最早虚位；
+			#   两特质皆无 → 按原昭穆位序（昭一 → 穆一 → 昭二 → 穆二 → 昭三 → 穆三）。
+			if = {
+				limit = { scope:zm_person = { zm_goes_zhao_trigger = yes } }
+				if = {
+					limit = { house = { NOT = { has_variable = zm_zhao1 } } }
+					zm_put_zhao1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_zhao2 } } }
+					zm_put_zhao2_effect = yes
+				}
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_zhao3 } }
+					}
+					zm_put_zhao3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_zhao4 } }
+					}
+					zm_put_zhao4_effect = yes
+				}
+			}
+			else_if = {
+				limit = { scope:zm_person = { zm_goes_mu_trigger = yes } }
+				if = {
+					limit = { house = { NOT = { has_variable = zm_mu1 } } }
+					zm_put_mu1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_mu2 } } }
+					zm_put_mu2_effect = yes
+				}
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_mu3 } }
+					}
+					zm_put_mu3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_mu4 } }
+					}
+					zm_put_mu4_effect = yes
+				}
+			}
+			else = {
+				if = {
+					limit = { house = { NOT = { has_variable = zm_zhao1 } } }
+					zm_put_zhao1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_mu1 } } }
+					zm_put_mu1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_zhao2 } } }
+					zm_put_zhao2_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_mu2 } } }
+					zm_put_mu2_effect = yes
+				}
+				# 以下两位仅七庙资格者补（五庙止于穆二）
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_zhao3 } }
+					}
+					zm_put_zhao3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_zhao4 } }
+					}
+					zm_put_zhao4_effect = yes
+				}
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_mu3 } }
+					}
+					zm_put_mu3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_mu4 } }
+					}
+					zm_put_mu4_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# ============================================================
+# 宗庙 · 死后自动入庙（由 on_death 钩子调用；root = 亡故者）
+# 触发资格（与 GUI 候选、AI 补庙决议同源）：当国者 ——
+#   成年 · 统治者 · 主要头衔 ≥ 王国级 · 大梦政体（封建官僚制）· 未入庙。
+#   玩家与 AI 家族一视同仁。
+# 入庙次序（太祖位不在其列）：
+#   ① 太祖优先：太祖位虚位，且亡者即【家族创始人】（house_founder）→ 立为太祖
+#      （put_taizu 自动带「永世不祧」，此即「太祖之庙百世不迁」）。
+#   ② 昭穆有虚位 → 按位序补入第一个空位：昭一 → 穆一 → 昭二 → 穆二 →（七庙）昭三 → 穆三。
+#   ③ 昭穆诸位已满 → 递增式祧庙（zm_tao_advance_effect）：
+#      队首可动之神主迁出（祧），其后诸神主依次递进（穆一进昭一、昭二进穆一……），
+#      新人居于最末之位 —— 即最新的入庙位置。
+#      ★ 永世不祧之主亦随众前移一位；及其至队首，则永留队首不再迁出，
+#        由「次久远者」代为出庙。
+# 太祖位居中不动，不在轮转之列（与永世不祧位不同：不祧者仍随众前移）。
+# 事件：仅当真发生「移出」时，向现任当国者（玩家）发出 zm_zongmiao_event.1；
+#       单纯补空位静默入庙。
+# 注：只改存档数据；玩家家族开窗时由 zm_refresh_view_effect 重建视图。
+# ============================================================
+zm_auto_enshrine_effect = {
+	save_scope_as = zm_dead
+	if = {
+		limit = { zm_auto_enshrine_trigger = yes }
+		house = { save_scope_as = zm_house }
+		if = {
+			limit = { exists = scope:zm_house }
+			scope:zm_dead = { save_scope_as = zm_person }
+			# 归一化入庙序号（旧存档：给已在位却无序号者按位序补号）
+			zm_normalize_order_effect = yes
+			if = {
+				# 〇 太祖优先：太祖位虚位 + 亡者即本家族创始人
+				limit = {
+					scope:zm_house = {
+						NOT = { has_variable = zm_taizu }
+						# 太祖位「置空」→ 不占太祖位，自昭穆诸位补起
+						NOT = { has_variable = zm_taizu_void }
+						house_founder ?= { this = scope:zm_dead }
+					}
+				}
+				zm_put_taizu_effect = yes
+			}
+			else_if = {
+				# 昭特质：身后只入【昭位】之庙 —— 昭一 → 昭二 →（七庙）昭三
+				limit = { zm_goes_zhao_trigger = yes }
+				if = {
+					limit = { house = { NOT = { has_variable = zm_zhao1 } } }
+					zm_put_zhao1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_zhao2 } } }
+					zm_put_zhao2_effect = yes
+				}
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_zhao3 } }
+					}
+					zm_put_zhao3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_zhao4 } }
+					}
+					zm_put_zhao4_effect = yes
+				}
+				else = {
+					# 昭列已满：祧昭位庙（昭一迁入祧庙、诸位递进），新人入昭列末位（昭三）
+					zm_tao_shift_zhao_effect = yes
+					scope:zm_person = { zm_mark_venerated_effect = yes }
+					# ★ toast 标题标列【不在此处打标记】：死者身上的标记不可靠
+					#   （add_character_flag 报 scope is dead；变量只增不减）。
+					#   zm_zongmiao_event.1 直接读新入庙者的昭 / 穆特质判列 —— 与本分支的
+					#   选择同源（本分支正是由 zm_goes_zhao_trigger 进入的）。
+
+					if = {
+						limit = { exists = scope:zm_removed }
+						scope:zm_removed = { save_scope_as = zm_notice_old }
+					}
+					scope:zm_person = { save_scope_as = zm_notice_new }
+				}
+			}
+			else_if = {
+				# 穆特质：身后只入【穆位】之庙 —— 穆一 → 穆二 →（七庙）穆三
+				limit = { zm_goes_mu_trigger = yes }
+				if = {
+					limit = { house = { NOT = { has_variable = zm_mu1 } } }
+					zm_put_mu1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_mu2 } } }
+					zm_put_mu2_effect = yes
+				}
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_mu3 } }
+					}
+					zm_put_mu3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_mu4 } }
+					}
+					zm_put_mu4_effect = yes
+				}
+				else = {
+					# 穆列已满：祧穆位庙（穆一迁入祧庙、诸位递进），新人入穆列末位（穆三）
+					zm_tao_shift_mu_effect = yes
+					scope:zm_person = { zm_mark_venerated_effect = yes }
+
+					if = {
+						limit = { exists = scope:zm_removed }
+						scope:zm_removed = { save_scope_as = zm_notice_old }
+					}
+					scope:zm_person = { save_scope_as = zm_notice_new }
+				}
+			}
+			else_if = {
+				# 无定向特质：按昭穆位序补入第一个空位
+				limit = { zm_has_empty_slot_trigger = yes }
+				if = {
+					limit = { house = { NOT = { has_variable = zm_zhao1 } } }
+					zm_put_zhao1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_mu1 } } }
+					zm_put_mu1_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_zhao2 } } }
+					zm_put_zhao2_effect = yes
+				}
+				else_if = {
+					limit = { house = { NOT = { has_variable = zm_mu2 } } }
+					zm_put_mu2_effect = yes
+				}
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_zhao3 } }
+					}
+					zm_put_zhao3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_zhao4 } }
+					}
+					zm_put_zhao4_effect = yes
+				}
+				else_if = {
+					limit = {
+						zm_seven_slots_trigger = yes
+						house = { NOT = { has_variable = zm_mu3 } }
+					}
+					zm_put_mu3_effect = yes
+				}
+
+				else_if = {
+					limit = {
+						zm_miaozhi_ge_9_trigger = yes
+						house = { NOT = { has_variable = zm_mu4 } }
+					}
+					zm_put_mu4_effect = yes
+				}
+			}
+			else = {
+				# 昭穆诸位已满（无定向特质）：递增式祧庙 —— 队首可动者迁出，诸位依次递进，新人居末位
+				zm_tao_advance_effect = yes
+				scope:zm_person = { zm_mark_venerated_effect = yes }
+
+				# ★ 本次「迁出庙」者：必须在下面的「同昭穆收尾」把 zm_removed 覆写掉【之前】抓下来
+				if = {
+					limit = { exists = scope:zm_removed }
+					scope:zm_removed = { save_scope_as = zm_notice_old }
+				}
+				# 本次「新入庙」者
+				scope:zm_person = { save_scope_as = zm_notice_new }
+			}
+
+			# 归一化入庙序号：新人所在神位若有旧号则已清除，此处补上【最新】序号
+			zm_normalize_order_effect = yes
+			# 被撤者收尾：已不占本家族任何神位则撤「崇敬祖先」特质
+			zm_settle_removal_effect = yes
+			# 被祧神主之同昭穆者收尾（同昭穆随正主而去）
+			if = {
+				limit = { exists = scope:zm_tong_removed_1 }
+				scope:zm_tong_removed_1 = { save_scope_as = zm_removed }
+				zm_settle_removal_effect = yes
+			}
+			# 被祧神主之同昭穆者收尾（同昭穆随正主而去）
+			if = {
+				limit = { exists = scope:zm_tong_removed_2 }
+				scope:zm_tong_removed_2 = { save_scope_as = zm_removed }
+				zm_settle_removal_effect = yes
+			}
+			# 三 仅当真发生「移出」（本次实祧出正主）时，告于现任当国者（玩家）
+			# ★ 判据必须用 zm_notice_old（上面「递增式祧庙」分支刚抓下的被祧正主）；
+			#   若仍用 zm_removed，此刻它已被「同昭穆收尾」覆写成随行而去的祔祀者，会告错人。
+			if = {
+				limit = { exists = scope:zm_notice_old }
+				# 收件人 = 本次告庙的送达者，即「现任当国者」：
+				#   ① 本家族若由玩家掌（every_player 过滤本家族、并排除本次身故者）→ 就是他；
+				#   ② 玩家本人即本次身故者 → 此刻本家族已无别的玩家，改送其嗣君
+				#      （player_heir 优先，次 primary_heir）。
+				every_player = {
+					limit = {
+						house ?= scope:zm_house
+						NOT = { this = scope:zm_dead }
+					}
+					save_scope_as = zm_heir
+				}
+				if = {
+					limit = { NOT = { exists = scope:zm_heir } }
+					if = {
+						limit = { exists = scope:zm_dead.player_heir }
+						scope:zm_dead.player_heir = { save_scope_as = zm_heir }
+					}
+					else_if = {
+						limit = { exists = scope:zm_dead.primary_heir }
+						scope:zm_dead.primary_heir = { save_scope_as = zm_heir }
+					}
+				}
+				# 只有「玩家自己家」才提示（AI 家族静默处理）
+				if = {
+					limit = {
+						exists = scope:zm_heir
+						#scope:zm_heir = { is_ai = no }
+					}
+					scope:zm_notice_old = { save_scope_as = zm_old }
+					scope:zm_notice_new = { save_scope_as = zm_new }
+					# 礼：卒哭而后祔庙，丧满十七日而告于庙 —— 故延至第十七日方发此告。
+					# ★ 延迟事件【沿用调用方 save_scope_as 的作用域】：原版先例
+					#   common/buildings/00_temple_buildings.txt:841（存 pam_sf_consecrated_county 后
+					#   trigger_event days = 2；事件 pam_secular_faith_events.0020 的 trigger 与 immediate
+					#   都直接读它）—— 故 zm_zongmiao_event.1 内 scope:zm_new / zm_old 可用。
+					scope:zm_heir = {
+						trigger_event = { id = zm_zongmiao_event.1 days = 16 }
+					}
+				}
+			}
+		}
+	}
+}

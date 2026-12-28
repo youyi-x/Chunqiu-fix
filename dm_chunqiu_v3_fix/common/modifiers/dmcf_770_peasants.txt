@@ -1,0 +1,4 @@
+﻿dmcf_upset_peasants_modifier = {
+    icon = county_modifier_opinion_negative
+    popular_opinion_add = -25
+}

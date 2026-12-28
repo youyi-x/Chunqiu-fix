@@ -1,0 +1,120 @@
+﻿dmcf_770_war_conflicts = {
+	###Triggers to make sure the recipient doesn't end up in a war with someone they already have a war with###
+
+	# $WARRIOR$ — the already-warring character, actor in call / recipient in offer
+	# $JOINER$ — the ally, recipient in call / actor in offer
+
+	#Set the primary enemy
+	trigger_if = {
+		limit = { scope:dm_war_call_war = { primary_attacker = $WARRIOR$ } }
+		scope:dm_war_call_war = { primary_defender = { save_temporary_scope_as = dmcf_letter_enemy } }
+	}
+	trigger_else = {
+		scope:dm_war_call_war = { primary_attacker = { save_temporary_scope_as = dmcf_letter_enemy } }
+	}
+
+	$JOINER$ = {
+		#recipient can't already be at war with the primary_enemy
+		custom_description = {
+			text = "is_already_war_enemy_of_primary_enemy"
+			subject = $JOINER$
+			object = scope:dmcf_letter_enemy
+			NOT = {
+				any_war_enemy = { this = scope:dmcf_letter_enemy }
+			}
+		}
+		#recipient can't already be at war with another enemy in target war
+		custom_description = {
+			text = "is_war_enemy_with_another_target_war_enemy"
+			subject = $JOINER$
+			NOT = {
+				any_war_enemy = {
+					this != scope:dmcf_letter_enemy #Already handled above
+					OR = {
+						AND = {
+							scope:dm_war_call_war = { primary_defender = scope:dmcf_letter_enemy }
+							is_defender_in_war = scope:dm_war_call_war
+						}
+						AND = {
+							scope:dm_war_call_war = { primary_attacker = scope:dmcf_letter_enemy }
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+					}
+				}
+			}
+		}
+		#recipient can't have a war enemy who is on actor's side in this war
+		custom_description = {
+			text = "is_war_enemy_with_my_war_ally"
+			subject = $JOINER$
+			NOT = {
+				any_war_enemy = {
+					OR = {
+						AND = {
+							scope:dm_war_call_war = { primary_defender = $WARRIOR$ }
+							is_defender_in_war = scope:dm_war_call_war
+						}
+						AND = {
+							scope:dm_war_call_war = { primary_attacker = $WARRIOR$ }
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+					}
+				}
+			}
+		}
+		#recipient can't be on the same side in another war with primary_enemy
+		custom_description = {
+			text = "is_war_ally_of_primary_enemy"
+			subject = $JOINER$
+			object = scope:dmcf_letter_enemy
+			NOT = {
+				any_character_war = {
+					OR = {
+						AND = {
+							is_defender = $JOINER$
+							any_war_defender = { this = scope:dmcf_letter_enemy }
+						}
+						AND = {
+							is_attacker = $JOINER$
+							any_war_attacker = { this = scope:dmcf_letter_enemy }
+						}
+					}
+				}
+			}
+		}
+		#recipient can't be on the same side in another war with another enemy in the target war
+		custom_description = {
+			text = "is_war_ally_of_another_target_enemy"
+			subject = $JOINER$
+			NOT = {
+				any_war_ally = {
+					this != scope:dmcf_letter_enemy #Already handled above
+					OR = {
+						AND = {
+							scope:dm_war_call_war = { primary_defender = scope:dmcf_letter_enemy }
+							is_defender_in_war = scope:dm_war_call_war
+						}
+						AND = {
+							scope:dm_war_call_war = { primary_attacker = scope:dmcf_letter_enemy }
+							is_attacker_in_war = scope:dm_war_call_war
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+dmcf_770_letter_valid = {
+    exists = scope:dm_war_call_war
+    exists = $LEADER$
+    NOT = { is_participant_in_war = scope:dm_war_call_war }
+    save_temporary_scope_as = dmcf_letter_recipient
+    scope:dm_war_call_war = {
+        primary_$SIDE$ = $LEADER$
+    }
+    dmcf_770_war_conflicts = {
+        WARRIOR = $LEADER$
+        JOINER = scope:dmcf_letter_recipient
+    }
+}

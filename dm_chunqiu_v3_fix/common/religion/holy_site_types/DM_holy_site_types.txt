@@ -1,0 +1,502 @@
+﻿
+
+#############
+# 周礼  #
+#############
+
+feng = { #丰
+	county = c_feng2
+	
+	parameters = {
+		jerusalem_conversion_bonus # +20% County Conversion
+	}
+
+	county_holder_character_modifier = {
+		monthly_piety_gain_mult = 0.05
+		different_faith_opinion = 5
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		travel_danger = -1
+	}
+
+	faith_character_modifier = {
+		character_travel_safety_mult = 0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		character_travel_safety_mult = 0.01
+	}
+}
+
+hao = { #镐
+	county = c_gao3
+	
+	county_holder_character_modifier = {
+		learning = 1
+		monthly_control_change_when_below_baseline_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		popular_opinion_add = 1
+	}
+
+	faith_character_modifier = {
+		cultural_head_fascination_mult = 0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		cultural_head_fascination_mult = 0.01
+		monthly_control_change_when_below_baseline_mult = 0.01
+	}
+}
+
+luo = { #洛
+	county = c_wangcheng
+	
+	county_holder_character_modifier = {
+		knight_effectiveness_mult = 0.05
+		piety_standalone_gain_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		travel_danger = -1
+	}
+
+	faith_character_modifier = {
+		holy_order_hire_cost_mult = -0.1
+		supply_duration = 0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		supply_duration = 0.01
+		same_culture_holy_order_hire_cost_mult = -0.01
+	}
+}
+
+bin = { #豳
+	county = c_bin
+	
+	county_holder_character_modifier = {
+		clergy_opinion = 5
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		monthly_control_change_when_below_baseline_mult = 0.01
+	}
+
+	faith_character_modifier = {
+		religious_vassal_opinion = 5
+		sway_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_lifestyle_xp_gain_mult = 0.01
+	}
+}
+
+quanqiu = {  #岐
+	county = c_qi6
+	
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		popular_opinion_add = 1
+	}
+
+	faith_character_modifier = {
+		stewardship = 1
+		church_holding_build_gold_cost = -0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		character_travel_speed_mult = 0.01
+	}
+}
+
+#############
+# 殷礼  #
+#############
+
+# Zhengyi
+
+shangqiu = { #商丘
+	county = c_shangqiu
+	
+	county_holder_character_modifier = {
+		learning = 1
+		courtier_and_guest_opinion = 5
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		popular_opinion_add = 1
+	}
+
+	faith_character_modifier = {
+		cultural_head_fascination_mult = 0.05
+		learning = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		cultural_head_fascination_mult = 0.01
+	}
+}
+
+chaoge = { #沬
+	county = c_mei4
+	
+	county_holder_character_modifier = {
+		learning = 1
+		influence_standalone_gain_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		epidemic_resistance = 1
+	}
+
+	faith_character_modifier = {
+		learning_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_lifestyle_xp_gain_mult = 0.01
+	}
+}
+
+xing = { #嚣（隞）
+	county = c_xingyang
+	
+	county_holder_character_modifier = {
+		martial = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		levy_size = 0.02
+	}
+
+	faith_character_modifier = {
+		martial_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.01
+	}
+}
+
+bo = { #亳
+	county = c_bo
+	
+	county_holder_character_modifier = {
+		diplomacy = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		monthly_control_change_when_below_baseline_mult = 0.01
+	}
+
+	faith_character_modifier = {
+		diplomacy_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_prestige_gain_mult = 0.01
+	}
+}
+
+guzhu = { #奄
+	county = c_qufu
+	
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		popular_opinion_add = 1
+	}
+
+	faith_character_modifier = {
+		stewardship = 1
+		domain_tax_same_faith_mult = 0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_income_mult = 0.005
+	}
+}
+
+#############
+# 夏礼  #
+#############
+
+
+diqiu = { #帝丘
+	county = c_diqiu
+	
+	county_holder_character_modifier = {
+		learning = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		travel_danger = -1
+	}
+
+	faith_character_modifier = {
+		learning = 1
+		monthly_piety_gain_mult = 0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_piety_gain_mult = 0.01
+	}
+}
+
+yuan = { #原
+	county = c_yuan2
+	
+	county_holder_character_modifier = {
+		learning = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		travel_danger = -1
+	}
+
+	faith_character_modifier = {
+		learning = 1
+		monthly_piety_gain_mult = 0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_piety_gain_mult = 0.01
+	}
+}
+
+pingyang = { #阳城
+	county = c_ying1
+	
+	county_holder_character_modifier = {
+		direct_vassal_opinion = 3
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		hostile_raid_time = 0.02
+	}
+
+	faith_character_modifier = {
+		direct_vassal_opinion = 5
+		same_faith_opinion = 5
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_prestige_gain_mult = 0.01
+	}
+}
+
+an = { #老丘
+	county = c_laoqiu
+	
+	county_holder_character_modifier = {
+		councillor_opinion = 3
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		epidemic_resistance = 1
+	}
+
+	faith_character_modifier = {
+		councillor_opinion = 5
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_lifestyle_xp_gain_mult = 0.01
+	}
+}
+
+yangcheng = { #阳城
+	county = c_kuai
+	
+	county_holder_character_modifier = {
+		learning = 1
+		prosperity_growth_factor = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_gold_cost = -0.01
+		hostile_raid_time = 0.02
+	}
+
+	faith_character_modifier = {
+		church_holding_build_gold_cost = -0.1
+		learning = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		monthly_income_mult = 0.005
+	}
+}
+
+gaoqiansui = { # 高千穗
+	county = c_jiuchu
+
+	county_holder_character_modifier = {
+		learning = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		prosperity_growth_factor = 0.01
+		epidemic_resistance = 1
+	}
+
+	faith_character_modifier = {
+		learning_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_piety_gain_mult = 0.01
+	}
+}
+
+yishishengong = { # 伊势
+	county = c_lingluguan
+
+	county_holder_character_modifier = {
+		knight_effectiveness_mult = 0.05
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		plains_prosperity_growth_factor = 0.01
+		levy_size = 0.02
+	}
+
+	faith_character_modifier = {
+		knight_effectiveness_mult = 0.1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		knight_effectiveness_mult = 0.015
+		coastal_advantage = 0.5
+	}
+}
+
+chuyun = { # 天日隅宮
+	county = c_chuyun1
+
+	county_holder_character_modifier = {
+		men_at_arms_maintenance = -0.025
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		levy_size = 0.02
+	}
+
+	faith_character_modifier = {
+		men_at_arms_maintenance = -0.05
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		men_at_arms_maintenance = -0.005
+		knight_effectiveness_mult = 0.01
+	}
+}
+
+tanyuan = { #橿原宮
+	county = c_tanyuan
+
+	county_holder_character_modifier = {
+		stewardship = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		all_tax_mult = 0.01
+		supply_limit_mult = 0.02
+	}
+
+	faith_character_modifier = {
+		stewardship_per_piety_level = 1
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_income_mult = 0.005
+	}
+}
+
+yizhuten = { #一柱腾
+	county = c_yuzuoguozao
+
+	county_holder_character_modifier = {
+		martial = 1
+	}
+
+	county_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		build_speed = -0.01
+		defender_holding_advantage = 0.5
+	}
+
+	faith_character_modifier = {
+		martial = 1
+		clergy_opinion = 5
+	}
+
+	faith_character_modifier_scaled = {
+		scale = holy_site_total_artifact_rarity
+		monthly_piety_gain_mult = 0.01
+	}
+}

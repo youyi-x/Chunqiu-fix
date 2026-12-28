@@ -1,0 +1,189 @@
+﻿designate_heir_interaction = {
+    icon = heir                                         # 交互图标：继承人图标
+    category = interaction_category_diplomacy           # 交互分类：外交类交互
+    desc = designate_heir_interaction_desc              # 交互描述文本的本地化key
+    is_shown = {                                        # 交互是否在界面显示的判定条件
+        # Is candidate (recipient) valid?
+        # 被交互目标（候选人）基础合法性校验
+        scope:recipient = {
+            is_child_of = scope:actor                   # 目标必须是发起者的子女
+        }
+        NOR = {                                         # 以下条件任意一条成立则不显示交互
+            scope:recipient = scope:actor.designated_heir # 目标已经是当前指定继承人
+            scope:recipient = scope:actor               # 目标不能是自己本人
+        }
+        trigger_if = {                                  # 条件性提示提示文本块（不控制显隐，仅增加说明tooltip）
+            limit = {                                   # 触发本提示块的前置条件
+                scope:actor = { NOT = { always = no } } # 发起者的主头衔不是拜占庭帝国
+            }
+            custom_description = {                      # 自定义悬浮提示文本
+                text = "dynasty_member_leads_election"  # 本地化文本key
+                scope:actor = {
+                    NAND = {                            # 同时不满足下面全部条件才显示该提示
+                        primary_title = {
+                            has_title_law_flag = elective_succession_law # 主头衔拥有选举继承法
+                        }
+                        dynasty = primary_heir.dynasty  # 家族与默认第一继承人属于同一个家族
+                    }
+                }
+            }
+        }
+    }
+    cost = {                                            # 执行交互需要消耗的资源
+        prestige = {                                    # 威望消耗
+            value = {
+                if = {                                  # 判断分支：曼荼罗政体
+                    limit = { 
+                        scope:actor = { government_has_flag = government_is_mandala } # 发起者政体标记为曼荼罗政体
+                    }
+                    multiply = 0                        # 威望消耗倍率置0，不消耗威望
+                }
+                else_if = {                             # 判断分支：无地冒险者
+                    limit = {
+                        scope:actor = { government_has_flag = government_is_landless_adventurer } # 发起者是无地冒险者政体
+                    }
+                    multiply = {
+                        value = 0                       # 消耗倍率0，不消耗威望
+                        desc = "[adventurer|E]"         # tooltip说明：冒险者修正
+                    }
+                }
+                else = {                                # 其余所有政体走此分支
+                    add = {
+                        if = {                          # 判断分支：行政政体（机制+影响力旗标）
+                            limit = {
+                                scope:actor = {
+                                    government_has_mechanic = administrative
+                                    government_has_flag = government_has_influence
+                                }
+                            }
+                            value = designate_heir_admin_prestige_cost # 使用行政政体指定继承人威望消耗常量
+                        }
+                        else_if = {                     # 判断分支：宗法分封制（无影响力，仅按世家档收威望）
+                            limit = {
+                                scope:actor = {
+                                    government_has_flag = government_is_feudal_admin
+                                }
+                            }
+                            value = designate_heir_admin_prestige_cost # 不消耗影响力，沿用 500 威望档
+                        }
+                        else = {                        # 普通情况
+                            value = designate_heir_cost # 使用普通指定继承人威望消耗常量
+                        }
+                        desc = BASE                     # tooltip标记为基础消耗
+                    }
+                }
+            }
+        }
+        influence = {                                   # 影响力消耗
+            value = {
+                add = 0                                 # 基础增加值0
+                if = {                                  # 判断分支：行政政体（机制+影响力旗标）
+                    limit = {
+                        scope:actor = {
+                            government_has_mechanic = administrative
+                            government_has_flag = government_has_influence
+                        }
+                    }
+                    add = {
+                        value = designate_heir_admin_influence_cost # 行政政体指定继承人影响力消耗常量
+                        desc = "[administrative_government|E]"      # tooltip说明：行政政体修正
+                    }
+                }
+            }
+        }
+        piety = {                                       # 虔诚消耗
+            value = {
+                add = 0                                 # 基础增加值0
+                if = {                                  # 判断分支：曼荼罗政体
+                    limit = {
+                        scope:actor = { government_has_flag = government_is_mandala } # 曼荼罗政体标记
+                    }
+                    add = designate_heir_cost           # 曼荼罗政体消耗普通指定继承人虔诚常量
+                }
+            }
+        }
+    }
+    is_valid_showing_failures_only = {                  # 交互有效性校验，失败时只展示失败tooltip，不隐藏交互按钮
+        trigger_if = {                                  # 目标人物合法性校验块
+            limit = { exists = scope:recipient }        # 被交互目标实体必须存在
+            scope:recipient = {
+                is_eunuch_trigger = no                  # 目标不能是阉人
+                NOR = {                                 # 任意命中以下特质则无效
+                    has_trait = disinherited            # 被剥夺继承权
+                    has_trait = devoted                 # 献身（宗教献身）
+                    has_trait = order_member            # 骑士团成员
+                    has_trait = bastard                 # 私生子
+                }
+                house ?= scope:actor.house              # 目标家族与发起者家族保持一致（空安全比较）
+            }
+        }
+        scope:actor = {                                 # 交互发起者自身校验
+            can_designate_heir_trigger = yes            # 全局触发器：允许指定继承人
+            trigger_if = {                              # 分支：行政政体（机制+影响力旗标）资源校验
+                limit = {
+                    government_has_mechanic = administrative
+                    government_has_flag = government_has_influence
+                }
+                prestige >= designate_heir_admin_prestige_cost # 威望大于等于行政政体消耗
+                influence >= designate_heir_admin_influence_cost # 影响力大于等于行政政体消耗
+                
+                custom_tooltip = {                      # 自定义tooltip提示
+                    text = valid_co_emperor_candidate_liege_trigger
+                    scope:recipient.top_liege = scope:actor.top_liege # 目标最高封君等于发起者最高封君
+                }
+            }
+            trigger_else_if = {                         # 分支：宗法分封制（不消耗影响力，只校验威望）
+                limit = {
+                    government_has_flag = government_is_feudal_admin
+                }
+                prestige >= designate_heir_admin_prestige_cost # 威望大于等于世家档消耗
+            }
+            trigger_else_if = {                         # 分支：非曼荼罗、非冒险者政体资源校验
+                limit = {
+                    NOR = { 
+                        government_has_flag = government_is_mandala
+                        government_has_flag = government_is_landless_adventurer
+                    }
+                }
+                prestige >= designate_heir_cost         # 威望大于等于普通指定继承人消耗
+            }
+            trigger_else = {}                           # 其余情况无额外校验条件
+            trigger_if = {                              # 分支：无地冒险者额外校验
+                limit = {
+                    government_has_flag = government_is_landless_adventurer
+                    exists = scope:recipient
+                }
+                scope:recipient = {
+                    is_adult = yes                      # 冒险者指定的继承人必须是成年人
+                }
+            }
+            trigger_if = {                              # 分支：曼荼罗政体虔诚资源校验
+                limit = {
+                    government_has_flag = government_is_mandala
+                }
+                piety >= designate_heir_cost            # 虔诚大于等于普通指定继承人消耗
+            }
+            custom_tooltip = {                          # 自定义tooltip：当前处于共治则交互无效
+                text = designate_heir_interaction.tt.currently_coruling
+                NOT = { has_diarchy_active_parameter = diarchy_is_co_rulership } # 当前没有开启共治参数
+            }
+        }
+    }
+    on_auto_accept = {                                  # 交互自动接受时执行（auto_accept=yes会走此段）
+        scope:recipient = {
+            trigger_event = char_interaction.0120       # 触发角色交互事件：char_interaction.0120
+        }
+    }
+    on_accept = {                                       # 交互确认执行成功后运行逻辑
+        scope:actor = {
+            send_interface_toast = {                    # 弹出界面右上角通知弹窗
+                type = event_toast_effect_neutral       # 弹窗类型：中性事件弹窗
+                title = designate_heir_interaction_notification # 弹窗标题本地化key
+                left_icon = scope:actor                 # 弹窗左侧图标：交互发起者头像
+                right_icon = scope:recipient            # 弹窗右侧图标：被指定继承人头像
+                set_designated_heir = scope:recipient   # 核心指令：将目标设置为指定继承人
+            }
+        }
+    }
+    auto_accept = yes                                   # 交互不需要对方同意，执行即生效
+}

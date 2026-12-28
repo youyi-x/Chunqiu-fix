@@ -1,0 +1,503 @@
+﻿@banzhu="gfx/interface/icons/culture_innovations/banzhu.dds"
+@yunti="gfx/interface/icons/culture_innovations/yunti.dds"
+@yingzhang="gfx/interface/icons/culture_innovations/yingzhang.dds"
+@shishi="gfx/interface/icons/culture_innovations/shishi.dds"
+@maoge="gfx/interface/icons/culture_innovations/maoge.dds"
+@pijia="gfx/interface/icons/culture_innovations/pijia.dds"
+@chengyi="gfx/interface/icons/culture_innovations/chengyi.dds"
+@che="gfx/interface/icons/culture_innovations/che.dds"
+@zhugong="gfx/interface/icons/culture_innovations/zhugong.dds"
+@qibing="gfx/interface/icons/culture_innovations/qibing.dds"
+@wuqi="gfx/interface/icons/culture_innovations/wuqi.dds"
+@chaoju="gfx/interface/icons/culture_innovations/chaoju.dds"
+@beibi="gfx/interface/icons/culture_innovations/beibi.dds"
+@rongqi="gfx/interface/icons/culture_innovations/rongqi.dds"
+@fenfeng="gfx/interface/icons/culture_innovations/fenfeng.dds"
+@xietian="gfx/interface/icons/culture_innovations/xietian.dds"
+@wangji="gfx/interface/icons/culture_innovations/wangji.dds"
+@shichuyouming="gfx/interface/icons/culture_innovations/shichuyouming.dds"
+@qinshi2="gfx/interface/icons/culture_innovations/qinshi2.dds"
+@qinshi="gfx/interface/icons/culture_innovations/qinshi.dds"
+@huimeng4="gfx/interface/icons/culture_innovations/huimeng4.dds"
+@sijun="gfx/interface/icons/culture_innovations/sijun.dds"
+@zhouchuan="gfx/interface/icons/culture_innovations/zhouchuan.dds"
+@xiangbing="gfx/interface/icons/culture_innovations/xiangbing.dds"
+@yuntie="gfx/interface/icons/culture_innovations/yuntie.dds"
+@zhouji="gfx/interface/icons/culture_innovations/zhouji.dds"
+@camel="gfx/interface/icons/culture_innovations/luotuo.dds"	# 1.21：原文件 @camel 未定义，暂补路径，缺图请替换
+@weaver = "gfx/interface/icons/culture_innovations/gdp_innovation_persian_weaver.dds"
+@wine = "gfx/interface/icons/culture_innovations/gdp_innovation_wine.dds"
+@navigator = "gfx/interface/icons/culture_innovations/gdp_innovation_navigator.dds"
+@miner = "gfx/interface/icons/culture_innovations/gdp_innovation_miner.dds"
+@merchant = "gfx/interface/icons/culture_innovations/gdp_innovation_merchant_deal.dds"
+@stockfisk = "gfx/interface/icons/culture_innovations/gdp_innovation_stockfish.dds"
+
+# —— 1.21 新增内政革新：图标改用原版图标（见各块 icon 路径） ——
+
+# ============================================================================
+# 部落时代革新 —— 1.21「Florin」适配版
+# 修订要点（详见《革新效果1.21修订说明.md》）：
+#   1. 发展度已改繁荣度：原有 development 类效果一律改用 prosperity_growth_factor
+#   2. 1.21 起革新不再提供建筑槽：building_slot_add / tax_slot_add 全部移除，改为税种修正
+#   3. 建筑已并入区划（district）：city_01 / temple_01 / tribe_02 等旧建筑键删除
+#   4. 税收拆为 11 类：all_tax_mult / commerce_tax_mult / urban_tax_mult / mining_tax_mult …
+# ============================================================================
+
+#版筑
+innovation_motte = {
+	skill = stewardship
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @banzhu
+	custom = unlock_tribal_fortification_buildings
+	parameters = { nomad_motte_innovation_bonus = yes }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#钩援
+innovation_catapult = {
+	skill = learning
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @yunti
+	unlock_maa = dmqbz_gouyuan
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#营帐
+innovation_barracks = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @yingzhang
+	custom = unlock_tribal_military_buildings
+	character_modifier = { herd_capacity_mult = 0.05 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#登旅
+innovation_mustering_grounds = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @maoge
+	character_modifier = { men_at_arms_cap = 1 men_at_arms_limit = 2 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#方伯
+innovation_bannus = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @shishi
+	custom = unlock_march_contract
+	custom = unlock_castellan_contract
+	character_modifier = { levy_reinforcement_rate = 0.15 accolades = 1 herd_conversion = 0.005 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#皮甲
+innovation_quilted_armor = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @pijia
+	custom = unlock_maa_armored_footmen
+	custom = eligible_accolade_vanguard_attribute
+	character_modifier = { nomadic_horde_toughness_mult = 0.02 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#戎车
+innovation_caballeros = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @che
+	custom = dmqbz_unlock_rongche	# 可招募戎车
+	custom = dmqbz_unlock_zhongtian	# 可招募衷甸
+	custom = eligible_accolade_zhanche_attribute	# 解锁冠军战车手勋号
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#竹弓
+innovation_bamboo_bows = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @zhugong
+	character_modifier = {
+		skirmishers_damage_mult = 0.05
+		archers_damage_mult = 0.05
+		archers_maintenance_mult = -0.05
+	}
+	unlock_maa = dmqbz_zhugong_sheshi
+	flag = global_regional
+	flag = global_maa
+	ai_weight_for_fascination = { value = 100 }
+}
+#戎骑
+innovation_sahel_horsemen = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @rongqi
+	character_modifier = {
+		archer_cavalry_damage_mult = 0.05
+		archer_cavalry_pursuit_mult = 0.1
+		light_cavalry_pursuit_mult = 0.1
+	}
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#弓矢
+innovation_repeating_crossbow = {
+	skill = learning
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @wuqi
+       character_modifier = {
+		skirmishers_damage_mult = 0.1
+		archers_damage_mult = 0.1
+		archers_maintenance_mult = -0.1
+	}
+	flag = global_maa
+	ai_weight_for_fascination = { value = 100 }
+}
+
+#营车
+innovation_tiefutu = {
+	parameters = {
+		# Vanilla parameter dependencies; preserve MOD gates and custom values.
+		tiefutu_iron_armor = yes
+	}
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @che
+		character_modifier = {
+		movement_speed = 0.1
+		dmqbz_zhanchebing_damage_mult = 0.05
+	}
+	flag = global_regional
+	flag = global_maa
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_high_medieval } } multiply = 0 }
+	}
+}
+#城邑
+innovation_prosperity_01 = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @chengyi
+	# 1.21：发展度改为繁荣度，原「降低发展惩罚」自定义提示随机制一并作废
+	county_modifier = {
+		prosperity_growth_factor = 0.1
+		county_fertility_growth_mult = 0.05
+	}
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#贝币
+innovation_currency_01 = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @beibi
+	character_modifier = { monthly_income_from_herd_mult = 0.05 }
+	# 1.21：铸币类革新对应商业税（Commerce Taxes），原版同阶为 +2% 量级
+	county_modifier = { commerce_tax_mult = 0.02 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#分封
+innovation_gavelkind = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @fenfeng
+	unlock_law = confederate_partition_succession_law
+	character_modifier = { domain_limit = 1 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#协田
+innovation_crop_rotation = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @xietian
+	custom = unlock_tribal_economic_buildings
+	county_modifier = { county_fertility_growth_mult = 0.05 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#王畿
+innovation_city_planning = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @wangji
+	# 1.21：城堡/城市/神殿等级改为随时代解锁，不再由革新给建筑；建筑槽亦不再由革新提供
+	# 改为与原版 1.21「城市规划」同构的都市税收益
+	county_modifier = { urban_tax_mult = 0.01 }
+	character_modifier = { herd_capacity_mult = 0.05 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#师出有名
+innovation_casus_belli = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @shichuyouming
+	unlock_casus_belli = individual_county_de_jure_cb
+	unlock_casus_belli = individual_duchy_de_jure_cb
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#卿士辅政
+innovation_plenary_assemblies = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @qinshi2
+	unlock_law = crown_authority_1
+	# 1.21：部落建筑 tier 由时代推进，不再由革新解锁（原 unlock_building = tribe_02 已失效移除）
+	character_modifier = { vassal_herd_contribution_mult = 0.02 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#典册
+innovation_ledger = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @qinshi
+	# 1.21：革新不再提供建筑槽；簿籍之效改为全税种（簿记/行政）增益
+	county_modifier = { all_tax_mult = 0.05 }
+	character_modifier = { monthly_income_from_herd_mult = 0.05 }
+	flag = global_regular
+	flag = tribal_era_regular
+	ai_weight_for_fascination = { value = 100 }
+}
+#会盟
+innovation_all_things = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @huimeng4
+	custom = unlocks_authority_cooldown_breaking
+	custom = more_belligerents
+	character_modifier = { tribal_government_vassal_opinion = 5 }
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#嗣君
+innovation_table_of_princes = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @sijun
+	unlock_law = single_heir_dynasty_house
+	custom = unlock_single_heir_dynasty_house_changing
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#舟船
+innovation_longboats = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @zhouchuan
+	character_modifier = { embarkation_cost_mult = -0.75 naval_movement_speed_mult = 0.25 }
+	custom = unlocks_naval_raiding
+	custom = unlocks_sailable_major_rivers
+	custom = unlocks_adventure_intent
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#象兵
+innovation_elephantry = {
+	parameters = {
+		# Vanilla parameter dependencies; preserve MOD gates and custom values.
+		royal_elephant_stables = yes
+	}
+	skill = stewardship
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @xiangbing
+	potential = { always = no }	# 本 mod 不使用象兵革新，对所有文化隐藏
+	# 1.21：elephantry_barracks_1 已随建筑→区划重做而不存在，删除该解锁
+	custom = eligible_accolade_elephantry_attribute
+	custom = domicile_building_parameter_camp_reinforce_elephant_regiments_anywhere
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#陨铁
+innovation_wootz_steel = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @yuntie
+	character_modifier = {
+		prowess = 2
+		knight_effectiveness_mult = 0.1
+	}
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#舟楫
+innovation_african_canoes = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	icon = @zhouji
+	character_modifier = { embarkation_cost_mult = -0.25 raid_speed = 0.1 }
+	custom = unlocks_naval_raiding
+	custom = unlocks_sailable_major_rivers
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#骆驼骑手
+innovation_war_camels = {
+	parameters = {
+		# Vanilla parameter dependencies; preserve MOD gates and custom values.
+		royal_camel_stables = yes
+	}
+	skill = stewardship
+	group = culture_group_military
+	culture_era = culture_era_tribal
+	region = world_innovation_camels
+	icon = @camel
+	potential = { has_cultural_pillar = heritage_central_germanic }
+	unlock_maa = camel_rider
+	# 1.21：camelry_compound_1 建筑键已不存在，删除该解锁
+	custom = eligible_accolade_camelry_attribute
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+
+# ============================================================================
+# 1.21「Florin」新增内政革新（仅补丁 New Innovations，不含丝绸之路）
+# ============================================================================
+
+#织毯（Carpet Weaving，部落·地区）
+
+innovation_carpet_weaving = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @weaver
+	character_modifier = { herd_capacity_mult = 0.05 }
+	county_modifier = { artisan_tax_mult = 0.03 }
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#酿酒（Mead Brewing，部落·地区）
+
+innovation_mead_brewing = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @wine
+	character_modifier = { monthly_piety_gain_mult = 0.05 }
+	county_modifier = {
+		artisan_tax_mult = 0.02
+		commerce_tax_mult = 0.02
+	}
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+	parameters = {
+		unlocks_mead_brewery = yes
+	}
+}
+#锻铁（Damascus Steel，部落·地区）
+
+innovation_damascus_steel = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @miner
+	character_modifier = { prowess = 1 }
+	county_modifier = {
+		mining_tax_mult = 0.03
+		artisan_tax_mult = 0.02
+	}
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#葛布（Calicoes & Muslin，部落·地区）
+
+innovation_calicoes_and_muslin = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @weaver
+	county_modifier = { artisan_tax_mult = 0.03 }
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+#海错（Stockfisk，部落·地区）
+
+innovation_stockfisk = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @stockfisk
+	county_modifier = {
+		maritime_tax_mult = 0.03
+		commerce_tax_mult = 0.02
+	}
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+}
+
+innovation_rice_wine_brewing = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_tribal
+	icon = @wine
+	potential = { always = no }	# 本 mod 不使用米酒酿造革新，对所有文化隐藏
+	character_modifier = { monthly_piety_gain_mult = 0.05 }
+	county_modifier = {
+		artisan_tax_mult = 0.02
+		commerce_tax_mult = 0.02
+	}
+	flag = global_regional
+	flag = tribal_era_regional
+	ai_weight_for_fascination = { value = 100 }
+	parameters = {
+		unlocks_rice_winery = yes
+	}
+}

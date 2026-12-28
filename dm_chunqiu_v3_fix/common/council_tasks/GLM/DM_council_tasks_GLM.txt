@@ -1,0 +1,306 @@
+﻿# 莫敖专属军事任务（2026-12-10）
+# 基于原版 00_marshal_tasks.txt 的 task_train_commanders 和
+# 01_ministry_tasks.txt 的 task_lead_troops；独立定义，不覆盖原版任务。
+# 保留 task_moao_default 键兼容旧存档；默认练兵，率兵只强化莫敖本人统军。
+# 不使用 clone：原版 clone 无法重设名称、默认任务和天朝官制门槛。
+# 练兵沿用原版每月 +1 个百分点、上限等于军事能力的累积规则，切换任务清零。
+# 率兵按原版提示分别计算优势与伤亡比例；不附带整编征召兵的无关事件。
+
+task_moao_default = {
+	default_task = yes
+	position = councillor_moao
+	skill = martial
+
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_train_commanders.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		desc = dm_moao_train_intro
+		### Commander Improvement
+		desc = task_train_commanders_maa_boost_effect_desc
+
+		desc = task_train_commanders_effect_desc
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_train_commanders_commander_erudition_bonus_desc
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_train_commanders_commander_family_business_bonus_desc
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			desc = task_train_commanders_commander_consulted_house_bonus_desc
+		}
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { has_character_modifier = employer_booner_master_of_horse_2_modifier }
+			}
+			desc = task_train_commanders_master_of_horse_2_bonus_desc
+		}
+		triggered_desc = {
+			trigger = {
+				scope:councillor_liege = { has_character_modifier = employer_booner_master_of_horse_3_modifier }
+			}
+			desc = task_train_commanders_master_of_horse_3_bonus_desc
+		}
+
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					scope:councillor_liege = {
+						any_active_accolade = {
+							OR = {
+								has_accolade_parameter = accolade_train_commanders_bonus
+								has_accolade_parameter = accolade_train_commanders_bonus_high
+							}
+						}
+					}
+				}
+				desc = task_train_commanders_acclaimed_knight_drills_hastiludes
+			}
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_train_commanders_commander_learns_from_commander
+			}
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_train_commanders_knight_improved
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_train_commanders_commander_wounded
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_train_commanders_commander_maimed
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_train_commanders_commander_killed
+			}
+		}
+	}
+
+	council_owner_modifier = {
+		name = task_boost_knights_modifier
+
+		knight_effectiveness_mult = 1
+		scale = {
+			value = marshal_knights_overtime_boost_scale
+			divide = 100
+		}
+	}
+
+	council_owner_modifier = {
+		name = task_boost_maa_modifier
+
+		skirmishers_damage_mult = 1
+		skirmishers_toughness_mult = 1
+		pikemen_damage_mult = 1
+		pikemen_toughness_mult = 1
+		heavy_infantry_damage_mult = 1
+		heavy_infantry_toughness_mult = 1
+
+		archers_damage_mult = 1
+		archers_toughness_mult = 1
+
+		light_cavalry_damage_mult = 1
+		light_cavalry_toughness_mult = 1
+		heavy_cavalry_damage_mult = 1
+		heavy_cavalry_toughness_mult = 1
+
+		archer_cavalry_damage_mult = 1
+		archer_cavalry_toughness_mult = 1
+
+
+		siege_weapon_damage_mult = 1
+		siege_weapon_toughness_mult = 1
+
+		scale = {
+			value = marshal_maa_overtime_boost_scale
+			divide = 100
+		}
+	}
+
+	councillor_modifier = {
+		name = dm_moao_training_modifier
+
+		skirmishers_damage_mult = 1
+		skirmishers_toughness_mult = 1
+		pikemen_damage_mult = 1
+		pikemen_toughness_mult = 1
+		heavy_infantry_damage_mult = 1
+		heavy_infantry_toughness_mult = 1
+
+		archers_damage_mult = 1
+		archers_toughness_mult = 1
+
+		light_cavalry_damage_mult = 1
+		light_cavalry_toughness_mult = 1
+		heavy_cavalry_damage_mult = 1
+		heavy_cavalry_toughness_mult = 1
+
+		archer_cavalry_damage_mult = 1
+		archer_cavalry_toughness_mult = 1
+
+
+		siege_weapon_damage_mult = 1
+		siege_weapon_toughness_mult = 1
+
+		scale = {
+			value = marshal_maa_overtime_boost_scale
+			divide = 100
+
+		}
+	}
+
+	on_start_task = {
+		set_variable = { name = marshal_maa_overtime_boost value = 0 }
+	}
+
+	on_cancel_task = {
+		remove_variable = marshal_maa_overtime_boost
+	}
+
+	monthly_on_action = dm_moao_train_monthly_on_action
+
+	on_monthly = {
+		if = {
+			limit = { NOT = { has_variable = marshal_maa_overtime_boost } }
+			set_variable = { name = marshal_maa_overtime_boost value = 0 }
+		}
+		if = {
+			limit = {
+				has_variable = marshal_maa_overtime_boost
+				martial > var:marshal_maa_overtime_boost
+			}
+			change_variable = {
+				name = marshal_maa_overtime_boost
+				add = 1
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+		if = {
+			limit = { scope:councillor_liege = { is_at_war = yes } }
+			multiply = 0.05
+		}
+	}
+}
+
+task_moao_lead_troops = {
+	position = councillor_moao
+	skill = martial
+
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_lead_troops.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		desc = dm_moao_lead_intro
+		### Additive command modifiers
+		desc = task_lead_troops_effect_desc
+		desc = task_lead_troops_effect_martial_bonus
+		# Disciples tooltip
+		triggered_desc = {
+			trigger = {
+				num_of_relation_disciple > 0
+			}
+			desc = task_lead_troops_effect_disciple_bonus
+		}
+		# Bureaucrats tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_lead_troops_effect_erudition_bonus_desc
+		}
+		# Family Business tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_lead_troops_effect_family_business_bonus_desc
+		}
+
+		### Multiplicative command modifiers
+		desc = task_lead_troops_mult_effect_desc
+		desc = task_lead_troops_mult_effect_martial_bonus
+		# Disciples tooltip
+		triggered_desc = {
+			trigger = {
+				num_of_relation_disciple > 0
+			}
+			desc = task_lead_troops_mult_effect_disciple_bonus
+		}
+		# Bureaucrats tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_lead_troops_mult_effect_erudition_bonus_desc
+		}
+		# Family Business tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_lead_troops_mult_effect_family_business_bonus_desc
+		}
+	}
+
+	# Percentaged based modifiers
+
+	councillor_modifier = {
+		name = dm_moao_lead_modifier
+		advantage = 1
+		scale = task_lead_troops_scale_tooltip_total_value
+	}
+	councillor_modifier = {
+		name = dm_moao_lead_modifier
+		hard_casualty_modifier = -0.01
+		enemy_hard_casualty_modifier = 0.01
+		scale = task_lead_troops_mult_scale_tooltip_total_value
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { scope:councillor_liege = { is_at_war = yes } }
+			add = 100
+		}
+	}
+}

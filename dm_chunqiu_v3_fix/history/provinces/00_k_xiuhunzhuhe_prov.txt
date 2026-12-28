@@ -1,0 +1,179 @@
+﻿##### d_heshi ############################
+
+1402 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 1
+# 		}
+	}
+}
+1405 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = wool_district
+# 			level = 1
+# 		}
+	}
+}
+1408 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = cattle_district
+# 			level = 1
+# 		}
+	}
+}
+
+1406 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+### c_wuyuan1
+# WUYUAN1
+1410 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = horses_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+### c_goulong
+
+
+##### d_xiutushi ############################
+
+### c_woye
+# WOYE
+1413 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = horses_district
+# 			level = 1
+# 		}
+	}
+}
+# HUYAN
+1414 = {
+	holding = none
+}
+
+1404 = {
+	holding = none
+}
+1403 = {
+	holding = none
+}
+1407 = {
+	holding = none
+}
+1409 = {
+	holding = none
+}
+
+4734 = {
+	holding = none
+}
+
+4735 = {
+	holding = none
+}
+### c_gaoque
+# GAOQUE
+1415 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 1
+# 		}
+	}
+}
+
+
+### c_hemu
+# HEMU
+1412 = {
+	culture = hehuangzhirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 1
+# 		}
+	}
+}
+# FUYANG2
+1411 = {
+	holding = none
+}

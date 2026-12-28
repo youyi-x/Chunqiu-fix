@@ -1,0 +1,163 @@
+﻿##### d_wuzhishi ############################
+
+### c_wushi1
+# WUSHI1
+3007 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = horses_district
+# 			level = 4
+# 		}
+	}
+}
+# WUSHISAI1
+3008 = {
+	holding = none
+}
+
+
+### c_xiaoguan
+# XIAOGUAN
+3009 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = wool_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+	}
+}
+
+
+### c_chaona
+# CHAONA
+3010 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = wool_district
+# 			level = 4
+# 		}
+	}
+}
+# GAOPING2
+3011 = {
+	holding = none
+}
+
+
+##### d_wushi2 ############################
+
+### c_zhou7
+# ZHOU7
+3032 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 4
+# 		}
+	}
+}
+# FUSHENG
+3031 = {
+	holding = none
+}
+
+
+### c_bobei
+# BOBEI
+3039 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+	}
+}
+# MIEQU
+3040 = {
+	holding = none
+}
+
+
+### c_jieniao
+# JIENIAO
+3041 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = stone_district
+# 			level = 4
+# 		}
+	}
+}

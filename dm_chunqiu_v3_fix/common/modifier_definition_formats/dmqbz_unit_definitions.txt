@@ -1,0 +1,135 @@
+﻿# ================================================================
+# DMQbz - unit modifier format definitions for our custom MAA type
+#
+# Our chariot units use a custom base type: DM_zhanchebing
+# (defined in common/game_concepts/DM_concepts_ritual.txt).
+# The engine exposes no <custom_type>_max_size_add key for it, so we
+# register the format definition here - same technique used by
+# Realms in Exile (2291024373) for their custom "monster" type,
+# see their common/modifier_definition_formats/lotr_unit_definitions.txt.
+#
+# NOTE: files under common/modifier_definition_formats/ MUST be UTF-8 with BOM.
+# ================================================================
+
+# Chariot regiment max size (used by the Wei Shu Fang Zhen innovation: -2)
+# DM_zhanchebing_max_size_add = {
+# 	decimals = 0
+# }
+
+# DM_zhanchebing_max_size_mult = {
+# 	decimals = 0
+# 	percent = yes
+# }
+
+# Same keys in lower case, in case the engine looks the type up case-insensitively
+# dm_zhanchebing_max_size_add = {
+# 	decimals = 0
+# }
+
+# dm_zhanchebing_max_size_mult = {
+# 	decimals = 0
+# 	percent = yes
+# }
+
+# ----------------------------------------------------------------
+# 2026-09-27 新增：战车兵的战斗属性键
+# 用于商人传承「挞彼殷武」的"战车追击 +20%"。
+# 与 max_size 同理，自定义兵种类不会自动获得 <type>_pursuit_mult 等键，
+# 需要在此显式注册格式定义，引擎才会把它当成合法 modifier 处理。
+# 前缀我方的单位修饰符前缀（与 max_size 同类，走军团属性展示）。
+# ----------------------------------------------------------------
+# DM_zhanchebing_pursuit_mult = {
+# 	decimals = 0
+# 	percent = yes
+# }
+
+# ----------------------------------------------------------------
+# 2026-10-21 兵科改名：DM_zhanchebing → dmqbz_zhanchebing
+#   正式注册见 common/game_concepts/DM_concepts_military.txt。
+#   引擎按 <兵科键名>_<属性> 合成修正键，改名后必须在这里给新键补格式定义，
+#   否则 dmqbz_zhanchebing_max_size_add 之类会不被当作合法 modifier 处理。
+#   上面那批 DM_zhanchebing_* 与 dm_zhanchebing_* 保留，仅供旧存档/旧引用兜底。
+# ----------------------------------------------------------------
+dmqbz_zhanchebing_max_size_add = {
+	decimals = 0
+}
+
+dmqbz_zhanchebing_max_size_mult = {
+	decimals = 0
+	percent = yes
+}
+
+dmqbz_zhanchebing_pursuit_mult = {
+	prefix = MOD_PURSUIT_PREFIX
+	decimals = 0
+	percent = yes
+}
+
+dmqbz_zhanchebing_damage_mult = {
+	prefix = MOD_DAMAGE_PREFIX
+	decimals = 0
+	percent = yes
+}
+
+dmqbz_zhanchebing_toughness_mult = {
+	prefix = MOD_TOUGHNESS_PREFIX
+	decimals = 0
+	percent = yes
+}
+
+# ----------------------------------------------------------------
+# 2026-10-22 勋号系统：补齐战车兵种全套修正键
+#   照 Realms in Exile 的 lotr_unit_definitions.txt 写法（含 prefix / color）。
+#   prefix 决定 UI 里该加成显示成什么分类（缺了不报错，但条目是裸的）。
+# ----------------------------------------------------------------
+dmqbz_zhanchebing_damage_add = {
+	prefix = MOD_DAMAGE_PREFIX
+	decimals = 0
+}
+
+dmqbz_zhanchebing_toughness_add = {
+	prefix = MOD_TOUGHNESS_PREFIX
+	decimals = 0
+}
+
+dmqbz_zhanchebing_pursuit_add = {
+	prefix = MOD_PURSUIT_PREFIX
+	decimals = 0
+}
+
+dmqbz_zhanchebing_screen_add = {
+	prefix = MOD_SCREEN_PREFIX
+	decimals = 0
+}
+
+dmqbz_zhanchebing_screen_mult = {
+	prefix = MOD_SCREEN_PREFIX
+	decimals = 0
+	percent = yes
+}
+
+dmqbz_zhanchebing_siege_value_add = {
+	prefix = MOD_SIEGE_PROGRESS_PREFIX
+	decimals = 1
+}
+
+dmqbz_zhanchebing_siege_value_mult = {
+	prefix = MOD_SIEGE_PROGRESS_PREFIX
+	decimals = 0
+	percent = yes
+}
+
+# 维护费：数值越低越好，故 color = bad（负值显绿）
+dmqbz_zhanchebing_maintenance_mult = {
+	decimals = 2
+	prefix = MOD_GOLD_PREFIX
+	color = bad
+	percent = yes
+}
+
+dmqbz_zhanchebing_recruitment_cost_mult = {
+	decimals = 2
+	prefix = MOD_GOLD_PREFIX
+	color = bad
+	percent = yes
+}

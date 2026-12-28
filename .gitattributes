@@ -1,0 +1,5 @@
+/dm_chunqiu_v3_fix/** -text
+/dm_chunqiu_v3_fix.mod -text
+*.png binary
+*.splnet binary
+*.md text eol=lf

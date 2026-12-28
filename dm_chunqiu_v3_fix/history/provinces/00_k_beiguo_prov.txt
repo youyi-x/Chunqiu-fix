@@ -1,0 +1,160 @@
+﻿##### d_beishi ############################
+
+### c_beiqiu1
+# BEIQIU1
+25 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = hemp_district
+			level = 6
+			buildings = {
+				hemp_thatching_1
+				ropeworks_1
+				hemp_weaving_1
+			}
+		}
+		district = {
+			type = spices_district
+			level = 6
+			buildings = {
+				spice_apothecary_1
+				comfit_maker_1
+				garbler_office_1
+			}
+		}
+	}
+}
+# XINXIANG
+31 = {
+	holding = none
+}
+
+
+### c_dige
+# DIGE
+27 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = wine_district
+			level = 6
+			buildings = {
+				beam_press_1
+				syrup_boiling_vats_1
+				vinegar_stores_1
+			}
+		}
+	}
+}
+
+
+##### d_guanshi1 ############################
+
+### c_tunshi
+# TUNSHI
+6 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = cattle_district
+			level = 6
+			buildings = {
+				cheesemaker_1
+				manure_piles_1
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = wool_district
+			level = 6
+			buildings = {
+				textiles_wool_building_1
+				rug_weaving_1
+				# DM Fix: no free slot, wool_oil_finishing_1
+			}
+		}
+		district = {
+			type = ceramics_district
+			level = 6
+			buildings = {
+				fuel_charcoal_burners_1
+				ceramics_glazeworks_1
+				luxury_ceramics_workshops_1
+			}
+		}
+	}
+}
+
+
+### c_guanshi
+# GUANSHI
+16 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = silk_district
+			level = 6
+			buildings = {
+				textiles_silk_building_1
+				mulberry_paper_mill_1
+				floss_spinnery_1
+			}
+		}
+	}
+}
+# QINGYUAN1
+21 = {
+	holding = none
+}

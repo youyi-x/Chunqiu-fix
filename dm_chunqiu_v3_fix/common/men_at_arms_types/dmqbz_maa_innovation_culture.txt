@@ -1,0 +1,1860 @@
+﻿# ============================================================================
+# 大梦春秋 III · 兵种（Men-at-Arms）· 文化革新兵士 —— 36 条
+# ============================================================================
+# 由本 MOD 的国别战法革新（dmqbz_innovation_*）与戎车革新解锁，是兵种体系的主体。
+#
+# 本文件由 2026-11-12 重构生成：按 MAA 类型重新归并，键名统一 dmqbz_ 前缀。
+# 原文件：dmqbz_maa_chariot.txt、dmqbz_maa_types.txt
+# ============================================================================
+
+# ── 文件级 @ 常量（@ 作用域是文件，换文件必须重抄）──
+@cultural_maa_extra_ai_score = 80
+@provisions_cost_cavalry_bankrupting = 30
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 战车兵种 · 迁移件
+#
+# 来源：大梦春秋补充包 (3750936567) common/men_at_arms_types/DM_SG_maa_types.txt
+#       第 301-436 行，逐字搬运，未改动任何数值或条件。
+#
+# 迁移原因：补充包作者将移除战车定义，由本 mod 承接，避免兵种凭空消失。
+#
+# 键名保持不变（dmqbz_rongche / dmqbz_zhongtian）——补充包的
+#   scripted_effects/DM_jiazu_effect.txt 与 SG_to_DM_effect.txt 里仍有
+#   create_maa_regiment type = DM_maa_* 的引用，改名会让那些效果失效。
+#
+# 本文件用新文件名（非 00_ / 非同名替身）→ 与补充包走【对象级合并】：
+#   键名相同即覆盖，补充包删除后本文件是唯一定义。
+#
+# 依赖核对（逐个查证过实际定义位置）：
+#   heritage_zhouren / heritage_dongyiren / heritage_shangren → 主mod DM_heritage.txt
+#   black_armor_cavalry_*_cost                                → 原版 00_men_at_arms_values.txt:340-342
+#   heavy_cavalry（兵科）                                      → 原版内置兵科
+#   dmqbz_yeren / dmqbz_guoren（counters 键，concept 注册）           → 本 mod DM_concepts_ritual.txt（已补齐）
+#   图标 dmqbz_rongche.dds / dmqbz_zhongtian.dds            → 本 mod gfx/interface/icons/regimenttypes/
+#   立绘（大/小）                                              → 本 mod gfx/interface/illustrations/
+#
+# ⚠ 仍有一项依赖补充包本体：can_recruit 里的 has_government = feudal_admin_government
+#   该政体由补充包 common/governments/dm_government_types.txt 定义（不是主mod）。
+#   本次迁移的前提是「补充包只删战车、不删政体」，故原样保留。
+#   若将来补充包整体下线，此处需改为原版政体或另行承接该政体定义。
+#
+# ⚠ @ 常量是文件级的，不跨文件继承 —— 上面第 10-12 行已在本文件头部声明。
+dmqbz_rongche = {	# 戎车
+	type = dmqbz_zhanchebing
+	# ============ 基础属性 ============
+	damage = 100
+	toughness = 80
+	pursuit = 25
+	screen = 20
+	control_value = 12
+	# ============ 克制关系：克制所有兵种类型 ============
+	# CK3 中 counters 数值代表克制强度（通常 1 为标准，可 >1 加强）
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+		archers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	# ============ 地形加成/减益 ============
+	terrain_bonus = {
+		plains = { damage = 15  toughness = 5 }
+		farmlands = { damage = 15  toughness = 5 }
+		drylands = { damage = 15  toughness = 5 }
+		steppe = { damage = 15  toughness = 5 }
+		terraced_hills = { damage = -2 }
+		hills = { damage = -5 }
+		taiga = { damage = -15 }
+		forest = { damage = -25 }
+		jungle = { damage = -25 }
+		mountains = { damage = -25 }
+		desert_mountains = { damage = -25 }
+		wetlands = { damage = -40  toughness = -15  pursuit = -10 }
+	}
+
+
+	# [DM 修复 2026-09-26] 原文件此处之后还有一个 winter_bonus 块（见下方注释位置），
+	# 同块内重复的键会让引擎「后者整体覆盖前者」→ 第一块连同 normal_winter 被静默丢弃。
+	# 现合并为一个块：normal 取第一块，harsh 取第一块的量级 + 第二块独有的 pursuit -10
+	# （作者原注：战车在严寒中很难机动）。
+	# 若要严格保持「修复前」的引擎行为，把 harsh_winter 改回 { damage = -10 toughness = -5 pursuit = -10 }。
+	winter_bonus = {
+		normal_winter = { damage = -15 toughness = -5 }
+		harsh_winter = { damage = -30 toughness = -10 pursuit = -10 }
+	}
+
+	# ============ 招募条件 ============
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		OR = {
+			has_government = feudal_admin_government
+			culture = {
+				OR = {
+			has_cultural_pillar = heritage_zhouren
+			has_cultural_pillar = heritage_dongyiren
+			has_cultural_pillar = heritage_shangren
+				}
+			}
+			culture = { has_innovation = innovation_caballeros }
+		}
+	}
+
+	# [DM 修复 2026-09-26] 此处原有重复的第二个 winter_bonus 块，内容为：
+	#   winter_bonus = { harsh_winter = { damage = -10 toughness = -5 pursuit = -10 } }
+	# 同块内重复键 → 引擎以后者整体覆盖前者，第一块（含 normal_winter）被静默丢弃。
+	# 已把 pursuit = -10 并进上面那个 winter_bonus，此处删除，避免再次覆盖。
+
+	# ============ 费用 ============
+	buy_cost = { gold = 55 }
+	low_maintenance_cost = { gold = 2.3 }
+	high_maintenance_cost = { gold = 4.6 }
+	provision_cost = @provisions_cost_cavalry_bankrupting
+
+	# ============ 规模 ============
+	stack = 50
+	ai_quality = { value = -1155 }
+	hired_stack_size = 25
+	allowed_in_hired_troops = no
+	max_regiments = 2
+
+	# ============ AI 权重 ============
+
+
+	# ============ 图标 ============
+	illustration = { reference = dmqbz_rongche }
+
+}
+
+dmqbz_zhongtian = {#衷甸
+	type = dmqbz_zhanchebing
+	damage = 40
+	toughness = 40
+	pursuit = 15
+	screen = 10
+	control_value = 12
+	counters = {
+		skirmishers = 1
+		archers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	# ============ 地形加成/减益 ============
+	terrain_bonus = {
+		plains = { damage = 15  toughness = 5 }
+		farmlands = { damage = 15  toughness = 5 }
+		drylands = { damage = 15  toughness = 5 }
+		steppe = { damage = 15  toughness = 5 }
+		terraced_hills = { damage = -2 }
+		hills = { damage = -5 }
+		taiga = { damage = -15 }
+		forest = { damage = -25 }
+		jungle = { damage = -25 }
+		mountains = { damage = -25 }
+		desert_mountains = { damage = -25 }
+		wetlands = { damage = -40  toughness = -15  pursuit = -10 }
+	}
+
+
+	winter_bonus = {
+		normal_winter = { damage = -15 toughness = -5 }
+		harsh_winter = { damage = -30 toughness = -10 }
+	}
+
+	can_recruit = {
+		NOT = { is_landless_adventurer = yes }
+		OR = {
+			has_government = feudal_admin_government
+			culture = {
+				OR = {
+			has_cultural_pillar = heritage_zhouren
+			has_cultural_pillar = heritage_dongyiren
+			has_cultural_pillar = heritage_shangren
+				}
+			}
+			culture = { has_innovation = innovation_caballeros }
+		}
+	}
+	# [DM] 移出雇佣兵 / 圣骑士团兵种池：引擎为佣兵团挑兵种时角色作用域无效，求值会刷 untyped trigger 报错
+	allowed_in_hired_troops = no
+	buy_cost = { gold = 35 }
+	low_maintenance_cost = { gold = 0.69 }
+	high_maintenance_cost = { gold = 2.3 }
+	provision_cost = @provisions_cost_cavalry_bankrupting
+
+	stack = 100
+	ai_quality = { value = -115 }
+
+	max_regiments = 3
+
+
+	illustration = { reference = dmqbz_zhongtian }
+
+}
+
+# 北狄突骑（轻骑兵）—— 由 dmqbz_innovation_beidizhanfa 解锁
+dmqbz_beidi_tuqi = {
+	type = light_cavalry
+
+	damage = 25
+	toughness = 10
+	pursuit = 20
+	screen = 20
+	control_value = 6
+
+	terrain_bonus = {
+		plains = { damage = 5 toughness = 2 pursuit = 4 screen = 4 }
+		drylands = { damage = 5 toughness = 2 pursuit = 4 screen = 4 }
+		hills = { damage = -5 toughness = -2 pursuit = -4 screen = -4 }
+		mountains = { damage = -10 toughness = -4 pursuit = -8 screen = -8 }
+		desert_mountains = { damage = -10 toughness = -4 pursuit = -8 screen = -8 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 pursuit = -4 screen = -4 }
+	}
+
+	counters = {
+		archers = 1
+		skirmishers = 0.5
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.12 }
+	high_maintenance_cost = { gold = 0.4 }
+	provision_cost = 0.88
+
+	stack = 120
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_beidi_tuqi }
+
+}
+
+# 北狄游骑（骑射手）—— 由 dmqbz_innovation_beidizhanfa 解锁
+dmqbz_beidi_youqi = {
+	type = archer_cavalry
+
+	damage = 30
+	toughness = 10
+	pursuit = 20
+	screen = 20
+	control_value = 6
+
+	terrain_bonus = {
+		plains = { damage = 6 toughness = 2 pursuit = 4 screen = 4 }
+		drylands = { damage = 6 toughness = 2 pursuit = 4 screen = 4 }
+		hills = { damage = -6 toughness = -2 pursuit = -4 screen = -4 }
+		mountains = { damage = -12 toughness = -4 pursuit = -8 screen = -8 }
+		desert_mountains = { damage = -12 toughness = -4 pursuit = -8 screen = -8 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -6 toughness = -2 pursuit = -4 screen = -4 }
+	}
+
+	counters = {
+		pikemen = 0.5
+		skirmishers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 20 }
+	low_maintenance_cost = { gold = 0.12 }
+	high_maintenance_cost = { gold = 0.4 }
+	provision_cost = 0.88
+
+	stack = 120
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中（详见 mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_beidi_youqi }
+
+}
+
+# 楚人徒兵（散兵）—— 革新「荆楚战法」解锁
+dmqbz_churen_tubing = {
+	type = skirmishers
+
+	damage = 35
+	toughness = 25
+	pursuit = 15
+	screen = 0
+	control_value = 3
+
+	terrain_bonus = {
+		jungle = { damage = 7 toughness = 5 pursuit = 3 }
+		forest = { damage = 7 toughness = 5 pursuit = 3 }
+		wetlands = { damage = 14 toughness = 10 pursuit = 6 }
+		mountains = { damage = 7 toughness = 5 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		skirmishers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 25 }
+	low_maintenance_cost = { gold = 0.23 }
+	high_maintenance_cost = { gold = 0.58 }
+	provision_cost = 1.0
+
+	stack = 75
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_churen_tubing }
+
+	# [2026-11-02] 地产加成：在部落地产作战时按白值 50% 提升攻防追击掩护
+	holding_bonus = {
+		tribal_holding = {
+			damage = 17.5
+			toughness = 12.5
+			pursuit = 7.5
+		}
+	}
+}
+
+# 楚人役徒（散兵）—— 革新「荆楚战法」解锁
+dmqbz_churen_yitu = {
+	type = skirmishers
+
+	damage = 5
+	toughness = 10
+	pursuit = 0
+	screen = 0
+	control_value = 3
+
+	siege_value = 0.1
+
+	terrain_bonus = {
+		jungle = { damage = 1 toughness = 2 }
+		forest = { damage = 1 toughness = 2 }
+		wetlands = { damage = 2 }
+	}
+
+	counters = {
+		dmqbz_yeren = 1
+		dmqbz_guoren = 1
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.12 }
+	high_maintenance_cost = { gold = 0.4 }
+	provision_cost = 0.88
+
+	stack = 200
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_churen_yitu }
+
+	# [2026-11-02] 地产加成：在部落地产作战时按白值 50% 提升攻防追击掩护
+	holding_bonus = {
+		tribal_holding = {
+			damage = 2.5
+			toughness = 5
+		}
+	}
+}
+
+# 楚王师乘广（战车兵）—— 革新「荆楚战法」+ 王国级以上统治者
+dmqbz_chuwangshi_chengguang = {
+	type = dmqbz_zhanchebing
+	damage = 160
+	toughness = 120
+	pursuit = 60
+	screen = 60
+	control_value = 12
+
+	terrain_bonus = {
+		plains = { damage = 32  toughness = 24 }
+		farmlands = { damage = 32  toughness = 24 }
+		drylands = { damage = 32  toughness = 24 }
+		steppe = { damage = 32  toughness = 24 }
+		terraced_hills = { damage = -16  toughness = -12  pursuit = -5  screen = -5 }
+		hills = { damage = -32  toughness = -24  pursuit = -10  screen = -10 }
+		taiga = { damage = -38  toughness = -14  pursuit = -18  screen = -18 }
+		forest = { damage = -64  toughness = -24  pursuit = -30  screen = -30 }
+		jungle = { damage = -64  toughness = -24  pursuit = -30  screen = -30 }
+		mountains = { damage = -64  toughness = -48  pursuit = -20  screen = -20 }
+		desert_mountains = { damage = -64  toughness = -48  pursuit = -20  screen = -20 }
+		wetlands = { damage = -85  toughness = -48  pursuit = -30  screen = -30 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -20 toughness = -20 }
+		normal_winter = { damage = -10 toughness = -10 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+		archers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	can_recruit = {
+		culture = {
+			has_innovation = dmqbz_innovation_chuzhanfa
+		}
+		highest_held_title_tier >= tier_kingdom
+		NOT = { is_landless_adventurer = yes }	# [2026-11-10] 冒险者不得招募
+	}
+
+	buy_cost = { gold = 90 }
+	low_maintenance_cost = { gold = 2.76 }
+	high_maintenance_cost = { gold = 5.52 }
+	provision_cost = 8.0
+
+	stack = 40
+	ai_quality = { value = 1000 }
+	max_regiments = 1
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_chuwangshi_chengguang }
+
+	# [2026-11-02] 地产加成：在部落地产作战时按白值 50% 提升攻防追击掩护
+	holding_bonus = {
+		tribal_holding = {
+			damage = 80
+			toughness = 60
+			pursuit = 30
+			screen = 30
+		}
+	}
+}
+
+# 东夷弓手（弓箭手）—— 由 dmqbz_innovation_dongyizhanfa 解锁
+dmqbz_dongyi_gongshou = {
+	type = archers
+
+	damage = 25
+	toughness = 5
+	pursuit = 0
+	screen = 0
+	control_value = 3
+
+	terrain_bonus = {
+		hills = { damage = 5 toughness = 1 }
+		forest = { damage = 5 toughness = 1 }
+		taiga = { damage = 5 toughness = 1 }
+	}
+
+	counters = {
+		skirmishers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.12 }
+	high_maintenance_cost = { gold = 0.4 }
+	provision_cost = 0.88
+
+	stack = 120
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中（详见 mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_dongyi_gongshou }
+
+}
+
+# 扶桑投石手（散兵）—— 由 dmqbz_innovation_fusangzhanfa 解锁
+dmqbz_fusang_toushishou = {
+	type = skirmishers
+
+	damage = 15
+	toughness = 5
+	pursuit = 10
+	screen = 0
+	control_value = 3
+
+	terrain_bonus = {
+		hills = { damage = 3 toughness = 1 pursuit = 2 }
+		mountains = { damage = 6 toughness = 2 pursuit = 4 }
+	}
+
+	counters = {
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 10 }
+	low_maintenance_cost = { gold = 0.12 }
+	high_maintenance_cost = { gold = 0.4 }
+	provision_cost = 0.6
+
+	stack = 150
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_fusang_toushishou }
+
+}
+
+# Jin Jiashi - heavy infantry, requires the Wei Shu Fang Zhen innovation
+dmqbz_jin_jiashi = {
+	type = heavy_infantry
+
+	damage = 40
+	toughness = 60
+	pursuit = 0
+	screen = 0
+	control_value = 8
+
+	terrain_bonus = {
+		plains = { damage = 8 toughness = 12 pursuit = 0 screen = 0 }
+		farmlands = { damage = 8 toughness = 12 pursuit = 0 screen = 0 }
+	}
+
+	holding_bonus = {
+		tribal_holding = { damage = 8 toughness = 12 pursuit = 0 screen = 0 }
+		nomad_holding = { damage = 8 toughness = 12 pursuit = 0 screen = 0 }
+	}
+
+	counters = {
+		pikemen = 1
+		archers = 1
+		skirmishers = 1
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 40 }
+	low_maintenance_cost = { gold = 0.69 }
+	high_maintenance_cost = { gold = 1.38 }
+	provision_cost = 1.6
+
+	stack = 100
+	ai_quality = { value = 1600 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_jin_jiashi }
+
+}
+
+# Jin Zu Wu - skirmishers, requires the Jin Zhan Fa innovation
+dmqbz_jin_zuwu = {
+	type = skirmishers
+
+	damage = 5
+	toughness = 8
+	pursuit = 0
+	screen = 0
+	control_value = 3
+
+	counters = {
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 15 }
+	# 临时动员的农民：平时归田，无低维护费（设计意图，勿改）
+	low_maintenance_cost = { gold = 0 }
+	high_maintenance_cost = { gold = 0.4 }
+	provision_cost = 0.60
+
+	stack = 200
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_jin_zuwu }
+
+}
+
+# ═══════════════════════════════════════════════════════════════════════════
+# 门官（宋）—— 宋战法革新解锁
+#
+# 定位：宋王亲卫，长枪兵科，守宫门、从君侧。攻弱守强，规模大而廉价。
+# 招募：须同时具备「宋战法」革新与宋王国头衔（k_songguo）。
+# 地产修正较高（城堡/城市驻守时更强），体现「守门」的定位。
+# ═══════════════════════════════════════════════════════════════════════════
+dmqbz_men_guan = {
+	type = pikemen
+
+	damage = 40
+	toughness = 75
+	pursuit = 0
+	screen = 0
+	control_value = 6
+
+	terrain_bonus = {
+		plains = { damage = 8 toughness = 15 }
+		farmlands = { damage = 8 toughness = 15 }
+	}
+
+	holding_bonus = {
+		castle_holding = { damage = 8 toughness = 15 }
+		city_holding = { damage = 16 toughness = 30 }
+	}
+
+	counters = {
+		pikemen = 1
+		light_cavalry = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+		dmqbz_yishou = 0.5	# [2026-11-08] 异兽克制 = 轻骑克制的一半
+	}
+
+	can_recruit = {
+		culture = {
+			has_innovation = dmqbz_innovation_songzhanfa
+		}
+		has_title = title:k_songguo
+		NOT = { is_landless_adventurer = yes }	# [2026-11-10] 冒险者不得招募
+	}
+
+	buy_cost = { gold = 45 }
+	low_maintenance_cost = { gold = 1.15 }
+	high_maintenance_cost = { gold = 2.3 }
+	provision_cost = 4.0
+
+	stack = 80
+	ai_quality = { value = 1000 }
+	max_regiments = 2
+
+
+
+	# 与其他革新解锁型精锐一致：不进佣兵 / 骑士团编制
+	allowed_in_hired_troops = no
+
+	illustration = {
+		reference = dmqbz_men_guan
+	}
+
+	# [2026-11-06] icon 文件名与兵种名不一致是有意为之：按要求与「殷商徒卒」对调了图标
+}
+
+# Qi Jiashi - heavy infantry, requires the Qi San Jun innovation
+dmqbz_qi_jiashi = {
+	type = heavy_infantry
+
+	damage = 35
+	toughness = 30
+	pursuit = 0
+	screen = 0
+	control_value = 8
+
+	counters = {
+		pikemen = 1
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 30 }
+	low_maintenance_cost = { gold = 0.69 }
+	high_maintenance_cost = { gold = 1.38 }
+	provision_cost = 1.20
+
+	stack = 100
+	ai_quality = { value = 1600 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_qi_jiashi }
+
+}
+
+# Qi Zhoushi - skirmishers, requires the Qi San Jun innovation
+dmqbz_qi_zhoushi = {
+	type = skirmishers
+
+	damage = 15
+	toughness = 20
+	pursuit = 10
+	screen = 0
+	control_value = 4
+
+	terrain_bonus = {
+		wetlands = { damage = 6 toughness = 7 pursuit = 4 screen = 0 }
+		forest = { damage = 3 toughness = 4 pursuit = 2 screen = 0 }
+		jungle = { damage = 3 toughness = 4 pursuit = 2 screen = 0 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 20 }
+	low_maintenance_cost = { gold = 0.29 }
+	high_maintenance_cost = { gold = 0.58 }
+	provision_cost = 0.90
+
+	stack = 100
+	ai_quality = { value = 1600 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_qi_zhoushi }
+
+}
+
+# 技击之士（长枪兵）
+dmqbz_qijiji = {
+	type = pikemen
+
+	damage = 65
+	toughness = 110
+	pursuit = 0
+	screen = 0
+	control_value = 12
+
+	terrain_bonus = {
+		farmlands = { damage = 13 toughness = 22 }
+		plains = { damage = 13 toughness = 22 }
+		hills = { damage = 26 toughness = 44 }
+	}
+
+	counters = {
+		skirmishers = 2
+		pikemen = 1
+		light_cavalry = 1
+		heavy_cavalry = 1
+		peasant_militia = 1
+		nomadic_horde = 2
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+		dmqbz_yishou = 0.5	# [2026-11-08] 异兽克制 = 轻骑克制的一半
+	}
+
+	buy_cost = { gold = 75 }
+	# 雇佣兵性质：平时不领饷，无低维护费（设计意图，勿改）
+	low_maintenance_cost = { gold = 0 }
+	high_maintenance_cost = { gold = 8.28 }
+	provision_cost = 7.2
+
+	stack = 100
+	ai_quality = { value = 3200 }
+	max_regiments = 1
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_qijiji }
+
+}
+
+# 秦锐士弩手（弓兵）
+dmqbz_qinruishi_crossbow = {
+	type = archers
+
+	damage = 75
+	toughness = 25
+	pursuit = 0
+	screen = 0
+	control_value = 6
+
+	terrain_bonus = {
+		hills = { damage = 30 toughness = 10 }
+		terraced_hills = { damage = 15 toughness = 5 }
+		mountains = { damage = 24 toughness = 10 }
+		forest = { toughness = 10 }
+		jungle = { toughness = 10 }
+	}
+
+	holding_bonus = {
+		tribal_holding = { damage = 30 toughness = 10 }
+	}
+
+	counters = {
+		heavy_infantry = 2
+		pikemen = 1
+		skirmishers = 1
+		peasant_militia = 1
+		nomadic_horde = 1
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	buy_cost = { gold = 45 }
+	low_maintenance_cost = { gold = 1.38 }
+	high_maintenance_cost = { gold = 2.76 }
+	provision_cost = 4.0
+
+	stack = 75
+	ai_quality = { value = 3200 }
+	max_regiments = 2
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_qinruishi_crossbow }
+
+}
+
+# 秦锐士戟兵（长枪兵）
+dmqbz_qinruishi_halberd = {
+	type = pikemen
+
+	damage = 80
+	toughness = 120
+	pursuit = 0
+	screen = 0
+	control_value = 12
+
+	terrain_bonus = {
+		mountains = { toughness = 48 }
+		hills = { toughness = 24 }
+		terraced_hills = { toughness = 24 }
+	}
+
+	holding_bonus = {
+		tribal_holding = { damage = 16 toughness = 24 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_cavalry = 1
+		peasant_militia = 1
+		nomadic_horde = 2
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+		dmqbz_yishou = 0.5	# [2026-11-08] 异兽克制 = 轻骑克制的一半
+	}
+
+	buy_cost = { gold = 40 }
+	low_maintenance_cost = { gold = 1.38 }
+	high_maintenance_cost = { gold = 2.76 }
+	provision_cost = 4.0
+
+	stack = 50
+	ai_quality = { value = 3200 }
+	max_regiments = 2
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_qinruishi_halberd }
+
+}
+
+# 秦锐士步兵（重步兵）
+dmqbz_qinruishi_infantry = {
+	type = heavy_infantry
+
+	damage = 90
+	toughness = 110
+	pursuit = 0
+	screen = 20
+	control_value = 12
+
+	terrain_bonus = {
+		farmlands = { damage = 18 toughness = 22 screen = 4 }
+		jungle = { damage = -18 toughness = -22 screen = -4 }
+		wetlands = { damage = -18 toughness = -22 screen = -4 }
+	}
+
+	holding_bonus = {
+		tribal_holding = { damage = 18 toughness = 22 }
+	}
+
+	counters = {
+		pikemen = 2
+		archers = 2
+		skirmishers = 2
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	buy_cost = { gold = 45 }
+	low_maintenance_cost = { gold = 1.38 }
+	high_maintenance_cost = { gold = 2.76 }
+	provision_cost = 4.0
+
+	stack = 50
+	ai_quality = { value = 3200 }
+	max_regiments = 2
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_qinruishi_infantry }
+
+}
+
+# 蜀箭塔象（异兽，蜀战法解锁）
+# 与蜀战象同源：巨象背负箭塔，为远程压制型战象
+# 地形/冬季修正按蜀战象的比例换算（基础 150/100，原战象 200/50）
+dmqbz_bashu_jiantaxiang = {
+	type = dmqbz_yishou
+
+	damage = 150
+	toughness = 100
+	pursuit = 0
+	screen = 40
+	control_value = 12
+	siege_value = 0.2
+
+	terrain_bonus = {
+		# 原战象 -50% / -60% / +25%，按 150 攻击换算
+		mountains = { damage = -75 }
+		desert_mountains = { damage = -75 }
+		wetlands = { damage = -90 }
+		forest = { damage = 38 }
+		jungle = { damage = 38 }
+	}
+
+	winter_bonus = {
+		# 原战象 -20% 攻击 / -20% 坚韧
+		normal_winter = { damage = -30 toughness = -20 }
+		harsh_winter = { damage = -30 toughness = -20 }
+	}
+
+	counters = {
+		# 惊吓马匹：骑兵与战车
+		light_cavalry = 1
+		heavy_cavalry = 1
+		dmqbz_zhanchebing = 1
+		# 主克制：步兵
+		skirmishers = 2
+		pikemen = 2
+		# 基础兵种
+		dmqbz_guoren = 3
+		dmqbz_yeren = 3
+		# 战象惊马：克制游牧骑手（nomadic_horde）
+		nomadic_horde = 3
+	}
+
+	buy_cost = { gold = 145 }
+	low_maintenance_cost = { gold = 2.88 }
+	high_maintenance_cost = { gold = 5.75 }
+	provision_cost = 10.0
+
+	stack = 40
+	ai_quality = { value = 1000 }
+
+
+	allowed_in_hired_troops = no
+
+	# [2026-11-06] 专属图标与立绘
+	illustration = { reference = dmqbz_bashu_jiantaxiang }
+
+}
+
+# 蜀战鼓象（异兽，蜀战法解锁）
+# 定位：鼓车，以声势助战 —— 在军中时为我方提供 +10 优势（见 on_action）
+# 地形/冬季按蜀战象的比例换算（基础 120/60，原战象 200/50）
+dmqbz_bashu_zhangguxiang = {
+	type = dmqbz_yishou
+
+	damage = 120
+	toughness = 60
+	pursuit = 0
+	screen = 0
+	control_value = 12
+	siege_value = 0.4
+
+	terrain_bonus = {
+		# 原战象 -50% / -60% / +25%，按 120 攻击换算
+		mountains = { damage = -60 }
+		desert_mountains = { damage = -60 }
+		wetlands = { damage = -72 }
+		forest = { damage = 30 }
+		jungle = { damage = 30 }
+	}
+
+	winter_bonus = {
+		# 原战象 -20% 攻击 / -20% 坚韧
+		normal_winter = { damage = -24 toughness = -12 }
+		harsh_winter = { damage = -24 toughness = -12 }
+	}
+
+	counters = {
+		# 惊吓马匹：骑兵与战车
+		light_cavalry = 2
+		heavy_cavalry = 2
+		dmqbz_zhanchebing = 2
+		# 主克制：轻步兵
+		skirmishers = 2
+		# 基础兵种
+		dmqbz_guoren = 3
+		dmqbz_yeren = 3
+		# 战象惊马：克制游牧骑手（nomadic_horde）
+		nomadic_horde = 3
+	}
+
+	buy_cost = { gold = 145 }
+	low_maintenance_cost = { gold = 2.88 }
+	high_maintenance_cost = { gold = 5.75 }
+	provision_cost = 10.0
+
+	stack = 40
+	ai_quality = { value = 1000 }
+
+
+	allowed_in_hired_troops = no
+
+	# [2026-11-06] 专属图标与立绘
+	illustration = { reference = dmqbz_bashu_zhangguxiang }
+
+}
+
+# 蜀战象（异兽）—— 由 dmqbz_innovation_bashuzhanfa 解锁
+dmqbz_bashu_zhanxiang = {
+	type = dmqbz_yishou
+
+	damage = 200
+	toughness = 50
+	pursuit = 0
+	screen = 0
+	control_value = 12
+	siege_value = 0.2
+
+	terrain_bonus = {
+		mountains = { damage = -100 }
+		desert_mountains = { damage = -100 }
+		wetlands = { damage = -120 }
+		forest = { damage = 50 }
+		jungle = { damage = 50 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -40 toughness = -10 }
+		harsh_winter = { damage = -40 toughness = -10 }
+	}
+
+	counters = {
+		heavy_infantry = 2
+		skirmishers = 2
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+		# [2026-11-06] 模拟战象惊吓马匹：克制骑兵与战车
+		light_cavalry = 1
+		heavy_cavalry = 1
+		dmqbz_zhanchebing = 1
+		# 战象惊马：克制游牧骑手（nomadic_horde）
+		nomadic_horde = 3
+	}
+
+	buy_cost = { gold = 145 }
+	low_maintenance_cost = { gold = 2.88 }
+	high_maintenance_cost = { gold = 5.75 }
+	provision_cost = 10.0
+
+	stack = 40
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中（详见 mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_bashu_zhanxiang }
+
+}
+
+# 魏武卒弩手（弓兵）
+dmqbz_weiwuzu_crossbow = {
+	type = archers
+
+	damage = 65
+	toughness = 25
+	pursuit = 0
+	screen = 0
+	control_value = 6
+
+	terrain_bonus = {
+		hills = { damage = 13 toughness = 5 }
+		terraced_hills = { damage = 13 toughness = 5 }
+		mountains = { damage = 26 toughness = 10 }
+		forest = { toughness = 5 }
+		jungle = { toughness = 5 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		pikemen = 1
+		skirmishers = 1
+		peasant_militia = 1
+		nomadic_horde = 1
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	buy_cost = { gold = 40 }
+	low_maintenance_cost = { gold = 1.15 }
+	high_maintenance_cost = { gold = 2.3 }
+	provision_cost = 3.6
+
+	stack = 80
+	ai_quality = { value = 3200 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_weiwuzu_crossbow }
+
+}
+
+# 魏武卒长戟兵（长枪兵）
+dmqbz_weiwuzu_halberd = {
+	type = pikemen
+
+	damage = 45
+	toughness = 75
+	pursuit = 0
+	screen = 0
+	control_value = 12
+
+	terrain_bonus = {
+		mountains = { toughness = 30 }
+		hills = { toughness = 15 }
+		terraced_hills = { toughness = 15 }
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_cavalry = 1
+		peasant_militia = 1
+		nomadic_horde = 2
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+		dmqbz_yishou = 0.5	# [2026-11-08] 异兽克制 = 轻骑克制的一半
+	}
+
+	buy_cost = { gold = 35 }
+	low_maintenance_cost = { gold = 1.15 }
+	high_maintenance_cost = { gold = 2.3 }
+	provision_cost = 3.6
+
+	stack = 80
+	ai_quality = { value = 3200 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_weiwuzu_halberd }
+
+}
+
+# 大梦春秋兵种包 - 兵士（Men-at-Arms）定义
+# 所属 submod：大梦春秋兵种包（dmqbz）
+# 用途：定义 mod 专属兵士：
+#         「西戎 / 北狄 / 东夷 / 蜀 战法」系列 —— 西戎突骑、西戎游骑、北狄突骑、
+#                 北狄游骑、东夷弓手、蜀战象（由对应战法革新解锁，传承文化开局获得）
+#         「魏武卒」系列 —— 魏武卒步兵 / 魏武卒弩手 / 魏武卒长戟兵（由 dmqbz_innovation_weiwuzu 解锁）
+#         「技击之士」   —— 由 dmqbz_innovation_qijiji 解锁
+#         「秦锐士」系列 —— 秦锐士步兵 / 秦锐士弩手 / 秦锐士戟兵（由 dmqbz_innovation_qinruishi 解锁）
+# 依赖：大梦春秋III + 大梦春秋III补充包 + RUI
+# 创建日期：2026-02-14
+# 说明：各兵士均由对应革新解锁。早期四系列革新的 potential = always = no（默认隐藏、
+#       不可研发）；战法系列革新 potential = always = yes 供传承文化开局解锁。
+# 魏武卒步兵（重步兵）
+dmqbz_weiwuzu_infantry = {
+	type = heavy_infantry
+
+	damage = 50
+	toughness = 60
+	pursuit = 0
+	screen = 20
+	control_value = 12
+
+	terrain_bonus = {
+		farmlands = { damage = 10 toughness = 12 }
+		jungle = { damage = -10 toughness = -12 screen = -4 }
+		wetlands = { damage = -10 toughness = -12 screen = -4 }
+	}
+
+	counters = {
+		pikemen = 1
+		archers = 1
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	buy_cost = { gold = 40 }
+	low_maintenance_cost = { gold = 1.15 }
+	high_maintenance_cost = { gold = 2.3 }
+	provision_cost = 3.6
+
+	stack = 80
+	ai_quality = { value = 3200 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_weiwuzu_infantry }
+
+}
+
+# Wu Sishi - heavy infantry, requires the innovation + title k_wuguo (Wu)
+dmqbz_wu_sishi = {
+	type = heavy_infantry
+
+	damage = 55
+	toughness = 40
+	pursuit = 0
+	screen = 0
+	control_value = 6
+
+	terrain_bonus = {
+		wetlands = { damage = 11 toughness = 8 }
+		hills = { damage = 11 toughness = 8 }
+		terraced_hills = { damage = 11 toughness = 8 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -11 toughness = -8 }
+		harsh_winter = { damage = -22 toughness = -16 }
+	}
+
+	counters = {
+		pikemen = 1
+		archers = 1
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	can_recruit = {
+		culture = { has_innovation = dmqbz_innovation_wuyuezhanfa }
+		has_title = title:k_wuguo
+		NOT = { is_landless_adventurer = yes }	# [2026-11-10] 冒险者不得招募
+	}
+
+	buy_cost = { gold = 35 }
+	low_maintenance_cost = { gold = 0.92 }
+	high_maintenance_cost = { gold = 1.84 }
+	provision_cost = 3.2
+
+	stack = 100
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_wu_sishi }
+
+}
+
+# Wu-Yue Xiliu - skirmishers, requires the Wu-Yue Warfare innovation
+dmqbz_wuyue_xiliu = {
+	type = skirmishers
+
+	damage = 20
+	toughness = 25
+	pursuit = 30
+	screen = 0
+	control_value = 3
+
+	terrain_bonus = {
+		wetlands = { damage = 20 toughness = 25 pursuit = 30 screen = 0 }
+		#DMQbz: "coastal" terrain does not exist in CK3 (only coastal_sea, a sea province
+		#  type that land units can never occupy). Original draft line kept below for reference.
+		# coastal = { damage = 20 toughness = 0 pursuit = 30 screen = 0 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 20 }
+	low_maintenance_cost = { gold = 0.35 }
+	high_maintenance_cost = { gold = 0.69 }
+	provision_cost = 1.2
+
+	stack = 100
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_wuyue_xiliu }
+
+}
+
+# 西戎车乘（战车兵）—— 由 dmqbz_innovation_xirongzhanfa 解锁
+dmqbz_xirong_checheng = {
+	type = dmqbz_zhanchebing
+	damage = 60
+	toughness = 40
+	pursuit = 20
+	screen = 20
+	control_value = 12
+
+	terrain_bonus = {
+		plains = { damage = 12  toughness = 8  pursuit = 4  screen = 4 }
+		farmlands = { damage = 12  toughness = 8  pursuit = 4  screen = 4 }
+		drylands = { damage = 12  toughness = 8  pursuit = 4  screen = 4 }
+		steppe = { damage = 12  toughness = 8  pursuit = 4  screen = 4 }
+		terraced_hills = { damage = -6  toughness = -4  pursuit = -2  screen = -2 }
+		hills = { damage = -12  toughness = -8  pursuit = -4  screen = -4 }
+		taiga = { damage = -14  toughness = -5  pursuit = -10  screen = -10 }
+		forest = { damage = -24  toughness = -8  pursuit = -16  screen = -16 }
+		jungle = { damage = -24  toughness = -8  pursuit = -16  screen = -16 }
+		mountains = { damage = -24  toughness = -8  pursuit = -16  screen = -16 }
+		desert_mountains = { damage = -24  toughness = -8  pursuit = -16  screen = -16 }
+		wetlands = { damage = -34  toughness = -11  pursuit = -22  screen = -22 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -12 toughness = -4 pursuit = -2 screen = -2 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+		archers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 55 }
+	low_maintenance_cost = { gold = 0.58 }
+	high_maintenance_cost = { gold = 1.15 }
+	provision_cost = 2.0
+
+	stack = 80
+	ai_quality = { value = 1130 }
+
+	max_regiments = 3
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中（详见 mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_xirong_checheng }
+
+}
+
+# ================================================================
+# 西戎 / 北狄 / 东夷 / 蜀 战法（草稿：西戎战法.txt、北狄战法.txt、
+# 东夷战法.txt、蜀战法.txt）
+# ================================================================
+
+# 西戎突骑（轻骑兵）—— 由 dmqbz_innovation_xirongzhanfa 解锁
+dmqbz_xirong_tuqi = {
+	type = light_cavalry
+
+	damage = 25
+	toughness = 10
+	pursuit = 20
+	screen = 20
+	control_value = 6
+
+	terrain_bonus = {
+		plains = { damage = 5 toughness = 2 pursuit = 4 screen = 4 }
+		drylands = { damage = 5 toughness = 2 pursuit = 4 screen = 4 }
+		hills = { damage = -5 toughness = -2 pursuit = -4 screen = -4 }
+		mountains = { damage = -10 toughness = -4 pursuit = -8 screen = -8 }
+		desert_mountains = { damage = -10 toughness = -4 pursuit = -8 screen = -8 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -5 toughness = -2 pursuit = -4 screen = -4 }
+	}
+
+	counters = {
+		archers = 1
+		skirmishers = 0.5
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.12 }
+	high_maintenance_cost = { gold = 0.4 }
+	provision_cost = 0.88
+
+	stack = 120
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_xirong_tuqi }
+
+}
+
+# ================================================================
+# 燕 / 扶桑 战法（草稿：燕战法、扶桑战法）
+# ================================================================
+
+# 燕人戟士（长枪兵）—— 由 dmqbz_innovation_yanzhanfa 解锁
+dmqbz_yan_jishi = {
+	type = pikemen
+
+	damage = 25
+	toughness = 30
+	pursuit = 0
+	screen = 0
+	control_value = 6
+
+	terrain_bonus = {
+		hills = { damage = 10 toughness = 5 }
+		forest = { damage = 10 toughness = 10 }
+		taiga = { damage = 10 toughness = 10 }
+	}
+
+	counters = {
+		light_cavalry = 2
+		heavy_cavalry = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+		dmqbz_yishou = 1	# [2026-11-08] 异兽克制 = 轻骑克制的一半
+	}
+
+	buy_cost = { gold = 25 }
+	low_maintenance_cost = { gold = 0.46 }
+	high_maintenance_cost = { gold = 1.15 }
+	provision_cost = 1.0
+
+	stack = 100
+	ai_quality = { value = 1000 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_yan_jishi }
+
+}
+
+# 燕戎车（战车兵，燕战法解锁）
+# 地形按戎车（dmqbz_rongche）的百分比同比例换算到本兵种白值 160/60/100/40：
+#   戎车 +15/+5（15% / 6.25%）、-2%（梯田丘陵）、-5%（丘陵）、-15%（针叶林）、
+#   -25%（森林/丛林/山地）、-40%/-18.75%/-40%（湿地 攻/坚/追）
+# 冬季：燕地苦寒，正常冬天反而获得 +16 攻 +6 坚（他国战车此时多为减益）
+dmqbz_yanrongche = {
+	type = dmqbz_zhanchebing
+
+	damage = 160
+	toughness = 60
+	pursuit = 100
+	screen = 40
+	control_value = 12
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+		archers = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	terrain_bonus = {
+		plains = { damage = 24  toughness = 4 }
+		farmlands = { damage = 24  toughness = 4 }
+		drylands = { damage = 24  toughness = 4 }
+		steppe = { damage = 24  toughness = 4 }
+		terraced_hills = { damage = -3 }
+		hills = { damage = -8 }
+		taiga = { damage = -24 }
+		forest = { damage = -40 }
+		jungle = { damage = -40 }
+		mountains = { damage = -40 }
+		desert_mountains = { damage = -40 }
+		wetlands = { damage = -64  toughness = -11  pursuit = -40 }
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = 16 toughness = 6 pursuit = 0 screen = 0 }
+	}
+
+	buy_cost = { gold = 75 }
+	low_maintenance_cost = { gold = 2.07 }
+	high_maintenance_cost = { gold = 4.14 }
+	provision_cost = 6.0
+
+	stack = 50
+	ai_quality = { value = -330 }
+	max_regiments = 2
+
+
+	allowed_in_hired_troops = no
+
+	# 暂时复用戎车的 icon 与立绘
+	illustration = { reference = dmqbz_rongche }
+
+}
+
+# ================================================================
+# 殷商战法系列（草稿：殷商战法.txt / 商王战法.txt）— 2026-11-03 新增
+#   殷商奴隶 / 殷商徒卒 / 殷商射士 —— 由 dmqbz_innovation_yinshangzhanfa 解锁
+#   殷商虎贲 / 殷商旅贲 —— 持有商帝国头衔 e_shangdi 且文化达第二时代后解锁
+# ================================================================
+
+# 殷商奴隶（散兵）—— 役使之人，充作前驱
+dmqbz_yinshang_nuli = {
+	type = skirmishers
+
+	damage = 3
+	toughness = 3
+	pursuit = 0
+	screen = 0
+	control_value = 3
+
+	counters = {
+		dmqbz_yeren = 1
+		dmqbz_guoren = 1
+	}
+
+	buy_cost = { gold = 10 }
+	# 奴隶性质：罪隶俘获，由主人供养，无低维护费（设计意图，勿改）
+	low_maintenance_cost = { gold = 0 }
+	high_maintenance_cost = { gold = 0.46 }
+	provision_cost = 1.0
+
+	stack = 300
+	ai_quality = { value = 1000 }
+
+
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_yinshang_nuli }
+
+}
+
+# 殷商射士（弓箭手）—— 专习弓矢
+dmqbz_yinshang_sheshi = {
+	type = archers
+
+	damage = 22
+	toughness = 12
+	pursuit = 0
+	screen = 0
+	control_value = 3
+
+	terrain_bonus = {
+		hills = { damage = 6 toughness = 4 }
+		forest = { damage = 6 toughness = 4 }
+		mountains = { damage = 6 toughness = 6 }
+	}
+
+	counters = {
+		skirmishers = 1
+		pikemen = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 20 }
+	low_maintenance_cost = { gold = 0.23 }
+	high_maintenance_cost = { gold = 0.69 }
+	provision_cost = 1.0
+
+	stack = 100
+	ai_quality = { value = 1000 }
+
+
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_yinshang_sheshi }
+
+}
+
+# 殷商徒卒（散兵）—— 农隙讲武之众
+dmqbz_yinshang_tuzu = {
+	type = skirmishers
+
+	damage = 15
+	toughness = 15
+	pursuit = 15
+	screen = 15
+	control_value = 3
+
+	terrain_bonus = {
+		hills = { damage = 3 toughness = 3 }
+		mountains = { damage = 6 toughness = 6 }
+	}
+
+	counters = {
+		heavy_infantry = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	buy_cost = { gold = 15 }
+	low_maintenance_cost = { gold = 0.23 }
+	high_maintenance_cost = { gold = 0.52 }
+	provision_cost = 1.6
+
+	stack = 100
+	ai_quality = { value = 1000 }
+
+
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_yinshang_tuzu }
+
+	# [2026-11-06] icon 文件名与兵种名不一致是有意为之：按要求与「门官」对调了图标
+}
+
+# Yue Junzi - heavy infantry, requires the innovation + title k_yueguo (Yue)
+dmqbz_yue_junzi = {
+	type = heavy_infantry
+
+	damage = 80
+	toughness = 100
+	pursuit = 0
+	screen = 20
+	control_value = 6
+
+	terrain_bonus = {
+		farmlands = { damage = 18 toughness = 22 pursuit = 0 screen = 4 }
+	}
+
+	counters = {
+		pikemen = 2
+		archers = 2
+		skirmishers = 2
+		peasant_militia = 2
+		nomadic_horde = 1
+		dmqbz_yeren = 2
+		dmqbz_guoren = 2
+	}
+
+	can_recruit = {
+		culture = { has_innovation = dmqbz_innovation_wuyuezhanfa }
+		has_title = title:k_yueguo
+		NOT = { is_landless_adventurer = yes }	# [2026-11-10] 冒险者不得招募
+	}
+
+	buy_cost = { gold = 50 }
+	low_maintenance_cost = { gold = 1.15 }
+	high_maintenance_cost = { gold = 2.3 }
+	provision_cost = 4.0
+
+	stack = 60
+	ai_quality = { value = 1000 }
+	max_regiments = 1
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_yue_junzi }
+
+}
+
+# 赵边骑骑射手（骑射手）
+dmqbz_zhaobianqi_horse_archer = {
+	type = archer_cavalry
+
+	damage = 50
+	toughness = 25
+	pursuit = 40
+	screen = 30
+	control_value = 12
+
+	terrain_bonus = {
+		plains = { damage = 20  toughness = 10  pursuit = 16  screen = 12 }
+		steppe = { damage = 20  toughness = 10  pursuit = 16  screen = 12 }
+		drylands = { damage = 20  toughness = 10  pursuit = 16  screen = 12 }
+		hills = { damage = -10  toughness = -5  pursuit = -8  screen = -6 }
+		mountains = { damage = -20  toughness = -10  pursuit = -16  screen = -12 }
+		desert_mountains = { damage = -20  toughness = -10  pursuit = -16  screen = -12 }
+		wetlands = { damage = -30  toughness = -15  pursuit = -24  screen = -18 }
+	}
+
+	counters = {
+		pikemen = 1
+		skirmishers = 1
+		heavy_infantry = 0.5
+		dmqbz_zhanchebing = 2
+		peasant_militia = 2
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	buy_cost = { gold = 35 }
+	low_maintenance_cost = { gold = 0.69 }
+	high_maintenance_cost = { gold = 2.07 }
+	provision_cost = 3.6
+
+	stack = 80
+	ai_quality = { value = 3200 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中（详见 mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_zhaobianqi_horse_archer }
+
+}
+
+# 赵边骑骑手（轻骑兵）
+dmqbz_zhaobianqi_rider = {
+	type = light_cavalry
+
+	damage = 35
+	toughness = 20
+	pursuit = 40
+	screen = 35
+	control_value = 12
+
+	terrain_bonus = {
+		plains = { damage = 14 toughness = 8 pursuit = 16 screen = 14 }
+		steppe = { damage = 14 toughness = 8 pursuit = 16 screen = 14 }
+		drylands = { damage = 14 toughness = 8 pursuit = 16 screen = 14 }
+		hills = { damage = -7 toughness = -4 pursuit = -8 screen = -7 }
+		mountains = { damage = -14 toughness = -8 pursuit = -16 screen = -14 }
+		desert_mountains = { damage = -14 toughness = -8 pursuit = -16 screen = -14 }
+		wetlands = { damage = -21 toughness = -12 pursuit = -24 screen = -21 }
+	}
+
+	winter_bonus = {
+		harsh_winter = { damage = -7 toughness = -4 }
+	}
+
+	counters = {
+		archers = 1.5
+		skirmishers = 1
+		dmqbz_zhanchebing = 1
+		dmqbz_yeren = 3
+		dmqbz_guoren = 3
+	}
+
+	buy_cost = { gold = 35 }
+	low_maintenance_cost = { gold = 0.46 }
+	high_maintenance_cost = { gold = 1.38 }
+	provision_cost = 2.4
+
+	stack = 80
+	ai_quality = { value = 3200 }
+
+
+	# [MERC] 禁止出现在雇佣兵团/骑士团编制中。
+	# 本系列为「革新解锁的诸侯精锐」，ai_quality 为原版文化兵士(80)的 1.25~3.75 倍；
+	# 若不排除，任何解锁该革新的文化的雇佣兵团都会带上超模部队，使雇佣兵变成
+	# 性价比极高的主力（详见 deliverables/mercenary_mechanism_full_report.md F-5）。
+	allowed_in_hired_troops = no
+
+	illustration = { reference = dmqbz_zhaobianqi_rider }
+
+}

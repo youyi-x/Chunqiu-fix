@@ -1,0 +1,887 @@
+﻿namespace = tgp_genpei_character
+
+scripted_effect save_genpei_scopes_effect = {
+	# Fujiwara
+	 # Father of Motofusa
+	 # Brother of Motofusa, last true Kampaku
+	 # Oshu Fujiwara leader
+	 # Fujiwara leader
+	# Minamoto
+	 # Father of Yoritomo, killed in Heiji rebellion
+	 # Kawachi Minamoto leader, first Shogun
+	 # Brother of Yoritomo, famous general
+	 # Yoshinaka, cousin of Yoritomo, and rival
+	 # Father of Yoshinaka
+	 # Settsu Minamoto leader, first seppuku-er
+	# Taira
+	 # Ise Taira leader
+	 # daughter of Kiyomori, wife of Norihito
+	# Yamato
+	 # Emperor Takakura
+	 # Father of Takakura
+	
+	#Get old emperor
+	
+}
+
+#####################################
+# Minamoto Events
+#####################################
+
+# (Kawachi) Minamoto Yoritomo
+
+#Initial Event, explaining the situation
+tgp_genpei_character.1000 = {
+	type = character_event
+	title = tgp_genpei_character.1000.t
+	desc = tgp_genpei_character.1000.desc
+ 	window = big_event_window
+	theme = war
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	
+	
+	
+	
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+	}
+
+	immediate = {
+		save_scope_as = ruler
+		save_genpei_scopes_effect = yes
+	}
+	#Option A) #Choose to go your own way
+	option = { 
+		name = tgp_genpei_character.1000.a
+		custom_tooltip = tgp_genpei_character.1000.a.flavor
+		add_martial_lifestyle_xp = medium_lifestyle_xp
+		ai_chance = {
+			base = 0
+		}
+	}
+	#Option B) #Try to reconcile with your dynasty, to create a united front
+	option = { 
+		name = tgp_genpei_character.1000.b
+		flavor = tgp_genpei_character.1000.b.flavor
+		
+		
+		house = {
+			
+		}
+		#Kiyomori players will want to fight Yoritomo, so we need ai to choose this
+		ai_chance = {
+			base = 100
+		}
+	}
+}
+
+#After Kiyomori puts his grandson on the throne, a chance to get block leadership
+
+
+# (Kiso) Minamoto Yoshinaka
+
+#Starting event for Yoshinaka that sets the given circumstances/objectives/obstacles/stakes 
+tgp_genpei_character.1090 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_genpei_character.1090.t
+	desc = tgp_genpei_character.1090.desc
+	theme = war
+	override_background = bp3_hills_winter
+	left_portrait = {
+		character = root
+		animation = throne_room_one_handed_passive_1
+		camera = camera_body
+	}
+	
+	
+	lower_left_portrait = scope:yoshikata_minamoto
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+	}
+
+	immediate = {
+		save_scope_as = ruler
+		save_genpei_scopes_effect = yes
+	}
+	#Option A) #Choose to go your own way
+	option = { 
+		name = tgp_genpei_character.1090.a
+		flavor = tgp_genpei_character.1090.a.flavor
+		add_martial_lifestyle_xp = medium_lifestyle_xp
+		ai_chance = {
+			base = 75
+		}
+	}
+	#Option B) #Try to reconcile with your dynasty, to create a united front
+	option = { 
+		name = tgp_genpei_character.1090.b
+		
+		
+		house = {
+			
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+#After Kiyomori puts his grandson on the throne, a chance to align with Yoritomo or break up block leadership.
+scripted_effect tgp_yoshinaka_new_house_bloc_effect = {
+#Create new bloc and steal members of Yoritomo's bloc
+	if = { # LEAVE OLD BLOC IF NECESSARY
+		limit = { is_confederation_member = yes }
+		house = {
+			set_variable = {
+				name = bloc_leaving_reason
+				value = flag:reason_events
+				days = 4
+			}
+			tgp_leave_house_bloc_effect = {
+				OPINION = flag:yes
+				TRUCE = flag:no
+			}
+		}
+	}
+	# CREATE NEW BLOC 
+	house = {
+		if = {
+			limit = {
+				NOT = { exists = house_confederation }
+			}
+			tgp_create_house_bloc_effect = { TYPE = none }
+		}
+	}
+	#Then steal members from the Yoritomo's bloc (only if they like him, and order by opinion)
+	
+}
+
+
+# (Kawachi) Minamoto Yoshitsune
+
+#Initial Event, explaining the situation
+tgp_genpei_character.1100 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_genpei_character.1100.t
+	desc = tgp_genpei_character.1100.desc
+	theme = battle
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = chudan_no_kamae
+	}
+	
+
+	
+	
+	
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+	}
+
+	immediate = {
+		save_genpei_scopes_effect = yes
+		show_as_tooltip = { #There for context
+			
+		}
+	}
+
+	option = { #Remain loyal to the Fujiwara Court
+		name = tgp_genpei_character.1100.a
+		add_trait = loyal
+		add_piety = minor_piety_value
+		house = {
+			
+		}
+		ai_chance = {
+			base = 50
+		}
+	}
+
+	option = { #Be more Minamoto Alligned
+		name = tgp_genpei_character.1100.b
+		dynasty = {
+			add_dynasty_prestige = medium_dynasty_prestige_gain
+			dynast = {
+				if = {
+					limit = {
+						is_ai = no
+					}
+					reverse_add_opinion = {
+						target = root
+						modifier = stood_with_minamoto_clan
+						opinion = 50
+					}
+				}
+				add_opinion = {
+					target = root
+					modifier = stood_with_minamoto_clan
+					opinion = 50
+				}
+			}
+		}
+		house = {
+			change_house_relation_effect = {
+				HOUSE = root.dynasty.dynast.house
+				VALUE = house_relation_improve_medium_value
+				REASON = friend
+				CHAR = root
+				TARGET_CHAR = root.dynasty.dynast
+				TITLE = scope:dummy_gender
+			}
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { #Go full adventurer; winning duels makes you stronger
+		name = tgp_genpei_character.1100.c
+		set_variable = {
+			name = ushiwakamaru_duels_won
+			value = 0
+		}
+		add_character_modifier = {
+			modifier = tgp_japan_ushiwakamaru
+			years = -1
+		}
+		give_nickname = nick_ushiwakamaru
+		custom_tooltip = stay_duelist_adventurer
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+################################
+# Taira Clan Events
+################################
+
+# Kiyomori Taira
+
+#Initial Event, setup up ambitions to put grandson on throne
+tgp_genpei_character.2000 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_genpei_character.2000.t
+	desc = tgp_genpei_character.2000.desc
+	theme = crown
+	override_background = { reference = tgp_asia_throne_room }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+		camera = camera_body_right
+	}
+	center_portrait = {
+		character = scope:noriko_taira
+		animation = flirtation
+	}
+	
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+	}
+
+	immediate = {
+		save_genpei_scopes_effect = yes
+
+		
+
+		random_courtier = {
+			limit = {
+				always = no
+			}
+			save_scope_as = wet_nurse
+		}
+		if = {
+			limit = {
+				NOT = {
+					exists = scope:wet_nurse
+				}
+			}
+			create_character = {
+				template = bp2_wet_nurse_template 
+				location = root.location 
+				save_scope_as = wet_nurse
+			}
+		}
+	}
+	#Option A) Maintain the Status Quo, not upsetting any clans
+	option = { 
+		name = tgp_genpei_character.2000.a
+		every_vassal = {
+			custom = every_non_taira_vassal
+			limit = {
+				dynasty != root.dynasty
+			}
+			add_opinion = {
+				target = root
+				modifier = respected_status_quo
+				opinion = 15
+			}
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_gain
+			brave = minor_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+			patient = medium_stress_impact_loss
+			craven = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	#Option B) Slander him
+	option = { 
+		name = tgp_genpei_character.2000.b
+		flavor = tgp_genpei_character.2000.b.flavor
+		add_intrigue_lifestyle_xp = medium_lifestyle_experience
+		add_prestige = minor_prestige_loss
+		if = {
+			limit = {
+				NOT = {
+					any_scheme = { 
+						scheme_type = slander
+						always = no  
+					}
+				}	
+			}
+			#If we don't have a scheme, let's scheme with a boost
+					
+		}
+		custom_tooltip = {
+			text = tgp_japan_yearly_events.1200.b.tt
+			random_scheme = {
+				limit = { 
+					scheme_type = slander
+					always = no
+				}
+				add_scheme_modifier = {  type = bided_my_time }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			brave = minor_stress_impact_gain
+			patient = minor_stress_impact_loss
+			vengeful = medium_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 75
+		}
+	}
+
+	#Option B) Get wet nurse for family
+	option = { 
+		name = tgp_genpei_character.2000.c
+		flavor = tgp_genpei_character.2000.c.flavor
+		trigger = {
+			scope:wet_nurse = {
+				always = no
+			}
+		}
+		remove_short_term_gold = minor_gold_value	 
+		#give wetnurse
+		
+		
+		ai_chance = {
+			base = 25
+		}
+	}
+}
+
+#Replacing Current Emperor with a Relative
+tgp_genpei_character.2010 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_genpei_character.2010.t
+	desc = tgp_genpei_character.2010.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = interested
+		camera = camera_body_right
+	}
+	center_portrait = {
+		character = scope:previous_emperor
+		animation = crying
+	}
+	
+	
+	lower_center_portrait = scope:fujiwara_ruler
+	lower_right_portrait = scope:minamoto_ruler
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+		always = no
+		always = no
+	}
+
+	immediate = {
+		save_genpei_scopes_effect = yes
+		
+		#find Minamoto 
+		top_liege = {
+			random_noble_family = {
+				limit = {
+					holder = {
+						dynasty ?= dynasty:japanese_minamoto_seiwa
+						house ?= {
+							house_confederation.leading_house ?= this
+							NOT = { house_confederation = root.top_liege.house.house_confederation }
+						}
+					}
+				}
+				alternative_limit = {
+					holder = {
+						dynasty ?= dynasty:japanese_minamoto_seiwa
+						house ?= {
+							exists = house_confederation
+							NOT = { house_confederation = root.top_liege.house.house_confederation }
+						}
+					}
+				}
+				holder = {
+					save_scope_as = minamoto_ruler
+					house = { save_scope_as = minamoto_house }
+				}
+			}
+		}
+		#find Fujiwara
+		random_vassal = {
+			limit = {
+				is_house_head = yes
+				house = house:house_fujiwara_matsudono
+				confederation.leading_house ?= house
+			}
+			alternative_limit = {
+				is_house_head = yes
+				house = house:house_fujiwara_matsudono
+			}
+			save_scope_as = fujiwara_ruler
+		}
+	}
+	#Option A) Replace the Emperor - Incur the Wrath of other major powers
+	option = {
+		name = tgp_genpei_character.2010.a
+		#Under no circumstances would an action like that be seen just
+		add_tyranny = 50 
+		add_dread = 30
+		#depose him!
+		scope:previous_emperor = { 
+			 
+		}
+
+		scope:previous_emperor = {
+			if = {
+				limit = { is_ai = yes }
+				add_opinion = {
+					target = root
+					modifier = forced_my_abdication_opinion
+				}
+			}
+			if = {
+				limit = { can_set_relation_rival_trigger = { CHARACTER = root } }
+				set_relation_rival_effect = {
+					TARGET = root
+					REASON = rival_forced_my_abdication_reason
+				}
+			}
+		}
+		
+		
+		
+		add_character_modifier = {
+			modifier = tgp_japan_control_over_emperor
+			years = 25
+		}
+
+		custom_tooltip = minamoto_clan_will_respond_to_our_actions
+		if = {
+			limit = {
+				exists = scope:minamoto_ruler
+			}
+			#Have the Yamatos join up with the Minamotos
+			scope:previous_emperor.house ?= {
+				if = {
+					limit = { exists = house_confederation }
+					set_variable = {
+						name = bloc_leaving_reason
+						value = flag:reason_events
+						days = 4
+					}
+					tgp_leave_house_bloc_effect = {
+						OPINION = flag:yes
+						TRUCE = flag:no
+					}
+				}
+				tgp_join_house_bloc_effect = {
+					INVITER = scope:minamoto_ruler.house
+					OPINION = flag:yes
+				}
+			}
+		}
+		
+		stress_and_fulfillment_impact = {
+			patient = minor_stress_impact_gain
+			arrogant = medium_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+		}
+		#Might be forcing it, but this happening most of the time would be ideal
+		ai_chance = { 
+			base = 100
+		}
+		#Trigger event for Yoritomo to gain bloc leadership
+		
+		#Trigger event for Yoshinaka to support Yoritomo or gain bloc leadership
+		
+	}
+	#Option B) Make common cause with the Fujiwara to eliminate the Minamoto
+	option = { 
+		name = tgp_genpei_character.2010.b
+		flavor = tgp_genpei_character.2010.b.flavor
+		add_prestige = minor_prestige_value
+		add_intrigue_lifestyle_xp = medium_lifestyle_experience
+		#Make things good with fujiwara
+		house = {
+			change_house_relation_effect = {
+				HOUSE = scope:fujiwara_ruler.house
+				VALUE =  house_relation_improve_medium_value
+				REASON = friend
+				CHAR = root
+				TARGET_CHAR = scope:fujiwara_ruler
+				TITLE = scope:dummy_gender
+			}
+		}
+		#Make things bad with minamoto 
+		house = {
+			change_house_relation_effect = {
+				HOUSE = scope:minamoto_ruler.house
+				VALUE = house_relation_damage_major_value
+				REASON = conflict 
+				CHAR = root
+				TARGET_CHAR = scope:minamoto_ruler
+				TITLE = scope:dummy_gender
+			}
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = medium_stress_impact_gain 
+			patient  = minor_stress_impact_loss	
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	#Option C) Make common cause with the Minamoto to eliminate the Fujiwara (get bonus to becoming shogun)
+	option = { 
+		name = tgp_genpei_character.2010.c
+		flavor = tgp_genpei_character.2010.c.flavor		
+		add_prestige = minor_prestige_value
+		add_martial_lifestyle_xp = medium_lifestyle_experience
+		#Make things good with minamoto
+		house = {
+			change_house_relation_effect = {
+				HOUSE = scope:minamoto_ruler.house
+				VALUE =  house_relation_improve_medium_value
+				REASON = friend
+				CHAR = root
+				TARGET_CHAR = scope:minamoto_ruler
+				TITLE = scope:dummy_gender
+			}
+		}
+		#Make things bad with fujiwara  
+		house = {
+			change_house_relation_effect = {
+				HOUSE = scope:fujiwara_ruler.house
+				VALUE = house_relation_damage_major_value
+				REASON = conflict 
+				CHAR = root
+				TARGET_CHAR = scope:fujiwara_ruler
+				TITLE = scope:dummy_gender
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain 
+			patient  = minor_stress_impact_loss	
+		}
+		ai_chance = {
+			base = 20
+		}
+	}
+	#Option D) #Reignite your friendship with Go Shirakawa 
+	option = { 
+		name = tgp_genpei_character.2010.d
+		flavor = tgp_genpei_character.2010.d.flavor
+		add_diplomacy_lifestyle_xp = medium_lifestyle_experience
+		add_piety = medium_piety_gain
+		if = {
+		#If we have a scheme, boost it!
+			limit = {
+				NOT = {
+					any_scheme = { 
+						scheme_type = befriend
+						always = no  
+					}
+				}	
+			}
+			#If we don't have a scheme, let's scheme with a boost
+						
+		}
+		custom_tooltip = {
+			text = tgp_japan_yearly_events.1200.c.tt
+			random_scheme = {
+				limit = { 
+					scheme_type = befriend
+					always = no
+				}
+				add_scheme_modifier = { type = settled_differences_modifier }
+			}
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = minor_stress_impact_loss
+			patient = medium_stress_impact_loss
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				has_trait = impatient
+				has_trait = paranoid
+				has_trait = arrogant
+				has_trait = shy
+			}
+		}
+	}
+}
+
+################################
+# Fujiwara Related Events
+###############################
+
+# Fujiwara Motofusa
+
+# Initial EventWar being inevitable in Japan. Slander Kiyomori 2)Ally with Go Shirakawa or 3) Ally with Northern Fujiwara
+tgp_genpei_character.3000 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_genpei_character.3000.t
+	desc = tgp_genpei_character.3000.desc
+	window = big_event_window
+	theme = crown
+	
+
+	 
+	
+	
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+	}
+
+	immediate = {
+		save_genpei_scopes_effect = yes
+	}
+	#Option A) Slander Kiyomori
+	option = { 
+		name = tgp_genpei_character.3000.a
+		flavor = tgp_genpei_character.3000.a.flavor
+
+		trigger = {
+			always = no
+		}
+
+		change_influence = medium_influence_loss
+		add_intrigue_lifestyle_xp = medium_lifestyle_experience
+		add_prestige = minor_prestige_gain
+		
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+		ai_chance = {
+			base = 90
+		}
+	}
+	#Option B) #Send a letter to the retired Emperor
+	option = { 
+		name = tgp_genpei_character.3000.b
+		flavor = tgp_genpei_character.3000.b.flavor
+
+		trigger = {
+			always = no
+		}
+		
+		custom_tooltip = send_letter_to_go_shirakawa
+
+		 
+
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	#Option C) Improve relations with northern Fujiwara.
+	option = { 
+		name = tgp_genpei_character.3000.c
+		flavor = tgp_genpei_character.3000.c.flavor
+
+		trigger = {
+			always = no
+			always = no
+		}
+
+		add_prestige = medium_prestige_loss
+		#Make things good with northern Fujiwara
+		house = {
+			
+		}
+		#Make things bad with the Taira  
+		house = {
+			
+		}
+		ai_chance = {
+			base = 90
+		}
+	} 
+}
+
+#Letter asking Go-Shirakawa for support
+
+
+# Fujiwara Hidehira
+
+# Initial Event
+tgp_genpei_character.3100 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_genpei_character.3100.t
+	desc = tgp_genpei_character.3100.desc
+	theme = crown
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+	right_portrait = {
+		character = scope:yoshitsune_minamoto
+		animation = marshal
+	}
+	
+	
+	override_background = { reference = study }
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+	}
+
+	immediate = {
+		save_genpei_scopes_effect = yes
+	}
+
+	option = { # Accept your position as the Governor of the North
+		name = tgp_genpei_character.3100.a
+
+		domicile = {
+			add_domicile_building = japanese_manor_main_04
+		}
+
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { # Become more active in the Genpei Conflict about to break out
+		name = tgp_genpei_character.3100.b
+
+		show_as_tooltip = {
+			add_character_modifier = {
+				modifier = tgp_japan_fujiwara_hidehira_back_in_town
+				years = 25
+			}
+		}
+
+		add_diplomacy_lifestyle_xp = medium_lifestyle_xp
+
+		add_intrigue_lifestyle_xp = medium_lifestyle_xp
+
+		ai_chance = {
+			base = 75
+		}
+	}
+}
+
+################################
+# Yamato Events
+################################
+
+# Go-Shirakawa Starting Event
+tgp_genpei_character.4000 = {
+	type = character_event
+	window = big_event_window
+	title = tgp_genpei_character.4000.t
+	desc = tgp_genpei_character.4000.desc
+	theme = crown
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	
+	
+	
+
+	trigger = {
+		has_tgp_dlc_trigger = yes
+	}
+
+	immediate = {
+		save_genpei_scopes_effect = yes
+	}
+
+	option = { # Be more active, opposing the Taira
+		name = tgp_genpei_character.4000.a
+
+		
+
+		change_influence = massive_influence_value
+
+		top_liege = {
+			every_vassal = {
+				custom = every_non_taira_vassal
+				limit = {
+					always = yes
+					this != root
+				}
+				add_opinion = {
+					target = root
+					modifier = spoke_against_taira_rule
+					opinion = 25
+				}
+			}
+		}
+
+		ai_chance = {
+			base = 25
+		}
+	}
+
+	option = { # Bide your time, wait for an opportunity first
+		name = tgp_genpei_character.4000.b
+
+
+
+		stress_and_fulfillment_impact = {
+			impatient = major_stress_impact_gain
+		}
+
+		ai_chance = {
+			base = 75
+		}
+	}
+}

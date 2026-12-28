@@ -1,0 +1,200 @@
+﻿##### d_moushi ############################
+
+### c_gai
+# GAI
+232 = {
+	culture = dongyi
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 1
+		}
+		district = {
+			type = wine_district
+			level = 4
+			buildings = {
+				vinegar_stores_1
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = flax_district
+			level = 4
+			buildings = {
+				textiles_flax_building_1
+				# DM Fix: no free slot, linseed_oil_1
+			}
+		}
+	}
+}
+
+
+### c_ai2
+# AI2
+233 = {
+	culture = dongyi
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 1
+		}
+		district = {
+			type = ceramics_district
+			level = 4
+			buildings = {
+				fuel_charcoal_burners_1
+				ceramics_glazeworks_1
+			}
+		}
+		district = {
+			type = stone_district
+			level = 4
+			buildings = {
+				stone_masons_1
+				stone_statue_workshop_1
+			}
+		}
+	}
+}
+
+
+### c_mou
+# MOU
+326 = {
+	culture = dongyi
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 1
+		}
+		district = {
+			type = grain_district
+			level = 4
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+			}
+		}
+		district = {
+			type = wine_district
+			level = 4
+			buildings = {
+				vinegar_stores_1
+				seasonal_labor_shared_1
+			}
+		}
+	}
+}
+# PINGZHOU
+327 = {
+	holding = none
+}
+# FENGGAO
+2284 = {
+	holding = none
+}
+
+
+##### d_xianmoushi ############################
+
+### c_changshao
+# CHANGSHAO
+332 = {
+	culture = dongyi
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 1
+		}
+		district = {
+			type = fish_district
+			level = 4
+			buildings = {
+				fish_oil_vats_1
+				glue_cauldrons_1
+			}
+		}
+		district = {
+			type = silk_district
+			level = 4
+			buildings = {
+				textiles_silk_building_1
+				floss_spinnery_1
+			}
+		}
+	}
+}
+
+
+### c_ying
+# YING
+330 = {
+	culture = dongyi
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 1
+		}
+		district = {
+			type = grain_district
+			level = 4
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+			}
+		}
+		district = {
+			type = flax_district
+			level = 4
+			buildings = {
+				textiles_flax_building_1
+				linseed_oil_1
+			}
+		}
+	}
+}
+# HONG
+329 = {
+	holding = none
+}
+
+
+### c_guiyin
+# GUIYIN
+334 = {
+	culture = dongyi
+	rite = yili
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 1
+		}
+		district = {
+			type = grain_district
+			level = 4
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+			}
+		}
+		district = {
+			type = flax_district
+			level = 4
+			buildings = {
+				textiles_flax_building_1
+				linseed_oil_1
+			}
+		}
+	}
+}

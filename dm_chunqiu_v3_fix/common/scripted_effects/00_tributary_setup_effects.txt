@@ -1,0 +1,332 @@
+﻿# This file contains the setup effects for the tributaries in the game.
+# The setup_tributaries_effect is invoked by on_game_start and should make calls to subsequent scripted effects.
+# Sections are organized by top-suzerain title.
+# Note that existing vassals (as established in title history) must be released and recreated into tributaries before
+# they can have their own tributaries.
+
+setup_tributaries_effect = {
+	if = {
+		limit = { has_mpo_dlc_trigger = yes	}
+		mpo_tributary_setup_effect = yes
+	}
+	if = {
+		limit = { has_tgp_dlc_trigger = yes	}
+		tgp_tributary_setup_effect = yes
+	}
+	base_tributary_setup_effect = yes
+}
+
+# $TRIBUTARY$ = the new tributary
+# $SUZERAIN$ = their suzerain
+# $WAR$ = determines if this was caused by war or agreement, yes or no
+break_subject_contract_and_establish_tributary_effect = {
+	if = {
+		limit = { liege != this }
+		create_title_and_vassal_change = {
+			type = independency
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+		becomes_independent = {
+			change = scope:change
+		}
+		resolve_title_and_vassal_change = scope:change
+	}
+	start_tributary_interaction_effect = {
+		SUZERAIN = $SUZERAIN$
+		TRIBUTARY = $TRIBUTARY$
+	}
+}
+
+mpo_tributary_setup_effect = {
+	if = {
+		limit = { current_date >= 1178.1.1 }
+		mpo_1178_tributary_setup_effect = yes
+	}
+	else_if = {
+		limit = { current_date >= 1066.1.1 }
+		mpo_1066_tributary_setup_effect = yes
+	}
+	else_if = {
+		limit = { current_date >= 867.1.1 }
+		mpo_867_tributary_setup_effect = yes
+	}
+}
+
+mpo_867_tributary_setup_effect = {
+
+	#### k_magyar
+	
+
+	#### k_zhetysu
+	
+
+	
+
+	#### k_oghuz_il
+	
+	
+	
+	
+	
+
+	### e_caspian-pontic_steppe
+	
+
+	#### e_kirghiz_khanate
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	### k_balhae
+	
+	
+	### d_BAL_hoewon
+	
+
+	### k_silla
+	
+}
+
+mpo_1066_tributary_setup_effect = {
+
+	#### e_great_liao
+	
+	
+	
+	
+	
+
+	#### k_zhetysu
+	
+
+	
+
+	
+
+	
+
+	#### k_pechenegs
+	
+	
+
+	#### k_caspian_steppe
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+	#### d_kargassia
+
+	
+
+	#### e_goryeo
+
+	
+}
+
+mpo_1178_tributary_setup_effect = {
+
+	#### k_caspian_steppe
+	
+	
+	
+	
+	
+	
+
+	#### e_kara_khitai
+	
+
+	#### k_naiman
+	
+
+	#### d_degelen
+	
+
+	#### d_khakass_hollow
+	
+
+	#### d_ovorkhangai
+	
+
+	#### d_khovsgol
+	
+
+	#### d_selenga_valley
+	
+
+	#### e_andong
+	
+}
+
+tgp_tributary_setup_effect = {
+	title:h_china.holder ?= {
+		save_scope_as = suzerain
+
+		if = {
+			limit = { current_date >= 851.1.1 current_date <= 1036.1.1 }
+			
+		}
+		if = {
+			limit = { current_date >= 705.1.1 current_date <= 926.1.1 }
+			
+		}
+		if = {
+			limit = { current_date >= 337.1.1 current_date <= 935.1.1 }
+			
+		}
+		if = {
+			limit = { current_date >= 866.1.1 current_date <= 1132.1.1 }
+			
+		}
+	}
+
+	if = {
+		limit = { current_date >= 1178.1.1 }
+		tgp_1178_tributary_setup_effect = yes
+	}
+	else_if = {
+		limit = { current_date >= 1066.1.1 }
+		tgp_1066_tributary_setup_effect = yes
+	}
+	else_if = {
+		limit = { current_date >= 867.1.1 }
+		tgp_867_tributary_setup_effect = yes
+	}
+}
+
+tgp_867_tributary_setup_effect = {
+	title:h_china.holder ?= {
+		save_scope_as = suzerain
+		
+		
+		title:d_luoshi.holder ?= {
+			break_subject_contract_and_establish_tributary_effect = { SUZERAIN = scope:suzerain TRIBUTARY = this }
+		}
+		
+		
+		
+		
+		
+		
+		
+	}
+	#Srivijaya 867
+	
+	#Borneo
+	
+	#Silla
+	
+}
+
+tgp_1066_tributary_setup_effect = {
+	title:h_china.holder ?= {
+		save_scope_as = suzerain
+		
+		
+		
+		
+		
+		title:d_luoshi.holder ?= {
+			break_subject_contract_and_establish_tributary_effect = { SUZERAIN = scope:suzerain TRIBUTARY = this }
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+	}
+	
+	#Srivijaya 1066
+	
+	#Melayu kingdom 1066
+	
+	#Chola tribs in Sumatra/Malaysia 1066
+	
+	#Borneo
+	
+}
+
+tgp_1178_tributary_setup_effect = {
+	title:h_china.holder ?= {
+		save_scope_as = suzerain
+		
+		
+	}
+	#Melayu kingdom/new Sanfoqi in Sumatra/Malaysia 1178
+	
+	#Tribs in Sumatra 1178
+	
+	#Tribs of Kediri 1178
+	
+	#Borneo
+	
+	
+}
+
+base_tributary_setup_effect = {
+	if = {
+		limit = { current_date >= 1178.1.1 }
+		base_1178_tributary_setup_effect = yes
+	}
+	else_if = {
+		limit = { current_date >= 1066.1.1 }
+		base_1066_tributary_setup_effect = yes
+	}
+	else_if = {
+		limit = { current_date >= 867.1.1 }
+		base_867_tributary_setup_effect = yes
+	}
+}
+
+base_867_tributary_setup_effect = {
+
+	
+
+	
+
+	
+
+	
+}
+
+base_1066_tributary_setup_effect = {
+	
+
+	
+
+	
+
+	
+}
+
+base_1178_tributary_setup_effect = {
+	
+	
+	
+	
+}

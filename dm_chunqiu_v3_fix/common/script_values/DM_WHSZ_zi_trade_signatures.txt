@@ -1,0 +1,1234 @@
+﻿DM_WHSZ_zi_signature_0 = {
+value = 0
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_de_common_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_de_famed_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_de_illustrious_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_de_masterwork_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_jian_common_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_jian_famed_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_jian_illustrious_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_jian_masterwork_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_kuaner_ding_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_common_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_famed_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_illustrious_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_masterwork_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_ritual_common_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_ritual_famed_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_ritual_illustrious_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_1 = {
+value = 0
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_li_ritual_masterwork_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_qiao_common_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_qiao_famed_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_qiao_illustrious_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_qiao_masterwork_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_su_gongzi_guifu_jia_gui_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_sword_unique_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_wei_common_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_wei_famed_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_wei_illustrious_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = DM_WHSZ_kunwu_wei_masterwork_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = abhidhamma_pitaka_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = afarganyu_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = al_dawat_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = al_hafir_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = al_jabal_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_2 = {
+value = 0
+if = { limit = { has_artifact_modifier = al_sayf_al_khass_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = al_taj_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = al_yatima_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = alexander_the_great_armor_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = angelicas_ring_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = aram_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = ark_of_covenant_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_3000_reusing_artifact_jewels_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_3000_reusing_artifact_weapon_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_3000_reusing_artifact_wood_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_damage_add_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_damage_add_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_damage_add_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_damage_add_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_screen_add_1_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_screen_add_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_3 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_screen_add_3_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_archer_cavalry_screen_add_4_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_archers_screen_add_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_archers_screen_add_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_archers_screen_add_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_archers_screen_add_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_archers_toughness_mult_1_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_archers_toughness_mult_2_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_archers_toughness_mult_3_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_archers_toughness_mult_4_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_armor_1_artifact_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_armor_2_artifact_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_armor_3_artifact_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_armor_4_artifact_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_armor_knight_of_the_swan_artifact_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_attraction_opinion_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_4 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_attraction_opinion_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_attraction_opinion_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_attraction_opinion_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_attraction_opinion_negative_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_attraction_opinion_negative_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_befriend_scheme_phase_duration_add_1_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_befriend_scheme_phase_duration_add_2_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_befriend_scheme_phase_duration_add_3_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_befriend_scheme_phase_duration_add_4_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_levy_contribution_mult_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_levy_contribution_mult_2_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_levy_contribution_mult_3_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_levy_contribution_mult_4_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_tax_contribution_mult_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_tax_contribution_mult_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_tax_contribution_mult_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_5 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_belligerent_tax_contribution_mult_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_vassal_opinion_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_vassal_opinion_2_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_vassal_opinion_3_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_belligerent_vassal_opinion_4_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_build_gold_cost_1_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_build_gold_cost_2_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_build_gold_cost_3_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_build_gold_cost_4_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_build_time_0_2_5_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_build_time_0_5_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_build_time_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_build_time_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_build_time_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_build_time_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_castle_holding_build_speed_add_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_6 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_castle_holding_build_speed_add_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_child_opinion_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_child_opinion_2_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_chinese_armillary_sphere } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_10_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_11_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_12_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_3_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_4_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_5_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_6_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_7_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_8_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_gold_cost_9_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_7 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_speed_add_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_church_holding_build_speed_add_2_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_city_holding_build_speed_add_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_city_holding_build_speed_add_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_10_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_11_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_12_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_3_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_4_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_5_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_6_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_7_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_8_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_9_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_8 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_penalty_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_clergy_opinion_penalty_5_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_6_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_controlled_province_advantage_8_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_court_grandeur_baseline_add_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_court_grandeur_baseline_add_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_court_grandeur_baseline_add_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_court_grandeur_baseline_add_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_court_grandeur_baseline_add_5_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_court_grandeur_baseline_add_6_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_9 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_2_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_3_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_4_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_5_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_6_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_7_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_courtier_and_guest_opinion_8_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_courting_scheme_phase_duration_add_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_courting_scheme_phase_duration_add_2_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_courting_scheme_phase_duration_add_3_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_courting_scheme_phase_duration_add_4_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_courtly_tax_contribution_mult_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_courtly_tax_contribution_mult_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_courtly_tax_contribution_mult_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_courtly_tax_contribution_mult_4_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_10 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_courtly_vassal_opinion_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_courtly_vassal_opinion_2_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_courtly_vassal_opinion_3_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_courtly_vassal_opinion_4_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_crown_artifact_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_desert_advantage_1_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_desert_advantage_2_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_desert_advantage_3_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_desert_advantage_4_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_desert_danger_travel_modifier } add = 512 }
+
+
+
+if = { limit = { has_artifact_modifier = artifact_desert_mountains_advantage_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_desert_mountains_advantage_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_desert_mountains_advantage_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_11 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_desert_mountains_advantage_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_desert_mountains_danger_travel_modifier } add = 2 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+DM_WHSZ_zi_signature_12 = {
+value = 0
+
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_10_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_11_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_12_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_4_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_5_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_6_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_7_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_8_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_different_faith_opinion_9_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_diplomacy_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_diplomacy_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_diplomacy_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_13 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_diplomacy_mult_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_diplomacy_per_prestige_level_modifier } add = 2 }
+
+
+
+
+
+
+
+
+if = { limit = { has_artifact_modifier = artifact_dread_baseline_add_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_dread_baseline_add_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_dread_baseline_add_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_dread_baseline_add_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_dread_gain_mult_1_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_dread_gain_mult_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_14 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_dread_gain_mult_3_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_dread_gain_mult_4_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_drylands_advantage_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_drylands_advantage_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_drylands_advantage_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_drylands_advantage_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_drylands_danger_travel_modifier } add = 64 }
+
+
+
+if = { limit = { has_artifact_modifier = artifact_duel_weapon_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_duel_weapon_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_duel_weapon_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_duel_weapon_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_durable_materials_02 } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_15 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_5_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_6_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_7_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_dynasty_opinion_8_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_emperors_crown_artifact_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_10_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_11_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_12_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_5_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_16 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_6_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_7_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_8_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_enemy_hard_casualty_modifier_9_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_epidemic_resistance_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_epidemic_resistance_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_epidemic_resistance_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_epidemic_resistance_5_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_epidemic_resistance_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_fake_papal_tiara_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_farmlands_advantage_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_farmlands_advantage_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_farmlands_advantage_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_farmlands_advantage_4_modifier } add = 8192 }
+
+
+}
+
+DM_WHSZ_zi_signature_17 = {
+value = 0
+
+if = { limit = { has_artifact_modifier = artifact_fertility_gain_0_5_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_fertility_gain_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_fertility_gain_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_fertility_gain_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_fertility_gain_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_10_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_11_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_12_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_2_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_3_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_4_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_5_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_6_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_7_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_18 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_8_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_fertility_growth_9_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_fertility_negative_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_floodplains_advantage_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_floodplains_advantage_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_floodplains_advantage_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_floodplains_advantage_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_floodplains_danger_travel_modifier } add = 128 }
+
+
+
+if = { limit = { has_artifact_modifier = artifact_forest_advantage_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_forest_advantage_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_forest_advantage_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_forest_advantage_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_forest_danger_travel_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_19 = {
+value = 0
+
+
+
+if = { limit = { has_artifact_modifier = artifact_general_opinion_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_levy_contribution_mult_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_levy_contribution_mult_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_levy_contribution_mult_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_levy_contribution_mult_4_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_tax_contribution_mult_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_tax_contribution_mult_2_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_tax_contribution_mult_3_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_tax_contribution_mult_4_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_vassal_opinion_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_vassal_opinion_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_vassal_opinion_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_glory_hound_vassal_opinion_4_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_20 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_guide_map_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_half_baked_propaganda_chronicle_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_6_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_happy_powerful_vassal_tax_contribution_mult_8_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_10_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_11_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_12_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_21 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_5_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_6_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_7_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_8_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_hard_casualty_modifier_9_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_health_gain_0_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_health_gain_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_health_gain_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_health_gain_3_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_health_gain_4_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_health_penalty_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_heavy_cavalry_toughness_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_heavy_cavalry_toughness_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_heavy_cavalry_toughness_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_heavy_infantry_toughness_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_22 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_heavy_infantry_toughness_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_heavy_infantry_toughness_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_6_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_herd_conversion_8_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_herd_gain_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_herd_gain_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_herd_gain_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_herd_gain_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_herd_gain_5_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_herd_gain_6_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_23 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_herd_gain_7_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_herd_gain_8_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_hills_advantage_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_hills_advantage_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_hills_advantage_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_hills_advantage_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_hills_danger_travel_modifier } add = 64 }
+
+
+
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_10_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_11_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_12_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_24 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_5_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_6_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_7_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_8_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_hostile_scheme_phase_duration_add_9_modifier } add = 32 }
+
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_3_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_4_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_5_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_6_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_7_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_independent_ruler_opinion_8_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_intrigue_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_25 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_intrigue_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_intrigue_per_prestige_level_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_intrigue_per_stress_level_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_intrigue_per_stress_level_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_jungle_advantage_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_jungle_advantage_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_jungle_advantage_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_jungle_advantage_4_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_jungle_danger_travel_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_killer_1_artifact_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_killer_2_artifact_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_killer_3_artifact_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_killer_4_artifact_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_10_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_11_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_12_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_26 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_2_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_3_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_4_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_5_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_6_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_7_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_8_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_knight_effectiveness_9_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_knight_limit_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_knight_limit_2_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_kris_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_kris_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_kris_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_kris_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_learn_language_scheme_phase_duration_add_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_27 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_learn_language_scheme_phase_duration_add_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_learn_language_scheme_phase_duration_add_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_learn_language_scheme_phase_duration_add_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_learning_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_learning_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_learning_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_learning_lifestyle_xp_1_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_learning_lifestyle_xp_2_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_learning_mult_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_learning_per_piety_level_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_learning_per_prestige_level_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_learning_per_stress_level_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_learning_scheme_phase_duration_add_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_legend_spread_mult_10_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_legend_spread_mult_1_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_legend_spread_mult_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_28 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_legend_spread_mult_3_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_legend_spread_mult_5_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_legend_spread_mult_6_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_gain_mult_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_gain_mult_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_gain_mult_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_gain_mult_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_loss_mult_2_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_loss_mult_3_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_loss_mult_4_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_legitimacy_loss_mult_5_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_10_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_11_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_12_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_29 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_2_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_3_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_4_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_5_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_6_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_7_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_8_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_levy_reinforcement_rate_same_faith_9_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_life_expectancy_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_life_expectancy_3_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_magic_amulet_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_martial_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_martial_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_martial_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_martial_lifestyle_xp_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_30 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_2_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_3_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_4_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_5_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_6_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_7_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_men_at_arms_maintenance_8_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_mercenary_hire_cost_mult_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_mercenary_hire_cost_mult_2_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_mercenary_hire_cost_mult_3_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_mercenary_hire_cost_mult_4_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_confucian_education_xp_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_confucian_education_xp_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_confucian_education_xp_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_31 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_dynasty_prestige_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_dynasty_prestige_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_dynasty_prestige_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_dynasty_prestige_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_income_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_income_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_income_3_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_income_4_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_monthly_influence_mult_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_influence_mult_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_influence_mult_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_influence_mult_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_32 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_learning_lifestyle_xp_0_5_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_learning_lifestyle_xp_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_learning_lifestyle_xp_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_learning_lifestyle_xp_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_learning_lifestyle_xp_4_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_lifestyle_xp_0_5_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_lifestyle_xp_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_lifestyle_xp_2_modifier } add = 1024 }
+
+
+if = { limit = { has_artifact_modifier = artifact_monthly_lifestyle_xp_miniscule_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_lifestyle_xp_minor_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_martial_lifestyle_xp_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_33 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_martial_lifestyle_xp_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_martial_lifestyle_xp_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_martial_lifestyle_xp_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_5_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_6_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_7_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_merit_mult_8_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_5_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_34 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_6_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_7_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_minor_prestige_8_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_5_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_6_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_7_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_8_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_10_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_11_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_12_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_1_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_35 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_3_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_4_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_5_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_6_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_7_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_8_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_from_buildings_mult_9_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_10_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_11_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_12_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_5_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_6_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_36 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_7_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_8_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_mult_9_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_happy_powerful_vassal_add_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_happy_powerful_vassal_add_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_knight_add_1_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_knight_add_2_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_knight_add_3_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_legitimacy_level_mult_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_legitimacy_level_mult_2_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_gain_per_legitimacy_level_mult_3_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_monthly_piety_negative_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_4_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_37 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_5_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_6_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_7_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_8_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_4_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_5_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_6_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_7_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_add_8_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_dread_add_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_dread_add_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_dread_add_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_dread_add_4_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_38 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_happy_powerful_vassal_add_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_happy_powerful_vassal_add_2_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_happy_powerful_vassal_add_3_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_happy_powerful_vassal_add_4_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_knight_add_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_knight_add_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_knight_add_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_gain_per_knight_add_4_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_mult_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_monthly_prestige_penalty_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_1_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_39 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_3_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_4_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_5_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_6_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_7_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_monthly_tyranny_8_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_mountains_advantage_1_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_mountains_advantage_2_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_mountains_advantage_3_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_mountains_advantage_4_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_mountains_danger_travel_modifier } add = 1024 }
+
+
+
+if = { limit = { has_artifact_modifier = artifact_naval_speed_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_negate_health_penalty_add_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_40 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_negate_health_penalty_add_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_negate_health_penalty_add_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_negate_health_penalty_add_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_5_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_6_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_7_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_negate_prowess_penalty_add_8_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_negate_withering_mind_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_oasis_advantage_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_oasis_advantage_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_oasis_advantage_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_oasis_advantage_4_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_41 = {
+value = 0
+
+
+
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_10_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_11_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_12_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_1_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_2_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_3_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_4_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_5_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_6_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_7_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_8_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_9_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_10_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_42 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_11_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_12_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_6_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_8_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_9_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_10_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_11_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_12_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_1_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_43 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_3_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_4_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_5_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_6_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_7_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_8_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_owned_scheme_secrecy_add_9_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_parochial_tax_contribution_mult_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_parochial_tax_contribution_mult_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_parochial_tax_contribution_mult_3_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_parochial_tax_contribution_mult_4_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_parochial_vassal_opinion_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_parochial_vassal_opinion_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_parochial_vassal_opinion_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_parochial_vassal_opinion_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_10_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_44 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_11_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_12_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_6_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_8_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_personal_scheme_phase_duration_add_9_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_placeholder_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_plains_advantage_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_plains_advantage_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_plains_advantage_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_plains_advantage_4_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_45 = {
+value = 0
+
+
+
+if = { limit = { has_artifact_modifier = artifact_poetry_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_poetry_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_poetry_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_1_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_2_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_3_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_4_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_5_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_6_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_7_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_powerful_vassal_opinion_8_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_propaganda_chronicle_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_prowess_10_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_46 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_prowess_11_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_prowess_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_prowess_1_negative_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_prowess_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_prowess_2_negative_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_prowess_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_prowess_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_prowess_5_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_prowess_6_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_prowess_7_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_prowess_8_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_prowess_9_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_prowess_mult_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_prowess_mult_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_prowess_no_decorations_high_tier_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_prowess_no_decorations_medium_tier_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_47 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_prowess_no_decorations_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_pursue_efficiency_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_pursue_efficiency_2_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_pursue_efficiency_3_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_pursue_efficiency_4_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_10_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_11_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_12_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_2_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_3_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_4_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_5_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_6_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_7_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_raid_speed_8_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_48 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_raid_speed_9_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_retreat_losses_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_retreat_losses_2_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_retreat_losses_3_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_retreat_losses_4_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_same_faith_opinion_1_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_same_faith_opinion_2_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_same_faith_opinion_3_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_same_faith_opinion_4_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_same_faith_opinion_negative_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_scheme_resistance_add_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_scheme_resistance_add_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_scheme_resistance_add_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_seduce_scheme_phase_duration_add_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_seduce_scheme_phase_duration_add_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_seduce_scheme_phase_duration_add_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_49 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_seduce_scheme_phase_duration_add_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_seduce_scheme_phase_duration_mult_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_6_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_short_reign_duration_mult_8_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_spouse_opinion_add_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_spouse_opinion_add_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_spouse_opinion_add_3_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_spouse_opinion_add_4_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_steppe_advantage_1_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_steppe_advantage_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_50 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_steppe_advantage_3_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_steppe_advantage_4_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_steppe_danger_travel_high_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_steppe_danger_travel_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_lifestyle_xp_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_lifestyle_xp_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_mult_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_per_stress_level_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_stewardship_per_stress_level_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_stress_gain_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_stress_gain_1_penalty_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_stress_gain_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_stress_gain_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_51 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_stress_gain_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_stress_gain_6_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_stress_gain_7_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_study_confucian_classics_scheme_phase_duration_add_1_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_study_confucian_classics_scheme_phase_duration_add_2_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_study_confucian_classics_scheme_phase_duration_add_3_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_study_confucian_classics_scheme_phase_duration_add_4_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_study_faith_scheme_phase_duration_add_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_study_scripture_scheme_phase_duration_add_1_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_study_scripture_scheme_phase_duration_add_2_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_study_scripture_scheme_phase_duration_add_3_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_study_scripture_scheme_phase_duration_add_4_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_taiga_advantage_1_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_taiga_advantage_2_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_taiga_advantage_3_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_taiga_advantage_4_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_52 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_taiga_danger_travel_modifier } add = 1 }
+
+
+
+if = { limit = { has_artifact_modifier = artifact_tolerance_advantage_mod_1_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_tolerance_advantage_mod_2_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_tolerance_advantage_mod_3_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_tolerance_advantage_mod_4_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_tournament_sharpened_blade_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_trait_track_hunter_xp_gain_mult_1_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_trait_track_hunter_xp_gain_mult_2_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_trait_track_hunter_xp_gain_mult_3_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_trait_track_hunter_xp_gain_mult_4_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_travel_safety_1 } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_travel_safety_2 } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_tribal_holding_build_speed_add_2_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_53 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_tribal_opinion_1_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_tyranny_gain_mult_1_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_1_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_2_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_3_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_4_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_5_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_6_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_7_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_vassal_limit_8_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_vassal_opinion_penalty_1_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_vassal_tax_contribution_mult_2_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_vassal_tax_contribution_mult_4_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_wetlands_advantage_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_wetlands_advantage_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_wetlands_advantage_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_54 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_wetlands_advantage_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_wetlands_danger_travel_modifier } add = 2 }
+
+
+
+if = { limit = { has_artifact_modifier = artifact_winter_advantage } add = 32 }
+if = { limit = { has_artifact_modifier = artifact_winter_movement_speed } add = 64 }
+if = { limit = { has_artifact_modifier = artifact_zealot_levy_contribution_mult_1_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = artifact_zealot_levy_contribution_mult_2_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = artifact_zealot_levy_contribution_mult_3_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = artifact_zealot_levy_contribution_mult_4_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = artifact_zealot_tax_contribution_mult_1_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = artifact_zealot_tax_contribution_mult_2_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = artifact_zealot_tax_contribution_mult_3_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = artifact_zealot_tax_contribution_mult_4_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = artifact_zealot_vassal_opinion_1_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_55 = {
+value = 0
+if = { limit = { has_artifact_modifier = artifact_zealot_vassal_opinion_2_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = artifact_zealot_vassal_opinion_3_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = artifact_zealot_vassal_opinion_4_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = aruval_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = attila_sword_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = babr_e_bayan_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = banner_kaviani_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = banner_of_edessa_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = banner_thankfulness } add = 256 }
+if = { limit = { has_artifact_modifier = bells_of_santiago_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = blessed_artifact_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = bronze_head_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = caligraphy_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = character_travel_speed_1 } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_56 = {
+value = 0
+if = { limit = { has_artifact_modifier = character_travel_speed_2 } add = 1 }
+if = { limit = { has_artifact_modifier = cintamani_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = colada_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = colada_non_court_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = complete_essentials_for_the_military_classics } add = 16 }
+if = { limit = { has_artifact_modifier = crystal_carving_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = cup_jamshid_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = cursed_artifact_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = curtana_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = david_harp_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = desecrated_artifact_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = dhammapada_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = double_moon_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = dragvandil_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = durendal_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_57 = {
+value = 0
+if = { limit = { has_artifact_modifier = easteregg_henry_longsword_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = edmund_head_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = eight_fold_chest_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = excalibur_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = former_bells_of_santiago_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = goujian_sword_1_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = goujian_sword_2_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = goujian_sword_3_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = goujian_sword_4_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = goujian_sword_5_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = goujian_sword_6_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = goujian_sword_7_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = goujian_sword_8_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = goujian_sword_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = great_diamond_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_58 = {
+value = 0
+if = { limit = { has_artifact_modifier = heirloom_seal_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = ibeji_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = ikenga_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = insence_burner_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = iron_crown_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = jewelled_danda_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = joyeuse_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = justinian_crown_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = kakusandha_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = kantele_modifier } add = 16384 }
+}
+
+DM_WHSZ_zi_signature_59 = {
+value = 0
+if = { limit = { has_artifact_modifier = kassapa_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = kaves_apron_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = khanda_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = kladenets_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = koh_i_noor } add = 32 }
+if = { limit = { has_artifact_modifier = konagamana_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = legbiter_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = makarakundala_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = mantle_prophet_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = mmaagha_kamalu_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = muhammed_sword_1_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = muhammed_sword_2_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = muhammed_sword_3_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_60 = {
+value = 0
+if = { limit = { has_artifact_modifier = muhammed_sword_4_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = muhammed_sword_5_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = muhammed_sword_6_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = muhammed_sword_7_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = muhammed_sword_8_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = muhammed_sword_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = nagelring_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = navaratna_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = olifant_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = peacock_throne_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = qadib_al_mulk_modifier } add = 16384 }
+if = { limit = { has_artifact_modifier = quernbiter_modifier } add = 32768 }
+}
+
+DM_WHSZ_zi_signature_61 = {
+value = 0
+if = { limit = { has_artifact_modifier = reichskrone_modifier } add = 1 }
+if = { limit = { has_artifact_modifier = religious_head_letter_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = rustam_dagger_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = ruyi_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = sanctified_artifact_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = shankha_conch_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = siddhachakra_modifier } add = 256 }
+if = { limit = { has_artifact_modifier = sledovik_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = spear_ascalon_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = spear_prophet_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = statue_amitabha_buddha_modifier } add = 8192 }
+if = { limit = { has_artifact_modifier = statue_constantine_modifier } add = 16384 }
+}
+
+DM_WHSZ_zi_signature_62 = {
+value = 0
+if = { limit = { has_artifact_modifier = sutta_pitaka_modifier } add = 2 }
+if = { limit = { has_artifact_modifier = szczerbiec_modifier } add = 4 }
+if = { limit = { has_artifact_modifier = throne_charlemagne_modifier } add = 8 }
+if = { limit = { has_artifact_modifier = throne_scone_modifier } add = 16 }
+if = { limit = { has_artifact_modifier = throne_solomon_modifier } add = 32 }
+if = { limit = { has_artifact_modifier = tizona_modifier } add = 64 }
+if = { limit = { has_artifact_modifier = tizona_no_court_modifier } add = 128 }
+if = { limit = { has_artifact_modifier = turquoise_throne_modifier } add = 512 }
+if = { limit = { has_artifact_modifier = very_cursed_artifact_modifier } add = 1024 }
+if = { limit = { has_artifact_modifier = vinaya_pitaka_modifier } add = 2048 }
+if = { limit = { has_artifact_modifier = votive_crown_modifier } add = 4096 }
+if = { limit = { has_artifact_modifier = zomorrodnegar_modifier } add = 8192 }
+}

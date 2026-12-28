@@ -1,0 +1,437 @@
+﻿DM_WHSZ_heng_weizhi_snapshot_realm_effect = {
+	save_scope_as = DM_WHSZ_heng_weizhi_snapshot_patron
+	# A newly landed Heng courtier can initialize between callbacks of the same batch.
+	every_sub_realm_title = { limit = { tier <= tier_county NOT = { holder = { has_variable = DM_WHSZ_heng_weizhi_pending_transaction } } }
+		set_variable = { name = DM_WHSZ_heng_weizhi_cached_holder value = holder }
+		if = { limit = { NOT = { is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_realm_patrons target = scope:DM_WHSZ_heng_weizhi_snapshot_patron } } }
+			add_to_variable_list = { name = DM_WHSZ_heng_weizhi_realm_patrons target = scope:DM_WHSZ_heng_weizhi_snapshot_patron } } }
+	set_variable = { name = DM_WHSZ_heng_weizhi_realm_ready value = yes }
+}
+
+DM_WHSZ_heng_weizhi_update_title_realm_effect = {
+	clear_variable_list = DM_WHSZ_heng_weizhi_realm_patrons
+	if = { limit = { exists = holder }
+		set_variable = { name = DM_WHSZ_heng_weizhi_cached_holder value = holder } save_scope_as = DM_WHSZ_heng_weizhi_updated_title
+		holder = {
+			if = { limit = { has_variable = DM_WHSZ_heng_weizhi_initialized }
+				save_scope_as = DM_WHSZ_heng_weizhi_realm_member
+				scope:DM_WHSZ_heng_weizhi_updated_title = { add_to_variable_list = { name = DM_WHSZ_heng_weizhi_realm_patrons target = scope:DM_WHSZ_heng_weizhi_realm_member } } }
+			every_liege_or_above = { limit = { has_variable = DM_WHSZ_heng_weizhi_initialized }
+				save_scope_as = DM_WHSZ_heng_weizhi_realm_member
+				scope:DM_WHSZ_heng_weizhi_updated_title = { add_to_variable_list = { name = DM_WHSZ_heng_weizhi_realm_patrons target = scope:DM_WHSZ_heng_weizhi_realm_member } } }
+		} } else = { remove_variable = DM_WHSZ_heng_weizhi_cached_holder }
+}
+
+DM_WHSZ_heng_weizhi_update_subrealm_effect = {
+	if = { limit = { OR = { has_variable = DM_WHSZ_heng_weizhi_initialized
+				any_liege_or_above = { has_variable = DM_WHSZ_heng_weizhi_initialized }
+				AND = { exists = scope:old_liege scope:old_liege = { OR = { has_variable = DM_WHSZ_heng_weizhi_initialized any_liege_or_above = { has_variable = DM_WHSZ_heng_weizhi_initialized } } } } } }
+		every_sub_realm_title = { limit = { tier <= tier_county var:DM_WHSZ_heng_weizhi_cached_holder = holder }
+			DM_WHSZ_heng_weizhi_update_title_realm_effect = yes } }
+}
+
+DM_WHSZ_heng_weizhi_relationship_check_effect = {
+	# Walk both superior edges, including alternating liege/suzerain chains.
+	set_variable = { name = DM_WHSZ_heng_weizhi_relationship_safe value = yes }
+	clear_variable_list = DM_WHSZ_heng_weizhi_frontier clear_variable_list = DM_WHSZ_heng_weizhi_visited
+	add_to_variable_list = { name = DM_WHSZ_heng_weizhi_frontier target = scope:DM_WHSZ_heng_weizhi_patron }
+	while = { count = 256 limit = { has_variable_list = DM_WHSZ_heng_weizhi_frontier has_variable = DM_WHSZ_heng_weizhi_relationship_safe }
+		random_in_list = { variable = DM_WHSZ_heng_weizhi_frontier save_scope_as = DM_WHSZ_heng_weizhi_ancestor
+			scope:DM_WHSZ_heng_weizhi_talent = { remove_list_variable = { name = DM_WHSZ_heng_weizhi_frontier target = scope:DM_WHSZ_heng_weizhi_ancestor } }
+			if = { limit = { this = scope:DM_WHSZ_heng_weizhi_talent } scope:DM_WHSZ_heng_weizhi_talent = { remove_variable = DM_WHSZ_heng_weizhi_relationship_safe } }
+			else_if = { limit = { NOT = { scope:DM_WHSZ_heng_weizhi_talent = { is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_visited target = scope:DM_WHSZ_heng_weizhi_ancestor } } } }
+				scope:DM_WHSZ_heng_weizhi_talent = { add_to_variable_list = { name = DM_WHSZ_heng_weizhi_visited target = scope:DM_WHSZ_heng_weizhi_ancestor } }
+				if = { limit = { exists = liege } save_scope_as = DM_WHSZ_heng_weizhi_ancestor_node
+					scope:DM_WHSZ_heng_weizhi_talent = { add_to_variable_list = { name = DM_WHSZ_heng_weizhi_frontier target = scope:DM_WHSZ_heng_weizhi_ancestor_node.liege } } }
+				if = { limit = { exists = suzerain } save_scope_as = DM_WHSZ_heng_weizhi_ancestor_node
+					scope:DM_WHSZ_heng_weizhi_talent = { add_to_variable_list = { name = DM_WHSZ_heng_weizhi_frontier target = scope:DM_WHSZ_heng_weizhi_ancestor_node.suzerain } } }
+			} } }
+	if = { limit = { has_variable_list = DM_WHSZ_heng_weizhi_frontier } remove_variable = DM_WHSZ_heng_weizhi_relationship_safe }
+	clear_variable_list = DM_WHSZ_heng_weizhi_frontier clear_variable_list = DM_WHSZ_heng_weizhi_visited
+}
+
+DM_WHSZ_heng_weizhi_entry_effect = {
+	# PATRON is a verified formal employer. Repeated identity refreshes do not create a generation.
+	if = { limit = { DM_WHSZ_heng_weizhi_formal_trigger = { PATRON = $PATRON$ } $PATRON$ = { DM_WHSZ_heng_weizhi_patron_trigger = yes }
+			NOT = { AND = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron NOT = { var:DM_WHSZ_heng_weizhi_guarantee_patron = $PATRON$ }
+					OR = { var:DM_WHSZ_heng_weizhi_guarantee_state ?= 1 var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 } } }
+			OR = { NOT = { var:DM_WHSZ_heng_weizhi_patron ?= $PATRON$ } has_variable = DM_WHSZ_heng_weizhi_landed_generation AND = { has_variable = DM_WHSZ_heng_weizhi_leave_date var:DM_WHSZ_heng_weizhi_leave_date < current_date } } }
+		DM_WHSZ_heng_weizhi_untrack_effect = yes
+		if = { limit = { NOT = { has_variable = DM_WHSZ_heng_weizhi_generation } } set_variable = { name = DM_WHSZ_heng_weizhi_generation value = 0 } }
+		change_variable = { name = DM_WHSZ_heng_weizhi_generation add = 1 } set_variable = { name = DM_WHSZ_heng_weizhi_patron value = $PATRON$ } set_variable = { name = DM_WHSZ_heng_weizhi_court_start_date value = current_date }
+		remove_variable = DM_WHSZ_heng_weizhi_landed_generation
+		remove_variable = DM_WHSZ_heng_weizhi_leave_date
+		remove_variable = DM_WHSZ_heng_weizhi_pending_transaction
+		remove_variable = DM_WHSZ_heng_weizhi_pending_patron
+		remove_variable = DM_WHSZ_heng_weizhi_pending_date
+		remove_variable = DM_WHSZ_heng_weizhi_external
+		remove_variable = DM_WHSZ_heng_weizhi_three_years
+		remove_variable = DM_WHSZ_heng_weizhi_war
+		remove_variable = DM_WHSZ_heng_weizhi_war_generation
+		remove_variable = DM_WHSZ_heng_weizhi_sponsored_transaction
+		remove_variable = DM_WHSZ_heng_weizhi_joined_elsewhere
+		remove_variable = DM_WHSZ_heng_weizhi_resolution
+		remove_variable = DM_WHSZ_heng_weizhi_blocked_reason
+		remove_variable = DM_WHSZ_heng_weizhi_source_patron
+		remove_variable = DM_WHSZ_heng_weizhi_source_generation
+		remove_variable = DM_WHSZ_heng_weizhi_former_liege
+		remove_variable = DM_WHSZ_heng_weizhi_former_suzerain
+		save_scope_as = DM_WHSZ_heng_weizhi_enrolled
+		$PATRON$ = { if = { limit = { NOT = { is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_enrolled } } }
+				add_to_variable_list = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_enrolled } } }
+		if = { limit = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron var:DM_WHSZ_heng_weizhi_guarantee_patron = $PATRON$ var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 }
+			DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 1 } }
+	}
+	else_if = { limit = { var:DM_WHSZ_heng_weizhi_patron ?= $PATRON$ DM_WHSZ_heng_weizhi_formal_trigger = { PATRON = $PATRON$ } } remove_variable = DM_WHSZ_heng_weizhi_leave_date }
+}
+
+DM_WHSZ_heng_weizhi_initialize_effect = {
+	if = { limit = { DM_WHSZ_heng_weizhi_patron_trigger = yes NOT = { has_variable = DM_WHSZ_heng_weizhi_initialized } }
+		set_variable = { name = DM_WHSZ_heng_weizhi_initialized value = yes } if = { limit = { NOT = { has_variable = DM_WHSZ_heng_weizhi_used } } set_variable = { name = DM_WHSZ_heng_weizhi_used value = 0 } }
+		DM_WHSZ_heng_weizhi_snapshot_realm_effect = yes save_scope_as = DM_WHSZ_heng_weizhi_initial_patron
+		every_courtier = { limit = { DM_WHSZ_heng_weizhi_formal_trigger = { PATRON = scope:DM_WHSZ_heng_weizhi_initial_patron } }
+			DM_WHSZ_heng_weizhi_entry_effect = { PATRON = scope:DM_WHSZ_heng_weizhi_initial_patron } } }
+}
+
+DM_WHSZ_heng_weizhi_guarantee_state_effect = {
+	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron }
+		set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_state value = $STATE$ } save_scope_as = DM_WHSZ_heng_weizhi_guaranteed
+		var:DM_WHSZ_heng_weizhi_guarantee_patron = { if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_1 = scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_1_state value = $STATE$ }
+				if = { limit = { scope:DM_WHSZ_heng_weizhi_guaranteed = { has_variable = DM_WHSZ_heng_weizhi_blocked_reason } } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_1_reason value = scope:DM_WHSZ_heng_weizhi_guaranteed.var:DM_WHSZ_heng_weizhi_blocked_reason } } }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_2 = scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_2_state value = $STATE$ }
+				if = { limit = { scope:DM_WHSZ_heng_weizhi_guaranteed = { has_variable = DM_WHSZ_heng_weizhi_blocked_reason } } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_2_reason value = scope:DM_WHSZ_heng_weizhi_guaranteed.var:DM_WHSZ_heng_weizhi_blocked_reason } } }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_3 = scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_3_state value = $STATE$ }
+				if = { limit = { scope:DM_WHSZ_heng_weizhi_guaranteed = { has_variable = DM_WHSZ_heng_weizhi_blocked_reason } } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_3_reason value = scope:DM_WHSZ_heng_weizhi_guaranteed.var:DM_WHSZ_heng_weizhi_blocked_reason } } } } }
+}
+
+DM_WHSZ_heng_weizhi_untrack_effect = {
+	save_scope_as = DM_WHSZ_heng_weizhi_untracked
+	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_patron var:DM_WHSZ_heng_weizhi_patron = { is_alive = yes } } var:DM_WHSZ_heng_weizhi_patron = { remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked } } }
+	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron var:DM_WHSZ_heng_weizhi_guarantee_patron = { is_alive = yes } } var:DM_WHSZ_heng_weizhi_guarantee_patron = { remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked } } }
+	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_source_patron var:DM_WHSZ_heng_weizhi_source_patron = { is_alive = yes } } var:DM_WHSZ_heng_weizhi_source_patron = { remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked } } }
+}
+
+DM_WHSZ_heng_weizhi_add_roster_effect = {
+	save_scope_as = DM_WHSZ_heng_weizhi_roster_talent scope:DM_WHSZ_heng_weizhi_patron = {
+		if = { limit = { NOT = { is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_entries target = scope:DM_WHSZ_heng_weizhi_roster_talent } } }
+			add_to_variable_list = { name = DM_WHSZ_heng_weizhi_entries target = scope:DM_WHSZ_heng_weizhi_roster_talent } } }
+}
+
+DM_WHSZ_heng_weizhi_contract_effect = {
+	scope:actor = { DM_WHSZ_heng_weizhi_initialize_effect = yes }
+	if = { limit = { scope:actor = { is_ai = no DM_WHSZ_heng_weizhi_patron_trigger = yes DM_WHSZ_heng_weizhi_used_value < 3 }
+			scope:recipient = { DM_WHSZ_heng_weizhi_contract_candidate_trigger = { PATRON = scope:actor } } }
+		scope:actor = { save_scope_as = DM_WHSZ_heng_weizhi_patron change_variable = { name = DM_WHSZ_heng_weizhi_used add = 1 }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_used = 1 } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_1 value = scope:recipient } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_1_state value = 1 } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_used = 2 } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_2 value = scope:recipient } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_2_state value = 1 } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_used = 3 } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_3 value = scope:recipient } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_3_state value = 1 } } }
+		scope:recipient = { DM_WHSZ_heng_weizhi_entry_effect = { PATRON = scope:actor }
+			set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_patron value = scope:actor } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_state value = 1 } save_scope_as = DM_WHSZ_heng_weizhi_talent
+			DM_WHSZ_heng_weizhi_add_roster_effect = yes }
+		scope:DM_WHSZ_heng_weizhi_patron = { trigger_event = DM_WHSZ_heng_weizhi.0001 }
+		if = { limit = { scope:recipient = { is_ai = no } } scope:recipient = { trigger_event = DM_WHSZ_heng_weizhi.0002 } }
+	}
+	else = { # The native interaction cost was already charged; a stale acceptance must not cost prestige.
+		scope:actor = { add_prestige = 100 } }
+}
+
+DM_WHSZ_heng_weizhi_leave_effect = {
+	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_patron }
+		set_variable = { name = DM_WHSZ_heng_weizhi_leave_date value = current_date } save_scope_as = DM_WHSZ_heng_weizhi_departing
+		DM_WHSZ_heng_weizhi_queue_court_effect = yes }
+}
+
+DM_WHSZ_heng_weizhi_queue_court_effect = {
+	if = { limit = { NOT = { has_variable = DM_WHSZ_heng_weizhi_court_serial } } set_variable = { name = DM_WHSZ_heng_weizhi_court_serial value = 0 } }
+	change_variable = { name = DM_WHSZ_heng_weizhi_court_serial add = 1 } save_scope_value_as = { name = DM_WHSZ_heng_weizhi_court_serial value = var:DM_WHSZ_heng_weizhi_court_serial }
+	trigger_event = { id = DM_WHSZ_heng_weizhi.9001 days = 1 }
+}
+
+DM_WHSZ_heng_weizhi_join_effect = {
+	if = { limit = { exists = scope:new_employer DM_WHSZ_heng_weizhi_formal_trigger = { PATRON = scope:new_employer } }
+		set_variable = { name = DM_WHSZ_heng_weizhi_new_employer value = scope:new_employer }
+		if = { limit = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron NOT = { var:DM_WHSZ_heng_weizhi_guarantee_patron = scope:new_employer }
+				OR = { var:DM_WHSZ_heng_weizhi_guarantee_state ?= 1 var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 } }
+			set_variable = { name = DM_WHSZ_heng_weizhi_joined_elsewhere value = scope:new_employer } }
+		if = { limit = { NOT = { OR = { var:DM_WHSZ_heng_weizhi_guarantee_state ?= 1 var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 } }
+				scope:new_employer = { DM_WHSZ_heng_weizhi_patron_trigger = yes } }
+			scope:new_employer = { DM_WHSZ_heng_weizhi_initialize_effect = yes }
+			DM_WHSZ_heng_weizhi_entry_effect = { PATRON = scope:new_employer } }
+		DM_WHSZ_heng_weizhi_queue_court_effect = yes }
+}
+
+DM_WHSZ_heng_weizhi_court_finalize_effect = {
+	# A real move to another formal court invalidates the old guarantee before settlement.
+	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_joined_elsewhere exists = var:DM_WHSZ_heng_weizhi_guarantee_patron
+			OR = { var:DM_WHSZ_heng_weizhi_guarantee_state ?= 1 var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 } }
+		var:DM_WHSZ_heng_weizhi_guarantee_patron = { save_scope_as = DM_WHSZ_heng_weizhi_patron } save_scope_as = DM_WHSZ_heng_weizhi_talent
+		DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 4 }
+		remove_variable = DM_WHSZ_heng_weizhi_guaranteed_transaction remove_variable = DM_WHSZ_heng_weizhi_pending_transaction
+		DM_WHSZ_heng_weizhi_notify_effect = { PATRON_EVENT = DM_WHSZ_heng_weizhi.0400 TARGET_EVENT = DM_WHSZ_heng_weizhi.0401 } }
+	remove_variable = DM_WHSZ_heng_weizhi_joined_elsewhere
+	if = { limit = { has_variable = DM_WHSZ_heng_weizhi_pending_transaction var:DM_WHSZ_heng_weizhi_pending_date < current_date }
+		save_scope_value_as = { name = DM_WHSZ_heng_weizhi_generation value = var:DM_WHSZ_heng_weizhi_generation }
+		save_scope_value_as = { name = DM_WHSZ_heng_weizhi_transaction value = var:DM_WHSZ_heng_weizhi_pending_transaction }
+		DM_WHSZ_heng_weizhi_settle_effect = yes }
+	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron OR = { var:DM_WHSZ_heng_weizhi_guarantee_state ?= 1 var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 } }
+		if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_patron = { NOT = { DM_WHSZ_heng_weizhi_patron_trigger = yes } } }
+			DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 4 } }
+		else_if = { limit = { exists = employer is_courtier_of = employer NOT = { is_foreign_court_or_pool_guest_of = employer }
+				NOT = { employer = var:DM_WHSZ_heng_weizhi_guarantee_patron } }
+			var:DM_WHSZ_heng_weizhi_guarantee_patron = { save_scope_as = DM_WHSZ_heng_weizhi_patron } save_scope_as = DM_WHSZ_heng_weizhi_talent
+			DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 4 }
+			if = { limit = { scope:DM_WHSZ_heng_weizhi_patron = { is_ai = no is_alive = yes } } scope:DM_WHSZ_heng_weizhi_patron = { trigger_event = DM_WHSZ_heng_weizhi.0400 } }
+			if = { limit = { is_ai = no } trigger_event = DM_WHSZ_heng_weizhi.0401 } }
+	}
+	if = { limit = { is_landed = no exists = employer DM_WHSZ_heng_weizhi_formal_trigger = { PATRON = employer } employer = { DM_WHSZ_heng_weizhi_patron_trigger = yes } }
+		employer = { DM_WHSZ_heng_weizhi_initialize_effect = yes } DM_WHSZ_heng_weizhi_entry_effect = { PATRON = employer } }
+	else_if = { limit = { exists = var:DM_WHSZ_heng_weizhi_patron NOT = { has_variable = DM_WHSZ_heng_weizhi_pending_transaction } NOT = { exists = var:DM_WHSZ_heng_weizhi_war } }
+		if = { limit = { NOT = { DM_WHSZ_heng_weizhi_guarantee_trigger = yes } NOT = { var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 } NOT = { var:DM_WHSZ_heng_weizhi_resolution ?= 2 } } DM_WHSZ_heng_weizhi_untrack_effect = yes }
+		remove_variable = DM_WHSZ_heng_weizhi_patron }
+	remove_variable = DM_WHSZ_heng_weizhi_new_employer
+}
+
+DM_WHSZ_heng_weizhi_capture_land_effect = {
+	# Only the first real land transaction of an unlanded court generation is eligible.
+	save_scope_as = DM_WHSZ_heng_weizhi_talent
+	if = { limit = { is_landed = yes has_variable = DM_WHSZ_heng_weizhi_generation NOT = { has_variable = DM_WHSZ_heng_weizhi_processing_lock }
+			scope:title = { tier <= tier_county is_landless_type_title = no }
+			OR = { NOT = { has_variable = DM_WHSZ_heng_weizhi_landed_generation } AND = { var:DM_WHSZ_heng_weizhi_landed_generation = var:DM_WHSZ_heng_weizhi_generation var:DM_WHSZ_heng_weizhi_pending_date = current_date has_variable = DM_WHSZ_heng_weizhi_pending_transaction } }
+			OR = { DM_WHSZ_heng_weizhi_guarantee_trigger = yes AND = { exists = var:DM_WHSZ_heng_weizhi_patron
+					OR = { NOT = { has_variable = DM_WHSZ_heng_weizhi_leave_date } var:DM_WHSZ_heng_weizhi_leave_date = current_date
+						AND = { exists = var:DM_WHSZ_heng_weizhi_war var:DM_WHSZ_heng_weizhi_war_generation = var:DM_WHSZ_heng_weizhi_generation is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_war_titles target = scope:title } } } } } }
+		if = { limit = { NOT = { has_variable = DM_WHSZ_heng_weizhi_pending_transaction } }
+			set_variable = { name = DM_WHSZ_heng_weizhi_landed_generation value = var:DM_WHSZ_heng_weizhi_generation } set_variable = { name = DM_WHSZ_heng_weizhi_pending_date value = current_date }
+			if = { limit = { NOT = { has_variable = DM_WHSZ_heng_weizhi_next_transaction } } set_variable = { name = DM_WHSZ_heng_weizhi_next_transaction value = 0 } }
+			change_variable = { name = DM_WHSZ_heng_weizhi_next_transaction add = 1 } set_variable = { name = DM_WHSZ_heng_weizhi_pending_transaction value = var:DM_WHSZ_heng_weizhi_next_transaction }
+			if = { limit = { DM_WHSZ_heng_weizhi_guarantee_trigger = yes } set_variable = { name = DM_WHSZ_heng_weizhi_pending_patron value = var:DM_WHSZ_heng_weizhi_guarantee_patron } set_variable = { name = DM_WHSZ_heng_weizhi_guaranteed_transaction value = var:DM_WHSZ_heng_weizhi_pending_transaction } }
+			else = { set_variable = { name = DM_WHSZ_heng_weizhi_pending_patron value = var:DM_WHSZ_heng_weizhi_patron } remove_variable = DM_WHSZ_heng_weizhi_guaranteed_transaction }
+			remove_variable = DM_WHSZ_heng_weizhi_external remove_variable = DM_WHSZ_heng_weizhi_three_years remove_variable = DM_WHSZ_heng_weizhi_sponsored_transaction
+			if = { limit = { has_variable = DM_WHSZ_heng_weizhi_court_start_date DM_WHSZ_heng_weizhi_court_days_value >= 1095
+					OR = { NOT = { has_variable = DM_WHSZ_heng_weizhi_leave_date } var:DM_WHSZ_heng_weizhi_leave_date = current_date } }
+				set_variable = { name = DM_WHSZ_heng_weizhi_three_years value = yes } }
+			save_scope_value_as = { name = DM_WHSZ_heng_weizhi_generation value = var:DM_WHSZ_heng_weizhi_generation }
+			save_scope_value_as = { name = DM_WHSZ_heng_weizhi_transaction value = var:DM_WHSZ_heng_weizhi_pending_transaction }
+			trigger_event = { id = DM_WHSZ_heng_weizhi.9000 days = 1 }
+		}
+		if = { limit = { var:DM_WHSZ_heng_weizhi_pending_patron = { has_variable = DM_WHSZ_heng_weizhi_realm_ready }
+				NOT = { scope:title = { is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_realm_patrons target = scope:DM_WHSZ_heng_weizhi_talent.var:DM_WHSZ_heng_weizhi_pending_patron } } } }
+			set_variable = { name = DM_WHSZ_heng_weizhi_external value = yes }
+		}
+		# Preserve old title owner as evidence, including a dead predecessor; never use the new liege to classify land.
+		if = { limit = { exists = scope:previous_holder } set_variable = { name = DM_WHSZ_heng_weizhi_previous_holder value = scope:previous_holder } }
+		if = { limit = { exists = var:DM_WHSZ_heng_weizhi_war var:DM_WHSZ_heng_weizhi_war_generation = var:DM_WHSZ_heng_weizhi_generation
+				is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_war_titles target = scope:title } }
+			set_variable = { name = DM_WHSZ_heng_weizhi_war_transaction value = var:DM_WHSZ_heng_weizhi_pending_transaction } }
+	}
+}
+
+DM_WHSZ_heng_weizhi_claim_start_effect = {
+	if = { limit = { exists = scope:war.claimant exists = scope:attacker }
+		scope:war.claimant = { if = { limit = { is_landed = no exists = var:DM_WHSZ_heng_weizhi_patron var:DM_WHSZ_heng_weizhi_patron ?= scope:attacker
+					DM_WHSZ_heng_weizhi_formal_trigger = { PATRON = scope:attacker } }
+				set_variable = { name = DM_WHSZ_heng_weizhi_war value = scope:war } set_variable = { name = DM_WHSZ_heng_weizhi_war_generation value = var:DM_WHSZ_heng_weizhi_generation }
+				clear_variable_list = DM_WHSZ_heng_weizhi_war_titles save_scope_as = DM_WHSZ_heng_weizhi_claimant
+				scope:war.casus_belli = { every_target_title = { save_scope_as = DM_WHSZ_heng_weizhi_war_title
+						scope:DM_WHSZ_heng_weizhi_claimant = { add_to_variable_list = { name = DM_WHSZ_heng_weizhi_war_titles target = scope:DM_WHSZ_heng_weizhi_war_title } } }
+				} } } }
+}
+
+DM_WHSZ_heng_weizhi_claim_end_effect = {
+	if = { limit = { exists = scope:war.claimant }
+		scope:war.claimant = { if = { limit = { exists = var:DM_WHSZ_heng_weizhi_war var:DM_WHSZ_heng_weizhi_war = scope:war }
+				if = { limit = { always = $WON$ exists = var:DM_WHSZ_heng_weizhi_pending_patron var:DM_WHSZ_heng_weizhi_pending_patron = scope:attacker
+						var:DM_WHSZ_heng_weizhi_war_transaction = var:DM_WHSZ_heng_weizhi_pending_transaction var:DM_WHSZ_heng_weizhi_pending_date = current_date }
+					set_variable = { name = DM_WHSZ_heng_weizhi_sponsored_transaction value = var:DM_WHSZ_heng_weizhi_pending_transaction } }
+				remove_variable = DM_WHSZ_heng_weizhi_war remove_variable = DM_WHSZ_heng_weizhi_war_generation remove_variable = DM_WHSZ_heng_weizhi_war_transaction clear_variable_list = DM_WHSZ_heng_weizhi_war_titles
+				DM_WHSZ_heng_weizhi_queue_court_effect = yes } } }
+}
+
+DM_WHSZ_heng_weizhi_notify_effect = {
+	save_scope_as = DM_WHSZ_heng_weizhi_talent
+	if = { limit = { scope:DM_WHSZ_heng_weizhi_patron = { is_ai = no is_alive = yes } } scope:DM_WHSZ_heng_weizhi_patron = { trigger_event = $PATRON_EVENT$ } }
+	if = { limit = { is_ai = no is_alive = yes } trigger_event = $TARGET_EVENT$ }
+}
+
+DM_WHSZ_heng_weizhi_blocked_effect = {
+	set_variable = { name = DM_WHSZ_heng_weizhi_resolution value = 2 } set_variable = { name = DM_WHSZ_heng_weizhi_blocked_reason value = $REASON$ } set_variable = { name = DM_WHSZ_heng_weizhi_source_patron value = scope:DM_WHSZ_heng_weizhi_patron }
+	DM_WHSZ_heng_weizhi_add_roster_effect = yes
+	if = { limit = { var:DM_WHSZ_heng_weizhi_guaranteed_transaction ?= var:DM_WHSZ_heng_weizhi_pending_transaction } DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 5 } }
+	DM_WHSZ_heng_weizhi_notify_effect = { PATRON_EVENT = DM_WHSZ_heng_weizhi.0300 TARGET_EVENT = DM_WHSZ_heng_weizhi.0301 }
+}
+
+DM_WHSZ_heng_weizhi_snapshot_relationship_effect = {
+	remove_variable = DM_WHSZ_heng_weizhi_former_liege remove_variable = DM_WHSZ_heng_weizhi_former_suzerain
+	if = { limit = { exists = liege } set_variable = { name = DM_WHSZ_heng_weizhi_former_liege value = liege } }
+	if = { limit = { exists = suzerain } set_variable = { name = DM_WHSZ_heng_weizhi_former_suzerain value = suzerain } }
+}
+
+DM_WHSZ_heng_weizhi_restore_liege_effect = {
+	# Restore only a displaced, still-valid liege when no new political relationship exists.
+	if = { limit = { NOT = { has_variable = DM_WHSZ_heng_weizhi_relation_done } is_independent_ruler = yes is_tributary = no
+			exists = var:DM_WHSZ_heng_weizhi_former_liege var:DM_WHSZ_heng_weizhi_former_liege = { is_alive = yes is_landed = yes }
+			DM_WHSZ_heng_weizhi_actual_tier_value < var:DM_WHSZ_heng_weizhi_former_liege.DM_WHSZ_heng_weizhi_actual_tier_value }
+		var:DM_WHSZ_heng_weizhi_former_liege = { save_scope_as = DM_WHSZ_heng_weizhi_patron }
+		DM_WHSZ_heng_weizhi_relationship_check_effect = yes
+		if = { limit = { DM_WHSZ_heng_weizhi_safe_relationship_trigger = yes }
+			create_title_and_vassal_change = { type = swear_fealty save_scope_as = DM_WHSZ_heng_weizhi_restore_change add_claim_on_loss = no }
+			change_liege = { liege = var:DM_WHSZ_heng_weizhi_former_liege change = scope:DM_WHSZ_heng_weizhi_restore_change }
+			resolve_title_and_vassal_change = scope:DM_WHSZ_heng_weizhi_restore_change }
+		var:DM_WHSZ_heng_weizhi_pending_patron = { save_scope_as = DM_WHSZ_heng_weizhi_patron }
+	}
+}
+
+DM_WHSZ_heng_weizhi_political_effect = {
+	# All preconditions are checked before ending a third-party relation.
+	DM_WHSZ_heng_weizhi_relationship_check_effect = yes
+	if = { limit = { DM_WHSZ_heng_weizhi_safe_relationship_trigger = yes }
+		DM_WHSZ_heng_weizhi_snapshot_relationship_effect = yes
+		if = { limit = { DM_WHSZ_heng_weizhi_actual_tier_value < scope:DM_WHSZ_heng_weizhi_patron.DM_WHSZ_heng_weizhi_actual_tier_value }
+			if = { limit = { NOT = { liege = scope:DM_WHSZ_heng_weizhi_patron } }
+				if = { limit = { is_tributary = yes } end_tributary = yes }
+				create_title_and_vassal_change = { type = swear_fealty save_scope_as = DM_WHSZ_heng_weizhi_change add_claim_on_loss = no }
+				change_liege = { liege = scope:DM_WHSZ_heng_weizhi_patron change = scope:DM_WHSZ_heng_weizhi_change }
+				resolve_title_and_vassal_change = scope:DM_WHSZ_heng_weizhi_change }
+			if = { limit = { liege = scope:DM_WHSZ_heng_weizhi_patron } set_variable = { name = DM_WHSZ_heng_weizhi_relation_done value = 1 } }
+		}
+		else = {
+			if = { limit = { is_independent_ruler = no }
+				create_title_and_vassal_change = { type = independency save_scope_as = DM_WHSZ_heng_weizhi_change add_claim_on_loss = no }
+				becomes_independent = { change = scope:DM_WHSZ_heng_weizhi_change }
+				resolve_title_and_vassal_change = scope:DM_WHSZ_heng_weizhi_change }
+			if = { limit = { is_independent_ruler = yes }
+				if = { limit = { NOT = { AND = { is_tributary_of = scope:DM_WHSZ_heng_weizhi_patron has_subject_contract_group = DM_WHSZ_heng_weizhi_tributary } } }
+					if = { limit = { is_tributary = yes } end_tributary = yes }
+					start_tributary = { contract_group = DM_WHSZ_heng_weizhi_tributary suzerain = scope:DM_WHSZ_heng_weizhi_patron } }
+				if = { limit = { is_tributary_of = scope:DM_WHSZ_heng_weizhi_patron has_subject_contract_group = DM_WHSZ_heng_weizhi_tributary } set_variable = { name = DM_WHSZ_heng_weizhi_relation_done value = 2 } }
+			}
+		}
+		if = { limit = { has_variable = DM_WHSZ_heng_weizhi_relation_done }
+			if = { limit = { NOT = { is_allied_to = scope:DM_WHSZ_heng_weizhi_patron } } create_alliance = scope:DM_WHSZ_heng_weizhi_patron }
+			if = { limit = { is_allied_to = scope:DM_WHSZ_heng_weizhi_patron } DM_WHSZ_heng_weizhi_reward_effect = yes }
+			else = { DM_WHSZ_heng_weizhi_blocked_effect = { REASON = 3 } }
+		}
+		else = { DM_WHSZ_heng_weizhi_restore_liege_effect = yes DM_WHSZ_heng_weizhi_blocked_effect = { REASON = 2 } }
+	}
+	else = { DM_WHSZ_heng_weizhi_blocked_effect = { REASON = 1 } }
+}
+
+DM_WHSZ_heng_weizhi_reward_effect = {
+	set_variable = { name = DM_WHSZ_heng_weizhi_resolution value = 3 } set_variable = { name = DM_WHSZ_heng_weizhi_source_patron value = scope:DM_WHSZ_heng_weizhi_patron } set_variable = { name = DM_WHSZ_heng_weizhi_source_generation value = var:DM_WHSZ_heng_weizhi_generation } remove_variable = DM_WHSZ_heng_weizhi_blocked_reason
+	remove_variable = DM_WHSZ_heng_weizhi_former_liege remove_variable = DM_WHSZ_heng_weizhi_former_suzerain DM_WHSZ_heng_weizhi_untrack_effect = yes
+	remove_opinion = { target = scope:DM_WHSZ_heng_weizhi_patron modifier = DM_WHSZ_heng_weizhi_loyal_opinion }
+	add_opinion = { target = scope:DM_WHSZ_heng_weizhi_patron modifier = DM_WHSZ_heng_weizhi_loyal_opinion years = 10 }
+	scope:DM_WHSZ_heng_weizhi_patron = { remove_opinion = { target = scope:DM_WHSZ_heng_weizhi_talent modifier = DM_WHSZ_heng_weizhi_patron_opinion }
+		add_opinion = { target = scope:DM_WHSZ_heng_weizhi_talent modifier = DM_WHSZ_heng_weizhi_patron_opinion years = 10 } }
+	if = { limit = { var:DM_WHSZ_heng_weizhi_guaranteed_transaction ?= var:DM_WHSZ_heng_weizhi_pending_transaction } DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 3 } }
+	DM_WHSZ_heng_weizhi_add_roster_effect = yes
+	if = { limit = { var:DM_WHSZ_heng_weizhi_relation_done = 1 } DM_WHSZ_heng_weizhi_notify_effect = { PATRON_EVENT = DM_WHSZ_heng_weizhi.0101 TARGET_EVENT = DM_WHSZ_heng_weizhi.0102 } }
+	else = { DM_WHSZ_heng_weizhi_notify_effect = { PATRON_EVENT = DM_WHSZ_heng_weizhi.0111 TARGET_EVENT = DM_WHSZ_heng_weizhi.0112 } }
+}
+
+DM_WHSZ_heng_weizhi_settle_effect = {
+	if = { limit = { DM_WHSZ_heng_weizhi_pending_trigger = yes NOT = { exists = var:DM_WHSZ_heng_weizhi_joined_elsewhere } }
+		set_variable = { name = DM_WHSZ_heng_weizhi_processing_lock value = yes } save_scope_as = DM_WHSZ_heng_weizhi_talent
+		var:DM_WHSZ_heng_weizhi_pending_patron = { save_scope_as = DM_WHSZ_heng_weizhi_patron }
+		set_variable = { name = DM_WHSZ_heng_weizhi_last_resolved_generation value = var:DM_WHSZ_heng_weizhi_generation } set_variable = { name = DM_WHSZ_heng_weizhi_resolution value = 0 } remove_variable = DM_WHSZ_heng_weizhi_relation_done
+		if = { limit = { scope:DM_WHSZ_heng_weizhi_patron = { DM_WHSZ_heng_weizhi_patron_trigger = yes } }
+			if = { limit = { has_variable = DM_WHSZ_heng_weizhi_external }
+				set_variable = { name = DM_WHSZ_heng_weizhi_resolution value = 1 }
+				if = { limit = { var:DM_WHSZ_heng_weizhi_guaranteed_transaction ?= var:DM_WHSZ_heng_weizhi_pending_transaction }
+					set_variable = { name = DM_WHSZ_heng_weizhi_resolution value = 2 } DM_WHSZ_heng_weizhi_political_effect = yes }
+				else = { save_opinion_value_as = { name = DM_WHSZ_heng_weizhi_opinion target = scope:DM_WHSZ_heng_weizhi_patron }
+					set_variable = { name = DM_WHSZ_heng_weizhi_sampled_opinion value = scope:DM_WHSZ_heng_weizhi_opinion } set_variable = { name = DM_WHSZ_heng_weizhi_sample_date value = current_date }
+					set_variable = { name = DM_WHSZ_heng_weizhi_last_probability value = DM_WHSZ_heng_weizhi_probability_value }
+					random = { chance = var:DM_WHSZ_heng_weizhi_last_probability set_variable = { name = DM_WHSZ_heng_weizhi_resolution value = 2 } DM_WHSZ_heng_weizhi_political_effect = yes } }
+			}
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_guaranteed_transaction ?= var:DM_WHSZ_heng_weizhi_pending_transaction }
+				DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 2 } }
+		}
+		else = { if = { limit = { var:DM_WHSZ_heng_weizhi_guaranteed_transaction ?= var:DM_WHSZ_heng_weizhi_pending_transaction } DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 4 } } }
+		remove_variable = DM_WHSZ_heng_weizhi_pending_transaction
+		remove_variable = DM_WHSZ_heng_weizhi_pending_patron
+		remove_variable = DM_WHSZ_heng_weizhi_processing_lock
+		remove_variable = DM_WHSZ_heng_weizhi_external
+		remove_variable = DM_WHSZ_heng_weizhi_three_years
+		remove_variable = DM_WHSZ_heng_weizhi_guaranteed_transaction
+		remove_variable = DM_WHSZ_heng_weizhi_sponsored_transaction
+		remove_variable = DM_WHSZ_heng_weizhi_departure_snapshot
+	}
+}
+
+DM_WHSZ_heng_weizhi_invalidate_patron_effect = {
+	if = { limit = { has_variable = DM_WHSZ_heng_weizhi_initialized NOT = { DM_WHSZ_heng_weizhi_patron_trigger = yes } }
+		save_scope_as = DM_WHSZ_heng_weizhi_invalid_patron
+		every_in_list = { variable = DM_WHSZ_heng_weizhi_tracked
+			if = { limit = { var:DM_WHSZ_heng_weizhi_patron ?= scope:DM_WHSZ_heng_weizhi_invalid_patron } remove_variable = DM_WHSZ_heng_weizhi_patron }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_source_patron ?= scope:DM_WHSZ_heng_weizhi_invalid_patron var:DM_WHSZ_heng_weizhi_resolution ?= 2 } set_variable = { name = DM_WHSZ_heng_weizhi_resolution value = 4 } }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_pending_patron ?= scope:DM_WHSZ_heng_weizhi_invalid_patron } remove_variable = DM_WHSZ_heng_weizhi_pending_transaction remove_variable = DM_WHSZ_heng_weizhi_pending_patron }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_patron ?= scope:DM_WHSZ_heng_weizhi_invalid_patron OR = { var:DM_WHSZ_heng_weizhi_guarantee_state ?= 1 var:DM_WHSZ_heng_weizhi_guarantee_state ?= 2 var:DM_WHSZ_heng_weizhi_guarantee_state ?= 5 } }
+				DM_WHSZ_heng_weizhi_guarantee_state_effect = { STATE = 4 } }
+		}
+		clear_variable_list = DM_WHSZ_heng_weizhi_tracked
+		remove_variable = DM_WHSZ_heng_weizhi_initialized remove_variable = DM_WHSZ_heng_weizhi_realm_ready
+	}
+}
+
+DM_WHSZ_heng_weizhi_rank_capture_effect = {
+	if = { limit = { var:DM_WHSZ_heng_weizhi_resolution ?= 3 exists = var:DM_WHSZ_heng_weizhi_source_patron exists = scope:title exists = scope:transfer_type }
+		set_variable = { name = DM_WHSZ_heng_weizhi_rank_date value = current_date } set_variable = { name = DM_WHSZ_heng_weizhi_old_rank value = scope:title.tier } set_variable = { name = DM_WHSZ_heng_weizhi_rank_type value = scope:transfer_type }
+		save_scope_value_as = { name = DM_WHSZ_heng_weizhi_source_generation value = var:DM_WHSZ_heng_weizhi_source_generation }
+		trigger_event = { id = DM_WHSZ_heng_weizhi.9003 days = 1 } }
+}
+
+DM_WHSZ_heng_weizhi_independence_capture_effect = {
+	if = { limit = { var:DM_WHSZ_heng_weizhi_resolution ?= 3 exists = var:DM_WHSZ_heng_weizhi_source_patron exists = scope:old_liege
+			scope:old_liege = var:DM_WHSZ_heng_weizhi_source_patron is_independent_ruler = yes exists = scope:transfer_type NOT = { has_variable = DM_WHSZ_heng_weizhi_processing_lock } }
+		set_variable = { name = DM_WHSZ_heng_weizhi_independence_date value = current_date } set_variable = { name = DM_WHSZ_heng_weizhi_independence_type value = scope:transfer_type }
+		save_scope_value_as = { name = DM_WHSZ_heng_weizhi_source_generation value = var:DM_WHSZ_heng_weizhi_source_generation }
+		trigger_event = { id = DM_WHSZ_heng_weizhi.9003 days = 1 } }
+}
+
+DM_WHSZ_heng_weizhi_convert_rank_effect = {
+	if = { limit = { var:DM_WHSZ_heng_weizhi_resolution ?= 3 var:DM_WHSZ_heng_weizhi_source_generation = scope:DM_WHSZ_heng_weizhi_source_generation
+			exists = var:DM_WHSZ_heng_weizhi_source_patron var:DM_WHSZ_heng_weizhi_source_patron = { is_alive = yes is_landed = yes }
+			is_alive = yes is_landed = yes is_independent_ruler = yes
+			has_variable = DM_WHSZ_heng_weizhi_rank_date has_variable = DM_WHSZ_heng_weizhi_independence_date
+			var:DM_WHSZ_heng_weizhi_rank_date = var:DM_WHSZ_heng_weizhi_independence_date var:DM_WHSZ_heng_weizhi_rank_type = var:DM_WHSZ_heng_weizhi_independence_type
+			var:DM_WHSZ_heng_weizhi_old_rank < var:DM_WHSZ_heng_weizhi_source_patron.DM_WHSZ_heng_weizhi_actual_tier_value DM_WHSZ_heng_weizhi_actual_tier_value >= var:DM_WHSZ_heng_weizhi_source_patron.DM_WHSZ_heng_weizhi_actual_tier_value }
+		save_scope_as = DM_WHSZ_heng_weizhi_talent var:DM_WHSZ_heng_weizhi_source_patron = { save_scope_as = DM_WHSZ_heng_weizhi_patron }
+		DM_WHSZ_heng_weizhi_relationship_check_effect = yes
+		if = { limit = { DM_WHSZ_heng_weizhi_safe_relationship_trigger = yes }
+			if = { limit = { is_tributary = yes } end_tributary = yes }
+			start_tributary = { contract_group = DM_WHSZ_heng_weizhi_tributary suzerain = scope:DM_WHSZ_heng_weizhi_patron }
+			if = { limit = { is_tributary_of = scope:DM_WHSZ_heng_weizhi_patron } set_variable = { name = DM_WHSZ_heng_weizhi_relation_done value = 2 } }
+			else = { set_variable = { name = DM_WHSZ_heng_weizhi_blocked_reason value = 2 } }
+		} else = { set_variable = { name = DM_WHSZ_heng_weizhi_blocked_reason value = 1 } }
+	}
+	remove_variable = DM_WHSZ_heng_weizhi_rank_date
+	remove_variable = DM_WHSZ_heng_weizhi_independence_date
+	remove_variable = DM_WHSZ_heng_weizhi_rank_type
+	remove_variable = DM_WHSZ_heng_weizhi_independence_type
+	remove_variable = DM_WHSZ_heng_weizhi_old_rank
+}
+
+DM_WHSZ_heng_weizhi_prepare_page_effect = {
+	remove_variable = DM_WHSZ_heng_weizhi_page_1
+	remove_variable = DM_WHSZ_heng_weizhi_page_2
+	remove_variable = DM_WHSZ_heng_weizhi_page_3
+	remove_variable = DM_WHSZ_heng_weizhi_page_4
+	remove_variable = DM_WHSZ_heng_weizhi_page_5
+	remove_variable = DM_WHSZ_heng_weizhi_page_6
+	remove_variable = DM_WHSZ_heng_weizhi_page_7
+	remove_variable = DM_WHSZ_heng_weizhi_page_8
+	if = { limit = { NOT = { has_variable = DM_WHSZ_heng_weizhi_page } } set_variable = { name = DM_WHSZ_heng_weizhi_page value = 0 } }
+	set_variable = { name = DM_WHSZ_heng_weizhi_page_count value = 0 } save_scope_as = DM_WHSZ_heng_weizhi_viewer
+	ordered_in_list = { variable = DM_WHSZ_heng_weizhi_entries order_by = age min = DM_WHSZ_heng_weizhi_page_min_value max = DM_WHSZ_heng_weizhi_page_max_value check_range_bounds = no
+		save_scope_as = DM_WHSZ_heng_weizhi_page_person
+		scope:DM_WHSZ_heng_weizhi_viewer = { change_variable = { name = DM_WHSZ_heng_weizhi_page_count add = 1 }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 1 } set_variable = { name = DM_WHSZ_heng_weizhi_page_1 value = scope:DM_WHSZ_heng_weizhi_page_person } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 2 } set_variable = { name = DM_WHSZ_heng_weizhi_page_2 value = scope:DM_WHSZ_heng_weizhi_page_person } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 3 } set_variable = { name = DM_WHSZ_heng_weizhi_page_3 value = scope:DM_WHSZ_heng_weizhi_page_person } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 4 } set_variable = { name = DM_WHSZ_heng_weizhi_page_4 value = scope:DM_WHSZ_heng_weizhi_page_person } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 5 } set_variable = { name = DM_WHSZ_heng_weizhi_page_5 value = scope:DM_WHSZ_heng_weizhi_page_person } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 6 } set_variable = { name = DM_WHSZ_heng_weizhi_page_6 value = scope:DM_WHSZ_heng_weizhi_page_person } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 7 } set_variable = { name = DM_WHSZ_heng_weizhi_page_7 value = scope:DM_WHSZ_heng_weizhi_page_person } }
+			else_if = { limit = { var:DM_WHSZ_heng_weizhi_page_count = 8 } set_variable = { name = DM_WHSZ_heng_weizhi_page_8 value = scope:DM_WHSZ_heng_weizhi_page_person } } } }
+}

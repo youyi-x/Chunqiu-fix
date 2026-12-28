@@ -1,0 +1,11 @@
+﻿DM_WHSZ_gui_recent_work = { icon = county_modifier_development_positive }
+DM_WHSZ_gui_generous_boundary = { icon = county_modifier_opinion_positive popular_opinion_add = 15 all_tax_mult = -0.10 }
+DM_WHSZ_gui_farming = { icon = county_modifier_development_positive all_tax_mult = 0.10 }
+DM_WHSZ_gui_neighbors = { icon = county_modifier_opinion_positive popular_opinion_add = 20 }
+DM_WHSZ_gui_crafts = { icon = county_modifier_development_positive build_gold_cost = -0.10 }
+DM_WHSZ_gui_fields_standard = { icon = county_modifier_development_positive all_tax_mult = 0.15 }
+DM_WHSZ_gui_fields_excellent = { icon = county_modifier_development_positive all_tax_mult = 0.25 }
+DM_WHSZ_gui_neighbors_standard = { icon = county_modifier_opinion_positive popular_opinion_add = 30 monthly_control_change_when_below_baseline_add = 0.2 }
+DM_WHSZ_gui_neighbors_excellent = { icon = county_modifier_opinion_positive popular_opinion_add = 40 monthly_control_change_when_below_baseline_add = 0.4 }
+DM_WHSZ_gui_crafts_standard = { icon = county_modifier_development_positive build_gold_cost = -0.10 build_speed = -0.10 }
+DM_WHSZ_gui_crafts_excellent = { icon = county_modifier_development_positive build_gold_cost = -0.20 build_speed = -0.20 }

@@ -1,0 +1,8 @@
+﻿l_simp_chinese:
+ #General Loc Strings
+ #Activity Start: Liege decides whether or not to hear petition
+ #Activity End: Vassal learns that liege refuses to hear petition
+ #Liege Event: Liege receives homage from vassal
+ #Vassal Event: Vassal hears how it went
+ #Custom
+ #Invalidated event

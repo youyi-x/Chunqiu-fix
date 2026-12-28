@@ -1,0 +1,655 @@
+﻿# 大梦历史宝物 · 铸器与收宝
+# 本 MOD 是历史类宝物的统一容器，现收两组：
+#   大禹九鼎   dm_jiuding_*    —— 归 e_zhoutianzi（周天子）之持有者
+#   日本三神器 dm_sanshinki_*  —— 归 k_rixiangguo（日向国王位）之持有者
+# 新增宝物时，在 dm_history_artifacts_seed_effect 里挂上它自己的 create 效果即可。
+#
+# 三条硬约束（踩过的坑，别改回去）：
+#   1) create_artifact 必须给一个非空 modifier，否则校验不过、宝物根本不生成；
+#      且只吃一个，多余的铸成后用 add_artifact_modifier 补。
+#   2) history 用 type = created，date / recipient / location 三者缺一不可
+#      （缺了本地化渲染成空）。不要用 created_before_history —— 它不带日期，年龄算 0。
+#      界面「年份」列读的是已历年龄，不是铸造年份。
+#   3) 全局迭代器是 every_artifact / random_artifact / any_artifact；
+#      转手用 set_owner（不是 set_artifact_owner），判归属用 artifact_owner。
+#
+# 锚点（基础 MOD 3804412275 查证）
+#   2445.1.1     禹铸九鼎于荆山 province:959，初主大禹 character:han1337
+#   3020.1.1     汤放桀，鼎迁于商（汤 han1974 / 桀 han1382，亳 province:536）
+#   3574.2.28    武王克商（武王 han9 / 帝辛 han1243，牧野 province:2481）
+#   3849.12.31   幽王死于骊山，鼎归 e_zhoutianzi
+#   3769.1.1     天岩戸铸镜作珠（伊邪那岐 shendai11 → 天照 shendai13，日向 province:3521）
+#   3779.1.1     须佐之男 chuyunguo2 斩八岐大蛇得剑献于天照（出云 province:4101）
+#   3809.1.1     天孙降临，天照授三器于琼琼杵尊 shendai15，自此归 k_rixiangguo
+
+# ============================================================
+# 开局播种：一个钩子，两组宝物
+# ============================================================
+dm_history_artifacts_seed_effect = {
+	# 三神器：日向无主则不必生事。
+	# 探到世上已有 dm_sanshinki 印记的宝物，本处即不再铸。
+	if = {
+		limit = {
+			exists = title:k_rixiangguo
+			exists = title:k_rixiangguo.holder
+			NOT = { any_artifact = { has_variable = dm_sanshinki } }
+			has_game_rule = DM_immortal_on
+		}
+		title:k_rixiangguo.holder = {
+			dm_sanshinki_create_all_effect = yes
+		}
+	}
+}
+
+# ============================================================
+# 大禹九鼎（九件）
+# ============================================================
+# 类型与外观复用 dameng_tianjia 的 dm_bronze_ding / DM_art_ding；
+# 使用门槛（帝国级以上）在模板文件里。九件共通的「王气」= 陈于朝堂即壮王庭，
+# 这也是 create_artifact 必需的那一个非空修正，故铸成后不摘。
+# 九件而台座止四座，同时至多四件得陈于朝堂，余者存于府库 —— 有意为之。
+# 流传史三条（夏→商→周）九鼎全同，故注释只在此写一遍：
+#   conquest 的正文只取 recipient 与 actor、不显示 location，但照原版伦巴第铁冠
+#   之例照样记全，保持记录完整。鸣条在本 MOD 地图上无对应地名，故取汤之都亳。
+dm_jiuding_create_all_effect = {
+	save_scope_as = dm_jiuding_owner
+	title:c_wangcheng = {
+		every_county_holy_site = {
+			save_scope_as = relic_site      # 洛邑 = holy_site:luo，county = c_wangcheng
+		}
+	}
+	# 第 一 鼎 · 冀州鼎
+	create_artifact = {
+		name = dm_jiuding_name_1
+		description = dm_jiuding_desc_1
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_1
+	}
+	scope:dm_jiuding_1 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 1 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_monthly_prestige_8_modifier
+		add_artifact_modifier = artifact_legitimacy_gain_mult_3_modifier
+	}
+
+	# 第 二 鼎 · 兖州鼎
+	create_artifact = {
+		name = dm_jiuding_name_2
+		description = dm_jiuding_desc_2
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_2
+	}
+	scope:dm_jiuding_2 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 2 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_legitimacy_gain_mult_5_modifier
+		add_artifact_modifier = artifact_legitimacy_loss_mult_5_modifier
+	}
+
+	# 第 三 鼎 · 青州鼎
+	create_artifact = {
+		name = dm_jiuding_name_3
+		description = dm_jiuding_desc_3
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_3
+	}
+	scope:dm_jiuding_3 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 3 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_intrigue_2_modifier
+		add_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_6_modifier
+	}
+
+	# 第 四 鼎 · 徐州鼎
+	create_artifact = {
+		name = dm_jiuding_name_4
+		description = dm_jiuding_desc_4
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_4
+	}
+	scope:dm_jiuding_4 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 4 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_martial_3_modifier
+		add_artifact_modifier = artifact_knight_effectiveness_6_modifier
+	}
+
+	# 第 五 鼎 · 扬州鼎
+	create_artifact = {
+		name = dm_jiuding_name_5
+		description = dm_jiuding_desc_5
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_5
+	}
+	scope:dm_jiuding_5 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 5 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_stewardship_3_modifier
+		
+	}
+
+	# 第 六 鼎 · 荆州鼎
+	create_artifact = {
+		name = dm_jiuding_name_6
+		description = dm_jiuding_desc_6
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_6
+	}
+	scope:dm_jiuding_6 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 6 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_diplomacy_3_modifier
+		add_artifact_modifier = artifact_independent_ruler_opinion_6_modifier
+	}
+
+	# 第 七 鼎 · 豫州鼎
+	create_artifact = {
+		name = dm_jiuding_name_7
+		description = dm_jiuding_desc_7
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_7
+	}
+	scope:dm_jiuding_7 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 7 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_learning_3_modifier
+		add_artifact_modifier = artifact_monthly_learning_lifestyle_xp_4_modifier
+	}
+
+	# 第 八 鼎 · 梁州鼎
+	create_artifact = {
+		name = dm_jiuding_name_8
+		description = dm_jiuding_desc_8
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_8
+	}
+	scope:dm_jiuding_8 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 8 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+
+		add_artifact_modifier = artifact_dynasty_opinion_8_modifier
+		add_artifact_modifier = artifact_monthly_prestige_add_8_modifier
+	}
+
+	# 第 九 鼎 · 雍州鼎
+	create_artifact = {
+		name = dm_jiuding_name_9
+		description = dm_jiuding_desc_9
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		template = dm_jiuding_tianming_template
+		modifier = artifact_court_grandeur_baseline_add_2_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 2445.1.1
+			recipient = character:han1337
+			location = province:959
+		}
+		decaying = no
+		save_scope_as = dm_jiuding_9
+	}
+	scope:dm_jiuding_9 = {
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_jiuding value = 9 }
+
+		add_artifact_history = {
+			type = conquest
+			date = 3020.1.1
+			recipient = character:han1974
+			actor = character:han1382
+			location = province:536
+		}
+		add_artifact_history = {
+			type = conquest
+			date = 3574.2.28
+			recipient = character:han9
+			actor = character:han1243
+			location = province:2481
+		}
+		set_holy_site_owner = { target = scope:relic_site generate_history = no }
+		equip_artifact_to_owner = yes 
+		
+		add_artifact_modifier = artifact_general_opinion_1_modifier
+		add_artifact_modifier = artifact_vassal_limit_4_modifier
+	}
+
+
+}
+
+# ============================================================
+# 日本三神器（三件）
+# ============================================================
+# 类型、外观、模板各立自家键（见 types / visuals / templates 三个文件）；
+# 日向开局为部落政体、无王庭，故三器皆随身，不走九鼎那套台座陈设。
+# 三器不共通修正，故 create_artifact 必需的占位修正铸成后即摘；
+# 流传史两条（天孙降临授器 + 归日向王位）三器全同，注释只在此写一遍。
+dm_sanshinki_create_all_effect = {
+	save_scope_as = dm_sanshinki_owner
+
+	# 八咫镜 —— 天照大神御魂所寄
+	create_artifact = {
+		name = dm_sanshinki_name_1
+		description = dm_sanshinki_desc_1
+		type = dm_sanshinki_kagami
+		visuals = DM_art_sanshinki_kagami
+		template = dm_sanshinki_tenson_template
+		modifier = artifact_placeholder_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 3769.1.1
+			actor = character:shendai11
+			recipient = character:shendai13
+			location = province:3521
+		}
+		decaying = no
+		save_scope_as = dm_sanshinki_1
+	}
+	scope:dm_sanshinki_1 = {
+		remove_artifact_modifier = artifact_placeholder_modifier
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_sanshinki value = 1 }
+
+		add_artifact_history = {
+			type = given
+			date = 3809.1.1
+			actor = character:shendai13
+			recipient = character:shendai15
+			location = province:3521
+		}
+		add_artifact_title_history = {
+			target = title:k_rixiangguo
+			date = 3809.1.1
+		}
+
+		add_artifact_modifier = artifact_monthly_prestige_8_modifier
+		add_artifact_modifier = artifact_legitimacy_gain_mult_5_modifier
+	}
+
+	# 草薙剑 —— 断祸服远之器
+	create_artifact = {
+		name = dm_sanshinki_name_2
+		description = dm_sanshinki_desc_2
+		type = dm_sanshinki_tsurugi
+		visuals = DM_art_sanshinki_tsurugi
+		template = dm_sanshinki_tenson_template
+		modifier = artifact_placeholder_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 3779.1.1
+			actor = character:chuyunguo2
+			recipient = character:shendai13
+			location = province:4101
+		}
+		decaying = no
+		save_scope_as = dm_sanshinki_2
+	}
+	scope:dm_sanshinki_2 = {
+		remove_artifact_modifier = artifact_placeholder_modifier
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_sanshinki value = 2 }
+
+		add_artifact_history = {
+			type = given
+			date = 3809.1.1
+			actor = character:shendai13
+			recipient = character:shendai15
+			location = province:3521
+		}
+		add_artifact_title_history = {
+			target = title:k_rixiangguo
+			date = 3809.1.1
+		}
+
+		add_artifact_modifier = artifact_prowess_11_modifier
+		add_artifact_modifier = artifact_knight_effectiveness_12_modifier
+	}
+
+	# 八尺琼勾玉 —— 续神裔之绪
+	create_artifact = {
+		name = dm_sanshinki_name_3
+		description = dm_sanshinki_desc_3
+		type = dm_sanshinki_magatama
+		visuals = DM_art_sanshinki_magatama
+		template = dm_sanshinki_tenson_template
+		modifier = artifact_placeholder_modifier
+		rarity = illustrious
+		quality = 100
+		wealth = 2000
+		history = {
+			type = created
+			date = 3769.1.1
+			actor = character:shendai11
+			recipient = character:shendai13
+			location = province:3521
+		}
+		decaying = no
+		save_scope_as = dm_sanshinki_3
+	}
+	scope:dm_sanshinki_3 = {
+		remove_artifact_modifier = artifact_placeholder_modifier
+		set_variable = { name = historical_unique_artifact value = yes }
+		set_variable = { name = dm_sanshinki value = 3 }
+
+		add_artifact_history = {
+			type = given
+			date = 3809.1.1
+			actor = character:shendai13
+			recipient = character:shendai15
+			location = province:3521
+		}
+		add_artifact_title_history = {
+			target = title:k_rixiangguo
+			date = 3809.1.1
+		}
+
+		add_artifact_modifier = artifact_dynasty_opinion_8_modifier
+		add_artifact_modifier = artifact_monthly_prestige_add_8_modifier
+	}
+}
+
+# ============================================================
+# 九鼎专属 · 收鼎 + 通知（一件事，一处调用）
+# ============================================================
+# 只认九鼎（判据是宝物上的 dm_jiuding 印记），故键归 dm_jiuding 命名空间，
+# 与九鼎的 dm_jiuding_create_all_effect 成对。日后三神器若要同样的「夺器」，
+# 另起 dm_sanshinki_seize_effect，不要复用本效果。
+#
+# 调用方不在本 MOD：天命转移决议（DM_tianmingzhuanyi 的 dm_tianmingzhuanyi_decision）
+# 跨 MOD 调它，本 MOD 内部现已无调用者 —— 别因为它看着没人用就删。
+#
+# 作用域：character（本人 = 收鼎者）。一处调用办两件事：
+#   一、把不在本人手里的九鼎全部转过来（已在手里的不动）；
+#   二、弹一条通知（消息类型见 common/messages/GLM/）。
+#
+# 判据是「只要有一件九鼎不在本人手里」，靠开头那次 random_artifact 探针实现：
+# 探到了就动手并报信，探不到则什么也不做。探针一件两用 —— 既是要不要动手的闸，
+# 又是通知图标的来源。不用变量计数：宝物可能已被销毁，计不满应有件数时闸就恒真了。
+#
+# send_interface_toast 的 Supported Scopes 是 character，故须显式切回角色作用域再发；
+# 其 left_icon / right_icon 各吃 character / artifact / title / dynasty / house，宝物可当图标。
+dm_jiuding_seize_effect = {
+	save_scope_as = dm_jiuding_new_owner
+
+	random_artifact = {
+		limit = {
+			has_variable = dm_jiuding
+			NOT = { artifact_owner = scope:dm_jiuding_new_owner }
+		}
+		save_scope_as = dm_jiuding_notify_icon
+	}
+
+	if = {
+		limit = { exists = scope:dm_jiuding_notify_icon }
+
+		every_artifact = {
+			limit = {
+				has_variable = dm_jiuding
+				NOT = { artifact_owner = scope:dm_jiuding_new_owner }
+			}
+			set_owner = scope:dm_jiuding_new_owner
+		}
+
+		scope:dm_jiuding_new_owner = {
+			send_interface_toast = {
+				type = dm_history_artifacts_msg_gained
+				right_icon = scope:dm_jiuding_notify_icon
+			}
+		}
+	}
+}

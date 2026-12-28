@@ -1,0 +1,36 @@
+﻿DM_LGZ_CHU_A1_people = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+DM_LGZ_CHU_A1_tax = {
+	icon = county_modifier_development_positive
+	all_tax_mult = 0.05
+}
+DM_LGZ_CHU_A2_people = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 15
+}
+DM_LGZ_CHU_A2_relief = {
+	icon = county_modifier_development_negative
+	all_tax_mult = -0.10
+}
+DM_LGZ_CHU_A2_tax = {
+	icon = county_modifier_development_positive
+	all_tax_mult = 0.10
+}
+DM_LGZ_CHU_B1_muster = {
+	icon = martial_positive
+	levy_reinforcement_rate = 0.10
+}
+DM_LGZ_CHU_B2_fort = {
+	icon = martial_positive
+	garrison_size = 0.15 fort_level = 1
+}
+DM_LGZ_CHU_F_people = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 10
+}
+DM_LGZ_CHU_F_army = {
+	icon = martial_positive
+	army_maintenance_mult = -0.05
+}

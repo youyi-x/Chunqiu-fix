@@ -1,0 +1,177 @@
+﻿##### d_zhuyushi ############################
+
+### c_yingli
+# YINGLI
+1573 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 2
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = horses_district
+# 			level = 2
+# 		}
+	}
+}
+# SHATUO
+1572 = {
+	holding = none
+}
+# MUNA
+3096 = {
+	holding = none
+}
+
+
+### c_zhuyushi
+# ZHUYUSHI
+3085 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 2
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = cattle_district
+# 			level = 2
+# 		}
+	}
+}
+# LANGETE
+3091 = {
+	holding = none
+}
+# ZHETONG
+3093 = {
+	holding = none
+}
+
+
+### c_aowei
+# AOWEI
+1557 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 2
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = stone_district
+# 			level = 2
+# 		}
+	}
+}
+# YASU
+3086 = {
+	holding = none
+}
+
+
+##### d_mishi3 ############################
+
+### c_baishan
+# BAISHAN
+1569 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 1
+# 		}
+	}
+}
+# BALI
+3087 = {
+	holding = none
+}
+# NIUE
+3090 = {
+	holding = none
+}
+
+
+### c_elu
+# ELU
+3089 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = wool_district
+# 			level = 1
+# 		}
+	}
+}
+# ZHEYI
+3094 = {
+	holding = none
+}
+
+
+### c_weiniu
+# WEINIU
+3092 = {
+	culture = xirong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 1
+# 		}
+	}
+}
+# CHALA
+3088 = {
+	holding = none
+}
+# LUOYI
+3095 = {
+	holding = none
+}

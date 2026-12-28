@@ -1,0 +1,18 @@
+﻿assign_japanese_house_name_options_effect = {
+    random_list = {
+        1 = { trigger = { japan_house_name_county_trigger = { FLAG = flag:dynn_Migata TITLE = title:c_suo } } japanese_new_house_name_modifiers = { TITLE = title:c_suo } add_to_variable_list = { name = japanese_house_names target = flag:dynn_Migata } }
+        1 = { trigger = { japan_house_name_county_trigger = { FLAG = flag:dynn_O_uchi TITLE = title:c_suo } } japanese_new_house_name_modifiers = { TITLE = title:c_suo } add_to_variable_list = { name = japanese_house_names target = flag:dynn_O_uchi } }
+        1 = { trigger = { japan_house_name_county_trigger = { FLAG = flag:dynn_Toida TITLE = title:c_suo } } japanese_new_house_name_modifiers = { TITLE = title:c_suo } add_to_variable_list = { name = japanese_house_names target = flag:dynn_Toida } }
+        1 = { trigger = { japan_house_name_county_trigger = { FLAG = flag:dynn_Washizu TITLE = title:c_suo } } japanese_new_house_name_modifiers = { TITLE = title:c_suo } add_to_variable_list = { name = japanese_house_names target = flag:dynn_Washizu } }
+        1 = { trigger = { japan_house_name_county_trigger = { FLAG = flag:dynn_Yamaguchi TITLE = title:c_suo } } japanese_new_house_name_modifiers = { TITLE = title:c_suo } add_to_variable_list = { name = japanese_house_names target = flag:dynn_Yamaguchi } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_AndO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_EndO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_GotO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_KatO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_KondO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_KudO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_MutO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_SaitO_ } }
+        3 = { trigger = { dynasty ?= { exists = var:fujiwara_flag } } add_to_variable_list = { name = japanese_house_names target = flag:dynn_SatO_ } }
+    }
+}

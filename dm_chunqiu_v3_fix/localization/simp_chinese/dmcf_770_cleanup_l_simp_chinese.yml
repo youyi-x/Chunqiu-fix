@@ -1,0 +1,3 @@
+﻿l_simp_chinese:
+ dm_debug_destroy_moao_duchy_title_tooltip: "清理未正确销毁的名誉头衔。"
+ dm_debug_destroy_moao_duchy_title_confirm: "清理头衔"

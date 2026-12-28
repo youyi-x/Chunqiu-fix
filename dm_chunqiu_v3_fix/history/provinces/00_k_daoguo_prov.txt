@@ -1,0 +1,129 @@
+﻿##### d_daoshi ############################
+
+### c_dao
+# DAO
+1662 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = salt_district
+			level = 6
+			buildings = {
+				pan_smith_1
+				salt_taxation_office_1
+				sack_basket_weavers_1
+			}
+		}
+		district = {
+			type = tea_district
+			level = 6
+			buildings = {
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				# DM Fix: no free slot, syrup_boiling_vats_1
+			}
+		}
+	}
+}
+
+
+### c_sangsui
+# SANGSUI
+1665 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				syrup_boiling_vats_1
+			}
+		}
+	}
+}
+
+
+### c_yichun
+# YICHUN
+1696 = {
+  holding = none
+}
+
+
+### c_anchang
+# ANCHANG
+1697 = {
+  holding = none
+}
+
+
+### c_langling
+# LANGLING
+1699 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+	}
+}

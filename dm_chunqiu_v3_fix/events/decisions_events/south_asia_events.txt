@@ -1,0 +1,891 @@
+﻿
+namespace = south_asia
+
+### Become Chakravarti
+# by Petter Vilberg
+# south_asia.0001 # I became Chakravarti
+# south_asia.0002 # My liege became Chakravarti
+# south_asia.0003 # My liege became Chakravarti - convert?
+# south_asia.0004 # Someone became Chakravarti
+###
+
+
+################
+# Become Chakravarti events
+# south_asia.0001 - 0004
+#
+
+################
+# by Henrik Lohmander
+# Found the Empire of Hindustan (Sultans of Delhi)
+# south_asia.0050
+
+#I united India
+south_asia.0001 = {
+	type = character_event
+	title = south_asia.0001.t
+	desc = south_asia.0001.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		unite_india_decision_effect = yes
+		add_trait = chakravarti
+		legend_seed_new_title_effect = yes
+	}
+
+	option = {
+		name = south_asia.0001.a
+		add_prestige = massive_prestige_value
+		add_prestige_level = 2
+		faith = {
+			if = {
+				limit = {
+					NOT = { has_doctrine = divine_destiny_doctrine }
+				}
+				add_doctrine = divine_destiny_doctrine
+			}
+			change_fervor = {
+				value = major_fervor_gain
+				desc = fervor_gain_chakravarti
+			}
+		}
+	}
+}
+
+
+#My ruler became Chakravarti
+south_asia.0002 = {
+	type = character_event
+	title = south_asia.0002.t
+	desc = {
+		desc = south_asia.0002.intro
+		desc = south_asia.0002.text
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:chakravarti
+		animation = personality_bold
+	}
+	
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = {
+			scope:chakravarti = {
+				add_trait_force_tooltip = chakravarti
+				hidden_effect = {  }
+				faith = {
+					add_doctrine = divine_destiny_doctrine
+					change_fervor = {
+						value = major_fervor_gain
+						desc = fervor_gain_chakravarti
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = south_asia.0002.a
+		if = {
+			limit = {
+				faith = scope:chakravarti.faith
+			}
+			scope:chakravarti = {
+				add_opinion = {
+					target = root
+					modifier = followed_the_chakravarti_opinion
+				}
+			}
+		}
+	}
+
+	option = {
+		name = south_asia.0002.b
+		trigger = {
+			faith != scope:chakravarti.faith
+		}
+		set_character_faith_with_conversion = scope:chakravarti.faith
+		scope:chakravarti = {
+			add_opinion = {
+				target = root
+				modifier = followed_the_chakravarti_opinion
+			}
+		}
+	}
+}
+
+#My ruler became Chakravarti - non-Indian religion
+south_asia.0003 = {
+	type = character_event
+	title = south_asia.0002.t
+	desc = {
+		desc = south_asia.0002.intro
+		desc = south_asia.0003.text
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:chakravarti
+		animation = personality_bold
+	}
+	
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		show_as_tooltip = {
+			scope:chakravarti = {
+				add_trait_force_tooltip = chakravarti
+				hidden_effect = {  }
+				faith = {
+					add_doctrine = divine_destiny_doctrine
+					change_fervor = {
+						value = major_fervor_gain
+						desc = fervor_gain_chakravarti
+					}
+				}
+			}
+		}
+		legend_seed_new_title_effect = yes
+	}
+
+	option = {
+		name = south_asia.0003.a
+		set_character_faith_with_conversion = scope:chakravarti.faith
+		scope:chakravarti = {
+			add_opinion = {
+				target = root
+				modifier = followed_the_chakravarti_opinion
+			}
+		}
+		ai_chance = {
+			base = 100
+			opinion_modifier = {
+				opinion_target = scope:chakravarti
+			}
+		}
+	}
+
+	option = {
+		name = south_asia.0003.b
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_zeal = 1
+			}
+		}
+	}
+}
+
+
+#Someone became Chakravarti
+south_asia.0004 = {
+	type = character_event
+	title = south_asia.0002.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						faith.religion = faith:vaishnava_faith.religion
+						faith.religion = faith:theravada_faith.religion
+						faith.religion = faith:jain_faith.religion		
+					}
+				}
+				desc = south_asia.0004.relevant_religion
+			}
+			desc = south_asia.0004.desc
+		}
+		desc = south_asia.0004.text
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:chakravarti
+		animation = personality_bold
+	}
+	
+	immediate = {
+		#Indian faith coreligionists get a positive music cue.
+		if = {
+			limit = {
+				OR = {
+					faith = { religion_tag = hinduism_religion }
+					faith = { religion_tag = buddhism_religion }
+					faith = { religion_tag = jainism_religion }
+				}
+			}
+			play_music_cue = "mx_cue_epic_sacral_moment"
+		}
+		#Everyone else sees a terrifying empire.
+		else = { play_music_cue = "mx_cue_combat_2" }
+		show_as_tooltip = {
+			scope:chakravarti = {
+				add_trait_force_tooltip = chakravarti
+				hidden_effect = {  }
+				faith = {
+					add_doctrine = divine_destiny_doctrine
+					change_fervor = {
+						value = major_fervor_gain
+						desc = fervor_gain_chakravarti
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = south_asia.0004.a
+		trigger = {
+			OR = {
+				faith.religion = faith:vaishnava_faith.religion
+				faith.religion = faith:theravada_faith.religion
+				faith.religion = faith:jain_faith.religion		
+			}
+		}
+	}
+
+	option = {
+		name = south_asia.0004.b
+		fallback = yes
+	}
+}
+
+#
+# END Become Chakravarti events
+#################
+
+
+##############
+#Take Stewardship of the Sacred River
+# south_asia.0011-0013
+# by Petter Vilberg
+
+#I have become the Lady/Lord of the Ganges
+south_asia.0011 = {
+	type = character_event
+	title = south_asia.0011.t
+	desc = south_asia.0011.desc
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	override_background = { reference = throne_room_india }
+
+	immediate = { play_music_cue = "mx_cue_sacredrite" }
+
+	option = {
+		name = south_asia.0011.a
+		take_stewardship_of_the_sacred_river_effect = yes
+		legend_seed_great_deed_region_effect = {
+			REGION = geographical_region:custom_ganges_plain
+		}
+	}
+}
+
+
+#Someone has claimed stewardship of the Ganges
+south_asia.0012 = {
+	type = character_event
+	title = south_asia.0011.t
+	desc = south_asia.0012.desc
+	theme = faith
+	left_portrait = {
+		character = scope:ruler_of_ganges
+		animation = personality_zealous
+	}
+	override_background = { reference = throne_room_india }
+
+	option = {
+		name = {
+			text = south_asia.0012.a.like
+			trigger = {
+				opinion = {
+					target = scope:ruler_of_ganges
+					value >= 0
+				}
+			}
+		}
+		name = {
+			text = south_asia.0012.a.dislike
+		}
+		show_as_tooltip = {
+			scope:ruler_of_ganges = {
+				give_nickname = nick_the_ladylord_of_the_ganges
+				add_character_modifier = {
+					modifier = ruler_of_the_ganges_modifier
+				}
+			}
+		}
+	}
+}
+
+
+#Someone has claimed my title as steward of the Ganges
+south_asia.0013 = {
+	type = character_event
+	title = south_asia.0013.t
+	desc = south_asia.0013.desc
+	theme = faith
+	left_portrait = {
+		character = scope:ruler_of_ganges
+		animation = personality_zealous
+	}
+	override_background = { reference = throne_room_india }
+
+	immediate = {
+		add_opinion = {
+			target = scope:ruler_of_ganges
+			modifier = humbled_opinion
+			opinion = -40	
+		}
+		remove_character_modifier = ruler_of_the_ganges_modifier
+	}
+
+	option = {
+		name = south_asia.0013.a
+		if = {
+			limit = { has_nickname = nick_the_ladylord_of_the_ganges }
+			remove_nickname = yes
+		}
+		show_as_tooltip = {
+			scope:ruler_of_ganges = {
+				add_opinion = {
+					target = root
+					modifier = weak_opinion
+					opinion = -20	
+				}
+				give_nickname = nick_the_ladylord_of_the_ganges
+				add_character_modifier = {
+					modifier = ruler_of_the_ganges_modifier
+				}
+			}
+		}
+	}
+}
+
+
+#I have become King of Bene Israel
+south_asia.0021 = {
+	type = character_event
+	title = south_asia.0021.t
+	desc = south_asia.0021.desc
+	theme = faith
+	left_portrait = {
+		character = scope:founder
+		animation = personality_zealous
+	}
+	override_background = { reference = throne_room_india }
+
+	immediate = {
+		unite_bene_israel_effect = yes
+		legend_seed_new_title_effect = yes
+	}
+
+	option = {
+		name = south_asia.0021.a
+		show_as_tooltip = { unite_bene_israel_effect = yes }
+	}
+}
+
+#Someone else became King of Bene Israel
+south_asia.0022 = {
+	type = character_event
+	title = south_asia.0021.t
+	desc = south_asia.0021.desc
+	theme = faith
+	left_portrait = {
+		character = scope:founder
+		animation = personality_zealous
+	}
+	override_background = { reference = throne_room_india }
+
+	option = {
+		name = south_asia.0021.a
+		scope:founder = { show_as_tooltip = { unite_bene_israel_effect = yes } }
+		trigger = {
+			OR = {
+				faith = faith:malabarism
+				is_vassal_of = scope:founder
+			}
+		}
+	}
+
+	option = {
+		name = south_asia.0021.b
+		scope:founder = { show_as_tooltip = { unite_bene_israel_effect = yes } }
+		trigger = {
+			religion = religion:judaism_religion
+			NOT = { faith = faith:malabarism }
+		}
+	}
+
+	option = {
+		name = south_asia.0021.c
+		scope:founder = { show_as_tooltip = { unite_bene_israel_effect = yes } }
+		trigger = {
+			NOT = { religion = religion:judaism_religion }
+		}
+	}
+}
+
+
+######################################
+##    Spread the Theravada Faith    ##
+##								    ##
+##			by Nick Meredith        ##
+##			in memory of RDH        ##
+######################################
+
+#Holding event for preliminary path choices
+south_asia.0030 = {
+	type = character_event
+	title = south_asia.0030.t
+	desc = south_asia.0030.desc
+	theme = faith
+
+	override_background = { reference = throne_room_india }
+
+	immediate = {
+		play_music_cue = "mx_cue_sacredrite" 
+		faith:theravada_faith = {
+			save_scope_as = theravada_faith
+		}
+
+		random_vassal = {
+			limit = {
+				faith = faith:theravada_faith
+				is_powerful_vassal = yes
+			}
+			save_scope_as = ari_vassal
+		}
+
+		save_scope_as = proselytiser
+	}
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = realm_priest
+		animation = personality_zealous
+	}
+
+	#Impose Theravada in its purest form
+	option = {
+		name = south_asia.0030.a
+
+		save_scope_value_as = {
+			name = impose
+			value = yes
+		}
+
+		add_prestige = minor_prestige_value
+		add_piety = medium_piety_value
+
+		stress_and_fulfillment_impact = {
+			zealous = miniscule_stress_impact_loss
+			stubborn = miniscule_stress_impact_loss
+			cynical = medium_stress_gain
+			compassionate = miniscule_stress_impact_gain
+		}
+
+		every_county_in_region = {
+			region = world_burma
+			custom = south_asia.0030.a.tt
+			limit = {
+				target_is_de_facto_liege_or_above = root.primary_title
+			}
+			change_county_control = -10			
+			random = {
+				chance = 20
+				set_county_faith = faith:theravada_faith
+				set_county_rite = rite:theravada
+			}
+		}
+
+		every_player = {
+			limit = {
+				this != root
+				liege != this
+				capital_province = {
+					geographical_region = world_burma
+				}
+				liege = {
+					faith = faith:theravada_faith
+					rite != rite:ari
+				}
+			}
+			trigger_event = south_asia.0038
+		}
+
+		every_vassal = {
+			limit = {
+				OR = {
+					faith != faith:theravada_faith
+					rite = rite:ari
+				}
+			}
+
+			custom = south_asia.0030.a.ari.tt
+			random = {
+				chance = 80
+				set_character_faith = faith:theravada_faith
+				set_character_rite = rite:theravada
+				add_opinion = {
+					target = root
+					modifier = angry_opinion
+					opinion = -40
+				}
+			}
+
+			add_opinion = {
+				target = root
+				modifier = angry_opinion
+				opinion = -10
+			}
+		}
+		
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:spread_theravada_faith_flag
+			}
+		}
+
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_zeal = 3
+			}
+		}
+	}
+
+	#Syncretise the faiths
+	option = {
+		name = south_asia.0030.b
+	
+		save_scope_value_as = {
+			name = syncretise
+			value = yes
+		}
+
+		stress_and_fulfillment_impact = {
+			zealous = medium_stress_gain
+			stubborn = minor_stress_gain
+			cynical = medium_stress_loss
+			compassionate = minor_stress_loss
+		}
+	
+		
+		every_county_in_region = {
+			region = world_burma
+			custom = south_asia.0030.a.tt
+			limit = {
+				NOT = { faith = faith:theravada_faith }
+				target_is_de_facto_liege_or_above = root.primary_title
+			}
+			random = {
+				chance = 50
+				add_county_modifier = county_listened_to_locals_modifier
+			}
+		}
+
+		every_player = {
+			limit = {
+				this != root
+				liege != this
+				capital_province = {
+					geographical_region = world_burma
+				}
+				liege = {
+					faith = faith:theravada_faith
+					rite != rite:ari
+				}
+			}
+			trigger_event = south_asia.0038
+		}
+
+		every_vassal = {
+			limit = {
+				OR = {
+					faith != faith:theravada_faith
+					rite = rite:ari
+				}
+			}
+
+			custom = south_asia.0030.b.theravada.tt
+
+			random = {
+				chance = 30
+				set_character_faith = faith:theravada_faith
+				set_character_rite = rite:theravada
+			}
+		}
+
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:spread_theravada_faith_flag 
+			}
+		}
+
+		ai_chance = {
+			base = 100
+		}
+	}
+	
+	#Get-out option so you can re-take decision later
+	option = {
+		name = south_asia.0030.c
+	}
+
+	after = {
+		if = {
+			limit = { exists = scope:impose }
+			
+		}
+		else_if = {
+			limit = { exists = scope:syncretise }
+			
+		}
+	}
+}
+
+#Situation Escalates
+
+
+#Tensions Ease
+
+
+#Religious Will Imposed
+
+
+#Religious Conflict Averted
+
+
+#Preserving Theravadan Homelands
+
+
+#Deal with the Ari
+
+
+
+#The Faith Secured
+
+
+#Inform any vassal players of the chain beginning
+south_asia.0038 = {
+	type = character_event
+	title = south_asia.0038.t
+	desc = south_asia.0038.desc
+	theme = diplomacy
+	left_portrait = {
+		character = scope:proselytiser
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+
+	option = {
+		name = { #Theravadan adherents are happy
+			trigger = {
+				rite != rite:ari
+				faith = faith:theravada_faith
+			}
+			text = south_asia.0038.a
+		}
+		name = { #Ari adherents are not happy
+			trigger = {
+				rite = rite:ari
+			}
+			text = south_asia.0038.b
+		}
+		name = { #If you're neither Ari nor Theravadan you aren't too bothered
+			trigger = {
+				rite != rite:ari
+				faith != faith:theravada_faith
+			}
+			text = south_asia.0038.c
+		}
+
+		show_as_tooltip = {
+			every_county_in_region = {
+				region = world_burma
+				custom = south_asia.0038.tt
+
+				limit = {
+					holder = root
+				}
+			}
+		}
+	}
+}
+
+#Inform any vassal players of the chain ending violently
+
+
+
+#Inform any vassal players of the chain ending peacefully
+
+
+#Inform Lankan players of the monks arriving
+
+
+#Empire of Hindustan (Sultans of Delhi)
+
+#	I founded the Empire of Hindustan
+south_asia.0050 = {
+	type = character_event
+	title = south_asia.0050.t
+	desc = south_asia.0050.desc
+	theme = realm
+	override_background = { reference = bp2_study_indian }
+	left_portrait =	{
+		character = scope:founder
+		animation = sword_coup_degrace
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		found_empire_of_hindustan_scripted_effect = yes
+	}
+
+	#
+	option = {
+		name = south_asia.0050.a
+		trigger = {
+			NOT = {
+				always = no
+			}
+		}
+		
+		
+		
+		ai_chance = {
+			base = 100
+		}
+	}
+
+	option = {
+		name = south_asia.0050.b
+		trigger = {
+			NOT = {
+				always = no
+			}
+			always = no
+		}
+		
+		
+		ai_chance = {
+			base = 0
+		}
+	}
+
+
+
+	option = {
+		name = south_asia.0050.c #Stay with current capital
+		trigger = {
+			capital_province = {
+				geographical_region = world_india
+			}
+		}
+		#
+		ai_chance = {
+			base = 0
+			modifier = {
+				NOR = {
+					always = no
+					always = no
+				}
+				add = 100
+			}
+		}
+	}
+
+	after = {
+		give_nickname = nick_the_great
+		add_prestige_experience = monumental_fame_gain
+		every_vassal = {
+			add_opinion = {
+				modifier = found_the_empire_of_hindustan_opinion
+				target = root
+			}
+			custom = found_the_empire_of_hindustan_decision_effects_vassal_opinion.tt
+		}
+		hidden_effect = {
+			 #Regardless of outcome we still update the default capital for e_hindustan.
+			domicile ?= { move_domicile = root.top_liege.capital_province }
+		}
+		legend_seed_new_title_effect = yes
+	}
+	
+}
+
+#Someone else founded the Empire of Hindustan
+south_asia.0051 = {
+	type = character_event
+	title = south_asia.0051.t
+	desc = south_asia.0051.desc
+	theme = realm
+	override_background = { reference = bp2_study_indian }
+	left_portrait =	{
+		character = scope:founder
+		animation = sword_coup_degrace
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+	}
+
+	#
+	#Well, that happened.
+	option = {
+		name = {	#Other emperors are threatened.
+			trigger = {
+				highest_held_title_tier >= tier_empire
+			}
+			text = south_asia.0051.a
+		}
+		name = {	#The old emperor of this region is not happy
+			trigger = { always = no }
+			text = south_asia.0051.b
+		}
+		name = {
+			trigger = {
+				NOR = {
+					highest_held_title_tier >= tier_empire
+					any_liege_or_above = { this = scope:founder }
+				}
+				faith.religion = religion:islam_religion
+			}
+			text = south_asia.0051.c 
+		}
+		name = {
+			trigger = {
+				NOR = {
+					highest_held_title_tier >= tier_empire
+					any_liege_or_above = { this = scope:founder }
+					faith.religion = religion:islam_religion
+				}
+			}
+			text = south_asia.0051.d 
+		}
+		name = {
+			trigger = {
+				any_liege_or_above = { this = scope:founder }
+			}
+			text = south_asia.0051.e
+		}
+		ai_chance = {	#Solo option.
+			base = 100
+		}
+	}
+	
+}

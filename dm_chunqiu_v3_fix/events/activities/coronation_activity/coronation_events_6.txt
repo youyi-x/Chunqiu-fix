@@ -1,0 +1,1478 @@
+﻿namespace = coronation_events
+
+#########################################
+# Coronation - Flavor Events			#
+# coronation_events - 6000-6999			#
+# Jason "Dirty Dog" Cantalini			#
+#########################################
+
+scripted_trigger coronation_events_6000_valid_switch_title_trigger = {
+	is_landless_type_title = no
+	#Only one tier beneath host
+	tier = scope:host.highest_held_title_tier_minus_one
+	#Host isn't already de jure liege
+	NOT = { de_jure_liege = scope:host.primary_title }
+	#Shouldn't be possible if the de jure liege is at war for your title
+	trigger_if = {
+		limit = {
+			exists = de_jure_liege.holder
+		}
+		de_jure_liege.holder = {
+			NOT = {
+				any_character_war = {
+					primary_attacker = prev
+					primary_defender = {
+						OR = {
+							this = scope:host
+							this = root
+						}
+					}
+					any_in_list = {
+						list = war_targets
+						OR = {
+							this = root.primary_title
+							any_in_de_jure_hierarchy = {
+								this = root.primary_title
+							}
+						}
+
+					}
+				}
+			}
+		}
+	}
+	#Either borders liege title or borders yours, so we won't make disjointed messes
+	any_de_jure_county = {
+		OR = {
+			any_neighboring_county = {
+				duchy = {
+					OR = {
+						this = scope:host.capital_county.duchy
+						this = root.primary_title
+						kingdom = scope:host.primary_title
+					}
+				}
+			}
+			duchy = scope:host.capital_county.duchy
+		}
+	}
+	#Every county is in realm
+	any_de_jure_county = {
+		count = all
+		holder = {
+			OR = {
+				this = scope:host
+				any_liege_or_above = {
+					this = scope:host
+				}
+			}
+		}
+	}
+}
+scripted_effect coronation_events_6000_confederation_de_jure_effect = {
+	hidden_effect = {
+		scope:host = {
+			primary_title = {
+				set_destroy_on_gain_same_tier = no
+			}
+		}
+	}
+
+	#Switch de jure
+	every_in_list = {
+		list = new_confederation_de_jure
+		set_de_jure_liege_title = scope:host.primary_title
+	}
+
+	if = {
+		limit = {
+			root = scope:loyal_vassal
+		}
+		add_prestige = {
+			add = minor_prestige_loss
+			multiply = "list_size(new_confederation_de_jure)"
+		}
+		reverse_add_opinion = {
+			modifier = impressed_opinion
+			target = scope:host
+			opinion = 30
+		}
+	}
+	else = {
+		hidden_effect = {
+			add_prestige = {
+				add = minor_prestige_loss
+				multiply = "list_size(new_confederation_de_jure)"
+			}
+			reverse_add_opinion = {
+				modifier = impressed_opinion
+				target = scope:host
+				opinion = 30
+			}
+		}
+	}
+
+	#If this is the Confederation's first de jure duchy, give liege chance to confirm and remove "destroy on gain same tier"
+	if = {
+		limit = {
+			scope:host.primary_title = {
+				any_direct_de_jure_vassal_title = {
+					count = all
+					holder ?= {
+						OR = {
+							this = root
+							this = scope:host
+						}
+					}
+				}
+			}
+		}
+		scope:host = {
+			primary_title = {
+				custom_tooltip = confederation_remove_destroy_chance_tt
+			}
+		}
+	}
+	if = {
+		limit = {
+			scope:host.primary_title = {
+				NOT = {
+					exists = empire
+				}
+			}
+		}
+		scope:host = {
+			primary_title = {
+				set_de_jure_liege_title = scope:de_jure_empire
+			}
+		}
+	}
+
+	scope:activity = {
+		add_activity_log_entry = {
+			key = coronation_confederation_de_jure_log
+			character = scope:host
+			target = scope:loyal_vassal
+			score = 100
+			show_in_conclusion = yes
+		}
+	}
+	scope:loyal_vassal = {
+		create_character_memory = {
+			type = offered_realm_to_confederation_memory
+			participants = {
+				liege = scope:host
+			}
+		}
+	}
+}
+
+
+
+
+
+scripted_trigger coronation_events_6010_assailant_trigger = {
+	NOR = {
+		is_allied_to = scope:activity.activity_host
+		has_any_good_relationship_with_character_trigger = { CHARACTER = scope:activity.activity_host }
+		is_tributary_of_suzerain_or_above = scope:activity.activity_host
+		any_tributary = {
+			this = scope:activity.activity_host
+		}
+		any_truce_target = {
+			this = scope:activity.activity_host
+		}
+	}
+	highest_held_title_tier >= tier_duchy
+	current_military_strength >= 300
+}
+scripted_effect coronation_events_6010_defender_effect = {
+	add_trait = loyal
+	if = {
+		limit = {
+			government_has_flag = government_is_nomadic
+		}
+		vassal_contract_set_obligation_level = { type = liege_war_participation_obligation level = 1 }
+		add_prestige = medium_prestige_gain
+		reverse_add_opinion = {
+			modifier = grateful_opinion
+			target = scope:host
+			opinion = 40
+		}
+	}
+	else = {
+		#You will join liege's defensive wars
+		custom_tooltip = confederation_alliance
+		custom_tooltip = confederation_join_war_offer_tt
+		scope:host = {
+			if = {
+				limit = {
+					root = scope:host
+				}
+				hidden_effect = {
+					add_opinion = {
+						target = scope:loyal_vassal
+						modifier = event_negotiated_alliance_opinion
+					}
+				}
+			}
+			else = {
+				add_opinion = {
+					target = scope:loyal_vassal
+					modifier = event_negotiated_alliance_opinion
+				}
+			}
+			add_to_variable_list = {
+				name = confed_vassals_defensive
+				target = scope:loyal_vassal
+			}
+		}
+		#Gain alliance with liege
+		create_alliance = {
+			target = scope:host
+			allied_through_owner = scope:loyal_vassal
+			allied_through_target = scope:host
+		}
+	}
+}
+scripted_effect coronation_events_6010_defender_effect_2 = {
+	if = {
+		limit = {
+			highest_skill = martial
+			OR = {
+				has_education_martial_trigger = yes
+				has_focus_martial = yes
+			}
+			NOT = {
+				has_trait = unyielding_defender
+			}
+		}
+		add_trait = unyielding_defender
+		add_martial_skill = 1
+	}
+	else = {
+		custom_tooltip = best_commander_gains_defender_tt
+		hidden_effect = {
+			ordered_courtier = {
+				order_by = martial
+				limit = {
+					NOR = {
+						has_trait = unyielding_defender
+						has_trait = infirm
+						has_trait = incapable
+					}
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:loyal_vassal }
+					is_imprisoned = no
+				}
+				add_trait = unyielding_defender
+				add_martial_skill = 3
+			}
+		}
+	}
+	scope:activity = {
+		add_activity_log_entry = {
+			key = coronation_confederation_defender_log
+			character = scope:loyal_vassal
+			target = scope:host
+			score = 50
+			show_in_conclusion = yes
+		}
+	}
+	create_character_memory = {
+		type = promised_to_defend_confederation_memory
+		participants = {
+			liege = scope:host
+		}
+	}
+}
+
+
+
+scripted_trigger coronation_events_6011_trigger = {
+	is_adult = yes
+	age <= 32
+	is_courtier_of = $CHARACTER$
+	is_imprisoned = no
+	is_healthy = yes
+	OR = {
+		AND = {
+			is_male = yes
+			faith_dominant_gender_male_or_equal = yes
+		}
+		AND = {
+			is_female = yes
+			faith_dominant_gender_female_or_equal = yes
+		}
+	}
+	NOR = {
+		is_primary_heir_of = $CHARACTER$
+		is_player_heir_of = $CHARACTER$
+	}
+	trigger_if = {
+		limit = {
+			has_variable = coronation_events_6011_liege
+		}
+		var:coronation_events_6011_liege = {
+			this != $CHARACTER$
+		}
+	}
+	prowess >= low_skill_rating
+	opinion = {
+		target = $CHARACTER$
+		value > 0
+	}
+	NOT = {
+		has_any_bad_relationship_with_character_trigger = { CHARACTER = $CHARACTER$ }
+	}
+}
+scripted_trigger coronation_events_6011_county_trigger = {
+	is_landless_type_title = no
+	NOT = {
+		any_county_province = {
+			has_holding_type = church_holding
+		}
+	}
+	any_county_province = {
+		has_holding = no
+	}
+	any_county_province = {
+		has_holding_type = tribal_holding
+		OR = {
+			has_building_or_higher = warrior_households_1
+			has_building_or_higher = fortified_holds_1
+			has_building_or_higher = armed_clans_1
+		}
+	}
+}
+
+
+
+scripted_trigger coronation_events_6020_foe_trigger = {
+	save_temporary_scope_as = foe_temp
+	NOT = {
+		government_has_flag = government_is_herder
+	}
+	#sedentaries shouldn't go off invading nomadic lands
+	trigger_if = {
+		limit = {
+			$CHARACTER$ = {
+				NOT = {
+					government_has_flag = government_is_nomadic
+				}
+			}
+		}
+		NOT = {
+			government_has_flag = government_is_nomadic
+		}
+	}
+	$CHARACTER$ = {
+		NOR = {
+			var:coronation_war_foe ?= scope:foe_temp
+			var:coronation_war_foe_2 ?= scope:foe_temp
+		}
+	}
+	is_ruler = yes
+	trigger_if = {
+		limit = {
+			exists = scope:activity.var:officiator
+		}
+		this != scope:activity.var:officiator
+	}
+	highest_held_title_tier >= tier_county
+	current_military_strength <= $CHARACTER$.current_military_strength
+	trigger_if = {
+		limit = {
+			is_participant_in_activity = scope:activity
+		}
+		NOT = { is_in_guest_subset = { name = supporter } }
+	}
+	OR = {
+		NOT = {
+			is_vassal_or_below_of = root
+		}
+		AND = {
+			is_vassal_of = root
+			OR = {
+				has_activity_intent = coronation_disrupt_loyalists
+				has_any_bad_relationship_with_character_trigger = { CHARACTER = root }
+				root = { has_imprisonment_reason = scope:foe_temp }
+				is_a_faction_member = yes
+				AND = {
+					any_claim = {
+						holder ?= root
+					}
+					NOT = {
+						any_parent = {
+							this = root
+						}
+					}
+				}
+				opinion = {
+					target = root
+					value < -50
+				}
+			}
+		}
+	}
+	NOR = {
+		is_allied_to = root
+		is_allied_to = $CHARACTER$
+		has_truce = $CHARACTER$
+		is_tributary_of_suzerain_or_above = root
+		is_tributary_of_suzerain_or_above = $CHARACTER$
+		root = {
+			is_tributary_of_suzerain_or_above = scope:foe_temp
+		}
+		any_warden_hostage = {
+			home_court = $CHARACTER$
+		}
+		has_any_good_relationship_with_character_trigger = { CHARACTER = root }
+		has_any_good_relationship_with_character_trigger = { CHARACTER = $CHARACTER$ }
+	}
+	any_sub_realm_county = {
+		any_neighboring_county = {
+			holder = {
+				OR = {
+					this = $CHARACTER$
+					any_liege_or_above = {
+						this = $CHARACTER$
+					}
+				}
+			}
+		}
+	}
+}
+scripted_trigger coronation_events_6020_supporter_trigger = {
+	is_ai = yes
+	location = scope:activity.activity_location
+	save_temporary_scope_as = supporter_temp
+	NOR = {
+		this = root
+		scope:activity.var:officiator ?= this
+	}
+	is_vassal_of = root
+	exists = capital_county
+	is_at_war = no
+	gold > 0
+	#They have at least SOME army like c'mon
+	current_military_strength >= 200
+	##Borders vassal to attack or independent ruler to attack
+	OR = {
+		any_neighboring_top_liege_realm_owner = {
+			coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter_temp }
+		}
+		root = {
+			any_vassal = {
+				this != scope:supporter_temp
+				coronation_events_6020_foe_trigger = { CHARACTER = scope:supporter_temp }
+			}
+		}
+	}
+	ai_boldness >= 0
+	OR = {
+		ai_greed > 0
+		ai_energy > 0
+		ai_zeal > 0
+		ai_honor > 0
+		ai_boldness >= medium_positive_ai_value
+	}
+	OR = {
+		government_has_flag = government_is_nomadic
+		government_has_flag = government_is_tribal
+		culture = {
+			NOT = {
+				has_cultural_era_or_later = culture_era_early_medieval
+			}
+		}
+		capital_county ?= {
+			prosperity_level >= 1
+		}
+	}
+}
+scripted_effect coronation_events_6020_mass_mobilization_effect = {
+	add_martial_lifestyle_xp = medium_lifestyle_xp
+	scope:supporter = {
+		if = {
+			limit = {
+				has_variable = mass_mobilitization_development_progress_value
+			}
+			custom_tooltip = mass_mob_pros_progress_tt
+			hidden_effect = {
+				every_held_title = {
+					limit = {
+						tier = tier_county
+					}
+					change_prosperity_progress_with_overflow = scope:supporter.var:mass_mobilitization_development_progress_value
+				}
+			}
+		}
+		#Nomads lose fertility
+		else_if = {
+			limit = {
+				has_variable = mass_mobilitization_fertility_value
+			}
+			custom_tooltip = mass_mob_fertility_tt
+			hidden_effect = {
+				every_held_title = {
+					limit = {
+						tier = tier_county
+						county_fertility > 0
+					}
+					change_county_fertility = scope:supporter.var:mass_mobilitization_fertility_value
+				}
+			}
+		}
+		#Tribal era just does development progress
+		else = {
+
+			custom_tooltip = mass_mob_pros_tt
+			hidden_effect = {
+				every_held_title = {
+					limit = {
+						tier = tier_county
+						prosperity_level >= 1
+					}
+					change_prosperity_level = {
+						add = scope:supporter.var:mass_mobilitization_development_value
+						min = {
+							value = prosperity_level
+							multiply = -1
+						}
+					}
+				}
+			}
+		}
+	}
+
+	if = {
+		limit = {
+			scope:supporter.capital_county = {
+				title_province = {
+					has_holding_type = nomad_holding
+				}
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = 0
+				men_at_arms = {
+					type = horse_archers
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				men_at_arms = {
+					type = nomadic_riders
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -4
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county = {
+				culture = {
+					has_innovation = innovation_advanced_bowmaking
+					NOR = {
+						culture_specializes_in_light_cavalry_maa = yes
+						culture_specializes_in_heavy_infantry_maa = yes
+						culture_specializes_in_pikemen_maa = yes
+					}
+				}
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+						min = 100
+				}
+				men_at_arms = {
+					type = crossbowmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county = {
+				culture = { culture_specializes_in_heavy_infantry_maa = yes }
+				culture = { has_innovation = innovation_quilted_armor }
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = armored_footmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county.culture = { culture_specializes_in_light_cavalry_maa = yes }
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = light_horsemen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county = {
+				culture ={ culture_specializes_in_archer_cavalry_maa = yes }
+			}
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = horse_archers
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county.culture = { culture_specializes_in_pikemen_maa = yes }
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = pikemen_unit
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:supporter.capital_county.culture = { culture_specializes_in_archer_maa = yes }
+		}
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = bowmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+	else = {
+		scope:supporter = {
+			spawn_army = {
+				levies = {
+					value = var:mass_mobilitization_total
+					multiply = -600
+					min = 100
+				}
+				men_at_arms = {
+					type = light_footmen
+					stacks = {
+						value = var:mass_mobilitization_total
+						multiply = -1
+						min = 1
+					}
+				}
+				location = scope:supporter.capital_province
+				origin = scope:supporter.capital_province
+				inheritable = no
+				uses_supply = yes
+				name = coronation_mobilized_army_name
+			}
+		}
+	}
+}
+scripted_effect coronation_events_6020_save_claim_effect = {
+	if = {
+		limit = {
+			NOT = {
+				any_claim = {
+					OR = {
+						holder ?= $FOE$
+						holder ?= {
+							any_liege_or_above = {
+								this = $FOE$
+							}
+						}
+					}
+					tier >= tier_county
+				}
+			}
+		}
+		#SAVE ONE OF FOE'S KINGDOMS
+		$FOE$ = {
+			ordered_held_title = {
+				order_by = {
+					value = 0
+					every_de_jure_county = {
+						limit = {
+							OR = {
+								holder = $FOE$
+								holder = {
+									any_liege_or_above = {
+										this = $FOE$
+									}
+								}
+							}
+						}
+						add = 1
+					}
+				}
+				limit = {
+					tier = tier_kingdom
+					any_de_jure_county = {
+						OR = {
+							holder = $FOE$
+							holder = {
+								any_liege_or_above = {
+									this = $FOE$
+								}
+							}
+						}
+						any_neighboring_county = {
+							OR = {
+								holder = scope:supporter
+								holder = {
+									any_liege_or_above = {
+										this = scope:supporter
+									}
+								}
+							}
+						}
+					}
+				}
+				alternative_limit = {
+					tier = tier_duchy
+					any_de_jure_county = {
+						OR = {
+							holder = $FOE$
+							holder = {
+								any_liege_or_above = {
+									this = $FOE$
+								}
+							}
+						}
+						any_neighboring_county = {
+							OR = {
+								holder = scope:supporter
+								holder = {
+									any_liege_or_above = {
+										this = scope:supporter
+									}
+								}
+							}
+						}
+					}
+				}
+				alternative_limit = {
+					tier = tier_county
+					any_neighboring_county = {
+						OR = {
+							holder = scope:supporter
+							holder = {
+								any_liege_or_above = {
+									this = scope:supporter
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						$FOE$ = scope:foe
+					}
+					save_scope_as = title_claim_1
+				}
+				else = {
+					save_scope_as = title_claim_2
+				}
+			}
+		}
+	}
+}
+scripted_effect coronation_events_6020_declare_war_effect = {
+	if = {
+		limit = {
+			root = {
+				OR = {
+					has_realm_law_flag = admin_vassal_wars_banned
+					has_realm_law_flag = admin_vassal_wars_permission_only
+					has_realm_law_flag = vassal_all_wars_banned
+					has_realm_law_flag = vassal_internal_wars_banned
+				}
+			}
+		}
+		if = {
+			limit = {
+				government_has_mechanic = administrative
+				NOT = {
+					has_variable = admin_permission_to_declare_war
+				}
+			}
+			custom_tooltip = {
+				text = admin_gain_war_permission_desc
+				set_variable = admin_permission_to_declare_war
+			}
+		}
+		else_if = {
+			limit = {
+				government_has_flag = government_is_feudal
+				vassal_contract_obligation_level:war_declaration_rights < 1
+			}
+			vassal_contract_set_obligation_level = {
+				type = war_declaration_rights
+				level = 1
+			}
+		}
+	}
+	#Give the supporter a claim to a neighboring duchy, if possible
+	#Give the supporter a claim to a neighboring county
+
+	#Already has existing claim... just declare war
+	if = {
+		limit = {
+			NOT = {
+				any_claim = {
+					OR = {
+						holder ?= $FOE$
+						holder ?= {
+							any_liege_or_above = {
+								this = $FOE$
+							}
+						}
+					}
+					tier >= tier_county
+				}
+			}
+		}
+		if = {
+			limit = {
+				$FOE$ = scope:foe
+			}
+			add_unpressed_claim = scope:title_claim_1
+		}
+		else = {
+			add_unpressed_claim = scope:title_claim_2
+		}
+		$FOE$ = {
+			add_opinion = {
+				modifier = outraged_opinion
+				target = root
+				opinion = -30
+			}
+		}
+		scope:supporter = {
+			add_opinion = {
+				modifier = grateful_opinion
+				target = root
+				opinion = 30
+			}
+		}
+	}
+	#Declare war
+	ordered_claim = {
+		order_by = tier
+		limit = {
+			holder = {
+				OR = {
+					this ?= $FOE$
+					any_liege_or_above = {
+						this = $FOE$
+					}
+				}
+			}
+
+			tier >= tier_county
+		}
+		save_scope_as = claim
+	}
+	hidden_effect = {
+		scope:supporter = {
+			start_war = {
+				cb = claim_cb
+				target = $FOE$
+				target_title = scope:claim
+				claimant = scope:supporter
+			}
+		}
+	}
+	$FOE$ = {
+		save_scope_as = supporter_war_target
+	}
+	scope:activity = {
+		add_activity_log_entry = {
+			key = coronation_supporter_declares_war_log
+			character = scope:supporter
+			target = scope:supporter_war_target
+			score = 50
+			show_in_conclusion = yes
+		}
+	}
+
+}
+
+
+
+scripted_effect coronation_events_6030_accept_courtesan_effect = {
+	if = {
+		limit = {
+			NOT = {
+				has_trait = rakish
+			}
+		}
+		random = {
+			chance = 5
+			add_trait = rakish
+		}
+	}
+	if = {
+		limit = {
+			scope:host = {
+				is_ai = yes
+			}
+			OR = {
+				intrigue > scope:host.intrigue
+				intrigue >= high_skill_rating
+			}
+			custom_tooltip = host_has_courtesan_hooks_tt
+		}
+	}
+}
+
+scripted_effect coronation_events_6030_choose_courtesan_effect = {
+	had_sex_with_effect = {
+		CHARACTER = $COURTESAN$
+		PREGNANCY_CHANCE = pregnancy_chance
+	}
+
+	#Add to court
+	add_courtier = $COURTESAN$
+	#Add progress to lover relation
+	if = {
+		limit = { can_set_relation_lover_trigger = { CHARACTER = $COURTESAN$ } }
+		set_relation_lover = {
+			reason = lover_coronation_courtesan
+			target = $COURTESAN$
+		}
+	}
+	$COURTESAN$ = {
+		add_character_flag = {
+			flag = picked_courtesan
+			days = 30
+		}
+	}
+}
+
+
+
+# CEREMONY-PHASE CROWNING EVENTS #
+
+
+
+scripted_effect coronation_events_6101_self_crowning_effect = {
+	add_prestige = medium_prestige_gain
+	if = {
+		limit = {
+			scope:activity = {
+				has_activity_option = {
+					category = special_type
+					option = coronation_type_anointment
+				}
+			}
+		}
+		scope:activity.var:anointment_authority ?= {
+			save_scope_as = judger
+		}
+	}
+	else_if = {
+		limit = { exists = cp:councillor_court_chaplain }
+		cp:councillor_court_chaplain ?= {
+			save_scope_as = judger
+		}
+	}
+	else_if = { # Nomad case
+		limit = { employs_court_position = court_astrologer_court_position }
+		random_court_position_holder = {
+			type = court_astrologer_court_position
+			save_scope_as = judger
+		}
+	}
+	if = {
+		limit = {
+			scope:activity.var:activity_special_type_progression < 75
+		}
+		scope:judger ?= {
+			add_opinion = {
+				target = scope:host
+				modifier = self_crowning_opinion
+				opinion = -15
+			}
+		}
+		every_vassal = {
+			custom = custom.every_zealot_vassal
+			limit = {
+				has_vassal_stance = zealot
+				NOT = { scope:judger ?= this }
+			}
+			add_opinion = {
+				target = scope:host
+				modifier = self_crowning_opinion
+				opinion = -10
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity.var:activity_special_type_progression < 50
+		}
+		scope:judger ?= {
+			add_opinion = {
+				target = scope:host
+				modifier = self_crowning_opinion
+				opinion = -30
+			}
+		}
+		every_vassal = {
+			custom = custom.every_zealot_vassal
+			limit = {
+				has_vassal_stance = zealot
+				NOT = { scope:judger ?= this }
+			}
+			add_opinion = {
+				target = scope:host
+				modifier = self_crowning_opinion
+				opinion = -20
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			scope:activity.var:activity_special_type_progression < 25
+		}
+		scope:judger ?= {
+			add_opinion = {
+				target = scope:host
+				modifier = self_crowning_opinion
+				opinion = -50
+			}
+		}
+		every_vassal = {
+			custom = custom.every_zealot_vassal
+			limit = {
+				has_vassal_stance = zealot
+				NOT = { scope:judger ?= this }
+			}
+			add_opinion = {
+				target = scope:host
+				modifier = self_crowning_opinion
+				opinion = -30
+			}
+		}
+	}
+}
+
+
+
+
+
+
+
+scripted_effect coronation_events_6110_artifact_reward_effect = {
+	save_scope_as = chosen_artifact
+	#A TIERED BONUS BASED ON THE RARITY OF THE ARTIFACT
+	if = {
+		limit = {
+			rarity = illustrious
+		}
+		root = {
+			add_legitimacy = medium_legitimacy_gain
+			custom_tooltip = coronation_tt_positive_medium
+			scope:activity = { activity_special_type_progression_medium = yes }
+			coronation_add_magnificence_log_effect = {
+				VALUE = flag:positive_medium
+				CHAR = root
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			rarity = famed
+		}
+		root = {
+			add_legitimacy = minor_legitimacy_gain
+			custom_tooltip = coronation_tt_positive_tiny
+			scope:activity = { activity_special_type_progression_tiny = yes }
+			coronation_add_magnificence_log_effect = {
+				VALUE = flag:positive_tiny
+				CHAR = root
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			rarity = masterwork
+		}
+		root = {
+			add_legitimacy = miniscule_legitimacy_gain
+			custom_tooltip = coronation_tt_positive_miniscule
+			scope:activity = { activity_special_type_progression_miniscule = yes }
+			coronation_add_magnificence_log_effect = {
+				VALUE = flag:positive_miniscule
+				CHAR = root
+			}
+		}
+	}
+	#BONUS IF YOU HAVE EXALT THE CROWN INTENT
+	if = {
+		limit = {
+			NOT = {
+				has_variable = coronation_title_crown_bonus
+			}
+			root = {
+				has_activity_intent = coronation_exalt_crown
+			}
+		}
+		save_scope_as = artifact_target
+		scope:blesser = {
+			save_scope_as = antiquarian_from_task
+		}
+		root = {
+			save_scope_as = liege
+			hidden_effect = {
+				scope:artifact_target = {
+					antiquarian_improve_artifact_effect = yes
+				}
+			}
+			custom_tooltip = coronation_artifact_improved
+		}
+		set_variable = {
+			name = coronation_title_crown_bonus
+		}
+	}
+	#Add desc line
+	set_artifact_description = crowning_artifact_desc
+
+	scope:activity = {
+		add_activity_log_entry = {
+			key = coronation_title_artifact_log
+			character = scope:host
+			score = 20
+			show_in_conclusion = yes
+		}
+	}
+
+}
+
+
+
+
+
+scripted_trigger coronation_events_6121_detractor_ally_trigger = {
+	current_military_strength >= 300
+	is_ai = yes
+	highest_held_title_tier >= tier_county
+	NOR = {
+		is_vassal_or_below_of = root
+		is_allied_to = root
+		is_tributary_of_suzerain_or_above = root
+		has_relation_blood_brother = prev
+		government_has_flag = government_is_herder
+		any_war_ally = {
+			this = prev
+		}
+	}
+}
+scripted_trigger coronation_events_6121_minority_trigger = {
+	is_participant_in_activity = scope:activity
+	has_vassal_stance = minority
+	NOR = {
+		is_at_war_with = root
+		government_has_flag = government_is_theocracy
+		government_has_flag = government_is_herder
+	}
+	culture = {
+		this != root.culture
+		cultural_acceptance = {
+			target = root.culture
+			value <= 80
+		}
+	}
+}
+
+
+
+
+scripted_trigger coronation_events_6123_crucial_vassal_trigger = {
+	is_powerful_vassal_of = scope:host
+	OR = {
+		is_diarch_of_target = scope:host
+		is_councillor_of = scope:host
+		legitimacy_level >= 5
+		prestige_level >= 4
+	}
+}
+
+scripted_trigger coronation_events_6123_significant_vassal_trigger = {
+	OR = {
+		is_powerful_vassal_of = scope:host
+		is_diarch_of_target = scope:host
+		is_councillor_of = scope:host
+		legitimacy_level >= 4
+		prestige_level >= 3
+	}
+}
+
+scripted_trigger coronation_events_6123_vengeful_supporter_trigger = {
+	is_ai = yes
+	NOR = {
+		has_relation_nemesis = root
+		has_trait = forgiving
+	}
+	OR = {
+		is_councillor_of = scope:host
+		is_close_family_of = scope:host
+		highest_held_title_tier >= tier_county
+	}
+	OR = {
+		opinion = {
+			target = scope:host
+			value >= 80
+		}
+		ai_vengefulness > low_positive_ai_value
+		ai_honor > low_positive_ai_value
+		opinion = {
+			target = root
+			value < -40
+		}
+	}
+}
+
+
+
+scripted_trigger coronation_events_6130_dharmic_trigger = {
+	faith.religion = {
+		AND = {
+			is_in_family = rf_eastern
+			this != religion:zoroastrianism_religion
+		}
+	}
+	root.involved_activity.activity_location = {
+		OR = {
+			geographical_region = world_india
+			geographical_region = world_tibet
+			geographical_region = world_asia_southeast_mainland
+		}
+	}
+}
+
+
+
+
+scripted_effect coronation_events_6140_spouse_effects = {
+	add_prestige = coronation_spouse_prestige_value
+	if = {
+		limit = {
+			government_has_flag = government_has_influence
+			top_liege.primary_title = scope:host.top_liege.primary_title
+		}
+		change_influence = coronation_spouse_influence_value
+	}
+	if = {
+		limit = {
+			this != root
+			is_ai = yes
+			OR = {
+				has_trait = arrogant
+				has_trait = ambitious
+				has_trait = greedy
+				has_trait = diligent
+				has_trait = impatient
+				has_trait = gregarious
+			}
+			NOR = {
+				has_trait = humble
+				has_trait = content
+				has_trait = shy
+			}
+		}
+		add_stress = coronation_spouse_stress_value
+	}
+	if = {
+		limit = {
+			OR = {
+				scope:activity.var:activity_special_type_progression >= 25
+				AND = {
+					scope:activity.var:activity_special_type_progression < 25
+					scope:host.highest_held_title_tier >= tier_empire
+				}
+			}
+		}
+		scope:activity = {
+			every_attending_character = {
+				custom = custom.every_attending_character
+				limit = {
+					this != scope:spouse
+				}
+				add_opinion = {
+					target = scope:spouse
+					modifier = crowned_consort_opinion
+					opinion = coronation_spouse_opinion_value
+				}
+			}
+		}
+	}
+	custom_tooltip = coronation_magnificence_spouse_effects_tt
+}
+
+
+
+scripted_trigger coronation_events_6150_neighbor_trigger = {
+	involved_activity ?= scope:activity
+	basic_is_available_ai = yes
+	NOT = { is_in_guest_subset = { name = detractor } }
+	highest_held_title_tier <= root.highest_held_title_tier
+	is_tributary = no
+	is_at_war = no
+	NOR = {
+		has_trait = conqueror
+		has_trait = greatest_of_khans
+		has_trait = ambitious
+		has_trait = arrogant
+		has_trait = paranoid
+	}
+	opinion = {
+		target = root
+		value > -20
+	}
+	current_military_strength <= root.half_current_military_strength
+}
+
+scripted_trigger coronation_events_6150_vassal_trigger = {
+	basic_is_available_ai = yes
+	is_vassal_of = root
+	NOT = { is_obedient_to = root }
+	NOR = {
+		scope:advisor ?= this
+		is_in_guest_subset = { name = detractor }
+		trigger_if = {
+			limit = {
+				is_powerful_vassal_of = root
+			}
+			is_a_faction_member = yes
+		}
+		is_at_war_with = root
+	}
+	opinion = {
+		target = root
+		value >= -25
+	}
+}
+
+
+
+coronation_events.6030 = {
+	type = activity_event
+	title = coronation_events.6030.t
+	desc = coronation_events.6030.desc
+	option = {
+		name = coronation_events.6030.a
+	}
+}

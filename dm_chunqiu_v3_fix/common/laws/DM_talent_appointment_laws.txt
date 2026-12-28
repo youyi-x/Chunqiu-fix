@@ -1,0 +1,144 @@
+﻿# 任贤之制：默认国士任事。五个默认席位按现行法律核验身份或对应能力。
+# 修正直接作用于君主，无改法费用、冷却或事件；AI 暂不主动改法。
+# 是否表决及议席范围由现行卿议之制决定。
+
+dm_talent_clan = {
+	law_group_type = dm_talent_appointment
+	index = 0
+	should_start_with = { always = no }
+	can_pass = {
+		dm_council_assembly_can_pass_trigger = yes
+		custom_tooltip = {
+			text = dm_talent_clan_pass_tt
+			any_vassal = {
+				dm_talent_council_base_trigger = { OWNER = root }
+				dm_chu_council_lineage_trigger = { OWNER = root }
+				count > 10
+			}
+		}
+	}
+	modifier = {
+		dynasty_opinion = 15
+		short_reign_duration_mult = -0.2
+		monthly_dynasty_prestige_mult = 0.05
+		direct_vassal_opinion = -5
+		development_growth_factor = -0.05
+	}
+	requires_approve = { dm_council_assembly_voting_trigger = yes }
+	ai_approval = { value = dm_council_approval_clan_value }
+	ai_will_do = { value = 0 }
+}
+
+# 国内大夫
+dm_talent_domestic = {
+	law_group_type = dm_talent_appointment
+	index = 1
+	should_start_with = {
+		government_has_flag = government_is_feudal_admin
+		highest_held_title_tier >= tier_kingdom
+	}
+	can_pass = {
+		dm_council_assembly_can_pass_trigger = yes
+		custom_tooltip = {
+			text = dm_talent_domestic_pass_tt
+			dm_talent_domestic_count >= 5
+		}
+	}
+	modifier = {
+		direct_vassal_opinion = 10
+		vassal_levy_contribution_mult = 0.15
+		vassal_tax_contribution_mult = -0.1
+		courtier_opinion = -10
+	}
+	requires_approve = { dm_council_assembly_voting_trigger = yes }
+	ai_approval = { value = dm_council_approval_domestic_value }
+	ai_will_do = { value = 0 }
+}
+
+# 门客属寮
+dm_talent_retainers = {
+	law_group_type = dm_talent_appointment
+	index = 2
+	should_start_with = { always = no }
+	can_pass = {
+		dm_council_assembly_can_pass_trigger = yes
+		custom_tooltip = {
+			text = dm_talent_retainers_pass_tt
+			dm_talent_retainers_count >= 5
+		}
+		custom_tooltip = {
+			text = dm_talent_diplomacy_coverage_tt
+			dm_talent_retainers_coverage_trigger = { SKILL = diplomacy }
+		}
+		custom_tooltip = {
+			text = dm_talent_stewardship_coverage_tt
+			dm_talent_retainers_coverage_trigger = { SKILL = stewardship }
+		}
+		custom_tooltip = {
+			text = dm_talent_martial_coverage_tt
+			dm_talent_retainers_coverage_trigger = { SKILL = martial }
+		}
+		custom_tooltip = {
+			text = dm_talent_intrigue_coverage_tt
+			dm_talent_retainers_coverage_trigger = { SKILL = intrigue }
+		}
+		custom_tooltip = {
+			text = dm_talent_learning_coverage_tt
+			dm_talent_retainers_coverage_trigger = { SKILL = learning }
+		}
+	}
+	modifier = {
+		domain_limit = 1
+		courtier_opinion = 15
+		domain_tax_mult = 0.05
+		direct_vassal_opinion = -10
+		vassal_levy_contribution_mult = -0.15
+	}
+	requires_approve = { dm_council_assembly_voting_trigger = yes }
+	ai_approval = { value = dm_council_approval_retainers_value }
+	ai_will_do = { value = 0 }
+}
+
+# 求贤于野
+dm_talent_worthy = {
+	law_group_type = dm_talent_appointment
+	index = 3
+	should_start_with = { always = no }
+	can_pass = {
+		dm_council_assembly_can_pass_trigger = yes
+		custom_tooltip = {
+			text = dm_talent_worthy_pass_tt
+			dm_talent_worthy_count >= 5
+		}
+		custom_tooltip = {
+			text = dm_talent_diplomacy_coverage_tt
+			dm_talent_worthy_coverage_trigger = { SKILL = diplomacy }
+		}
+		custom_tooltip = {
+			text = dm_talent_stewardship_coverage_tt
+			dm_talent_worthy_coverage_trigger = { SKILL = stewardship }
+		}
+		custom_tooltip = {
+			text = dm_talent_martial_coverage_tt
+			dm_talent_worthy_coverage_trigger = { SKILL = martial }
+		}
+		custom_tooltip = {
+			text = dm_talent_intrigue_coverage_tt
+			dm_talent_worthy_coverage_trigger = { SKILL = intrigue }
+		}
+		custom_tooltip = {
+			text = dm_talent_learning_coverage_tt
+			dm_talent_worthy_coverage_trigger = { SKILL = learning }
+		}
+	}
+	modifier = {
+		development_growth_factor = 0.15
+		build_gold_cost = -0.1
+		popular_opinion_add = 5
+		dynasty_opinion = -10
+		monthly_prestige_gain_mult = -0.1
+	}
+	requires_approve = { dm_council_assembly_voting_trigger = yes }
+	ai_approval = { value = dm_council_approval_worthy_value }
+	ai_will_do = { value = 0 }
+}

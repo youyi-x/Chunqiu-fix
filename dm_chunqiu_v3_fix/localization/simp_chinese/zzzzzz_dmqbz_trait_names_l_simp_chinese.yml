@@ -1,0 +1,55 @@
+﻿l_simp_chinese:
+
+ # ================================================================
+ # 大梦春秋 · 特质名称本土化（先秦风格）
+ #
+ # 落点说明：CK3 本地化按**相对路径**排序加载，后者覆盖前者。
+ #   原版特质名在 traits_l_simp_chinese.yml（t…），本文件在 simp_chinese 根目录且以
+ #   zzzzzz_ 开头（z…），排在它之后，因此可稳定覆盖；同理也排在 replace/（r…）之后。
+ #
+ # ⚠ 动态名注意：部分特质的**定义**里有 name = { first_valid = { … } } 块，
+ #   此时显示的是块内 desc 指向的键，改 trait_<key> 无效。本文件已按实际引用的键填写：
+ #     knight_errant → trait_knight_errant / _character
+ #     holy_warrior  → trait_holy_warrior / _1 / _2 / _3（等级名）
+ #     pilgrim       → trait_pilgrim / _2 / _3（等级名）
+ #     devoted       → trait_devoted_male / _female / _child（另有佛教/印度教/耆那教分支）
+ # ================================================================
+
+ # ── 任侠系 ──
+
+ # ── 武艺教育三级 ──
+
+ # ── 王命之剑（含三级等级名）──
+
+ # ── 自笞苦身 ──
+
+ # ── 龙阳之好 ──
+
+ # ── 虎贲勇士（原「竞技选手」）──
+
+ # ── 行祀者（含等级名）──
+
+ # ── 守誓者（devoted；按性别/年龄分支，原版另有佛教·印度教·耆那教分支，本 mod 未用到）──
+
+ # ── 其余 ──
+
+
+ # ── 按 mod 宗教分支的动态名（见 common/traits/dmqbz_trait_faith_names.txt）──
+
+ # saint
+ dmqbz_saint_lijiao:0 "至人"
+ dmqbz_saint_gushinto:0 "神人"
+ dmqbz_saint_beifang:0 "巫祝"
+ dmqbz_saint_nanfang:0 "巫神"
+
+ # cleric
+ dmqbz_cleric_lijiao:0 "宗伯"
+ dmqbz_cleric_gushinto:0 "神主"
+ dmqbz_cleric_beifang:0 "萨满"
+ dmqbz_cleric_nanfang:0 "巫觋"
+
+ # faith_warrior
+ dmqbz_faith_warrior_lijiao:0 "义士"
+ dmqbz_faith_warrior_gushinto:0 "神兵"
+ dmqbz_faith_warrior_beifang:0 "塞上勇士"
+ dmqbz_faith_warrior_nanfang:0 "祝融之卒"

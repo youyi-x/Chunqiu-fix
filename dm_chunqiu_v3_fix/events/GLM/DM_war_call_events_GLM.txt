@@ -1,0 +1,472 @@
+﻿namespace = dm_war_call
+
+# 战争召封臣 · 攻方君主的直属封臣受召
+# 由 common/on_action/DM_SG_JiZhi_action/DM_war_action.txt 的 dm_war_started_action 发出
+dm_war_call.0001 = {
+	type = letter_event
+	opening = { desc = dm_war_call.0001_t }
+	desc = dm_war_call.0001_d
+	sender = scope:dm_war_call_attacker_leader
+
+	trigger = {
+		exists = scope:dm_war_call_war
+		exists = scope:dm_war_call_attacker_leader
+		# 兜底：与君上交战者（含正在攻打君上的叛臣）不接此军书
+		NOT = { is_at_war_with = scope:dm_war_call_attacker_leader }
+		dmcf_770_letter_valid = { SIDE = attacker LEADER = scope:dm_war_call_attacker_leader }
+	}
+
+	immediate = {
+	}
+
+	# 率兵从征
+	option = {
+		name = dm_war_call.0001.a
+		if = { limit = { dmcf_770_letter_valid = { SIDE = attacker LEADER = scope:dm_war_call_attacker_leader } }
+			scope:dm_war_call_war = { add_attacker = root }
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 60
+				# 君恩素厚者乐为所用
+				opinion = { target = scope:dm_war_call_attacker_leader value >= 75 }
+			}
+			modifier = {
+				add = 25
+				# 与君相得者多愿应命
+				opinion = { target = scope:dm_war_call_attacker_leader value >= 25 }
+			}
+			modifier = {
+				add = -30
+				# 积怨已深者不肯为役
+				opinion = { target = scope:dm_war_call_attacker_leader value <= -25 }
+			}
+			modifier = {
+				add = -50
+				# 仇隙已著者必不从命
+				opinion = { target = scope:dm_war_call_attacker_leader value <= -75 }
+			}
+			modifier = {
+				add = 30
+				# 勇悍者不避锋镝
+				has_trait = brave
+			}
+			modifier = {
+				add = -30
+				# 怯懦者畏战
+				has_trait = craven
+			}
+			modifier = {
+				add = 20
+				# 守义者不敢慢君命
+				has_trait = just
+			}
+			modifier = {
+				add = -20
+				# 恣睢者轻慢君命
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 20
+				# 知足者安于分守
+				has_trait = content
+			}
+			modifier = {
+				add = -30
+				# 怀异志者乐见君上受制
+				has_trait = ambitious
+			}
+			modifier = {
+				add = -25
+				# 自身方在战事，难以分身
+				is_at_war = yes
+			}
+		}
+	}
+
+	# 按兵不往
+	option = {
+		name = dm_war_call.0001.b
+		if = { limit = { dmcf_770_letter_valid = { SIDE = attacker LEADER = scope:dm_war_call_attacker_leader } }
+			scope:dm_war_call_attacker_leader = {
+			add_opinion = {
+				target = root
+				modifier = rejected_call_to_offensive_war
+			}
+		}
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = -60
+				# 君恩素厚者乐为所用
+				opinion = { target = scope:dm_war_call_attacker_leader value >= 75 }
+			}
+			modifier = {
+				add = -25
+				# 与君相得者多愿应命
+				opinion = { target = scope:dm_war_call_attacker_leader value >= 25 }
+			}
+			modifier = {
+				add = 30
+				# 积怨已深者不肯为役
+				opinion = { target = scope:dm_war_call_attacker_leader value <= -25 }
+			}
+			modifier = {
+				add = 50
+				# 仇隙已著者必不从命
+				opinion = { target = scope:dm_war_call_attacker_leader value <= -75 }
+			}
+			modifier = {
+				add = -30
+				# 勇悍者不避锋镝
+				has_trait = brave
+			}
+			modifier = {
+				add = 30
+				# 怯懦者畏战
+				has_trait = craven
+			}
+			modifier = {
+				add = -20
+				# 守义者不敢慢君命
+				has_trait = just
+			}
+			modifier = {
+				add = 20
+				# 恣睢者轻慢君命
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = -20
+				# 知足者安于分守
+				has_trait = content
+			}
+			modifier = {
+				add = 30
+				# 怀异志者乐见君上受制
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 25
+				# 自身方在战事，难以分身
+				is_at_war = yes
+			}
+		}
+	}
+}
+
+# 战争召封臣 · 守方君主的直属封臣受召
+dm_war_call.0002 = {
+	type = letter_event
+	opening = { desc = dm_war_call.0002_t }
+	desc = dm_war_call.0002_d
+	sender = scope:dm_war_call_defender_leader
+
+	trigger = {
+		exists = scope:dm_war_call_war
+		exists = scope:dm_war_call_defender_leader
+		# 兜底：正在攻打君上的叛臣不接「赴援」军书
+		NOT = { is_at_war_with = scope:dm_war_call_defender_leader }
+		dmcf_770_letter_valid = { SIDE = defender LEADER = scope:dm_war_call_defender_leader }
+	}
+
+	immediate = {
+	}
+
+	# 率兵赴援
+	option = {
+		name = dm_war_call.0002.a
+		if = { limit = { dmcf_770_letter_valid = { SIDE = defender LEADER = scope:dm_war_call_defender_leader } }
+			scope:dm_war_call_war = { add_defender = root }
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 60
+				# 君恩素厚者乐为所用
+				opinion = { target = scope:dm_war_call_defender_leader value >= 75 }
+			}
+			modifier = {
+				add = 25
+				# 与君相得者多愿应命
+				opinion = { target = scope:dm_war_call_defender_leader value >= 25 }
+			}
+			modifier = {
+				add = -30
+				# 积怨已深者不肯为役
+				opinion = { target = scope:dm_war_call_defender_leader value <= -25 }
+			}
+			modifier = {
+				add = -50
+				# 仇隙已著者必不从命
+				opinion = { target = scope:dm_war_call_defender_leader value <= -75 }
+			}
+			modifier = {
+				add = 30
+				# 勇悍者不避锋镝
+				has_trait = brave
+			}
+			modifier = {
+				add = -30
+				# 怯懦者畏战
+				has_trait = craven
+			}
+			modifier = {
+				add = 20
+				# 守义者不敢慢君命
+				has_trait = just
+			}
+			modifier = {
+				add = -20
+				# 恣睢者轻慢君命
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = 20
+				# 知足者安于分守
+				has_trait = content
+			}
+			modifier = {
+				add = -30
+				# 怀异志者乐见君上受制
+				has_trait = ambitious
+			}
+			modifier = {
+				add = -25
+				# 自身方在战事，难以分身
+				is_at_war = yes
+			}
+		}
+	}
+
+	# 坐视不救
+	option = {
+		name = dm_war_call.0002.b
+		if = { limit = { dmcf_770_letter_valid = { SIDE = defender LEADER = scope:dm_war_call_defender_leader } }
+			scope:dm_war_call_defender_leader = {
+			add_opinion = {
+				target = root
+				modifier = rejected_call_to_defensive_war
+			}
+		}
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = -60
+				# 君恩素厚者乐为所用
+				opinion = { target = scope:dm_war_call_defender_leader value >= 75 }
+			}
+			modifier = {
+				add = -25
+				# 与君相得者多愿应命
+				opinion = { target = scope:dm_war_call_defender_leader value >= 25 }
+			}
+			modifier = {
+				add = 30
+				# 积怨已深者不肯为役
+				opinion = { target = scope:dm_war_call_defender_leader value <= -25 }
+			}
+			modifier = {
+				add = 50
+				# 仇隙已著者必不从命
+				opinion = { target = scope:dm_war_call_defender_leader value <= -75 }
+			}
+			modifier = {
+				add = -30
+				# 勇悍者不避锋镝
+				has_trait = brave
+			}
+			modifier = {
+				add = 30
+				# 怯懦者畏战
+				has_trait = craven
+			}
+			modifier = {
+				add = -20
+				# 守义者不敢慢君命
+				has_trait = just
+			}
+			modifier = {
+				add = 20
+				# 恣睢者轻慢君命
+				has_trait = arbitrary
+			}
+			modifier = {
+				add = -20
+				# 知足者安于分守
+				has_trait = content
+			}
+			modifier = {
+				add = 30
+				# 怀异志者乐见君上受制
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 25
+				# 自身方在战事，难以分身
+				is_at_war = yes
+			}
+		}
+	}
+}
+
+# 开战议军书 · 攻方君主自择征召范围（由 dm_war_started_action 触发）
+dm_war_call.0010 = {
+	type = letter_event
+	opening = { desc = dm_war_call.0010_t }
+	desc = dm_war_call.0010_d
+	sender = root
+
+	immediate = {
+		save_scope_as = dm_war_call_attacker_leader
+		var:dm_war_call_war = {
+			save_scope_as = dm_war_call_war
+			primary_defender = { save_scope_as = dm_war_call_defender_leader }
+		}
+	}
+
+	trigger = {
+		exists = var:dm_war_call_war
+	}
+
+	# 门槛 100
+	option = {
+		name = dm_war_call.0010.a
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 100
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_attacker_letters_effect = { THRESHOLD = 100 TT = dm_war_call.0010.a_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 门槛 2000
+	option = {
+		name = dm_war_call.0010.b
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 2000
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_attacker_letters_effect = { THRESHOLD = 2000 TT = dm_war_call.0010.b_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 门槛 1000
+	option = {
+		name = dm_war_call.0010.c
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 1000
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_attacker_letters_effect = { THRESHOLD = 1000 TT = dm_war_call.0010.c_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 门槛 500
+	option = {
+		name = dm_war_call.0010.d
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 500
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_attacker_letters_effect = { THRESHOLD = 500 TT = dm_war_call.0010.d_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 不召
+	option = {
+		name = dm_war_call.0010.e
+		custom_tooltip = dm_war_call.0010.e_tt
+		remove_variable = dm_war_call_war
+	}
+}
+
+# 开战议军书 · 守方君主自择征召范围（由 dm_war_started_action 触发）
+dm_war_call.0011 = {
+	type = letter_event
+	opening = { desc = dm_war_call.0011_t }
+	desc = dm_war_call.0011_d
+	sender = scope:dm_war_call_attacker_leader
+
+	immediate = {
+		save_scope_as = dm_war_call_defender_leader
+		var:dm_war_call_war = {
+			save_scope_as = dm_war_call_war
+			primary_attacker = { save_scope_as = dm_war_call_attacker_leader }
+		}
+	}
+
+	trigger = {
+		exists = var:dm_war_call_war
+	}
+
+	# 门槛 100
+	option = {
+		name = dm_war_call.0011.a
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 100
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_defender_letters_effect = { THRESHOLD = 100 TT = dm_war_call.0011.a_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 门槛 2000
+	option = {
+		name = dm_war_call.0011.b
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 2000
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_defender_letters_effect = { THRESHOLD = 2000 TT = dm_war_call.0011.b_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 门槛 1000
+	option = {
+		name = dm_war_call.0011.c
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 1000
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_defender_letters_effect = { THRESHOLD = 1000 TT = dm_war_call.0011.c_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 门槛 500
+	option = {
+		name = dm_war_call.0011.d
+		trigger = {
+			any_vassal = {
+				is_landed = yes
+				max_military_strength >= 500
+				NOT = { any_character_war = { this = scope:dm_war_call_war } }
+			}
+		}
+		dm_war_call_defender_letters_effect = { THRESHOLD = 500 TT = dm_war_call.0011.d_tt }
+		remove_variable = dm_war_call_war
+	}
+	# 不召
+	option = {
+		name = dm_war_call.0011.e
+		custom_tooltip = dm_war_call.0011.e_tt
+		remove_variable = dm_war_call_war
+	}
+}

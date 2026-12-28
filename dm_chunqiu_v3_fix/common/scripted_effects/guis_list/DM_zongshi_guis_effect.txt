@@ -1,0 +1,311 @@
+﻿
+pinfei_list_effect = {
+    clear_variable_list = Gongshi_pinfei_list
+    ordered_consort = {
+        order_by = {
+            value = 0
+            if = { limit = { this = root.primary_spouse } add = 99 }
+        }
+        max = 100
+        root = {
+            add_to_variable_list = {
+                name = Gongshi_pinfei_list
+                target = prev
+            }
+        }
+    }
+}
+liege_pinfei_list_effect = {
+    clear_variable_list = Wangshi_pinfei_list
+    top_liege = {
+        ordered_consort = {
+            order_by = {
+                value = 0
+                if = { limit = { this = top_liege.primary_spouse } add = 99 }
+            }
+            max = 100
+            root = {
+                add_to_variable_list = {
+                    name = Wangshi_pinfei_list
+                    target = prev
+                }
+            }
+        }
+    }
+}
+
+
+
+child_male_list_effect = {
+    clear_variable_list = child_male_list
+    ordered_child = {
+        limit = {
+            is_male = yes
+        }
+        order_by = age
+        max = 100
+        root = {
+            add_to_variable_list = {
+                name = child_male_list
+                target = prev
+            }
+        }
+    }
+}
+liege_child_male_list_effect = {
+    clear_variable_list = liege_child_male_list
+    top_liege = {
+        ordered_child = {
+            limit = {
+                is_male = yes
+            }
+            order_by = age
+            max = 100
+            root = {
+                add_to_variable_list = {
+                    name = liege_child_male_list
+                    target = prev
+                }
+            }
+        }
+    }
+    
+}
+
+child_female_list_effect = {
+    clear_variable_list = child_female_list
+    ordered_child = {
+        limit = {
+            is_female = yes
+        }
+        order_by = age
+        max = 100
+        root = {
+            add_to_variable_list = {
+                name = child_female_list
+                target = prev
+            }
+        }
+    }
+}
+zongqin_list_effect = {
+    clear_variable_list = zongqin_list
+    dynasty = {
+        ordered_dynasty_member = {
+            limit = {
+                is_male = yes
+                NOT = {
+                    father = root
+                    this = root
+                }
+            }
+            order_by = age
+            max = 500
+            root = {
+                add_to_variable_list = {
+                    name = zongqin_list
+                    target = prev
+                }
+            }
+        }
+    }
+}
+liege_child_female_list_effect = {
+    clear_variable_list = liege_child_female_list
+    top_liege = {
+        ordered_child = {
+            limit = {
+                is_female = yes
+            }
+            order_by = age
+            max = 100
+            root = {
+                add_to_variable_list = {
+                    name = liege_child_female_list
+                    target = prev
+                }
+            }
+        }
+    }
+    
+}
+DM_Shizu_list_effect = {
+	clear_variable_list = DM_Shizu_list
+	# ————— 姓 → 始祖 —————
+	# 特质键取自 common/traits/DM_Xing_traits.txt；始祖角色 ID 由用户指定，勿擅改。
+	# 未列入的五个姓（姞 DM_Xing_Ji2 / 妊 DM_Xing_Ren / 董 DM_Xing_Dong / 偃 DM_Xing_Yan / 允 DM_Xing_Yun2）
+	# 暂无指定始祖，落到末尾 else 取 dynasty_founder；定下来后按上面同款加一条 else_if 即可。
+	if = {
+		limit = { has_trait = DM_Xing_Ji }	# 姬姓 · 黄帝
+		character:han1310 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Jiang }	# 姜姓 · 沿用原有映射
+		character:han3177 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Zi }	# 子姓 · 契
+		character:han1960 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Yiqi }	# 伊祁姓 · 帝尧
+		character:han1321 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Ying }	# 嬴姓 · 大业
+		character:han1328 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Si }	# 姒姓 · 大禹
+		character:han1337 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Ji3 }	# 己姓 · 昆吾（祝融八姓）
+		character:han1338 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Ji3_alt }	# 己姓 · 少昊青阳一系，始祖句芒
+		character:tanguo1 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Peng }	# 彭姓 · 彭祖
+		character:han1340 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Yun }	# 妘姓 · 会人
+		character:han1341 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Cao }	# 曹姓 · 曹安
+		character:han1342 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Mi }	# 芈姓 · 季连
+		character:han1343 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Gui }	# 妫姓 · 帝舜
+		character:han1344 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Feng }	# 风姓 · 燧人氏
+		character:han5701 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Man }	# 嫚姓 · 邓侯
+		character:han3535 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Kui }	# 媿姓 · 河伯
+		character:han2008 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Heng }	# 姮姓 · 鲜虞
+		character:han2204 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else_if = {
+		limit = { has_trait = DM_Xing_Qi }	# 漆姓 · 防风氏
+		character:han5786 = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+	}
+	else = {
+		dynasty ?= {
+			dynasty_founder = { root = { add_to_variable_list = { name = DM_Shizu_list target = prev } } }
+		}
+	}
+}
+DM_Shifengjun_list_effect = {
+    clear_variable_list = DM_Shifengjun_list
+    if = {
+        limit = {
+            primary_title = {
+                any_past_holder = {
+                    count = 0
+                    dynasty = root.dynasty
+                }
+            }
+        }
+        root = {
+            add_to_variable_list = {
+                name = DM_Shifengjun_list
+                target = root
+            }
+        }
+    }
+    else_if = {
+        limit = { 
+            OR = {
+                primary_title = title:e_zhoutianzi1 
+                primary_title = title:e_zhoutianzi
+            }
+        }
+        title:e_zhoutianzi = {
+            ordered_past_holder_reversed = {
+                order_by = days_since_death
+                max = 1
+                root = {
+                    add_to_variable_list = {
+                        name = DM_Shifengjun_list
+                        target = prev
+                    }
+                }
+            }
+        }
+    }
+    else = {
+        primary_title = {
+            ordered_past_holder_reversed = {
+                    limit = {
+                        dynasty = root.dynasty
+                    }
+                    order_by = days_since_death
+                    max = 1
+                    root = {
+                        add_to_variable_list = {
+                            name = DM_Shifengjun_list
+                            target = prev
+                        }
+                    }
+                }
+            }
+    }
+}
+
+
+
+clear_variable_Zongshi_guis = {
+    clear_variable_list = Gongshi_pinfei_list
+    clear_variable_list = Wangshi_pinfei_list
+    clear_variable_list = child_male_list
+    clear_variable_list = child_female_list
+    clear_variable_list = liege_child_male_list
+    clear_variable_list = liege_child_female_list
+    clear_variable_list = zongqin_list
+    clear_variable_list = DM_Shizu_list
+    clear_variable_list = DM_Shifengjun_list
+    clear_variable_list = dm_zongshi_living_heads
+}
+
+
+# 收集「有在世族长」的公族，存的是各公族族长（角色）
+# 之所以存角色而不是公族：GUI 的 GetList 条目是无类型 scope，
+# 只有 Scope.Char 这个转换可用（见原版 datacontext = "[Scope.Char]"），
+# 没有对应的公族转换，所以列表里放角色、显示时用 Character.GetHouse 取公族。
+dm_zongshi_living_heads_effect = {
+    clear_variable_list = dm_zongshi_living_heads
+    if = {
+        limit = { exists = dynasty }
+        dynasty = {
+            every_dynasty_house = {
+                limit = { house_head = { is_alive = yes } }
+                house_head = {
+                    root = {
+                        add_to_variable_list = {
+                            name = dm_zongshi_living_heads
+                            target = prev
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

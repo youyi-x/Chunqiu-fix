@@ -1,0 +1,7 @@
+﻿dmcf_770_final_survey_pulse = {
+    trigger = {
+		exists = scope:activity
+		involved_activity ?= scope:activity
+	}
+    events = { bp3_survey.0010 }
+}

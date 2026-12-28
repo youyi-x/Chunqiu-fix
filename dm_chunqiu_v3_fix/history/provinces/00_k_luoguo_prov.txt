@@ -1,0 +1,265 @@
+﻿##### d_luoshi ############################
+
+### c_luo1
+# 
+1798 = {
+	culture = chu
+	rite = chuwu
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = tea_district
+			level = 6
+			buildings = {
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = fruit_district
+			level = 6
+			buildings = {
+				drying_terraces_1
+				preserved_fruit_workshops_1
+				# DM Fix: no free slot, syrup_boiling_vats_1
+			}
+		}
+		district = {
+			type = medicaments_district
+			level = 6
+			buildings = {
+				apothecary_1
+				theriac_workshop_1
+				# DM Fix: no free slot, perfumery_1
+			}
+		}
+	}
+}
+
+
+### c_jiangying
+# 
+1794 = {
+	holding = none
+}
+
+
+### c_yan6
+# 
+1795 = {
+	culture = chu
+	rite = chuwu
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = mine_district
+			level = 6
+			buildings = {
+				bronze_artisan_workshop_1
+				bell_foundry_1
+				artillery_works_1
+			}
+		}
+		district = {
+			type = tea_district
+			level = 6
+			buildings = {
+				seasonal_labor_shared_1
+			}
+		}
+	}
+}
+
+
+### c_ruo
+# 
+1796 = {
+	culture = chu
+	rite = chuwu
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = silk_district
+			level = 6
+			buildings = {
+				textiles_silk_building_1
+				mulberry_paper_mill_1
+				floss_spinnery_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = tea_district
+			level = 6
+			buildings = {
+				seasonal_labor_shared_1
+			}
+		}
+	}
+}
+
+
+### c_lan2
+# 
+1799 = {
+	culture = chu
+	rite = chuwu
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = mine_district
+			level = 6
+			buildings = {
+				artillery_works_1
+			}
+		}
+		district = {
+			type = incense_district
+			level = 6
+			buildings = {
+				compound_perfumery_1
+				incense_warehouse_1
+				incense_distillation_workshop_1
+			}
+		}
+	}
+}
+
+
+### c_mian
+# 
+1801 = {
+	culture = chu
+	rite = chuwu
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = salt_district
+			level = 6
+			buildings = {
+				pan_smith_1
+				salt_taxation_office_1
+				sack_basket_weavers_1
+			}
+		}
+	}
+}
+
+
+### c_xiao2
+# 
+1802 = {
+	culture = chu
+	rite = chuwu
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = silk_district
+			level = 6
+			buildings = {
+				textiles_silk_building_1
+				mulberry_paper_mill_1
+				floss_spinnery_1
+			}
+		}
+		district = {
+			type = incense_district
+			level = 6
+			buildings = {
+				compound_perfumery_1
+				incense_warehouse_1
+				incense_distillation_workshop_1
+			}
+		}
+	}
+}
+
+
+### c_ganyukou
+# 
+1803 = {
+	holding = none
+}
+
+
+### c_lankou
+# 
+1804 = {
+	holding = none
+}

@@ -1,0 +1,505 @@
+﻿DM_Shihao_GuoHao_effect = {
+    hidden_effect = {
+        if = {
+            limit = {
+                is_alive = yes
+                is_ruler = yes
+                primary_title ?= { tier >= tier_county }
+            }
+            dm_create_character_GuoHao_GongJuRen_effect = yes
+            scope:XianDi = { 
+                remove_nickname = yes 
+                give_nickname = nick_DM_Guohao 
+            }
+        }
+    }  
+}
+
+
+
+DM_Set_Shihao_effect = {#谥号
+    remove_nickname = yes 
+    give_nickname = $ShiHao$
+    #dynasty ?= { set_variable = $ShiHao$ }
+    set_dead_character_variable = { name = $ShiHao$ value = yes years = 9999 } 
+   #if = {
+   #    limit = {#周天子专用
+   #        OR = {
+   #            primary_title = title:e_zhoutianzi
+   #            primary_title = title:e_zhoutianzi1
+   #        }
+   #    }
+   #    give_nickname = nick_DM_Shihao_wang
+   #}
+    if = {
+        limit = {
+            highest_held_title_tier = tier_hegemony
+        }
+        give_nickname = nick_DM_Shihao_huang
+    }
+    else_if = {
+        limit = {
+            highest_held_title_tier > tier_kingdom
+        }
+        give_nickname = nick_DM_Shihao_wang
+    }
+    else_if = {
+        limit = {
+            highest_held_title_tier = tier_duchy
+        }
+        give_nickname = nick_DM_Shihao_zi
+    }
+    else_if = {
+        limit = {
+            has_trait = Dm_Juewei_GongJue
+        }
+        give_nickname = nick_DM_Shihao_gong
+    }
+    else_if = {
+        limit = {
+            has_trait = Dm_Juewei_HouJue
+        }
+        give_nickname = nick_DM_Shihao_hou
+    }
+    else_if = {
+        limit = {
+            has_trait = Dm_Juewei_BoJue
+        }
+        give_nickname = nick_DM_Shihao_bo
+    }
+    else_if = {
+        limit = {
+            has_trait = Dm_Juewei_ZiJue
+        }
+        give_nickname = nick_DM_Shihao_zi
+    }
+    else_if = {
+        limit = {
+            has_trait = Dm_Juewei_NanJue
+        }
+        give_nickname = nick_DM_Shihao_nan
+    }
+    else = {
+        give_nickname = nick_DM_Shihao_gong
+    }
+}
+
+
+
+
+
+
+
+
+dm_create_character_GuoHao_GongJuRen_effect = {#庙谥国号工具人
+    hidden_effect = {
+        create_character = {
+            template = new_warrior_character
+            location = root.location
+            culture = root.location.culture
+            faith = root.location.faith
+            gender_female_chance = root_soldier_female_chance
+            save_scope_as = local_character
+            save_scope_as = Gongjuren
+        }
+        add_courtier = scope:Gongjuren
+        scope:Gongjuren = { 
+            give_nickname = DMGuoHao_global_var 
+            death = { death_reason = death_natural_causes }
+        }
+        set_global_variable = {
+            name = GuoHao_var_global
+            value = scope:Gongjuren
+            days = 1
+        }
+    }
+}
+
+
+
+
+
+LiGuo_years_effect = {
+    if = {
+        limit = {
+            primary_title = {
+                any_past_holder = {
+                    is_alive = no
+                    count = 0
+                    dynasty = scope:Zhuhou.dynasty
+                }
+            }
+        }
+        scope:Zhuhou = {
+            save_scope_as = kaiguoxianzu
+            set_variable = { name = GuoJia_years value = 0 }
+            set_variable = { name = kaiguoxianzu_var value = scope:kaiguoxianzu }
+        }
+    }
+    else = {
+        primary_title = {
+            ordered_past_holder = {
+                limit = {
+                    is_alive = no
+                    dynasty ?= scope:Zhuhou.dynasty
+                }
+                order_by = days_since_death
+                max = 1
+                save_scope_as = kaiguoxianzu
+            }
+        }
+        scope:Zhuhou = {
+            set_variable = {
+                name = GuoJia_years
+                value = {
+                    value = scope:kaiguoxianzu.days_since_death
+                    divide = 365
+                    ceiling = yes
+                    min = 0
+                }
+            }
+            set_variable = { name = kaiguoxianzu_var value = scope:kaiguoxianzu }
+        }
+    }
+
+}
+
+
+
+GuoJun_var_effect = {
+    set_variable = { name = GuoJun_var value = 0 } 
+    primary_title = {
+        every_past_holder = {
+            limit = {
+                dynasty ?= scope:Zhuhou.dynasty
+            }
+            change_variable = { name = GuoJun_var add = 1 }
+        }
+    }
+}
+
+
+DM_set_GuoShi_effect = {
+    if = {
+        limit = {
+            NOT = { exists = story_cycle_ZhuHou }
+        }
+        save_scope_as = Zhuhou
+        create_story = story_cycle_ZhuHou
+        LiGuo_years_effect = yes
+        random_owned_story = {
+            type = story_cycle_ZhuHou
+            set_variable = { name = ShiFengJun value = scope:kaiguoxianzu }
+            set_variable = { name = Guojun value = scope:Zhuhou }
+        }
+    }
+
+}
+
+
+
+DM_create_duchy_title_effect = {#新建公国头衔，吞并法理，挂入王国级法理
+    hidden_effect = {
+        # 建立同名的公国级头衔
+        create_dynamic_title = {
+            tier = duchy
+            name = $DUCHY_NAME$
+        }
+        create_title_and_vassal_change = {
+            type = created
+            save_scope_as = change
+            add_claim_on_loss = no
+        }
+        scope:new_title = {
+            set_capital_county = scope:county_name
+            generate_coa = yes
+            change_title_holder = {
+                holder = scope:target
+                change = scope:change
+            }
+            # 新公国挂入王国级法理下
+            if = {
+                limit = { exists = scope:old_liege }
+                set_de_jure_liege_title = scope:old_liege
+            }
+        }
+        resolve_title_and_vassal_change = scope:change
+        # 将所有伯爵领划入新公国法理
+        every_held_title = {
+            limit = { 
+                tier = tier_county 
+                is_noble_family_title = no
+                is_landless_type_title = no
+            }
+            set_de_jure_liege_title = scope:new_title
+        }
+    }
+
+}
+
+
+DM_got_council_position_effect = {
+   if = {
+       limit = {
+           has_dynasty = no
+           scope:councillor_liege = {
+               dm_lizhi_faith_trigger = yes
+           }
+   
+       }
+       save_scope_as = target
+       scope:councillor_liege = {
+           save_scope_as = liege
+           trigger_event = DM_Jiazu.002
+       }
+   }
+    
+}
+
+
+
+DM_conquest_cb_title_transfer = {
+	save_scope_as = target_title # 将该头衔存为 scope:target_title，供后续封臣化触发器引用。
+	# 第一步：编制"将被夺取的伯爵领"清单（从战败方手中收走）
+	every_in_de_jure_hierarchy = {          # 遍历目标头衔的整个法理层级
+		continue = {
+			tier > tier_county              # 遇到比伯爵领高的层级（公国、王国）继续向下钻取
+		}
+		limit = {
+			tier = tier_county              # 只收集伯爵领层级的头衔
+			# 当前持有者必须是防御方的（直属或间接）封臣
+			# ——不允许从第三方（与战争无关的领主）手里"顺手牵地"！
+			holder ?= {
+				OR = {
+					this = scope:defender                                # 持有者就是防御方本人
+					target_is_liege_or_above = scope:defender            # 或其宗主是防御方
+				}
+			}
+		}
+		add_to_list = titles_taken               # 符合条件的郡加入 titles_taken（待夺取）列表
+	}
+	# 第二步：筛选"可封臣化"的持有者——若能收为封臣，则不必直接没收其领地
+	every_in_de_jure_hierarchy = {
+		limit = {
+			tier >= tier_county                  # 伯爵领及以上层级都可考察
+			
+		}
+
+		# 标记该持有者：有资格从防御方阵营转入攻击方阵营
+		holder = {
+			if = {
+				limit = {
+					NOT = { is_in_list = potential_vassals}  # 防止重复添加
+				}
+				add_to_list = potential_vassals              # 加入"潜在封臣"列表
+			}
+		}
+	}
+
+	# 第三步：从"潜在封臣"中确定最终被收编者（避免封臣重复转移）
+	ordered_in_list = {
+		list = potential_vassals
+		order_by = highest_held_title_tier   # 按最高头衔等级从高到低排序处理
+		                                     # （先处理大领主，其封臣自然随之纳入，无需单独处理）
+		max = 99                             # 最多处理 99 名
+		check_range_bounds = no              # 不校验遍历范围越界（性能优化用参数）
+
+		if = {
+			# 若列表中已有某个角色是我的宗主，
+			# 则跳过我——我会随宗主一起转移，保持"我宗主的封臣"身份不变。
+			limit = {
+				save_temporary_scope_as = this_vassal        # 临时存 scope 以便内层引用自身
+				any_in_list = {
+					list = vassals_taken                     # 检查已确定收编的名单
+					target_is_vassal_or_below = scope:this_vassal
+					# 名单中是否存在某人是"我的宗主或宗主的宗主"（在我之上）
+				}
+			}
+			# 空效果：什么都不做，直接跳过
+		}
+		else = {
+			# 标记该角色为"封臣化"对象，而非被篡夺者
+			add_to_list = vassals_taken
+
+			# 将其统治下的所有郡从"待夺取"清单中移除
+			# ——该封臣改换门庭后可以保留自己的领地，
+			#    只是从效忠防御方转为效忠攻击方！
+			every_sub_realm_county = {
+				remove_from_list = titles_taken
+			}
+		}
+	}
+}
+conquest_cb_holder_under_target_can_be_vassalized = {
+	
+}
+
+
+DM_Zhuhou_start_maa_effect = {#时代主角加成 · 乙档（默认，兼容旧调用）
+	DM_Zhuhou_start_maa_yi_effect = yes
+}
+
+# ── 诸侯之师 · 四档（2026-11-10 按 草稿/诸侯之师.txt 调整）──
+# 每档均发 shidaizhujue_flag（AI 判据与备战逻辑引用，不可省）
+# 兵士单位全部沿用基础兵种：徒卒/射士/戈卒/衷甸/戎车
+
+DM_Zhuhou_start_maa_jia_effect = {#甲档：郑 齐 晋
+	add_character_flag = shidaizhujue_flag
+	add_gold = 1000
+	add_prestige = 500
+	add_piety = 500
+	spawn_army = {
+		name = DM_Zhuhou_start_maa
+		men_at_arms = { type = light_footmen     stacks = 20 }
+		men_at_arms = { type = bowmen            stacks = 10 }
+		men_at_arms = { type = pikemen_unit      stacks = 10 }
+		men_at_arms = { type = dmqbz_zhongtian  stacks = 6 }
+		men_at_arms = { type = dmqbz_rongche    stacks = 3 }
+		location = capital_province
+		uses_supply = no
+		inheritable = yes
+	}
+}
+
+DM_Zhuhou_start_maa_yi_effect = {#乙档：鲁 楚 宋 卫
+	add_character_flag = shidaizhujue_flag
+	add_gold = 500
+	add_prestige = 250
+	add_piety = 250
+	spawn_army = {
+		name = DM_Zhuhou_start_maa
+		men_at_arms = { type = light_footmen     stacks = 15 }
+		men_at_arms = { type = bowmen            stacks = 8 }
+		men_at_arms = { type = pikemen_unit      stacks = 8 }
+		men_at_arms = { type = dmqbz_zhongtian  stacks = 3 }
+		men_at_arms = { type = dmqbz_rongche    stacks = 2 }
+		location = capital_province
+		uses_supply = no
+		inheritable = yes
+	}
+}
+
+DM_Zhuhou_start_maa_bing_effect = {#丙档：秦 燕 吴 越
+	add_character_flag = shidaizhujue_flag
+	add_gold = 200
+	add_prestige = 100
+	add_piety = 100
+	spawn_army = {
+		name = DM_Zhuhou_start_maa
+		men_at_arms = { type = light_footmen     stacks = 10 }
+		men_at_arms = { type = bowmen            stacks = 5 }
+		men_at_arms = { type = pikemen_unit      stacks = 5 }
+		men_at_arms = { type = dmqbz_zhongtian  stacks = 2 }
+		men_at_arms = { type = dmqbz_rongche    stacks = 1 }
+		location = capital_province
+		uses_supply = no
+		inheritable = yes
+	}
+}
+
+DM_Zhuhou_start_maa_ding_effect = {#丁档：陈 曹 蔡 莒 杞 随 纪
+	add_character_flag = shidaizhujue_flag
+	add_gold = 100
+	add_prestige = 50
+	add_piety = 50
+	spawn_army = {
+		name = DM_Zhuhou_start_maa
+		men_at_arms = { type = light_footmen     stacks = 5 }
+		men_at_arms = { type = bowmen            stacks = 3 }
+		men_at_arms = { type = pikemen_unit      stacks = 3 }
+		men_at_arms = { type = dmqbz_zhongtian  stacks = 1 }
+		location = capital_province
+		uses_supply = no
+		inheritable = yes
+	}
+}
+
+# ── 时代主角加成 · 发放入口（四档 18 国 · 绑头衔）──
+# 由 DM_erwangbingli_end_effect 调用；绑 holder 而非人物 ID，靠 inheritable 随头衔继承。
+# 秦国取 k_qinguo1（嬴姓秦），非 k_qinguo（任姓秦）。
+DM_ShiDaiZhuJue_maa = {
+	# ── 甲档：郑 齐 晋 ──
+	title:k_zhengguo.holder ?= {	# 郑
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_jia_effect = yes }
+	}
+	title:k_qiguo.holder ?= {	# 齐
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_jia_effect = yes }
+	}
+	title:k_jinguo1.holder ?= {	# 晋
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_jia_effect = yes }
+	}
+
+	# ── 乙档：鲁 楚 宋 卫 ──
+	title:k_luguo.holder ?= {	# 鲁
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_yi_effect = yes }
+	}
+	title:k_chuguo1.holder ?= {	# 楚
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_yi_effect = yes }
+	}
+	title:k_songguo.holder ?= {	# 宋
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_yi_effect = yes }
+	}
+	title:k_weiguo.holder ?= {	# 卫
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_yi_effect = yes }
+	}
+
+	# ── 丙档：秦 郾 吴 越 ──
+	title:k_qinguo1.holder ?= {	# 秦
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_bing_effect = yes }
+	}
+	title:k_yanguo1.holder ?= {	# 郾
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_bing_effect = yes }
+	}
+	title:k_wuguo.holder ?= {	# 吴
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_bing_effect = yes }
+	}
+	title:k_yueguo.holder ?= {	# 越
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_bing_effect = yes }
+	}
+
+	# ── 丁档：陈 曹 蔡 莒 杞 随 纪 ──
+	title:k_chenguo.holder ?= {	# 陈
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_ding_effect = yes }
+	}
+	title:k_caoguo.holder ?= {	# 曹
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_ding_effect = yes }
+	}
+	title:k_caiguo.holder ?= {	# 蔡
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_ding_effect = yes }
+	}
+	title:k_juguo.holder ?= {	# 莒
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_ding_effect = yes }
+	}
+	title:k_qiguo1.holder ?= {	# 杞
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_ding_effect = yes }
+	}
+	title:k_suiguo1.holder ?= {	# 随
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_ding_effect = yes }
+	}
+	title:k_jiguo.holder ?= {	# 纪
+		if = { limit = { DM_shidaizhujue_can_get_trigger = yes } DM_Zhuhou_start_maa_ding_effect = yes }
+	}
+}
+
+# 扶桑 · 和风谥号 —— 效果定义
+# 与诸夏谥号（DM_Set_Shihao_effect）同构：先以名号为绰号，再追缀「天皇 / 大王」。
+# 名号唯一性由 DM_title_shihao_trigger 保证（同一头衔下同族不得重名）。
+
+DM_Set_Tenno_Shihao_effect = {#和风谥号
+	remove_nickname = yes
+	give_nickname = $ShiHao$
+	set_dead_character_variable = { name = $ShiHao$ value = yes years = 9999 }
+	# 标记：显示名（DM_view_name_death）据此只显「名号＋天皇」，不再后缀本名
+	set_dead_character_variable = { name = dm_tenno_shihao_done value = yes years = 9999 }
+	if = {
+		limit = { highest_held_title_tier = tier_hegemony }
+		give_nickname = nick_DM_Tenno_tenno
+	}
+	else_if = {
+		limit = { highest_held_title_tier > tier_kingdom }
+		give_nickname = nick_DM_Tenno_tenno
+	}
+	else = {
+		give_nickname = nick_DM_Tenno_daiwang
+	}
+}

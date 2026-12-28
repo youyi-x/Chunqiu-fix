@@ -1,0 +1,225 @@
+﻿# DM_chaojian 朝觐周天子 —— 决议
+# 仿原版 tgp/tribute_mission_decision_china 结构：入口壳 + widget 选贡 + 隐藏互动 + 事件链结算。
+# 正式版：AI 开启（ai_check_interval_by_tier / ai_will_do 生效）。
+# 测试态：注释掉 ai_check_interval_by_tier 与 ai_will_do 两块即可让 AI 不再走此决议。
+
+dm_chaojian_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/DM_decisions_3.dds"
+	}
+	decision_group_type = DM_decision_group
+
+	should_create_alert = { always = yes }
+
+	desc = dm_chaojian_decision_desc
+
+	# 冷却说明：改用可清除的变量冷却（返国清 CD 需求，引擎 cooldown 无法中途清除）
+	# cooldown = { years = 5 }
+
+	is_shown = {
+		# 入口要求与本体「朝于天子」（DM_chaojin_tianzi_decision）对齐；本决议在其上叠加朝觐大礼流程
+		#dm_chaojian_tianzi_valid_trigger = yes
+		NOT = { situation:dynastic_cycle ?= { situation_current_phase = DM_situation_dynastic_cycle_phase_LiBengLeHuai } }
+		dm_lizhi_faith_trigger = yes
+		is_independent_ruler = yes
+		highest_held_title_tier = tier_kingdom
+		NOT = { exists = global_var:DM_erwangbingli }
+		title:e_zhoutianzi ?= {
+			holder ?= {
+				NOT = { this = root }
+			}
+		}
+	}
+	is_valid = {
+		is_at_war = no
+		primary_title = {
+			title_held_years >= 1
+		}
+		dm_lizhi_faith_trigger = yes
+		highest_held_title_tier = tier_kingdom
+		NOT = { situation:dynastic_cycle ?= { situation_current_phase = DM_situation_dynastic_cycle_phase_LiBengLeHuai } }
+		custom_tooltip = {
+			text = dm_chaojian_decision.no_erwangbingli_tt
+			NOT = { exists = global_var:DM_erwangbingli }
+		}
+		custom_tooltip = {
+			text = dm_chaojian_decision.not_on_mission_tt
+			dm_chaojian_is_on_mission_trigger = no
+		}
+		custom_tooltip = {
+			text = dm_chaojian_decision.cooldown_tt
+			NOT = { has_variable = dm_chaojin_decision_cooldown }
+		}
+	}
+	is_valid_showing_failures_only = {
+		dm_chaojian_tianzi_valid_trigger = yes
+		exists = title:e_zhoutianzi.holder.capital_province
+		is_available_adult = yes
+		is_at_war = no
+		primary_title = {
+			title_held_years >= 1
+		}
+		dm_lizhi_faith_trigger = yes
+		highest_held_title_tier = tier_kingdom
+		NOT = { situation:dynastic_cycle ?= { situation_current_phase = DM_situation_dynastic_cycle_phase_LiBengLeHuai } }
+		custom_tooltip = {
+			text = dm_chaojian_decision.no_erwangbingli_tt
+			NOT = { exists = global_var:DM_erwangbingli }
+		}
+		custom_tooltip = {
+			text = dm_chaojian_decision.not_on_mission_tt
+			dm_chaojian_is_on_mission_trigger = no
+		}
+		custom_tooltip = {
+			text = dm_chaojian_decision.cooldown_tt
+			NOT = { has_variable = dm_chaojin_decision_cooldown }
+		}
+		custom_tooltip = {
+			text = dm_chaojian_decision.valid_offerings_tt
+			OR = {
+				# 僭越之家：只能请求天子承认，须备齐重金与威望
+				AND = {
+					house = { has_house_modifier = dm_Jianyue_house_modifier }
+					short_term_gold >= dm_chaojian_chengren_gold_value
+					prestige >= dm_chaojian_chengren_prestige_cost
+				}
+				# 无僭越者：至少拥有一种可献之物
+				AND = {
+					house = { NOT = { has_house_modifier = dm_Jianyue_house_modifier } }
+					OR = {
+						dm_chaojian_has_artifact_trigger = yes
+                        AND = {
+                            dmcf_chaojian_ai_can_send_trigger = yes
+                            OR = {
+                                dm_chaojian_has_gold_trigger = yes
+                                dm_chaojian_has_nvle_trigger = yes
+                                dm_chaojian_has_siren_trigger = yes
+                            }
+                        }
+					}
+				}
+			}
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_pay_tribute"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CHOOSE_TRIBUTE_DECISION_NEXT_STEP_BUTTON"
+		# ★ 必须：省掉这一行，决议窗口打开后不进选项列表（停在描述页），
+		#   看起来就像「点了没反应 / 没有这个 widget」。
+		#   原版 6 处 pay_tribute 决议全部带此字段。
+		show_from_start = yes
+
+		item = { # 币帛（贡金三档）——僭越之家不可选，须先请天子承认
+			value = dm_chaojian_gold
+			is_valid = {
+				dmcf_chaojian_ai_can_send_trigger = yes
+				dm_chaojian_has_gold_trigger = yes
+				house = { NOT = { has_house_modifier = dm_Jianyue_house_modifier } }
+			}
+			localization = dm_chaojian_decision_option_gold
+			icon = "gfx/interface/icons/message_feed/money.dds"
+			ai_chance = {
+				value = 20
+				if = {
+					limit = { short_term_gold >= dm_chaojian_adequate_gold_value }
+					add = 20
+				}
+				if = {
+					limit = { short_term_gold >= dm_chaojian_excessive_gold_value }
+					add = 20
+				}
+			}
+		}
+		item = { # 宝器——僭越之家不可选
+			value = dm_chaojian_artifact
+			is_valid = {
+				dm_chaojian_has_artifact_trigger = yes
+				house = { NOT = { has_house_modifier = dm_Jianyue_house_modifier } }
+			}
+			localization = dm_chaojian_decision_option_artifact
+			icon = "gfx/interface/icons/message_feed/artifact.dds"
+			ai_chance = { value = 20 }
+		}
+		item = { # 女乐——僭越之家不可选
+			value = dm_chaojian_nvle
+			is_valid = {
+				dmcf_chaojian_ai_can_send_trigger = yes
+				dm_chaojian_has_nvle_trigger = yes
+				dm_chaojian_tianzi_adult_trigger = yes
+				house = { NOT = { has_house_modifier = dm_Jianyue_house_modifier } }
+			}
+			localization = dm_chaojian_decision_option_nvle
+			icon = "gfx/interface/icons/concubine_icon.dds"
+			ai_chance = { value = 50 }
+		}
+		item = { # 寺人——僭越之家不可选
+			value = dm_chaojian_siren
+			is_valid = {
+				dmcf_chaojian_ai_can_send_trigger = yes
+				dm_chaojian_has_siren_trigger = yes
+				house = { NOT = { has_house_modifier = dm_Jianyue_house_modifier } }
+			}
+			localization = dm_chaojian_decision_option_siren
+			icon = "gfx/interface/icons/character_interactions/eunuch.dds"
+			ai_chance = { value = 50 }
+		}
+		item = { # 请求天子承认（僭越之家唯一可选）
+			value = dm_chaojian_chengren
+			is_valid = {
+				house = { has_house_modifier = dm_Jianyue_house_modifier }
+				short_term_gold >= dm_chaojian_chengren_gold_value
+				prestige >= dm_chaojian_chengren_prestige_cost
+			}
+			localization = dm_chaojian_decision_option_chengren
+			icon = "gfx/interface/icons/message_feed/money.dds"
+			ai_chance = {
+				# 僭越之家唯一可见项，权重给满
+				value = 1000
+			}
+		}
+	}
+
+	effect = {
+        if = {
+            limit = {
+                exists = title:e_zhoutianzi.holder.capital_province
+                OR = {
+                    dmcf_chaojian_ai_can_send_trigger = yes
+                    scope:dm_chaojian_artifact ?= yes
+                    scope:dm_chaojian_chengren ?= yes
+                }
+            }
+		# 开放保存天子 scope（本体同款结构）：决议提示需引用 [tianzi.GetUINameNotMe]
+		title:e_zhoutianzi.holder = { save_scope_as = tianzi }
+		# 可清除的变量冷却（返国选项 dm_chaojian.0100.b 会清除之）
+		set_variable = {
+			name = dm_chaojin_decision_cooldown
+			years = 5
+		}
+		custom_tooltip = dm_chaojian_decision_effects_tt
+		dm_chaojian_decision_effect = { TIANZI = title:e_zhoutianzi.holder }
+	    }
+    }
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 50
+		empire = 0
+		hegemony = 0
+	}
+
+	ai_will_do = {
+		base = 100
+		# 僭越之家凑够钱后：优先来朝，请天子洗僭越
+		modifier = {
+			add = 100
+			house = { has_house_modifier = dm_Jianyue_house_modifier }
+			short_term_gold >= dm_chaojian_chengren_gold_value
+			prestige >= dm_chaojian_chengren_prestige_cost
+		}
+	}
+}

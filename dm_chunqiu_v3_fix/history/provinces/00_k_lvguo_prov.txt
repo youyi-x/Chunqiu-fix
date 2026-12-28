@@ -1,0 +1,120 @@
+﻿##### d_lvshi1 ############################
+
+### c_lv2
+# LV2
+1481 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = cattle_district
+			level = 6
+			buildings = {
+				cheesemaker_1
+				manure_piles_1
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = stone_district
+			level = 6
+			buildings = {
+				stone_masons_1
+				stone_statue_workshop_1
+				millstone_workshop_1
+			}
+		}
+	}
+}
+# WU9
+2811 = {
+	holding = none
+}
+
+
+### c_qi9
+# QI9
+1487 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = cattle_district
+			level = 6
+			buildings = {
+				cheesemaker_1
+				manure_piles_1
+				seasonal_labor_shared_1
+			}
+		}
+	}
+}
+# MING2
+2808 = {
+	holding = none
+}
+
+
+### c_pang2
+# PANG2
+2809 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = cattle_district
+			level = 6
+			buildings = {
+				cheesemaker_1
+				manure_piles_1
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = wool_district
+			level = 6
+			buildings = {
+				textiles_wool_building_1
+				rug_weaving_1
+				# DM Fix: no free slot, wool_oil_finishing_1
+			}
+		}
+	}
+}
+# YI10
+2807 = {
+	holding = none
+}

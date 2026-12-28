@@ -1,0 +1,885 @@
+﻿#####古萧国 
+han6010={
+  sexuality = heterosexual
+  name="nanming1048"#夏朝末期，孟亏因善长先祖的驯养鸟兽技术而深受夏王宠信，赐封为诸侯，因其地多萧茅（艾萧），故国号为萧，萧国始建
+  dynasty=xin948
+	rite = "yili" 
+	culture="dongyi"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han2850
+
+  2949.11.11 = {
+		birth = yes
+	}
+  3000.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6011={
+  sexuality = heterosexual
+  name="nanming1049"
+  dynasty_house=house_baijia99
+	rite = "yili" 
+	culture="dongyi"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6010
+
+  2988.11.11 = {
+		birth = yes
+	}
+  3042.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6012={
+  sexuality = heterosexual
+  name="nanming1050"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6011
+
+  3027.11.11 = {
+		birth = yes
+	}
+  3082.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6013={
+  sexuality = heterosexual
+  name="xie"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6012
+
+  3054.11.11 = {
+		birth = yes
+	}
+  3101.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6014={
+  sexuality = heterosexual
+  name="xi2"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6013
+
+  3089.11.11 = {
+		birth = yes
+	}
+  3144.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6015={
+  sexuality = heterosexual
+  name="guang"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6014
+
+  3123.11.11 = {
+		birth = yes
+	}
+  3170.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6016={
+  sexuality = heterosexual
+  name="he"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6015
+
+  3151.11.11 = {
+		birth = yes
+	}
+  3204.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6017={
+  sexuality = heterosexual
+  name="wei1"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6016
+
+  3188.11.11 = {
+		birth = yes
+	}
+  3233.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6018={
+  sexuality = heterosexual
+  name="ji5"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6017
+
+  3226.11.11 = {
+		birth = yes
+	}
+  3280.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6019={
+  sexuality = heterosexual
+  name="hu4"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6018
+
+  3269.11.11 = {
+		birth = yes
+	}
+  3311.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6020={
+  sexuality = heterosexual
+  name="can1"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6019
+
+  3293.11.11 = {
+		birth = yes
+	}
+  3354.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6021={
+  sexuality = heterosexual
+  name="jiao2"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6020
+
+  3343.11.11 = {
+		birth = yes
+	}
+  3400.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6022={
+  sexuality = heterosexual
+  name="zhi5"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6021
+
+  3387.11.11 = {
+		birth = yes
+	}
+  3434.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6023={
+  sexuality = heterosexual
+  name="rang"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6022
+
+  3414.11.11 = {
+		birth = yes
+	}
+  3470.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6024={
+  sexuality = heterosexual
+  name="bo3"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6023
+
+  3456.11.11 = {
+		birth = yes
+	}
+  3511.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6025={
+  sexuality = heterosexual
+  name="hun1"
+  dynasty_house=house_baijia99
+	rite = "yinli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6024
+
+  3489.11.11 = {
+		birth = yes
+	}
+  3535.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6026={
+  sexuality = heterosexual
+  name="kang1"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6025
+
+  3521.11.11 = {
+		birth = yes
+	}
+  3580.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6027={
+  sexuality = heterosexual
+  name="liao3"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6026
+
+  3547.11.11 = {
+		birth = yes
+	}
+  3600.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6028={
+  sexuality = heterosexual
+  name="nan1"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6027
+
+  3585.11.11 = {
+		birth = yes
+	}
+  3636.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6029={
+  sexuality = heterosexual
+  name="zuo1"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6028
+
+  3619.11.11 = {
+		birth = yes
+	}
+  3677.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6030={
+  sexuality = heterosexual
+  name="kun2"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6029
+
+  3652.11.11 = {
+		birth = yes
+	}
+  3706.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6031={
+  sexuality = heterosexual
+  name="miao"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6030
+
+  3687.11.11 = {
+		birth = yes
+	}
+  3745.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6032={
+  sexuality = heterosexual
+  name="yang3"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6031
+
+  3724.11.11 = {
+		birth = yes
+	}
+  3770.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6033={
+  sexuality = heterosexual
+  name="jiong1"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6032
+
+  3761.1.1 = {
+		birth = yes
+	}
+  3813.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6034={
+  sexuality = heterosexual
+  name="jia4"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="yinshang"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6033
+
+  3795.1.1 = {
+		birth = yes
+	}
+  3831.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6035={
+  sexuality = heterosexual
+  name="nanming194"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="song"
+	trait = Dm_Juewei_BoJue
+	trait = DM_Xing_Ying
+  father=han6034
+
+  3813.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6036={
+  sexuality = heterosexual
+  name="nanming1051"
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="song"
+  father=han6035
+	trait = DM_Xing_Ying
+
+  3831.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6037={
+  sexuality = heterosexual
+  name="mei1"#女
+  dynasty_house=house_baijia99
+	rite = "songli" 
+	culture="song"
+  father=han6035
+  female=yes
+	trait = DM_Xing_Ying
+
+  3832.1.1 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6038={ #作者
+  sexuality = heterosexual
+  name="nanming1052"
+  dna=hand_xiaoshiyi_dna
+  dynasty_house=house_baijia99
+	rite = "gushendao_rite" 
+	culture="yinshang"
+  father=han6034
+  trait = education_stewardship_5
+  trait = lifestyle_blademaster
+  trait = lustful
+  trait = diligent
+  trait = calm
+  trait = brave
+  trait = ambitious
+  trait = beauty_good_3
+  trait = intellect_good_3
+  trait = physique_good_3
+  trait = pure_blooded
+  trait = strong
+  trait = shrewd
+  trait = military_engineer
+  trait = aggressive_attacker
+  trait = forder
+  trait = reaver
+  trait = organizer
+	trait = DM_Xing_Ying
+	trait = lifestyle_herbalist
+  diplomacy=20
+	martial=20
+	intrigue=20
+	stewardship=20
+	learning=20
+
+  3831.1.1 = {
+		birth = yes
+		effect = { add_character_flag = dm_chuangjieren add_trait_xp = { trait = lifestyle_blademaster value = 100 } }#制作组
+	}
+  3850.1.1 = {
+		add_spouse = han6039
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+han6039={ #
+  sexuality = heterosexual
+  name="qian2"
+  dna=hand_xiaoqian_dna
+  dynasty_house=house_baijia99
+	rite = "gushendao_rite" 
+	culture="yinshang"
+  father=han6034
+  female=yes
+  trait = education_stewardship_5
+  trait = beauty_good_3
+  trait = intellect_good_3
+  trait = physique_good_3
+  trait = pure_blooded
+  trait = strong
+  trait = shrewd
+  trait = chaste
+	trait = DM_Xing_Ying
+	trait = lifestyle_herbalist
+	trait = calm
+	trait = diligent
+
+  3832.1.1 = {
+		birth = yes
+	}
+  3850.1.1 = {
+		add_spouse = han6038
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+######################
+yingxingxiaoguo1={
+  sexuality = heterosexual
+  name="nanming461"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=han6023
+	trait = DM_Xing_Ying
+
+  3468.11.11 = {
+		birth = yes
+	}
+  3520.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo2={
+  sexuality = heterosexual
+  name="nanming470"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo1
+	trait = DM_Xing_Ying
+
+  3496.11.11 = {
+		birth = yes
+	}
+  3553.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo3={
+  sexuality = heterosexual
+  name="nanming487"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo2
+	trait = DM_Xing_Ying
+
+  3529.11.11 = {
+		birth = yes
+	}
+  3579.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo4={
+  sexuality = heterosexual
+  name="nanming496"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo3
+	trait = DM_Xing_Ying
+
+  3557.11.11 = {
+		birth = yes
+	}
+  3605.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo5={
+  sexuality = heterosexual
+  name="nanming502"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo4
+	trait = DM_Xing_Ying
+
+  3588.11.11 = {
+		birth = yes
+	}
+  3639.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo6={
+  sexuality = heterosexual
+  name="nanming511"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo5
+	trait = DM_Xing_Ying
+
+  3619.11.11 = {
+		birth = yes
+	}
+  3672.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo7={
+  sexuality = heterosexual
+  name="nanming520"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo6
+	trait = DM_Xing_Ying
+
+  3646.11.11 = {
+		birth = yes
+	}
+  3705.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo8={
+  sexuality = heterosexual
+  name="nanming526"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo7
+	trait = DM_Xing_Ying
+
+  3678.11.11 = {
+		birth = yes
+	}
+  3737.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo9={
+  sexuality = heterosexual
+  name="nanming535"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo8
+	trait = DM_Xing_Ying
+
+  3703.11.11 = {
+		birth = yes
+	}
+  3761.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo10={
+  sexuality = heterosexual
+  name="nanming541"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo9
+	trait = DM_Xing_Ying
+
+  3748.11.11 = {
+		birth = yes
+	}
+  3811.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo11={
+  sexuality = heterosexual
+  name="nanming551"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="yinshang"
+  father=yingxingxiaoguo10
+	trait = DM_Xing_Ying
+
+  3779.11.11 = {
+		birth = yes
+	}
+  3830.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo12={
+  sexuality = heterosexual
+  name="nanming577"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="song"
+  father=yingxingxiaoguo11
+	trait = DM_Xing_Ying
+
+  3797.11.11 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo13={
+  sexuality = heterosexual
+  name="nanming597"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="song"
+  father=yingxingxiaoguo12
+	trait = DM_Xing_Ying
+
+  3815.11.11 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo14={
+  sexuality = heterosexual
+  name="nanming633"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="song"
+  father=yingxingxiaoguo12
+	trait = DM_Xing_Ying 
+
+  3818.11.11 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}
+yingxingxiaoguo15={
+  sexuality = heterosexual
+  name="nvming192"
+  dynasty_house=house_xin949
+	rite = "songli" 
+	culture="song"
+  father=yingxingxiaoguo12
+  female=yes
+	trait = DM_Xing_Ying
+
+  3825.11.11 = {
+		birth = yes
+	}
+  3880.1.1 = {
+		death = {
+			death_reason = death_natural_causes
+		}
+  }
+}

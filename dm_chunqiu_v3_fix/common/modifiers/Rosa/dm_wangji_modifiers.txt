@@ -1,0 +1,5 @@
+﻿dm_wangji_usurped_modifier = {
+    icon = diplomacy_negative
+
+    general_opinion = -20
+}

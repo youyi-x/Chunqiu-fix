@@ -1,0 +1,512 @@
+﻿@changcheng = "gfx/interface/icons/culture_innovations/changcheng.dds"
+@tiejian = "gfx/interface/icons/culture_innovations/tiejian.dds"
+@wuku = "gfx/interface/icons/culture_innovations/wuku.dds"
+@jungongjue = "gfx/interface/icons/culture_innovations/jungongjue.dds"
+@xuegong = "gfx/interface/icons/culture_innovations/xuegong.dds"
+@kuijia = "gfx/interface/icons/culture_innovations/kuijia.dds"
+@maoge = "gfx/interface/icons/culture_innovations/maoge.dds"
+@bianhuqimin = "gfx/interface/icons/culture_innovations/bianhuqimin.dds"
+@langguan = "gfx/interface/icons/culture_innovations/langguan.dds"
+@ruishi = "gfx/interface/icons/culture_innovations/ruishi.dds"
+@zhenfa = "gfx/interface/icons/culture_innovations/zhenfa.dds"
+@huoshi = "gfx/interface/icons/culture_innovations/huoshi.dds"
+@badao = "gfx/interface/icons/culture_innovations/badao.dds"
+@dujiangyan = "gfx/interface/icons/culture_innovations/dujiangyan.dds"
+@neishengwaiwang = "gfx/interface/icons/culture_innovations/neishengwaiwang.dds"
+@qianmo = "gfx/interface/icons/culture_innovations/qianmo.dds"
+@daobili = "gfx/interface/icons/culture_innovations/daobili.dds"
+@junxian = "gfx/interface/icons/culture_innovations/junxian.dds"
+@kencaoling = "gfx/interface/icons/culture_innovations/kencaoling.dds"
+@daobi = "gfx/interface/icons/culture_innovations/bubi.dds"
+@wulegongming = "gfx/interface/icons/culture_innovations/wulegongming.dds"
+@hufu = "gfx/interface/icons/culture_innovations/hufu.dds"
+@huimeng = "gfx/interface/icons/culture_innovations/huimeng.dds"
+@sinan = "gfx/interface/icons/culture_innovations/sinan.dds"
+@taoci = "gfx/interface/icons/culture_innovations/ciqi.dds"
+
+@weaver = "gfx/interface/icons/culture_innovations/gdp_innovation_persian_weaver.dds"
+@wine = "gfx/interface/icons/culture_innovations/gdp_innovation_wine.dds"
+@navigator = "gfx/interface/icons/culture_innovations/gdp_innovation_navigator.dds"
+@miner = "gfx/interface/icons/culture_innovations/gdp_innovation_miner.dds"
+@merchant = "gfx/interface/icons/culture_innovations/gdp_innovation_merchant_deal.dds"
+
+# —— 1.21 新增内政革新：图标改用原版图标（见各块 icon 路径） ——
+
+# ============================================================================
+# 中世纪晚期革新 —— 1.21「Florin」适配版
+# 修订要点：发展度→繁荣度；tax_slot_add 移除；domain_tax_mult→all_tax_mult
+# ============================================================================
+
+#长城
+innovation_machicolations = {
+	skill = stewardship
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @changcheng
+	custom = unlock_late_medieval_fortification_buildings
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#铁箭（火药）
+innovation_gunpowder = {
+	parameters = {
+		# Vanilla parameter dependencies; preserve MOD gates and custom values.
+		unlock_late_medieval_gunpowder_units = yes
+		unlock_powder_magazines = yes
+	}
+	skill = learning
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @tiejian
+	character_modifier = {	# 散兵伤害+10% 重步兵伤害+10% 骑士战斗力+25%
+		skirmishers_damage_mult = 0.1
+		heavy_infantry_damage_mult = 0.1
+		knight_effectiveness_mult = 0.25
+	}
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#武库
+innovation_royal_armory = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @wuku
+	custom = unlock_late_medieval_military_buildings
+	character_modifier = { levy_reinforcement_rate = 0.15 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#军功爵
+innovation_standing_armies = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @jungongjue
+	character_modifier = { men_at_arms_cap = 1 men_at_arms_limit = 5 men_at_arms_title_limit = 1 }
+	custom = more_belligerents
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#学宫（坑道）
+innovation_sappers = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @xuegong
+	character_modifier = { siege_phase_time = -0.1 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#铁铠
+innovation_plate_armor = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @kuijia
+	maa_upgrade = { type = heavy_infantry toughness = 10 }
+	maa_upgrade = { type = heavy_cavalry toughness = 20 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#长钹
+innovation_zweihanders = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @maoge
+	unlock_maa = dmqbz_jishi
+	flag = global_regional
+	flag = global_maa
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#编户齐民
+innovation_adaptive_militia = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @bianhuqimin
+	potential = { has_cultural_parameter = unlock_adaptive_militia_innovation }
+	unlock_maa = goedendag
+	flag = global_maa
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#郎官
+innovation_valets = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @langguan
+	potential = { has_cultural_parameter = unlock_valets_innovation }
+	unlock_maa = gendarme
+	flag = global_maa
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#锐士
+innovation_legionnaires = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @ruishi
+	potential = { OR = { has_cultural_pillar = heritage_zhouren has_cultural_pillar = heritage_huaxiaxianmin } }
+	unlock_maa = dmqbz_ruishi
+	flag = global_maa
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#方阵
+innovation_rectilinear_schiltron = {
+	skill = martial
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @zhenfa
+	potential = { has_cultural_parameter = unlock_schiltron_innovation }
+	unlock_maa = schiltron
+	flag = global_maa
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#火箭
+innovation_rocket_cart = {
+	skill = learning
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @huoshi
+	can_progress = { always = no }
+	character_modifier = {	# 弓箭手攻击+15% 维护费+10% 围城+0.01
+		archers_damage_mult = 0.15
+		archers_maintenance_mult = 0.1
+		archers_siege_value_add = 0.01
+	}
+	flag = global_regional
+	flag = late_medieval_era_regional
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+
+innovation_primogeniture = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @badao
+	unlock_law = single_heir_succession_law
+	unlock_law = single_heir_succession_law_youngest
+	custom = more_zealot
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#都江堰
+innovation_cranes = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @dujiangyan
+	custom = unlock_late_medieval_economic_buildings
+	character_modifier = { build_speed = -0.15 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#内圣外王
+innovation_noblesse_oblige = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @neishengwaiwang
+	character_modifier = { courtly_opinion = 5 parochial_opinion = 5 fellow_vassal_opinion = 5 accolade_glory_gain_mult = 0.1 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#阡陌封疆
+innovation_rightful_ownership = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @qianmo
+	character_modifier = { title_creation_cost_mult = -0.2 }
+	custom = cb_discount_prestige_10
+	custom = more_glory_hounds
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#刀笔吏
+innovation_ermine_cloaks = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @daobili
+	character_modifier = { domain_limit = 1 }
+	county_modifier = { all_tax_mult = 0.05 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#郡县制
+innovation_court_officials = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @junxian
+	character_modifier = { domain_limit = 1 }
+	# 1.21：税收槽已随经济重做取消，改为全税种收益
+	county_modifier = { all_tax_mult = 0.05 }
+	custom = more_courtly
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+
+#垦草令
+innovation_prosperity_04 = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @kencaoling
+	# 1.21：原「降低发展惩罚」失效，改为繁荣增长
+	county_modifier = { prosperity_growth_factor = 0.1 }
+	custom = more_parochial
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#刀币
+innovation_currency_04 = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @daobi
+	# 1.21：铸币→商业税
+	county_modifier = { commerce_tax_mult = 0.02 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#务农功名（围堤）
+innovation_wierdijks = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @wulegongming
+	# 1.21：旧 city_holding_build_speed 系列已随建筑→区划重做失效，统一用 build_speed
+	character_modifier = {
+		levy_size = 0.01
+		build_speed = -0.15
+	}
+	county_modifier = { prosperity_growth_factor = 0.1 }
+	flag = global_regional
+	flag = late_medieval_era_regional
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#虎符（雇佣兵）
+innovation_condottieri = {
+	skill = intrigue
+	group = culture_group_military
+	culture_era = culture_era_late_medieval
+	icon = @hufu
+	character_modifier = { same_culture_mercenary_hire_cost_mult = -0.25 }
+	culture_modifier = { mercenary_count_mult = 1 }
+	flag = global_regional
+	flag = late_medieval_era_regional
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#盟信
+innovation_deccan_unity = {
+	skill = diplomacy
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @huimeng
+	character_modifier = { same_faith_opinion = 5 }
+	flag = global_regional
+	flag = late_medieval_era_regional
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#司南
+fp3_innovation_mural_sextant = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @sinan
+	character_modifier = { monthly_learning_lifestyle_xp_gain_mult = 0.05 character_capital_county_monthly_prosperity_growth_add = 0.2 character_capital_monthly_county_fertility_growth_add = 0.2 }
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_early_medieval } } multiply = 0 }
+	}
+}
+
+fp3_innovation_fritware = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @taoci
+	# 1.21：domain_tax_mult 已拆分为税种，聚合口径改用 all_tax_mult
+	character_modifier = { all_tax_mult = 0.05 }
+	custom = fp3_innovation_fritware_tooltip
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+
+# ============================================================================
+# 1.21「Florin」新增内政革新（仅补丁 New Innovations，不含丝绸之路）
+# ============================================================================
+
+#深井（Deep Mining，晚期）
+
+innovation_deep_mining = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @miner
+	county_modifier = { mining_tax_mult = 0.06 }
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#农时（Agronomy，晚期）
+
+innovation_agronomy = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @qianmo
+	county_modifier = {
+		agricultural_tax_mult = 0.05
+		prosperity_growth_factor = 0.1
+	}
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#浮海（Pilot Books，晚期）
+
+innovation_pilot_books = {
+	skill = learning
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @navigator
+	character_modifier = { naval_movement_speed_mult = 0.15 }
+	county_modifier = { maritime_tax_mult = 0.05 }
+	flag = global_regional
+	flag = late_medieval_era_regional
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#分工（Putting-Out System，晚期）
+innovation_putting_out_system = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @merchant
+	county_modifier = {
+		artisan_tax_mult = 0.04
+		commerce_tax_mult = 0.02
+	}
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}
+#砖瓦（Bricks，晚期）
+innovation_bricks = {
+	skill = stewardship
+	group = culture_group_civic
+	culture_era = culture_era_late_medieval
+	icon = @weaver
+	character_modifier = { build_speed = -0.1 }
+	county_modifier = {
+		urban_tax_mult = 0.02
+		prosperity_growth_factor = 0.05
+	}
+	flag = global_regular
+	flag = late_medieval_era_regular
+	ai_weight_for_fascination = {
+		value = 100
+		if = { limit = { NOT = { has_cultural_era_or_later = culture_era_late_medieval } } multiply = 0 }
+	}
+}

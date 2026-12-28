@@ -1,0 +1,169 @@
+﻿##### d_tongshi ############################
+
+### c_wucheng1
+# WUCHENG1
+851 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = silk_district
+			level = 6
+			buildings = {
+				textiles_silk_building_1
+				mulberry_paper_mill_1
+				floss_spinnery_1
+			}
+		}
+		district = {
+			type = honey_district
+			level = 6
+			buildings = {
+				honey_apothecary_1
+				honey_waxworks_1
+				seasonal_labor_shared_1
+			}
+		}
+		district = {
+			type = spices_district
+			level = 6
+			buildings = {
+				spice_apothecary_1
+				comfit_maker_1
+				# DM Fix: no free slot, garbler_office_1
+			}
+		}
+	}
+}
+
+
+### c_tong1
+# TONG1
+853 = {
+	culture = zhou
+	rite = xizhouli
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = silk_district
+			level = 6
+			buildings = {
+				textiles_silk_building_1
+				mulberry_paper_mill_1
+				floss_spinnery_1
+			}
+		}
+		district = {
+			type = forestry_district
+			level = 6
+			buildings = {
+				charcoal_production_1
+				forest_glass_1
+				firewood_collection_1
+			}
+		}
+		district = {
+			type = spices_district
+			level = 6
+			buildings = {
+				spice_apothecary_1
+				comfit_maker_1
+				garbler_office_1
+			}
+		}
+	}
+}
+# ZHENG
+852 = {
+	holding = none
+}
+
+
+##### d_tongchengshi ############################
+
+### c_hu1
+# HU1
+848 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = grain_district
+			level = 6
+			buildings = {
+				straw_weavery_1
+				bran_mill_1
+				grain_stores_1
+			}
+		}
+		district = {
+			type = ceramics_district
+			level = 6
+			buildings = {
+				fuel_charcoal_burners_1
+				ceramics_glazeworks_1
+				luxury_ceramics_workshops_1
+			}
+		}
+		district = {
+			type = hemp_district
+			level = 6
+			buildings = {
+				hemp_thatching_1
+				ropeworks_1
+				hemp_weaving_1
+			}
+		}
+	}
+}
+
+
+### c_yinjin
+# YINJIN
+849 = {
+	culture = xiaren
+	rite = xitu_xia_rite
+	holding = castle_holding
+	districts = {
+		district = {
+			type = castle_holding_district
+			level = 2
+		}
+		district = {
+			type = silk_district
+			level = 6
+			buildings = {
+				textiles_silk_building_1
+				mulberry_paper_mill_1
+				floss_spinnery_1
+			}
+		}
+		district = {
+			type = honey_district
+			level = 6
+			buildings = {
+				honey_apothecary_1
+				honey_waxworks_1
+				seasonal_labor_shared_1
+			}
+		}
+	}
+}
+# PINGSHU
+850 = {
+	holding = none
+}

@@ -1,0 +1,540 @@
+﻿# ============================================================
+# 大梦春秋 · 全局停用的内阁任务（2026-12-10）
+# ============================================================
+#
+# 本文件停用的内阁任务（共 2 项）：
+#   1. task_integrate_title  —— 「整合头衔」（宰相/令尹 councillor_chancellor）
+#      原版位置：00_chancellor_tasks.txt:610
+#   2. task_convince_dejure  —— 「游说法理领土」（财政总管/工尹 councillor_steward）
+#      原版位置：00_steward_tasks.txt:2284
+#
+# 停用方式：同名 key 整块重定义，原块逐字复制，仅把 is_shown 改为 always = no。
+# 依据：_council_tasks.info:40 —— is_shown 为假时该任务完全不可见，且会自动停止。
+# 维护：原版更新上述两个任务后需重新同步对应块。
+# 回退：删除本文件，即恢复原版两项任务。
+#
+# ============================================================
+
+task_integrate_title = {
+	position = councillor_chancellor
+	task_type = task_type_county
+	county_target = realm
+	task_progress = task_progress_value
+	task_current_value = scope:councillor_liege.chancellor_integrate_title_current_progress
+
+	task_max_value = define:NTitle|DRIFT_PROGRESS_LIMIT
+
+	is_shown = {
+		always = no
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_integrate_title.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		desc = task_integrate_title_effect_desc
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					diplomacy > mediocre_skill_rating
+				}
+				desc = task_integrate_title_nobles_support_integration
+			}
+			triggered_desc = {
+				trigger = {
+					diplomacy > mediocre_skill_rating
+				}
+				desc = task_integrate_title_culture_supports_integration
+			}
+			triggered_desc = {
+				trigger = {
+					diplomacy < high_skill_rating
+				}
+				desc = task_integrate_title_nobles_resist_integration
+			}
+			triggered_desc = {
+				trigger = {
+					diplomacy < high_skill_rating
+				}
+				desc = task_integrate_title_culture_resists_integration
+			}
+		}
+	}
+
+	is_valid_showing_failures_only =  {
+		liege = {
+			custom_description = {
+				text = "is_king_or_emperor"
+				highest_held_title_tier >= tier_kingdom
+			}
+		}
+		trigger_if = {
+			limit = {
+				has_tgp_dlc_trigger = yes
+				top_liege = {
+					top_participant_group:dynastic_cycle ?= {
+						participant_group_type = hegemon_ruler
+					}
+				}
+			}
+			custom_tooltip = {
+				text = dynastic_cycle_locks_title_integration_tt
+				top_liege = {
+					top_participant_group:dynastic_cycle ?= {
+						NOT = { always = no }
+					}
+				}
+			}
+		}
+	}
+
+	on_finish_task_county = {
+		start_default_task = yes
+		# Add the title to the Dynastic Cycle core region
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					top_participant_group:dynastic_cycle ?= {
+						participant_group_type = hegemon_ruler
+					}
+				}
+			}
+			situation:dynastic_cycle.situation_sub_region:core = { add_dejure_title_to_sub_region = scope:county.empire }
+		}
+	}
+
+	potential_county = {
+		scope:county = {
+			is_landless_type_title = no
+			de_jure_drifting_towards = scope:councillor_liege.primary_title
+		}
+		# Asturias wants to survive and integrate Castille if possible.
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = {
+					always = no
+					NOT = { always = no }
+					any_sub_realm_county = {
+						any_this_title_or_de_jure_above = { always = no }
+					}
+				}
+			}
+			scope:county = {
+				any_this_title_or_de_jure_above = { always = no }
+			}
+		}
+	}
+
+	progress = {
+		value = 0
+		add = {
+			value = define:NTitle|DRIFT_MONTHLY_PROGRESS_INCREASE
+			desc = PASSIVE_INTEGRATION_PROGRESS_VALUE
+		}
+		add = {
+			value = scope:councillor.chancellor_integrate_title_progress_gain
+			desc = SCALED_COUNCILLOR_DIPLOMACY_VALUE
+		}
+		add = chancellor_integrate_title_contextual_bonuses
+	}
+
+	monthly_on_action = task_integrate_title_side_effects
+
+	on_monthly_county = {
+		if = {
+			# Due to code setup, it might not have invalidated yet if this is not the case
+			limit = {
+				scope:county = {
+					de_jure_drifting_towards = scope:councillor_liege.primary_title
+				}
+			}
+			scope:county = {
+				change_de_jure_drift_progress = {
+					target = scope:councillor_liege.primary_title
+					value = scope:councillor.chancellor_integrate_title_progress_gain
+				}
+				change_de_jure_drift_progress = {
+					target = scope:councillor_liege.primary_title
+					value = scope:councillor.chancellor_integrate_title_contextual_bonuses
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 10 # Prefer this if available
+
+		# Asturias wants to survive and integrate Castille if possible.
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					always = no
+					NOT = { always = no }
+					any_sub_realm_county = {
+						any_this_title_or_de_jure_above = { always = no }
+					}
+				}
+			}
+			add = 100000
+		}
+	}
+}
+
+task_convince_dejure = {
+	position = councillor_steward
+
+	task_type = task_type_county
+	county_target = neighbor_land
+	ai_county_target = neighbor_land
+	task_progress = task_progress_percentage
+
+	is_shown = {
+		always = no
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_convince_dejure.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		desc = {
+			desc = task_convince_dejure_effect_desc
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					stewardship > mediocre_skill_rating
+				}
+				desc = task_convince_dejure_gain_prestige
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+				}
+				desc = task_convince_dejure_lose_prestige
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+				}
+				desc = task_convince_dejure_diplomatic_blunder
+			}
+		}
+	}
+
+	progress = {
+		value = 0
+		add = {
+			value = steward_convince_dejure_base
+			desc = STEWARD_PROGRESS_BASE
+		}
+		add = {
+			value = scope:councillor.steward_convince_dejure_monthly_increase
+			desc = SCALED_COUNCILLOR_STEWARDSHIP_VALUE
+		}
+		#CGV bonuses/maluses
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 7
+				}
+			}
+			add = {
+				value = 0.1
+				desc = steward_convince_dejure_cg_bonus_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 8
+				}
+			}
+			add = {
+				value = 0.2
+				desc = steward_convince_dejure_cg_bonus_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 9
+				}
+			}
+			add = {
+				value = 0.3
+				desc = steward_convince_dejure_cg_bonus_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 10
+				}
+			}
+			add = {
+				value = 0.4
+				desc = steward_convince_dejure_cg_bonus_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:county.holder.top_liege = {
+					court_grandeur_current_level = 7
+				}
+			}
+			add = {
+				value = -0.1
+				desc = steward_convince_dejure_cg_malus_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:county.holder.top_liege = {
+					court_grandeur_current_level = 8
+				}
+			}
+			add = {
+				value = -0.2
+				desc = steward_convince_dejure_cg_malus_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:county.holder.top_liege = {
+					court_grandeur_current_level = 9
+				}
+			}
+			add = {
+				value = -0.3
+				desc = steward_convince_dejure_cg_malus_desc
+			}
+		}
+		if = {
+			limit = {
+				scope:county.holder.top_liege = {
+					court_grandeur_current_level = 10
+				}
+			}
+			add = {
+				value = -0.4
+				desc = steward_convince_dejure_cg_malus_desc
+			}
+		}
+		# Relation Bonuses/Penalties
+		if = { # Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_friend = scope:councillor
+					NOT = { has_relation_best_friend = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.steward_convince_dejure_monthly_increase_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_FRIEND
+			}
+		}
+		if = { # Best Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_best_friend = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.steward_convince_dejure_monthly_increase_best_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+			}
+		}
+		if = { # Rival
+			limit = {
+				scope:councillor_liege = {
+					has_relation_rival = scope:councillor
+					NOT = { has_relation_nemesis = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.steward_convince_dejure_monthly_increase_rival_bonus
+				desc = COUNCILLOR_IS_YOUR_RIVAL
+			}
+		}
+		if = { # Nemesis
+			limit = {
+				scope:councillor_liege = {
+					has_relation_nemesis = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.steward_convince_dejure_monthly_increase_nemesis_bonus
+				desc = COUNCILLOR_IS_YOUR_NEMESIS
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			add = {
+				value = steward_convince_dejure_erudition_bonus
+				desc = ERUDITION_DYNASTY_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			add = {
+				value = steward_convince_dejure_family_business_bonus
+				desc = FAMILY_BUSINESS_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			add = {
+				value = steward_convince_dejure_consulted_house_bonus
+				desc = CONSULTED_HOUSE_BONUS_VALUE
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:councillor_liege = {
+			#Unlocked at Court Grandeur level 6
+			court_grandeur_current_level >= 6
+		}
+		tgp_natural_disaster_councillor_available_for_task_trigger = yes
+	}
+
+	potential_county = {
+		scope:county = { is_landless_type_title = no }
+		custom_tooltip = {
+			text = steward_convince_dejure_potential_county_tt
+			scope:councillor_liege = {
+				any_held_title = {
+					any_in_de_jure_hierarchy = {
+						tier = tier_county
+						NOT = {
+							has_county_modifier = steward_de_jure_denied_modifier
+						}
+						this = scope:county
+						holder = {
+							NOT = {
+								target_is_liege_or_above = scope:councillor_liege
+							}
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = steward_convince_dejure_potential_county_tt_2
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = { is_ai = yes }
+			}
+			OR = {
+				top_liege = this
+				scope:councillor_liege.primary_title.tier > tier_county
+			}
+			scope:county = {
+				any_neighboring_county = {
+					holder.top_liege = scope:councillor_liege # The AI only wants to convince counties bordering their own land
+				}
+			}
+		}
+	}
+
+	on_finish_task_county = {
+		scope:councillor = {
+			start_default_task = yes
+		}
+		scope:councillor_liege = {
+			if = {
+				limit = {
+					top_liege != this
+				}
+				add_character_flag = {
+					flag = no_de_jure_convince
+					years = 50
+				}
+			}
+			else = {
+				add_character_flag = {
+					flag = no_de_jure_convince
+					years = 20
+				}
+			}
+		}
+		scope:county.holder.top_liege = {
+			trigger_event = steward_task.0001
+		}
+	}
+
+	monthly_on_action = task_convince_dejure_side_effects
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				scope:councillor = {
+					is_performing_council_task = task_convince_dejure
+				}
+			}
+			add = 10000 # Always keep going if this is already chosen
+		}
+		# increase likelyhood with court grandeur level
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_modifier = court_grandeur_level_6
+				}
+			}
+			add = 100
+		}
+		else_if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_modifier = court_grandeur_level_7
+				}
+			}
+			add = 150
+		}
+		else_if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_modifier = court_grandeur_level_8
+				}
+			}
+			add = 200
+		}
+		else_if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_modifier = court_grandeur_level_9
+				}
+			}
+			add = 250
+		}
+		else_if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_modifier = court_grandeur_level_10
+				}
+			}
+			add = 300
+		}
+		if = {
+			# Don't do this too often
+			limit = {
+				scope:councillor_liege = { has_character_flag = no_de_jure_convince }
+			}
+			multiply = 0
+		}
+	}
+}

@@ -1,0 +1,2686 @@
+﻿# 本文件用到的需求类型
+# - 贸易品：trade_good_incense, trade_good_stone
+# - 贸易品类别：trade_category_alcohol, trade_category_carpentry_supplies, trade_category_cereals, trade_category_clothes, trade_category_comforts, trade_category_luxury_consumption, trade_category_luxury_items
+#
+# 本文件用到的修正类型
+# - monthly_agricultural_tax
+# - monthly_artisan_tax
+# - monthly_province_size_change_when_below_baseline_add
+# - monthly_urban_tax
+# - popular_opinion_add
+# - province_size_baseline_add
+# - prosperity_per_province_size_level
+# - travel_danger
+# - control_baseline_add
+# - artisan_tax_mult
+# - different_culture_opinion
+
+# 公用水井
+# 提供：province: province_size_baseline_add
+# 需求：无
+communal_wells_1 = {
+	type_icon = "old_buildings/waterworks.dds"
+	next_building = communal_wells_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_1
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 石井栏与链式吊桶
+# 提供：province: province_size_baseline_add
+# 需求：无
+communal_wells_2 = {
+	next_building = communal_wells_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_2
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 公用蓄水池
+# 提供：province: province_size_baseline_add
+# 需求：无
+communal_wells_3 = {
+	next_building = communal_wells_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_3
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 管道供水系统
+# 提供：province: province_size_baseline_add
+# 需求：无
+communal_wells_4 = {
+	next_building = communal_wells_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_4
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 公共喷泉
+# 提供：province: province_size_baseline_add
+# 需求：无
+communal_wells_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_5
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# 宅地地块
+# 提供：province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+burgage_plots_1 = {
+	type_icon = "old_buildings/farm_estates.dds"
+	next_building = burgage_plots_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_1
+		artisan_tax_mult = low_building_tax_mult_tier_1
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+		rite_parameter = hedonistic_indulgence
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 茅草屋
+# 提供：province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+burgage_plots_2 = {
+	next_building = burgage_plots_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_2
+		artisan_tax_mult = low_building_tax_mult_tier_2
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+		rite_parameter = hedonistic_indulgence
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 瓦顶房屋
+# 提供：province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+burgage_plots_3 = {
+	next_building = burgage_plots_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_3
+		artisan_tax_mult = low_building_tax_mult_tier_3
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+		rite_parameter = hedonistic_indulgence
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 石屋
+# 提供：province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+burgage_plots_4 = {
+	next_building = burgage_plots_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_4
+		artisan_tax_mult = low_building_tax_mult_tier_4
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+		rite_parameter = hedonistic_indulgence
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 分隔式公寓
+# 提供：province: province_size_baseline_add, artisan_tax_mult; market: trade_good_stone_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_good_stone -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax, province_size_baseline_add; trade_category_alcohol with hedonistic_indulgence -> province: popular_opinion_add
+burgage_plots_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_5
+		artisan_tax_mult = low_building_tax_mult_tier_5
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+		rite_parameter = hedonistic_indulgence
+		can_be_filled_multiple_times = 5
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# 贵族联排宅邸
+# 提供：province: province_size_baseline_add; market: trade_category_luxury_consumption_sell_price_mult, trade_category_luxury_items_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_luxury_consumption -> monthly_urban_tax, province_size_baseline_add; trade_category_luxury_items -> monthly_urban_tax, province_size_baseline_add; trade_category_alcohol -> monthly_urban_tax
+noble_townhouses_1 = {
+	type_icon = "regular_buildings/leisure_palace.dds"
+	next_building = noble_townhouses_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_1
+	}
+	market_modifier = {
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_ascetic_rural_resource_need
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_luxury_resource_need
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_ascetic_rural_resource_need
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = luxury_resource_need
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 3 }
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 3 }
+
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 马厩与附屋
+# 提供：province: province_size_baseline_add; market: trade_category_luxury_consumption_sell_price_mult, trade_category_luxury_items_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_luxury_consumption -> monthly_urban_tax, province_size_baseline_add; trade_category_luxury_items -> monthly_urban_tax, province_size_baseline_add; trade_category_alcohol -> monthly_urban_tax
+noble_townhouses_2 = {
+	next_building = noble_townhouses_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_2
+	}
+	market_modifier = {
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 2
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 3 }
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 3 }
+
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 仆役住所
+# 提供：province: province_size_baseline_add; market: trade_category_luxury_consumption_sell_price_mult, trade_category_luxury_items_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_luxury_consumption -> monthly_urban_tax, province_size_baseline_add; trade_category_luxury_items -> monthly_urban_tax, province_size_baseline_add; trade_category_alcohol -> monthly_urban_tax
+noble_townhouses_3 = {
+	next_building = noble_townhouses_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_3
+	}
+	market_modifier = {
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 3
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 3 }
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 3 }
+
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 庭院与花园
+# 提供：province: province_size_baseline_add; market: trade_category_luxury_consumption_sell_price_mult, trade_category_luxury_items_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_luxury_consumption -> monthly_urban_tax, province_size_baseline_add; trade_category_luxury_items -> monthly_urban_tax, province_size_baseline_add; trade_category_alcohol -> monthly_urban_tax
+noble_townhouses_4 = {
+	next_building = noble_townhouses_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_4
+	}
+	market_modifier = {
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 4
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 3 }
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 3 }
+
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 堂皇公寓
+# 提供：province: province_size_baseline_add; market: trade_category_luxury_consumption_sell_price_mult, trade_category_luxury_items_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_luxury_consumption -> monthly_urban_tax, province_size_baseline_add; trade_category_luxury_items -> monthly_urban_tax, province_size_baseline_add; trade_category_alcohol -> monthly_urban_tax
+noble_townhouses_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_5
+	}
+	market_modifier = {
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+		trade_category_luxury_items_sell_price_mult = price_basic_building_1
+		trade_good_dyes_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 5
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+		not_rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_items
+		amount = dm_half_ascetic_rural_resource_need
+
+		can_be_filled_multiple_times = 5
+		rite_parameter = luxury_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+				province_size_baseline_add = low_province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	trade_good_need = {
+		trade_good = trade_good_dyes
+		amount = luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_urban_tax = poor_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 3 }
+
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_items INPUTS = 3 }
+
+		ai_urban_input_modifier = { GOOD = trade_good_dyes INPUTS = 3 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# 城郊
+# 提供：province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+suburb_1 = {
+	type_icon = "holding_buildings/tribe.dds"
+	next_building = suburb_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		province_has_district = walls_district
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_1
+		control_baseline_add = -1
+	}
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = price_basic_building_1
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = dm_half_basic_resource_need
+		rite_parameter = domestic_incense
+	
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = dm_half_basic_resource_need
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 棚屋与菜园
+# 提供：province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+suburb_2 = {
+	next_building = suburb_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		province_has_district = walls_district
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_2
+		control_baseline_add = -2
+	}
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = price_basic_building_1
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = dm_half_basic_resource_need
+		rite_parameter = domestic_incense
+		can_be_filled_multiple_times = 2
+	
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 住宅与工坊
+# 提供：province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+suburb_3 = {
+	next_building = suburb_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		province_has_district = walls_district
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_3
+		control_baseline_add = -3
+	}
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = price_basic_building_1
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = dm_half_basic_resource_need
+		rite_parameter = domestic_incense
+		can_be_filled_multiple_times = 3
+	
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 雇工住房
+# 提供：province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+suburb_4 = {
+	next_building = suburb_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		province_has_district = walls_district
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_4
+		control_baseline_add = -4
+	}
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = price_basic_building_1
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = dm_half_basic_resource_need
+		rite_parameter = domestic_incense
+		can_be_filled_multiple_times = 4
+	
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 郊外宅邸
+# 提供：province: province_size_baseline_add, control_baseline_add; market: trade_category_carpentry_supplies_sell_price_mult, trade_category_comforts_sell_price_mult, trade_category_alcohol_sell_price_mult
+# 需求：trade_category_carpentry_supplies -> monthly_province_size_change_when_below_baseline_add; trade_category_comforts -> province_size_baseline_add; trade_category_alcohol -> popular_opinion_add; trade_good_incense with domestic_incense -> province: popular_opinion_add
+suburb_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+		province_has_district = walls_district
+	}
+	province_modifier = {
+		province_size_baseline_add = high_province_size_tier_5
+		control_baseline_add = -5
+	}
+	market_modifier = {
+		trade_category_carpentry_supplies_sell_price_mult = price_basic_building_1
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+	market_rite_modifier = {
+		parameter = alcohol_permitted
+		trade_category_alcohol_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_incense
+		amount = dm_half_basic_resource_need
+		rite_parameter = domestic_incense
+		can_be_filled_multiple_times = 5
+	
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_carpentry_supplies
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_alcohol
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+		not_rite_parameter = alcohol_forbidden
+
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_carpentry_supplies INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# 旅客客栈
+# 提供：county: travel_danger; province: prosperity_per_province_size_level; market: trade_category_comforts_sell_price_mult
+# 需求：trade_category_comforts -> monthly_province_size_change_when_below_baseline_add
+travellers_inns_1 = {
+	type_icon = "regular_buildings/high_street_market.dds"
+	next_building = travellers_inns_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	county_modifier = {
+		travel_danger = -5
+	}
+	province_modifier = {
+		prosperity_per_province_size_level = 0.005
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+
+	
+
+
+
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+
+	
+
+
+
+
+
+
+
+
+
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 公共住所
+# 提供：county: travel_danger; province: prosperity_per_province_size_level; market: trade_category_comforts_sell_price_mult
+# 需求：trade_category_comforts -> monthly_province_size_change_when_below_baseline_add
+travellers_inns_2 = {
+	next_building = travellers_inns_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	county_modifier = {
+		travel_danger = -10
+	}
+	province_modifier = {
+		prosperity_per_province_size_level = 0.01
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+
+	
+
+
+
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+
+	
+
+
+
+
+
+
+
+
+
+
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 旅客马厩
+# 提供：county: travel_danger; province: prosperity_per_province_size_level; market: trade_category_comforts_sell_price_mult
+# 需求：trade_category_comforts -> monthly_province_size_change_when_below_baseline_add
+travellers_inns_3 = {
+	next_building = travellers_inns_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	county_modifier = {
+		travel_danger = -15
+	}
+	province_modifier = {
+		prosperity_per_province_size_level = 0.015
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+
+	
+
+
+
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+
+	
+
+
+
+
+
+
+
+
+
+
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 朝圣者住所
+# 提供：county: travel_danger; province: prosperity_per_province_size_level; market: trade_category_comforts_sell_price_mult
+# 需求：trade_category_comforts -> monthly_province_size_change_when_below_baseline_add
+travellers_inns_4 = {
+	next_building = travellers_inns_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	county_modifier = {
+		travel_danger = -20
+	}
+	province_modifier = {
+		prosperity_per_province_size_level = 0.02
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+
+	
+
+
+
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+
+	
+
+
+
+
+
+
+
+
+
+
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 待客区
+# 提供：county: travel_danger; province: prosperity_per_province_size_level; market: trade_category_comforts_sell_price_mult
+# 需求：trade_category_comforts -> monthly_province_size_change_when_below_baseline_add
+travellers_inns_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	county_modifier = {
+		travel_danger = -25
+	}
+	province_modifier = {
+		prosperity_per_province_size_level = 0.025
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+	}
+
+	
+
+
+
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_province_size_change_when_below_baseline_add = 0.05
+			}
+		}
+	}
+
+	
+
+
+
+
+
+
+
+
+
+
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 1 }
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# 铺石街道
+# 提供：province: province_size_baseline_add, monthly_civic_tax; market: trade_good_stone_sell_price_mult
+# 需求：trade_good_stone -> prosperity_growth
+civic_projects_1 = {
+	type_icon = "regular_buildings/civic_projects.dds"
+	next_building = civic_projects_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 2
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_1
+		monthly_civic_tax = normal_building_tax_tier_1
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 拓宽大道
+# 提供：province: province_size_baseline_add, monthly_civic_tax; market: trade_good_stone_sell_price_mult
+# 需求：trade_good_stone -> prosperity_growth
+civic_projects_2 = {
+	next_building = civic_projects_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 2
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_2
+		monthly_civic_tax = normal_building_tax_tier_2
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 规整广场
+# 提供：province: province_size_baseline_add, monthly_civic_tax; market: trade_good_stone_sell_price_mult
+# 需求：trade_good_stone -> prosperity_growth
+civic_projects_3 = {
+	next_building = civic_projects_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_3
+		monthly_civic_tax = normal_building_tax_tier_3
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 排水渠
+# 提供：province: province_size_baseline_add, monthly_civic_tax; market: trade_good_stone_sell_price_mult
+# 需求：trade_good_stone -> prosperity_growth
+civic_projects_4 = {
+	next_building = civic_projects_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_4
+		monthly_civic_tax = normal_building_tax_tier_4
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 公共时钟
+# 提供：province: province_size_baseline_add, monthly_civic_tax; market: trade_good_stone_sell_price_mult
+# 需求：trade_good_stone -> prosperity_growth
+civic_projects_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		province_size_baseline_add = province_size_tier_5
+		monthly_civic_tax = normal_building_tax_tier_5
+	}
+	market_modifier = {
+		trade_good_stone_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good = trade_good_stone
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				prosperity_growth = low_prosperity_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_modifier = { GOOD = trade_good_stone INPUTS = 1 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# 外邦人区
+# 提供：province: monthly_artisan_tax; character: different_culture_opinion; market: trade_category_comforts_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_category_comforts -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax
+foreigners_quarter_1 = {
+	type_icon = "regular_buildings/foreigners_quarter.dds"
+	next_building = foreigners_quarter_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 3
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_artisan_tax = normal_building_tax_tier_1
+	}
+	character_modifier = {
+		different_culture_opinion = 1
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 社区堂区会所
+# 提供：province: monthly_artisan_tax; character: different_culture_opinion; market: trade_category_comforts_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_category_comforts -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax
+foreigners_quarter_2 = {
+	next_building = foreigners_quarter_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_artisan_tax = normal_building_tax_tier_2
+	}
+	character_modifier = {
+		different_culture_opinion = 2
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 设围墙营院
+# 提供：province: monthly_artisan_tax; character: different_culture_opinion; market: trade_category_comforts_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_category_comforts -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax
+foreigners_quarter_3 = {
+	next_building = foreigners_quarter_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 3
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_artisan_tax = normal_building_tax_tier_3
+	}
+	character_modifier = {
+		different_culture_opinion = 3
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 内院
+# 提供：province: monthly_artisan_tax; character: different_culture_opinion; market: trade_category_comforts_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_category_comforts -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax
+foreigners_quarter_4 = {
+	next_building = foreigners_quarter_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_artisan_tax = normal_building_tax_tier_4
+	}
+	character_modifier = {
+		different_culture_opinion = 4
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 社区议事厅
+# 提供：province: monthly_artisan_tax; character: different_culture_opinion; market: trade_category_comforts_sell_price_mult, trade_category_luxury_consumption_sell_price_mult
+# 需求：trade_category_comforts -> province_size_baseline_add; trade_category_luxury_consumption -> monthly_artisan_tax
+foreigners_quarter_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_artisan_tax = normal_building_tax_tier_5
+	}
+	character_modifier = {
+		different_culture_opinion = 5
+	}
+	market_modifier = {
+		trade_category_comforts_sell_price_mult = price_basic_building_1
+		trade_category_luxury_consumption_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_comforts
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_luxury_consumption
+		amount = dm_half_luxury_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		modifiers = {
+			province_modifier = {
+				monthly_artisan_tax = normal_building_tax_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_comforts INPUTS = 2 }
+		ai_urban_input_category_modifier = { CATEGORY = trade_category_luxury_consumption INPUTS = 2 }
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+
+# 谷物储备
+# 提供：province: monthly_agricultural_tax, province_size_baseline_add; market: trade_category_cereals_sell_price_mult
+# 需求：trade_category_cereals -> popular_opinion_add, province_size_baseline_add
+cereal_stockpile_1 = {
+	type_icon = "resource_buildings/grain_buildings.dds"
+	next_building = cereal_stockpile_2
+	cost_gold = regular_building_cost_tier_1
+	construction_time = construction_time_6_months
+	district_level_requirement = 4
+	can_construct_potential = {
+	}
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_agricultural_tax = normal_building_tax_tier_1
+		province_size_baseline_add = province_size_tier_1
+	}
+	market_modifier = {
+		trade_category_cereals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = dm_half_basic_resource_need
+
+		not_rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_meat
+		amount = dm_half_basic_resource_need
+
+		rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_new_building_modifier = yes
+	}
+}
+
+# 赈济署
+# 提供：province: monthly_agricultural_tax, province_size_baseline_add; market: trade_category_cereals_sell_price_mult
+# 需求：trade_category_cereals -> popular_opinion_add, province_size_baseline_add
+cereal_stockpile_2 = {
+	next_building = cereal_stockpile_3
+	cost_gold = regular_building_cost_tier_2
+	construction_time = construction_time_9_months
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_agricultural_tax = normal_building_tax_tier_2
+		province_size_baseline_add = province_size_tier_2
+	}
+	market_modifier = {
+		trade_category_cereals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		not_rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_meat
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 2
+
+		rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 扩建粮仓
+# 提供：province: monthly_agricultural_tax, province_size_baseline_add; market: trade_category_cereals_sell_price_mult
+# 需求：trade_category_cereals -> popular_opinion_add, province_size_baseline_add
+cereal_stockpile_3 = {
+	next_building = cereal_stockpile_4
+	cost_gold = regular_building_cost_tier_3
+	construction_time = construction_time_1_year
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_agricultural_tax = normal_building_tax_tier_3
+		province_size_baseline_add = province_size_tier_3
+	}
+	market_modifier = {
+		trade_category_cereals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		not_rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_meat
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 3
+
+		rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 市政面包房
+# 提供：province: monthly_agricultural_tax, province_size_baseline_add; market: trade_category_cereals_sell_price_mult
+# 需求：trade_category_cereals -> popular_opinion_add, province_size_baseline_add
+cereal_stockpile_4 = {
+	next_building = cereal_stockpile_5
+	cost_gold = regular_building_cost_tier_4
+	construction_time = construction_time_3_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_agricultural_tax = normal_building_tax_tier_4
+		province_size_baseline_add = province_size_tier_4
+	}
+	market_modifier = {
+		trade_category_cereals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		not_rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_meat
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 4
+
+		rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 谷物储备库
+# 提供：province: monthly_agricultural_tax, province_size_baseline_add; market: trade_category_cereals_sell_price_mult
+# 需求：trade_category_cereals -> popular_opinion_add, province_size_baseline_add
+cereal_stockpile_5 = {
+	cost_gold = regular_building_cost_tier_5
+	construction_time = construction_time_5_years
+	district_level_requirement = 4
+	can_construct = {
+	}
+	can_construct_showing_failures_only = {
+	}
+	province_modifier = {
+		monthly_agricultural_tax = normal_building_tax_tier_5
+		province_size_baseline_add = province_size_tier_5
+	}
+	market_modifier = {
+		trade_category_cereals_sell_price_mult = price_basic_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_cereals
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		not_rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_meat
+		amount = dm_half_basic_resource_need
+
+		can_be_filled_multiple_times = 5
+
+		rite_parameter = cereals_forbidden
+		modifiers = {
+			province_modifier = {
+				popular_opinion_add = regular_building_popular_opinion_tier_1
+				province_size_baseline_add = province_size_tier_1
+			}
+		}
+	}
+
+	ai_value = {
+		base = 10
+		ai_general_building_modifier = yes
+		directive_to_build_economy_modifier = yes
+		ai_economical_building_preference_modifier = yes
+		ai_income_building_modifier = yes
+		ai_urban_district_building_modifier = yes
+		ai_capital_preference_modifier = yes
+		ai_regular_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}

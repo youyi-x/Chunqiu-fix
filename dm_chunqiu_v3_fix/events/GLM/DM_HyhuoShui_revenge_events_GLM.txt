@@ -1,0 +1,402 @@
+﻿namespace = DM_hongyanhuoshui
+
+# ============================================================================
+# 红颜祸水·子嗣复仇（独立模块）
+# 只认 0013 同意废储时记录的前任继承人；红颜之子 16 岁触发。
+# 0020 成年礼 → 0021 抉择 → 0022/0024 成功 / 0026/0028 失败。
+# 弑父：0022 的“弑父”分支；0023 是赦父后的父子余波。
+# TODO（Phase 2+）：0023 暗害/二次冲突、0024 追杀/召回、流亡实际移动、0030 流亡公子。
+# 清理：删除本文件 + 同名 loc + 效果文件，并删掉 [子嗣复仇] 标记的 hook 行。
+# ============================================================================
+
+# 0020 成年礼（统治者）
+DM_hongyanhuoshui.0020 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0020_t
+	desc = DM_hongyanhuoshui.0020_d
+	theme = family
+	override_background = throne_room
+	left_portrait = {
+		character = scope:hongyan_wife
+		animation = happiness
+		camera = camera_event_left
+	}
+	right_portrait = {
+		character = scope:hongyan_son
+		animation = personality_content
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_wife
+		exists = scope:hongyan_son
+		exists = scope:hongyan_wronged
+	}
+	immediate = { }
+	# 大办成年礼，正式册立
+	option = {
+		name = DM_hongyanhuoshui.0020.a
+		set_variable = { name = dm_hongyanhuoshui_revenge_anger value = 10 }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0021 } }
+		custom_tooltip = DM_hongyanhuoshui.0020.a_tt
+	}
+	# 低调处理
+	option = {
+		name = DM_hongyanhuoshui.0020.b
+		set_variable = { name = dm_hongyanhuoshui_revenge_anger value = 0 }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0021 } }
+		custom_tooltip = DM_hongyanhuoshui.0020.b_tt
+	}
+	# 安抚被废子
+	option = {
+		name = DM_hongyanhuoshui.0020.c
+		set_variable = { name = dm_hongyanhuoshui_revenge_anger value = -10 }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0021 } }
+		custom_tooltip = DM_hongyanhuoshui.0020.c_tt
+	}
+}
+
+# 0021 被废子的抉择（前任继承人）
+DM_hongyanhuoshui.0021 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0021_t
+	desc = DM_hongyanhuoshui.0021_d
+	theme = intrigue
+	override_background = bedchamber
+	right_portrait = {
+		character = root
+		animation = personality_cynical
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_ruler
+		exists = scope:hongyan_wife
+		exists = scope:hongyan_son
+	}
+	immediate = { }
+	# 奋起反击
+	option = {
+		name = DM_hongyanhuoshui.0021.a
+		set_variable = { name = dm_hongyanhuoshui_revenge_type value = flag:fight }
+		dm_hongyanhuoshui_revenge_attempt_effect = yes
+		custom_tooltip = DM_hongyanhuoshui.0021.a_tt
+		ai_chance = {
+			base = 50
+			modifier = { add = 20 has_trait = brave }
+			modifier = { add = 15 has_trait = ambitious }
+			modifier = { add = 15 has_trait = vengeful }
+			modifier = { add = -20 has_trait = content }
+			modifier = { add = -20 has_trait = craven }
+		}
+	}
+	# 远走他乡
+	option = {
+		name = DM_hongyanhuoshui.0021.b
+		set_variable = { name = dm_hongyanhuoshui_revenge_type value = flag:flee }
+		dm_hongyanhuoshui_revenge_attempt_effect = yes
+		custom_tooltip = DM_hongyanhuoshui.0021.b_tt
+		ai_chance = {
+			base = 50
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = 15 has_trait = content }
+			modifier = { add = 10 has_trait = patient }
+			modifier = { add = -20 has_trait = brave }
+			modifier = { add = -20 has_trait = ambitious }
+		}
+	}
+}
+
+# 0022 宫变（被废子，起兵成功）
+DM_hongyanhuoshui.0022 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0022_t
+	desc = DM_hongyanhuoshui.0022_d
+	theme = war
+	override_background = throne_room
+	left_portrait = {
+		character = scope:hongyan_ruler
+		animation = fear
+		camera = camera_event_left
+	}
+	right_portrait = {
+		character = root
+		animation = rage
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_ruler
+		exists = scope:hongyan_wife
+		exists = scope:hongyan_son
+	}
+	immediate = {
+		scope:hongyan_wife = {
+			death = { killer = root death_reason = death_murder }
+		}
+		scope:hongyan_son = {
+			death = { killer = root death_reason = death_murder }
+		}
+		root = { add_kinslayer_trait_or_nothing_effect = { VICTIM = scope:hongyan_son } }
+	}
+	# 赦父：恢复继承权，父亲活着
+	option = {
+		name = DM_hongyanhuoshui.0022.a
+		root = {
+			save_scope_as = hongyan_wronged
+			remove_trait = disinherited
+		}
+		scope:hongyan_ruler = {
+			set_designated_heir = root
+			trigger_event = { id = DM_hongyanhuoshui.0023 }
+		}
+		custom_tooltip = DM_hongyanhuoshui.0022.a_tt
+		ai_chance = {
+			base = 50
+			modifier = { add = 20 has_trait = compassionate }
+			modifier = { add = 15 has_trait = just }
+			modifier = { add = 15 has_trait = content }
+			modifier = { add = -20 has_trait = vengeful }
+			modifier = { add = -20 has_trait = callous }
+			modifier = { add = -10 has_trait = ambitious }
+		}
+	}
+	# 弑父：先复位，再杀父
+	option = {
+		name = DM_hongyanhuoshui.0022.b
+		root = {
+			save_scope_as = hongyan_wronged
+			remove_trait = disinherited
+			add_kinslayer_trait_or_nothing_effect = { VICTIM = scope:hongyan_ruler }
+		}
+		scope:hongyan_ruler = {
+			set_designated_heir = root
+			death = { killer = root death_reason = death_murder }
+		}
+		custom_tooltip = DM_hongyanhuoshui.0022.b_tt
+		ai_chance = {
+			base = 50
+			modifier = { add = 20 has_trait = vengeful }
+			modifier = { add = 20 has_trait = callous }
+			modifier = { add = 15 has_trait = ambitious }
+			modifier = { add = -20 has_trait = compassionate }
+			modifier = { add = -15 has_trait = just }
+			modifier = { add = -15 has_trait = content }
+		}
+	}
+}
+
+# 0023 父子（统治者，赦父后的余波）
+DM_hongyanhuoshui.0023 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0023_t
+	desc = DM_hongyanhuoshui.0023_d
+	theme = family
+	override_background = throne_room
+	right_portrait = {
+		character = scope:hongyan_wronged
+		animation = personality_cynical
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_wronged
+	}
+	immediate = { }
+	# 接受既成事实
+	option = {
+		name = DM_hongyanhuoshui.0023.a
+	}
+	# 表面安抚，暗中报复
+	option = {
+		name = DM_hongyanhuoshui.0023.b
+		set_variable = { name = dm_hongyanhuoshui_revenge_father_grudge value = yes }
+	}
+	# 拒绝交权，二次冲突
+	option = {
+		name = DM_hongyanhuoshui.0023.c
+		set_variable = { name = dm_hongyanhuoshui_revenge_second_war value = yes }
+	}
+}
+
+# 0024 血书（统治者，出逃成功）
+DM_hongyanhuoshui.0024 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0024_t
+	desc = DM_hongyanhuoshui.0024_d
+	theme = intrigue
+	override_background = bedchamber
+	right_portrait = {
+		character = scope:hongyan_wronged
+		animation = personality_cynical
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_wronged
+		exists = scope:hongyan_wife
+		exists = scope:hongyan_son
+	}
+	immediate = {
+		scope:hongyan_wife = {
+			death = { killer = scope:hongyan_wronged death_reason = death_murder }
+		}
+		scope:hongyan_son = {
+			death = { killer = scope:hongyan_wronged death_reason = death_murder }
+		}
+		scope:hongyan_wronged = { add_kinslayer_trait_or_nothing_effect = { VICTIM = scope:hongyan_son } }
+	}
+	# 追杀
+	option = {
+		name = DM_hongyanhuoshui.0024.a
+		set_variable = { name = dm_hongyanhuoshui_revenge_hunt value = yes }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0025 } }
+	}
+	# 召回
+	option = {
+		name = DM_hongyanhuoshui.0024.b
+		set_variable = { name = dm_hongyanhuoshui_revenge_recall value = yes }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0025 } }
+	}
+	# 放任
+	option = {
+		name = DM_hongyanhuoshui.0024.c
+		set_variable = { name = dm_hongyanhuoshui_revenge_ignore value = yes }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0025 } }
+	}
+}
+
+# 0025 亡命（被废子，出逃成功）
+DM_hongyanhuoshui.0025 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0025_t
+	desc = DM_hongyanhuoshui.0025_d
+	theme = travel
+	override_background = corridor_day
+	right_portrait = {
+		character = root
+		animation = worry
+		camera = camera_event_right
+	}
+	trigger = {
+		is_alive = yes
+	}
+	immediate = { }
+	# 远走天涯
+	option = {
+		name = DM_hongyanhuoshui.0025.a
+	}
+}
+
+# 0026 平叛（统治者，起兵失败）
+DM_hongyanhuoshui.0026 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0026_t
+	desc = DM_hongyanhuoshui.0026_d
+	theme = war
+	override_background = throne_room
+	right_portrait = {
+		character = scope:hongyan_wronged
+		animation = fear
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_wronged
+	}
+	immediate = { }
+	# 处死
+	option = {
+		name = DM_hongyanhuoshui.0026.a
+		scope:hongyan_wronged = {
+			death = { killer = root death_reason = death_execution }
+		}
+	}
+	# 监禁
+	option = {
+		name = DM_hongyanhuoshui.0026.b
+		imprison = { target = scope:hongyan_wronged type = dungeon }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0027 } }
+	}
+	# 流放（Phase 1：只标记流放，实际移动待补）
+	option = {
+		name = DM_hongyanhuoshui.0026.c
+		set_variable = { name = dm_hongyanhuoshui_revenge_exiled value = yes }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0027 } }
+	}
+}
+
+# 0027 败亡（被废子，起兵失败）
+DM_hongyanhuoshui.0027 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0027_t
+	desc = DM_hongyanhuoshui.0027_d
+	theme = family
+	override_background = dungeon
+	right_portrait = {
+		character = root
+		animation = sadness
+		camera = camera_event_right
+	}
+	trigger = {
+		is_alive = yes
+	}
+	immediate = { }
+	# 成王败寇
+	option = {
+		name = DM_hongyanhuoshui.0027.a
+	}
+}
+
+# 0028 天罗地网（统治者，出逃失败）
+DM_hongyanhuoshui.0028 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0028_t
+	desc = DM_hongyanhuoshui.0028_d
+	theme = intrigue
+	override_background = throne_room
+	right_portrait = {
+		character = scope:hongyan_wronged
+		animation = fear
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_wronged
+	}
+	immediate = { }
+	# 处死
+	option = {
+		name = DM_hongyanhuoshui.0028.a
+		scope:hongyan_wronged = {
+			death = { killer = root death_reason = death_execution }
+		}
+	}
+	# 监禁
+	option = {
+		name = DM_hongyanhuoshui.0028.b
+		imprison = { target = scope:hongyan_wronged type = dungeon }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0029 } }
+	}
+	# 流放（Phase 1：只标记流放，实际移动待补）
+	option = {
+		name = DM_hongyanhuoshui.0028.c
+		set_variable = { name = dm_hongyanhuoshui_revenge_exiled value = yes }
+		scope:hongyan_wronged = { trigger_event = { id = DM_hongyanhuoshui.0029 } }
+	}
+}
+
+# 0029 末路（被废子，出逃失败）
+DM_hongyanhuoshui.0029 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0029_t
+	desc = DM_hongyanhuoshui.0029_d
+	theme = family
+	override_background = dungeon
+	right_portrait = {
+		character = root
+		animation = sadness
+		camera = camera_event_right
+	}
+	trigger = {
+		is_alive = yes
+	}
+	immediate = { }
+	# 末路
+	option = {
+		name = DM_hongyanhuoshui.0029.a
+	}
+}

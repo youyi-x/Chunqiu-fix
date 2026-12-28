@@ -1,0 +1,657 @@
+﻿# ============================================================
+# 部落臣服战争目标
+# 用途：让目标整个国家臣服，成为进攻方的附庸
+# ============================================================
+tribal_subjugation_cb = {
+	icon = vassalization          # 战争目标图标：附庸化
+	group = subjugation           # 战争目标分类：臣服类
+	ai_only_against_neighbors = yes  # AI 只会对相邻国家的最高领主发动此战争（性能优化，邻居判定开销大）
+	
+	# 战争分数权重
+	attacker_score_from_occupation_scale = 150   # 进攻方占领土地获得的战争分数倍率
+	attacker_score_from_battles_scale = 150      # 进攻方打赢战斗获得的战争分数倍率
+	defender_score_from_battles_scale = 150      # 防守方打赢战斗获得的战争分数倍率
+
+	# ============================================================
+	# 谁可以使用此 CB（进攻方资格判定）
+	# ============================================================
+	allowed_for_character = {
+		always = no 
+		#OR = {
+		#	government_has_flag = government_is_tribal   # 1. 部落制政体
+		#	AND = {                                       # 2. 是本信仰的宗教领袖且拥有"世俗之主"教义（ temporal head ）
+		#		faith.religious_head = this
+		#		faith = { has_doctrine = doctrine_temporal_head }
+		#	}
+		#	faith = {                                     # 3. 信仰拥有"东方敌意"教义（印度教/佛教系臣服）
+		#		has_doctrine = eastern_hostility_doctrine
+		#	}
+		#	house ?= {                                    # 4. 家族拥有 subjugations_expanded 变量（FP3 哈里发家族扩展臣服）
+		#		has_variable = subjugations_expanded
+		#	}
+		#}
+		#NOR = {
+		#	government_has_flag = government_is_landless_adventurer  # 无地冒险者不能使用
+		#	AND = { # FP3：拥有 subjugations_expanded 的"复兴哈里发"家族可无视行政制限制
+		#		government_allows = administrative        # 行政制政体默认不能用
+		#		NOT = {
+		#			house ?= {
+		#				has_variable = subjugations_expanded
+		#			}
+		#		}
+		#	}
+		#}
+	}
+	
+	# ============================================================
+	# 下方注释说明 Root 与作用域：
+	# Root 是被宣战的目标头衔
+	# scope:attacker 是进攻方
+	# scope:defender 是防守方
+	# ============================================================
+
+	# ============================================================
+	# 对目标资格的"显示判定"（无论是否真正满足，都在UI上显示原因）
+	# ============================================================
+	allowed_against_character_display_regardless = {
+		tgp_japan_offensive_wars_ban_trigger = yes   # TGP日本模组：禁止进攻性战争的触发器（兼容第三方mod）
+		scope:attacker = {
+			trigger_if = {
+				# 伊斯兰哈里发家族（subjugations_expanded）对穆斯林开战：无额外门槛
+				limit = {
+					faith.religion = religion:islam_religion
+					house ?= {
+						house_head = scope:attacker
+						has_variable = subjugations_expanded
+					}
+					scope:defender.faith.religion = religion:islam_religion
+				}
+			}
+			trigger_else = {
+				trigger_if = {
+					# 分支1：部落对部落 —— 按威望等级判定
+					limit = {
+						government_has_flag = government_is_tribal
+						scope:defender = {
+							government_has_flag = government_is_tribal
+						}
+					}
+					trigger_if = {
+						# 有文化传统"降低威望等级要求"时：威望等级 ≥ 1
+						limit = {
+							culture = {
+								has_cultural_parameter = cb_lower_prestige_level_requirement
+							}
+						}
+						prestige_level >= 1
+					}
+					trigger_else = {
+						prestige_level >= 2          # 否则威望等级 ≥ 2
+					}
+				}
+				trigger_else_if = {
+					# 分支2：世俗宗教领袖臣服同信仰者 —— 按虔诚等级判定
+					limit = {
+						faith.religious_head = scope:attacker
+						exists = scope:defender.faith.religious_head
+						scope:defender.faith.religious_head = scope:attacker.faith.religious_head
+						scope:attacker.faith = { has_doctrine = doctrine_temporal_head }
+					}
+					trigger_if = {
+						# 有降低虔诚要求的文化参数，或FP2伊比利亚斗争敌意奖励家族修正：虔诚 ≥ 2
+						limit = {
+							OR = {
+								culture = {
+									has_cultural_parameter = cb_lower_piety_level_requirement
+								}
+								AND = {
+									house ?= {
+										OR = {
+											has_house_modifier = fp2_struggle_hostility_house_faith_modifier
+											has_house_modifier = fp2_struggle_hostility_house_combined_modifier
+										}
+									}
+								}
+							}
+						}
+						piety_level >= 2
+					}
+					trigger_else = {
+						piety_level >= 3             # 否则虔诚等级 ≥ 3
+					}
+				}
+				trigger_else = {
+					# 分支3：其他情况（氏族制/一般情况）—— 按威望等级判定
+					trigger_if = {
+						# 氏族制 + 家族关系"敌对" + 降低威望要求文化：威望 ≥ 2
+						limit = {
+							government_has_flag = government_is_clan
+							house ?= {
+								has_house_unity_stage = antagonistic
+							}
+							culture = {
+								has_cultural_parameter = cb_lower_prestige_level_requirement
+							}
+						}
+						prestige_level >= 2
+					}
+					trigger_else_if = {
+						# 氏族制+敌对家族，或有降低威望要求文化：威望 ≥ 3
+						limit = {
+							OR = {
+								AND = {
+									government_has_flag = government_is_clan
+									house ?= {
+										has_house_unity_stage = antagonistic
+									}
+								}
+								culture = {
+									has_cultural_parameter = cb_lower_prestige_level_requirement
+								}
+							}
+						}
+						prestige_level >= 3
+					}
+					trigger_else = {
+						prestige_level >= 4          # 否则威望等级 ≥ 4（要求最高）
+					}
+				}
+				# 每个角色一生只能发动一次臣服战争（此处为UI显示用判定）
+				#custom_description = {
+				#	text = has_used_lifetime_subjugation
+				#	subject = scope:attacker
+				#	NOT = {
+				#		scope:attacker = {
+				#			has_character_flag = used_lifetime_subjugation
+				#		}
+				#	}
+				#}
+			}
+		}
+	}
+	
+	# ============================================================
+	# 对目标资格的实际判定（决定能否真正宣战）
+	# ============================================================
+	allowed_against_character = {
+		scope:attacker = {
+			OR = {
+				AND = { # 部落臣服：双方都是部落制
+					OR = {
+						government_has_flag = government_is_tribal
+						government_has_flag = government_is_nomadic
+					}
+					scope:defender = {
+						OR = {
+							government_has_flag = government_is_tribal
+							government_has_flag = government_is_nomadic
+						}
+					}
+				}
+
+				AND = { # 印度臣服：双方信仰都有"东方敌意"教义
+					faith = {
+						has_doctrine = eastern_hostility_doctrine
+					}
+					scope:defender = {
+						faith = {
+							has_doctrine = eastern_hostility_doctrine
+						}
+					}
+				}
+				AND = { # FP3 哈里发臣服：进攻方是拥有扩展变量的穆斯林家族族长，目标也是穆斯林
+					faith.religion = religion:islam_religion
+					house ?= {
+						house_head = scope:attacker
+						has_variable = subjugations_expanded
+					}
+					scope:defender.faith.religion = religion:islam_religion
+				}
+			}
+		}
+		
+		scope:defender = {
+			top_liege = this   # 防守方必须是独立统治者（最高领主是自己）
+			trigger_if = {
+				# 玩家需手动检查是否与目标相邻（AI已被 ai_only_against_neighbors 预过滤）
+				limit = { scope:attacker = { is_ai = no } }
+				scope:attacker = {
+					any_neighboring_top_liege_realm_owner = {
+						this = scope:defender
+					}
+				}
+			}
+			NOR = { # 不能臣服：骑士团、信仰领袖本人
+				any_held_title = {
+					is_holy_order = yes
+				}
+				AND = {
+					exists = faith.religious_head
+					faith.religious_head = root   # root = 目标头衔持有者相关判定
+				}
+			}
+		}
+	}
+	
+	# ============================================================
+	# 宣战花费
+	# ============================================================
+	cost = {
+		prestige = {
+			value = tribal_subjugation_cb_prestige_cost  # 威望花费（脚本常量定义）
+			multiply = common_cb_prestige_cost_multiplier
+		}
+		piety = {
+			value = 0
+			# 若进攻方本人是宗教领袖且攻打同信仰者，额外支付 1000 虔诚基础费
+			if = {
+				limit = {
+					scope:attacker.faith.religious_head = scope:attacker
+					scope:defender.faith = scope:attacker.faith
+				}
+				add = {
+					value = 1000
+					desc = CB_BASE_COST
+				}
+			}
+			add = common_cb_impious_piety_cost           # 通用"不虔"附加虔诚费用
+			multiply = common_cb_piety_cost_multiplier   # 通用虔诚费用倍率
+			# FP3：哈里发折扣
+			if = {
+				limit = {
+					scope:attacker = {
+						always = no        # 进攻方持有逊尼派哈里发头衔
+						# 直接检查斗争对象，因为 e_arabia 可能不在斗争范围内
+						struggle:persian_struggle ?= { has_struggle_phase_parameter = fp3_caliph_gets_cheaper_subjugation_cb }
+					}
+				}
+				multiply = {
+					value = fp3_caliph_gets_cheaper_subjugation_cb_actual_value  # 折扣系数（脚本常量）
+					desc = CB_STRUGGLE_PHASE_DISCOUNT
+				}
+			}
+		}
+	}
+	
+	# ============================================================
+	# 战争失效条件
+	# ============================================================
+	should_invalidate = {
+		scope:defender = {
+			top_liege != this   # 防守方不再是独立统治者（如战争期间获得了领主）则失效
+		}
+	}
+	
+	on_invalidated_desc = msg_subjugation_war_invalidated_message   # 失效提示信息
+	
+	# ============================================================
+	# 战争失效时的处理
+	# ============================================================
+	on_invalidated = {
+		scope:attacker = {
+			if = {
+				limit = {
+					is_alive = yes
+				}
+				remove_character_flag = used_lifetime_subjugation # 战争失效后允许再次尝试（退还"一生一次"资格）
+				add_prestige_no_experience = tribal_subjugation_cb_prestige_cost  # 退还威望花费
+			}
+		}
+	}
+
+	# ============================================================
+	# 宣战时触发
+	# ============================================================
+	on_declaration = {
+		on_declared_war = yes   # 执行通用宣战效果（仇恨、联盟召集等）
+		scope:attacker = {
+			add_character_flag = used_lifetime_subjugation   # 标记已使用"一生一次"臣服机会
+		}
+	}	
+
+	# ============================================================
+	# 胜利结果描述文本
+	# ============================================================
+	on_victory_desc = {
+		first_valid = {
+			# 目标头衔等级低于进攻方：目标成为附庸
+			triggered_desc = {
+				trigger = { scope:defender.primary_title.tier < scope:attacker.primary_title.tier }
+				desc = {
+					first_valid = {
+						triggered_desc = {
+							trigger = { scope:attacker = { is_local_player = yes } }
+							desc = vassalization_cb_victory_desc_attacker
+						}
+						triggered_desc = {
+							trigger = { scope:defender = { is_local_player = yes } }
+							desc = vassalization_cb_victory_desc_defender
+						}
+						desc = vassalization_cb_victory_desc
+					}
+				}
+			}
+			# 同级或更高级：进攻方夺取目标全部最高级头衔
+			desc = {			
+				first_valid = {
+					triggered_desc = {
+						trigger = { scope:attacker = { is_local_player = yes } }
+						desc = tribal_subjugation_cb_victory_desc_equal_tier_attacker
+					}
+					triggered_desc = {
+						trigger = { scope:defender = { is_local_player = yes } }
+						desc = tribal_subjugation_cb_victory_desc_equal_tier_defender
+					}
+					desc = tribal_subjugation_cb_victory_desc_equal_tier
+				}
+			}
+		}
+		# 附加警告：同级情况下可能吞并对方
+		#triggered_desc = {
+		#	trigger = { scope:attacker = { is_local_player = yes } }
+		#	desc = subjugation_war_warning_desc
+		#}
+	}
+	
+	# ============================================================
+	# 胜利效果
+	# ============================================================
+	on_victory = {
+		scope:attacker = { show_pow_release_message_effect = yes }   # 释放战俘消息
+		
+		# 正统性增益（进攻方胜利）
+		add_legitimacy_attacker_victory_effect = yes
+
+		# EP2：以弱胜强（对更高等级敌人获胜）获得伟业荣光
+		scope:attacker = { accolade_attacker_war_end_glory_gain_high_effect = yes }
+		
+		# 创建头衔/附庸变更上下文，类型为"宣誓效忠"
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+			add_claim_on_loss = no   # 失去头衔者不获得宣称
+		}
+		
+		if = {
+			# 情况1：目标头衔等级更低 → 目标直接成为进攻方附庸（保留领地）
+			limit = {
+				scope:defender.primary_title.tier < scope:attacker.primary_title.tier
+			}
+			scope:defender = {
+				change_liege = {
+					liege = scope:attacker
+					change = scope:change
+				}
+			}
+		}
+		else = {
+			# 情况2：同级或更高 → 进攻方夺取目标的全部同级头衔
+			scope:defender = {
+				every_held_title = {
+					if = {
+						# 与目标主头衔同级的头衔 → 转移给进攻方
+						limit = {
+							tier = scope:defender.primary_title.tier
+						}
+						change_title_holder = {
+							holder = scope:attacker
+							change = scope:change
+						}
+					}
+					else_if = {
+						# 记录次级头衔中等级最高者为 secondary_title
+						limit = {
+							OR = {
+								NOT = { exists = scope:secondary_title }
+								tier > scope:secondary_title.tier
+							}
+						}
+						save_temporary_scope_as = secondary_title
+					}
+				}
+			}
+			
+			# 等级 >= secondary_title 的附庸转移给进攻方（相当于继承其下级封臣）
+			scope:defender = {
+				if = {
+					limit = {
+						exists = scope:secondary_title
+					}
+					every_vassal = {
+						limit = {
+							primary_title.tier >= scope:secondary_title.tier
+							NOT = {
+								primary_title.tier = tier_barony
+							}
+						}
+						change_liege = {
+							liege = scope:attacker
+							change = scope:change
+						}
+					}
+				}
+			}
+			
+			# 目标本人也成为进攻方附庸
+			scope:defender = {
+				change_liege = {
+					liege = scope:attacker
+					change = scope:change
+				}
+			}
+		}
+		
+		# 提交所有头衔与附庸变更
+		resolve_title_and_vassal_change = scope:change
+		
+		
+		# 进攻方获得大量威望经验
+		scope:attacker = {
+			add_prestige_experience = {
+				value = major_prestige_value
+			}
+		}
+
+		# 防守方损失大量威望
+		scope:defender = {
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# 双方盟友根据战争参与度获得声望奖励
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+		
+		# 建立停战协定
+		add_truce_attacker_victory_effect = yes
+
+		# FP1：记录征服胜利，供石碑纪念（如适用）
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes }
+
+		# EP3：记录军事援助/参战契约的金币收益与战争贡献门槛
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		# 曼荼罗制度（AGOT/东南亚mod）：根据敕令增减虔诚/奉献
+		mandala_war_victory_effects = yes
+	}
+
+	# ============================================================
+	# 白和结果描述文本
+	# ============================================================
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = tribal_subjugation_cb_white_peace_desc_defender
+			}
+			desc = tribal_subjugation_cb_white_peace_desc
+		}
+	}
+	
+	# ============================================================
+	# 白和效果
+	# ============================================================
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		# EP2 伟业荣光：进攻方勉强及格（低），防守方表现不错（中）
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+		scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
+
+		# 进攻方损失中等威望
+		scope:attacker = {
+			add_prestige = {
+				value = medium_prestige_value
+				multiply = -1.0
+			}
+			stress_impact = {
+				ambitious = medium_stress_impact_gain   # "雄心勃勃"特质增加压力
+				arrogant = medium_stress_impact_gain    # "傲慢"特质增加压力
+			}
+		}
+
+		# 双方盟友获得中等声望
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # 白和中不重要，双方倍率相同
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		# 防守方"傲慢"特质增加压力
+		scope:defender = {
+			stress_impact = {
+				arrogant = medium_stress_impact_gain
+			}
+		}
+		
+		# 建立白和停战协定
+		add_truce_white_peace_effect = yes
+
+		# EP3：雇佣兵/参战契约结算
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	# ============================================================
+	# 战败结果描述文本
+	# ============================================================
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = tribal_subjugation_cb_white_peace_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes   # 进攻方属于某个针对目标的派系
+					}
+				}
+				desc = tribal_subjugation_cb_defeat_desc_attacker
+			}
+			desc = tribal_subjugation_cb_white_peace_desc
+		}
+	}
+	
+	# ============================================================
+	# 战败效果
+	# ============================================================
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		
+		# 正统性损失（进攻方战败）
+		add_legitimacy_attacker_defeat_effect = yes
+
+		scope:defender = { 
+			mandala_peacemaker_perk_serenity_effect = yes   # 曼荼罗"和平缔造者"技能镇静效果
+			# EP2：防守方以弱胜强（对更高等级敌人获胜）获得高伟业荣光
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			# 防守方获得中等威望
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+		
+		# 进攻方支付短期金币赔款并损失大量威望
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# 防守方盟友根据参与度获得声望
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+		
+		scope:attacker = {
+			save_temporary_scope_as = loser
+		}
+		
+		# 建立停战协定
+		add_truce_attacker_defeat_effect = yes
+		
+		# 进攻方非战争不满度损失（发动侵略战争失败的惩罚）
+		on_lost_aggression_war_discontent_loss = yes
+
+		# EP3：雇佣兵结算
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		# 曼荼罗战败效果
+		mandala_war_defeat_effects = yes
+	}
+	
+	# ============================================================
+	# 战争继承设置
+	# ============================================================
+	on_primary_attacker_death = inherit   # 进攻方主帅死亡：战争由继承人继承
+	on_primary_defender_death = inherit   # 防守方主帅死亡：战争由继承人继承
+	
+	attacker_allies_inherit = yes   # 进攻方盟友在主帅死后继续参战
+	defender_allies_inherit = yes   # 防守方盟友在主帅死后继续参战
+	
+	# ============================================================
+	# 界面与命名
+	# ============================================================
+	war_name = "SUBJUGATION_WAR_NAME"            # 战争名称本地化键
+	war_name_base = "SUBJUGATION_WAR_NAME_BASE"  # 战争名称基础本地化键
+	cb_name = "SUBJUGATION_CB_NAME"              # CB名称本地化键
+	interface_priority = 59                      # 界面显示优先级
+	
+	# ============================================================
+	# 战争分数参数
+	# ============================================================
+	ticking_war_score_targets_entire_realm = yes   # 时间累积战争分数针对整个国家
+	max_defender_score_from_occupation = 150       # 防守方占领土地的战争分数上限
+	max_attacker_score_from_occupation = 150       # 进攻方占领土地的战争分数上限
+	attacker_ticking_warscore = 0                  # 进攻方无时间累积战争分数
+	attacker_wargoal_percentage = 0.8              # 达到80%战争分数即可强制达成战争目标
+	
+	# ============================================================
+	# AI 参数
+	# ============================================================
+	max_ai_diplo_distance_to_title = 500   # AI 考虑宣战的最大外交距离
+
+	# AI 使用此 CB 的倾向倍率
+	ai_score_mult = {
+		value = 1
+		add = frankokratia_leader_protection_value # 向后取整归0。对法兰克利亚领袖宣战可能破坏整个机制（agot mod相关）
+	}
+}

@@ -1,0 +1,1632 @@
+﻿DM_mieguo_cb = {	#灭国之战
+	icon = celestial                                  # CB 图标：天命图标
+	group = celestial                                 # CB 分组：天命组
+
+	combine_into_one = yes                            # 允许将多个同 CB 战争合并为一场大战争
+	should_show_war_goal_subview = yes                # 显示战争目标子面板
+	mutually_exclusive_titles = { always = yes }      # 一次只能选一个目标头衔
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	allowed_for_character = {                         # 【进攻方使用权限】什么人可以发起该 CB
+		situation:dynastic_cycle ?= { situation_current_phase = DM_situation_dynastic_cycle_phase_LiBengLeHuai }
+		highest_held_title_tier >= tier_kingdom          # 使用者最高头衔不低于王爵
+
+	}
+
+	allowed_against_character = {                     # 【防守方限制】可以对什么样的人物开战
+		highest_held_title_tier >= tier_kingdom          # 目标最高头衔不低于王爵
+		# [DM 2026-11-06] 君权闸：与原版 crown_authority_2/3 同构（硬条件版）
+		# 独立君主 / 契约豁免 / 授权通道放行；CA3 封臣禁战，CA2 禁攻同僚
+		custom_tooltip = {
+			text = DM_CROWN_AUTHORITY_WAR_BLOCKED_TT
+			trigger_if = {
+				limit = { exists = scope:attacker  exists = scope:defender }
+				DM_crown_authority_allows_war_trigger = {
+					ATTACKER = scope:attacker
+					DEFENDER = scope:defender
+				}
+			}
+		}
+	}
+
+	target_titles = all
+	target_title_tier = kingdom                       # 战争目标头衔：王国级
+	valid_to_start = {                                # 目标法理之内，防守方一系须据有两块以上伯爵领
+		scope:target = {
+			is_noble_family_title = no
+			any_in_de_jure_hierarchy = {
+				continue = { tier > tier_county }
+				count >= 2
+				tier = tier_county
+				holder ?= {
+					OR = {
+						this = scope:defender
+						is_vassal_or_below_of = scope:defender
+					}
+				}
+			}
+		}
+	}
+	ignore_effect = change_title_holder               # 忽略原生 change_title_holder，改用自定义胜利逻辑
+	ai_only_against_neighbors = yes                   # AI 仅对邻邦发动该 CB
+
+	should_invalidate = {                             # CB 自动失效条件（暂无，保持空块）
+	}
+
+	on_invalidated = {
+	}
+
+	on_invalidated_desc = msg_religious_war_invalidation_region_message # CB 失效提示文本
+
+	cost = {
+		prestige = {
+			value = 600
+			desc = CB_BASE_COST
+			multiply = common_cb_prestige_cost_multiplier
+			add = {
+				value = 25
+				multiply = scope:defender.sub_realm_size
+				desc = CB_SIZE_OF_TARGET_REALM_COST
+				max = 1000
+			}
+		}
+		gold = {
+			value = 500
+			desc = CB_BASE_COST
+			add = {
+				value = 25
+				multiply = scope:defender.sub_realm_size
+				desc = CB_SIZE_OF_TARGET_REALM_COST
+				max = 1000
+			}
+			# 【对 AI 减负】AI 只按三成付；必须放在最后，否则折不到上面的规模加价
+			if = {
+				limit = { scope:attacker = { is_ai = yes } }
+				multiply = 0.3
+			}
+			multiply = common_cb_cost_multiplier
+		}
+		piety = {
+			value = 300                              # 已上调
+			desc = CB_BASE_COST
+			add = {
+				value = 10
+				multiply = scope:defender.sub_realm_size
+				desc = CB_SIZE_OF_TARGET_REALM_COST
+				max = 400
+			}
+			multiply = common_cb_piety_cost_multiplier
+		}
+	}
+
+
+	on_declaration = {                                # 宣战触发
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {                               # 战争胜利描述文本
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = DM_MIEGUO_CB_VICTORY_DESC_ATTACKER
+			}
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = DM_MIEGUO_CB_VICTORY_DESC_DEFENDER
+			}
+			desc = DM_MIEGUO_CB_VICTORY_DESC
+		}
+	}
+
+	on_victory = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		DM_histoty_war_effect = yes                      # MOD 自订：写入战争史
+
+		# 先记下其国号，便于事后废除（转移之后防守方可能已无主头衔）
+		scope:defender.primary_title = { save_scope_as = mieguo_title }
+
+		add_legitimacy_attacker_victory_effect = yes     # 正统度
+		scope:attacker = { accolade_attacker_war_end_glory_gain_high_effect = yes } # 灭国，取高档勋誉荣耀
+
+		create_title_and_vassal_change = {
+			type = conquest                     # 变更模式：征服（不再沿用 conquest_holy_war）
+			save_scope_as = change              # 本次变更会话存入 scope:change
+			add_claim_on_loss = no              # 亡国不生成宣称：国既灭，不复其社稷
+		}
+
+		# EP3：败方若为游侠，给出提示
+		scope:defender = { ep3_war_loss_adventurer_tt_effect = yes }
+
+		# ① 收集（先只登记不转移）：目标法理之内的地，最深下挖到伯爵领（男爵领由 take_baronies 一并夺取）
+		every_in_list = {
+			list = target_titles
+			custom_tooltip = CONQUEST_CB_TITLE
+			every_in_de_jure_hierarchy = {
+				continue = {
+					tier > tier_county
+				}
+				limit = {
+					exists = holder
+					holder = {                      # 只夺防守方及其封臣之地
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+				add_to_temporary_list = titles_taken
+			}
+		}
+
+		# ② 收集（先只登记不转移）：防守方全境——本人名下与全体封臣名下，
+		#    不论这些地是否在目标法理之内，一并登记，务求拔得一干二净
+		scope:defender = {
+			every_held_title = {
+				limit = {
+					tier >= tier_county
+					is_landless_type_title = no
+					is_noble_family_title = no
+				}
+				add_to_temporary_list = titles_taken
+			}
+			every_sub_realm_title = {
+				limit = {
+					tier >= tier_county
+					is_landless_type_title = no
+					is_noble_family_title = no
+				}
+				add_to_temporary_list = titles_taken
+			}
+		}
+
+		# ③ 统一转移：全部直归攻方，男爵领一并夺取，无人转为封臣
+		every_in_list = {
+			list = titles_taken
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+
+		# ④ 补漏：转移完毕后再扫一遍，仍有防守方一系所据者尽数拔除
+		every_in_list = {
+			list = target_titles
+			every_in_de_jure_hierarchy = {
+				continue = { tier > tier_county }
+				limit = {
+					exists = holder
+					holder = {
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+				add_to_temporary_list = titles_stragglers
+			}
+		}
+		scope:defender = {
+			every_held_title = {
+				limit = {
+					tier >= tier_county
+					is_landless_type_title = no
+					is_noble_family_title = no
+				}
+				add_to_temporary_list = titles_stragglers
+			}
+			every_sub_realm_title = {
+				limit = {
+					tier >= tier_county
+					is_landless_type_title = no
+					is_noble_family_title = no
+				}
+				add_to_temporary_list = titles_stragglers
+			}
+		}
+		every_in_list = {
+			list = titles_stragglers
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change   # 所有转移（含补漏）登记完毕，一次性落地
+
+		# ⑤ 国除：防守方已无寸土、无封臣 → 废其国号（法理不动，只销毁头衔本体）
+		if = {
+			limit = {
+				exists = scope:mieguo_title
+				scope:defender = {
+					is_landed = no
+					NOT = { any_vassal = { always = yes } }
+				}
+			}
+			scope:mieguo_title.holder = { destroy_title = scope:mieguo_title }
+		}
+
+		# 攻方威望经验：灭人之国，取大量威望
+		every_in_list = {
+			list = target_titles
+			scope:attacker = {
+				add_prestige_experience = major_prestige_value
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {    # 盟友按战争贡献结算名望
+			WINNER = scope:attacker
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		# 战利：威望与金帛归攻方（add_prestige / add_gold 仅作用于人物作用域）
+		scope:attacker = {
+			add_prestige = 200
+			add_gold = 200
+		}
+
+		add_truce_attacker_victory_effect = yes                     # 停战协定
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes } # FP1 记录征服胜利，用于碑刻
+		laamp_as_mercenary_payout_tooltip_effect = yes              # EP3 雇佣兵报酬 tooltip
+		mandala_war_victory_effects = yes
+	}
+
+	on_white_peace_desc = {                                        # 和谈文本
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = DM_MIEGUO_CB_WHITE_PEACE_DESC_DEFENDER
+			}
+			desc = DM_MIEGUO_CB_WHITE_PEACE_DESC
+		}
+	}
+
+	on_white_peace = {                                             # ✅无条件和谈逻辑
+		scope:attacker = { show_pow_release_message_effect = yes }
+		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
+
+		scope:attacker = {                                         # 攻击者损失威望
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {              # 盟友名望结算
+			WINNER = scope:attacker
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_white_peace_effect = yes                         # 和谈停战
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_defeat_desc = {                                             # 攻击者战败描述文本
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = DM_MIEGUO_CB_DEFEAT_DESC_DEFENDER
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = DM_MIEGUO_CB_DEFEAT_DESC_ATTACKER
+			}
+			desc = DM_MIEGUO_CB_DEFEAT_DESC
+		}
+	}
+
+	on_defeat = {                                                  # ✅攻击者战败逻辑
+		scope:attacker = { show_pow_release_message_effect = yes }
+		add_legitimacy_attacker_defeat_effect = yes                # 攻击者战败损失正统度
+
+		scope:defender = {
+			mandala_peacemaker_perk_serenity_effect = yes
+			accolade_defender_war_end_glory_gain_high_effect = yes  # 防守方大量勋誉荣耀
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = major_prestige_value
+			}
+		}
+
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 3 }   # 支付战争赔款
+			add_prestige = {                                         # 大额威望损失
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {              # 盟友名望结算
+			WINNER = scope:defender
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_attacker_defeat_effect = yes                     # 战败停战
+		scope:attacker = { save_temporary_scope_as = loser }
+		on_lost_aggression_war_discontent_loss = yes               # 进攻方战败国内不满
+		laamp_as_mercenary_payout_tooltip_effect = yes
+		mandala_war_defeat_effects = yes
+	}
+
+	transfer_behavior = transfer                                   # 战争目标转移方式：transfer
+	on_primary_attacker_death = inherit                            # 主攻方死亡，战争继承给继承人
+	on_primary_defender_death = inherit                            # 主守方死亡，战争继承给继承人
+	attacker_allies_inherit = yes                                  # 攻方盟友随继承保留
+	defender_allies_inherit = yes                                  # 守方盟友随继承保留
+
+	war_name = "DM_MIEGUO_CB_WAR_NAME"                 # 进行中战争显示名称
+	war_name_base = "DM_MIEGUO_CB_WAR_NAME_BASE"       # 历史记录战争名称
+	cb_name = "DM_MIEGUO_CB_NAME"                      # CB 显示名称
+
+	interface_priority = 120                                       # UI 优先级
+
+	use_de_jure_wargoal_only = yes                                 # 仅使用法理战争目标
+	attacker_wargoal_percentage = 0.5                              # 攻方需要 50% 战争分达成目标
+	defender_ticking_warscore = 0.05                               # 防守方每周期涨战争分
+	attacker_ticking_warscore = 0.05                               # 进攻方每周期涨战争分
+	defender_ticking_warscore_delay = { months = 24 }              # 防守方战争分 24 个月后才开始计时
+
+	max_defender_score_from_battles = 100                          # 战斗得分上限
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_occupation = 150                       # 占领得分上限
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+
+	ai_score_mult = {
+		value = 10                                                 # 默认：不倾向使用
+	}
+}
+
+dm_domination_cb = {#称王战争
+	icon = county_conquest_cb
+	group = event
+
+	should_show_war_goal_subview = yes
+
+	allowed_for_character = {
+		always = no
+		always = no
+	}
+
+	ignore_effect = change_title_holder
+	target_titles = all
+	use_de_jure_wargoal_only = yes
+	target_de_jure_regions_above = yes
+	white_peace_possible = no
+	
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+	imprisonment_by_attacker_give_war_score = no
+
+	ai_score_mult = {
+		value = 1
+	}
+
+	on_invalidated_desc = msg_county_conquest_war_invalidated_message
+
+	cost = {
+		prestige = {
+			value = 50
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_conquest_cb_victory_desc_attacker
+			}
+			desc = county_conquest_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		if = {
+            limit = { exists = title:e_zhoutianzi.holder }
+            title:e_zhoutianzi.holder.faith = {
+                change_fervor = { value = -30 desc = dm_domination_cb }
+            }
+        }
+		scope:attacker = { show_pow_release_message_effect = yes }
+		if = {
+            limit = { exists = scope:attacker.primary_title }
+            scope:attacker = {
+                if = {
+                    limit = { is_alive = yes has_dlc_feature = legends }
+                    gain_heroic_legend_seed_tooltip_effect = yes
+                    hidden_effect = {
+                        create_legend_seed = {
+                			type = heroic
+                			quality = famed
+                			chronicle = new_title
+                			properties = {
+                				title = scope:attacker.primary_title
+                				founder = scope:attacker
+                			}
+                		}
+                    }
+                }
+            }
+        }
+		every_player = {
+            send_interface_toast = {
+                type = event_religious_bad_with_text
+                title = DM_lizhi_liyuebenghuai_toast_t
+                desc = DM_lizhi_liyuebenghuai_toast_d
+            }
+        }
+		DM_cycle_libengyuehuai_effect = yes
+		# Legitimacy
+		add_legitimacy_attacker_victory_effect = yes
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		every_in_list = {
+			list = target_titles
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		scope:war = {
+			every_war_defender = {
+				custom = every_defender
+				limit = {
+					OR = {
+						government_has_flag = government_is_nomadic
+						government_has_flag = government_is_herder
+					}
+				}
+				if = {
+					limit = {
+						exists = this.confederation
+					}
+					confederation = { remove_confederation_member = prev }
+				}
+
+				if = { # This if/else exists for localization purposes, since it could be parsed before the war starts
+					limit = { exists = root.war }
+					start_tributary_from_war_effect = {
+						TRIBUTARY = this
+						SUZERAIN = scope:attacker
+						WAR = root.war
+					}
+				}
+				else = {
+					start_tributary_interaction_effect = {
+						TRIBUTARY = this
+						SUZERAIN = scope:attacker
+					}
+				}
+
+				add_opinion = {
+					modifier = crushed_opponent_opinion
+					target = scope:attacker
+					opinion = 15
+				}
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		# Truce
+		add_truce_attacker_victory_effect = yes
+
+		# FP1: note the victory for future memorialisation via stele (if applicable).
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes }
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_white_peace_desc_defender
+			}
+			
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_defeat_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_conquest_cb_defeat_desc_attacker
+			}
+			desc = county_conquest_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		
+		# Legitimacy
+		add_legitimacy_attacker_defeat_effect = yes
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 2
+			}
+			add_prestige = medium_prestige_loss
+			add_dread = -50
+			# 称王战争败绩：三十年内不得再行僭越称王
+			add_character_flag = { flag = dm_chengwang_war_defeat_cd years = 30 }
+		}
+
+		scope:defender = { 
+			mandala_peacemaker_perk_serenity_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_attacker_defeat_effect = yes
+
+		scope:attacker = {
+			save_temporary_scope_as = loser
+		}
+		on_lost_aggression_war_discontent_loss = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "DOMINATION_WAR_WAR_NAME"
+	war_name_base = "DOMINATION_WAR_WAR_NAME_BASE"
+	cb_name = "DOMINATION_WAR_CB_NAME"
+
+	interface_priority = 75
+
+	attacker_wargoal_percentage = 1.5
+	
+	max_defender_score_from_battles = 150
+	max_attacker_score_from_battles = 150
+	
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	defender_ticking_warscore = 0.05
+}
+
+
+
+dm_subjugation_cb = {#征服独立公国
+	icon = vassalization
+	group = subjugation
+	ai_only_against_neighbors = yes
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	allowed_for_character = {
+		scope:attacker = {
+			primary_title.tier >= tier_kingdom
+		}
+	}
+
+	allowed_for_character_display_regardless = {
+		trigger_if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}
+			prestige_level > -1
+		}
+		custom_tooltip = {
+			text = struggle_involvement_cb_check_failure
+			struggle_blocks_invasion_conquest_cb_trigger = yes
+		}
+	}
+
+	allowed_against_character = {
+		scope:defender = {
+			is_independent_ruler = yes
+			primary_title.tier < tier_kingdom
+			is_landed = yes
+			character_is_land_realm_neighbor = scope:attacker
+		}
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			add = {
+				value = 50
+				desc = CB_BASE_COST
+			}
+			multiply = common_cb_cost_multiplier
+		}
+		prestige = {
+			value = 0
+			add = {
+				value = 50
+				desc = CB_BASE_COST
+			}
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	should_invalidate = {
+		scope:defender = {
+			top_liege != this
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_invalidated_desc = msg_subjugation_war_invalidated_message
+
+	on_invalidated = {
+		scope:attacker = {
+			if = {
+				limit = {
+					is_alive = yes
+				}
+				add_prestige_no_experience = 50
+				add_gold = 50
+			}
+		}
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender.primary_title.tier < scope:attacker.primary_title.tier }
+				desc = {
+					first_valid = {
+						triggered_desc = {
+							trigger = { scope:attacker = { is_local_player = yes } }
+							desc = vassalization_cb_victory_desc_attacker
+						}
+						triggered_desc = {
+							trigger = { scope:defender = { is_local_player = yes } }
+							desc = vassalization_cb_victory_desc_defender
+						}
+						desc = vassalization_cb_victory_desc
+					}
+				}
+			}
+			desc = {
+				first_valid = {
+					triggered_desc = {
+						trigger = { scope:attacker = { is_local_player = yes } }
+						desc = tribal_subjugation_cb_victory_desc_equal_tier_attacker
+					}
+					triggered_desc = {
+						trigger = { scope:defender = { is_local_player = yes } }
+						desc = tribal_subjugation_cb_victory_desc_equal_tier_defender
+					}
+					desc = tribal_subjugation_cb_victory_desc_equal_tier
+				}
+			}
+		}
+	}
+
+	on_victory = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		add_legitimacy_attacker_victory_effect = yes
+
+		scope:attacker = { accolade_attacker_war_end_glory_gain_high_effect = yes }
+		create_title_and_vassal_change = {
+			type = swear_fealty
+			save_scope_as = change
+			add_claim_on_loss = no
+		}
+
+		scope:defender = {
+			primary_title = {
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:change
+				}
+			}
+		}
+
+		
+		scope:defender = {
+			change_liege = {
+				liege = scope:attacker
+				change = scope:change
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		scope:attacker = {
+			add_prestige_experience = {
+				value = major_prestige_value
+			}
+		}
+
+		scope:defender = {
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = tribal_subjugation_cb_white_peace_desc_defender
+			}
+			desc = tribal_subjugation_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+		scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
+
+		scope:attacker = {
+			add_prestige = {
+				value = medium_prestige_value
+				multiply = -1.0
+			}
+			stress_impact = {
+				ambitious = medium_stress_impact_gain
+				arrogant = medium_stress_impact_gain
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		scope:defender = {
+			stress_impact = {
+				arrogant = medium_stress_impact_gain
+			}
+		}
+
+		add_truce_white_peace_effect = yes
+
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = tribal_subjugation_cb_white_peace_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = tribal_subjugation_cb_defeat_desc_attacker
+			}
+			desc = tribal_subjugation_cb_white_peace_desc
+		}
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		add_legitimacy_attacker_defeat_effect = yes
+
+		scope:defender = {
+			mandala_peacemaker_perk_serenity_effect = yes
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		scope:attacker = {
+			save_temporary_scope_as = loser
+		}
+
+		add_truce_attacker_defeat_effect = yes
+
+		on_lost_aggression_war_discontent_loss = yes
+
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		mandala_war_defeat_effects = yes
+	}
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "DM_SUBJUGATION_WAR_NAME"
+	war_name_base = "DM_SUBJUGATION_WAR_NAME_BASE"
+	cb_name = "DM_SUBJUGATION_CB_NAME"
+	interface_priority = 79
+
+	ticking_war_score_targets_entire_realm = yes
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+	attacker_ticking_warscore = 0
+	attacker_wargoal_percentage = 0.8
+
+	max_ai_diplo_distance_to_title = 500
+
+	ai_score_mult = {
+		value = 100
+	}
+}
+
+
+DM_xingmiejijue_cb = { #兴灭继絶
+	icon = celestial
+	group = celestial
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+	allowed_for_character = {
+		NOT = { situation:dynastic_cycle ?= { situation_current_phase = DM_situation_dynastic_cycle_phase_LiBengLeHuai } }
+		scope:attacker = {
+			primary_title.tier >= tier_kingdom
+			NOT = {
+				government_has_flag = government_is_landless_adventurer
+			}
+		}
+	}
+
+	allowed_for_character_display_regardless = {
+		house = { NOT = { has_house_modifier = dm_Jianyue_house_modifier } }
+		trigger_if = {
+			limit = {
+				highest_held_title_tier = tier_kingdom
+			}
+			prestige_level > -1
+		}
+		custom_tooltip = {
+			text = struggle_involvement_cb_check_failure
+			struggle_blocks_invasion_conquest_cb_trigger = yes
+		}
+	}
+	allowed_against_character = {
+		primary_title.tier = tier_kingdom
+			is_landed = yes
+			house = { has_house_modifier = dm_Jianyue_house_modifier  }
+		# [DM 2026-11-06] 君权闸（与灭国之战同口径）
+		custom_tooltip = {
+			text = DM_CROWN_AUTHORITY_WAR_BLOCKED_TT
+			trigger_if = {
+				limit = { exists = scope:attacker  exists = scope:defender }
+				DM_crown_authority_allows_war_trigger = {
+					ATTACKER = scope:attacker
+					DEFENDER = scope:defender
+				}
+			}
+		}
+	}
+	
+	target_titles = neighbor_land_or_water
+	target_title_tier = all
+	ignore_effect = change_title_holder
+	ai_only_against_neighbors = yes
+	ai_score_mult = {
+		value = 100
+	}
+
+	valid_to_start = {
+		scope:target = {
+			tier = tier_duchy
+		}
+		scope:target = {
+			is_noble_family_title = no
+			any_in_de_jure_hierarchy = {
+				continue = { tier > tier_county }
+				count >= 2
+				tier = tier_county
+				holder ?= {
+					OR = {
+						this = scope:defender
+						is_vassal_or_below_of = scope:defender
+					}
+				}
+			}
+		}
+	}
+
+	should_invalidate = {
+		NOT = {
+			any_in_list = {
+				list = target_titles
+				any_in_de_jure_hierarchy = {
+					tier = tier_county
+					holder = {
+						target_is_same_character_or_above = scope:defender
+					}
+				}
+			}
+		}
+	}
+
+	on_invalidated_desc = msg_religious_war_invalidation_region_message
+
+	on_invalidated = {
+	}
+
+	cost = {
+		prestige = {
+			value = 0
+			add = {
+				value = 100
+				desc = CB_BASE_COST
+			}
+			multiply = common_cb_prestige_cost_multiplier
+		}
+		gold = {
+			value = 0
+			add = {
+				value = 100
+				desc = CB_BASE_COST
+			}
+			multiply = common_cb_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+
+		on_declared_war = yes
+	}
+
+	on_victory_desc = DM_xingmiejijue_cb_victory_desc
+
+	on_victory = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		
+		# Legitimacy
+		add_legitimacy_attacker_victory_effect = yes
+		scope:defender = {
+			primary_title = { save_scope_as = title }
+		}
+		scope:attacker = { trigger_event = DM_lizhi_event.3001 }
+		
+		#EP2 accolade glory gain for winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = religious_cb_ally_prestige_duchy
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		# Piety Progress for the Attacker
+		every_in_list = {
+			list = target_titles
+				scope:attacker = {
+				add_piety_experience = {
+					add = religious_cb_piety_gain_duchy
+					if = {
+						limit = {
+							scope:attacker.faith = {
+								has_doctrine_parameter = bonus_holy_war_piety_active
+							}
+						}
+						multiply = 1.5
+					}
+				}
+			}
+		}
+
+		# Truce
+		add_truce_attacker_victory_effect = yes
+
+		# FP1: note the victory for future memorialisation via stele (if applicable).
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes }
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		mandala_war_victory_effects = yes
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_white_peace_desc_defender
+			}
+			desc = county_conquest_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		# Prestige loss for the attacker
+
+		#EP2 accolade glory gain for doing pretty good against higher ranked enemy
+		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
+
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # not impactful as the scale are identical
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_white_peace_effect = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_defeat_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_conquest_cb_defeat_desc_attacker
+			}
+			desc = county_conquest_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+		
+		# Legitimacy
+		add_legitimacy_attacker_defeat_effect = yes
+
+		scope:defender = { 
+			mandala_peacemaker_perk_serenity_effect = yes
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_med_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = major_prestige_value
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_attacker_defeat_effect = yes
+
+		scope:attacker = {
+			save_temporary_scope_as = loser
+		}
+		on_lost_aggression_war_discontent_loss = yes
+
+		# EP3: note gold gained from military assistance/join war contracts and their war contribution threshold
+		laamp_as_mercenary_payout_tooltip_effect = yes
+
+		#Mandalas gain or lose piety/devotion depending on Decree
+		mandala_war_defeat_effects = yes
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = invalidate
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+
+	war_name = DM_xingmiejijue_cb_war_name
+	war_name_base = DM_xingmiejijue_cb_war_name_base
+	cb_name = DM_xingmiejijue_cb_name
+	
+	interface_priority = 150
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+	white_peace_possible = no                              # 不允许手动白和
+	
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+}
+
+DM_tuotu_cb = {	#拓土攘夷
+	icon = county_expansion
+	group = celestial
+
+	combine_into_one = yes                            # 多个同 CB 目标合并为一场战争
+	should_show_war_goal_subview = yes                # 显示战争目标子面板
+	mutually_exclusive_titles = { always = yes }      # 一次只能选一个目标头衔
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	# 谁能用：主头衔须为王国级及以上，且政体为封建行政制
+	allowed_for_character = {
+		exists = scope:attacker.primary_title
+		scope:attacker.primary_title.tier >= tier_kingdom
+		scope:attacker = {
+			has_government = feudal_admin_government
+		}
+	}
+
+	# 能用谁身上：陆上接壤的部落或游牧之君，且不得攻自己的封君或同宗之臣
+	allowed_against_character = {
+		scope:defender = {
+			OR = {
+				has_government = tribal_government     # 部落制
+				has_government = nomad_government      # 游牧制
+			}
+		}
+		scope:attacker = {
+			ALL_FALSE = {
+				top_liege = scope:defender.top_liege
+				liege = scope:defender
+			}
+			# [DM-PATCH] 只允许陆上接壤：character_is_land_realm_neighbor 是引擎内置的陆地
+			# 接壤判定，排除跨海/跨海峡；且不再分人类/AI，一律适用（原写法含跨海且只约束人类）
+			character_is_land_realm_neighbor = scope:defender
+		}
+	}
+
+	target_titles = all
+	target_title_tier = duchy                         # 战争目标头衔：公国级
+	target_de_jure_regions_above = yes                # 允许选取高于伯爵级的法理区域作为目标
+	ignore_effect = change_title_holder               # 忽略原生 change_title_holder，改用自定义胜利逻辑
+	ai_only_against_neighbors = yes
+
+	# 目标限定：公国级头衔，且防守方仍为部落或游牧之君
+	valid_to_start = {
+		scope:target = {
+			tier = tier_duchy
+			is_landless_type_title = no
+			scope:defender = {
+				OR = {
+					has_government = tribal_government
+					has_government = nomad_government
+				}
+			}
+		}
+	}
+
+	# 目标已不在防守方手中 → 战争作废
+	should_invalidate = {
+		NOT = {
+			any_in_list = {
+				list = target_titles
+				any_in_de_jure_hierarchy = {
+					tier = tier_county
+					holder = {
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_invalidated = {
+	}
+
+	cost = {
+		prestige = {
+			value = 0
+			add = {
+				value = 70
+				desc = CB_BASE_COST
+			}
+			# 【玩家梯度加价】威望 + 防御者领地规模 × 15
+			if = {
+				limit = { scope:attacker = { is_ai = no } }
+				add = {
+					desc = CB_SIZE_OF_TARGET_REALM_COST
+					scope:defender = {
+						every_sub_realm_county = {
+							add = { value = 15 }
+						}
+					}
+				}
+			}
+			max = 200
+			multiply = common_cb_prestige_cost_multiplier
+		}
+		gold = {
+			value = 0
+			add = {
+				value = 70
+				desc = CB_BASE_COST
+			}
+			# 【玩家梯度加价】金币 + 防御者领地规模 × 15
+			if = {
+				limit = { scope:attacker = { is_ai = no } }
+				add = {
+					desc = CB_SIZE_OF_TARGET_REALM_COST
+					scope:defender = {
+						every_sub_realm_county = {
+							add = { value = 15 }
+						}
+					}
+				}
+			}
+			max = 200
+			multiply = common_cb_cost_multiplier
+		}
+		# 【玩家梯度加价】虔诚 + 防御者领地规模 × 15
+		piety = {
+			value = 0
+			if = {
+				limit = { scope:attacker = { is_ai = no } }
+				add = {
+					desc = CB_SIZE_OF_TARGET_REALM_COST
+					scope:defender = {
+						every_sub_realm_county = {
+							add = { value = 15 }
+						}
+					}
+				}
+			}
+			max = 100
+			multiply = common_cb_piety_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = DM_TUOTU_CB_VICTORY_DESC_ATTACKER
+			}
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = DM_TUOTU_CB_VICTORY_DESC_DEFENDER
+			}
+			desc = DM_TUOTU_CB_VICTORY_DESC
+		}
+	}
+
+	on_victory = {
+		scope:attacker = {
+			show_pow_release_message_effect = yes
+		}
+
+		# 正统度
+		add_legitimacy_attacker_victory_effect = yes
+
+		# EP2 勋誉称号荣耀获取（公国级，较王国级低一档）
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest                     # 变更模式：征服，处理封臣归顺与头衔标记
+			save_scope_as = change              # 本次变更会话存入 scope:change
+			add_claim_on_loss = no              # 失地者不生成宣称：既逐其众，不复其地
+		}
+
+		# EP3：败方若为游侠，给出提示
+		scope:defender = { ep3_war_loss_adventurer_tt_effect = yes }
+
+		# 尽夺其地：所选公国法理之下，凡防守方及其封臣所据之头衔一并收归攻方，不留封臣
+		every_in_list = {
+			list = target_titles
+			custom_tooltip = CONQUEST_CB_TITLE
+			every_in_de_jure_hierarchy = {
+				continue = {
+					tier > tier_county                  # 向法理下层深挖，止于伯爵领（男爵领由 take_baronies 一并夺取）
+				}
+				limit = {
+					exists = holder
+					holder = {                          # 只夺防守方及其封臣之地
+						OR = {
+							this = scope:defender
+							target_is_liege_or_above = scope:defender
+						}
+					}
+				}
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:change
+					take_baronies = yes                  # 男爵领随伯爵领一并夺取，不另立封臣
+				}
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change   # 一次性落地全部头衔与封臣变更
+
+		# 法理不变：不改写所取公国的法理宗主，仅夺取头衔本身
+		# （若要并入我疆法理，可在此加 set_de_jure_liege_title = scope:attacker.primary_title，
+		#   并注意公国的法理上级须为王国级）
+
+		# 攻方威望经验：取人公国，取小量威望
+		every_in_list = {
+			list = target_titles
+			scope:attacker = {
+				add_prestige_experience = minor_prestige_value
+			}
+		}
+
+		# 盟友按战争贡献结算名望
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		# 战利：威望与金帛归攻方（add_prestige / add_gold 仅作用于人物作用域）
+		scope:attacker = {
+			add_prestige = 100
+			add_gold = 100
+		}
+
+		add_truce_attacker_victory_effect = yes                     # 停战协定
+
+		scope:attacker = { fp1_remember_recent_conquest_victory_effect = yes } # FP1 记录征服胜利，用于碑刻
+		laamp_as_mercenary_payout_tooltip_effect = yes              # EP3 雇佣兵报酬 tooltip
+		mandala_war_victory_effects = yes
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = DM_TUOTU_CB_WHITE_PEACE_DESC_DEFENDER
+			}
+			desc = DM_TUOTU_CB_WHITE_PEACE_DESC
+		}
+	}
+
+	on_white_peace = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
+
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_white_peace_effect = yes
+		laamp_as_mercenary_payout_tooltip_effect = yes
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = DM_TUOTU_CB_DEFEAT_DESC_DEFENDER
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = DM_TUOTU_CB_DEFEAT_DESC_ATTACKER
+			}
+			desc = DM_TUOTU_CB_DEFEAT_DESC
+		}
+	}
+
+	on_defeat = {
+		scope:attacker = { show_pow_release_message_effect = yes }
+
+		add_legitimacy_attacker_defeat_effect = yes              # 攻方战败折损正统
+
+		scope:defender = {
+			mandala_peacemaker_perk_serenity_effect = yes
+			accolade_defender_war_end_glory_gain_med_effect = yes
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = minor_prestige_value
+			}
+		}
+
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = { GOLD_VALUE = 2 }   # 战争赔款
+			add_prestige = {
+				value = medium_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		add_truce_attacker_defeat_effect = yes
+
+		scope:attacker = { save_temporary_scope_as = loser }
+		on_lost_aggression_war_discontent_loss = yes              # 攻方战败，国人不满
+
+		laamp_as_mercenary_payout_tooltip_effect = yes
+		mandala_war_defeat_effects = yes
+	}
+
+	on_invalidated_desc = msg_county_conquest_war_invalidated_message
+
+	transfer_behavior = transfer
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "DM_TUOTU_CB_WAR_NAME"
+	war_name_base = "DM_TUOTU_CB_WAR_NAME_BASE"
+	cb_name = "DM_TUOTU_CB_NAME"
+
+	interface_priority = 110                                     # 略低于讨伐西戎（120）
+
+	use_de_jure_wargoal_only = yes
+	attacker_wargoal_percentage = 0.5
+	defender_ticking_warscore = 0.05
+	attacker_ticking_warscore = 0.05
+	defender_ticking_warscore_delay = { months = 24 }
+
+	max_defender_score_from_battles = 100
+	max_attacker_score_from_battles = 100
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+
+	ai_score_mult = {
+		value = 300
+	}
+}

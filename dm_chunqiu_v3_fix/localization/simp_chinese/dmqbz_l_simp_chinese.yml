@@ -1,0 +1,864 @@
+﻿l_simp_chinese:
+
+ # 魏武卒革新
+ dmqbz_innovation_weiwuzu:0 "魏武卒"
+ dmqbz_innovation_weiwuzu_desc:0 "魏文侯任用李悝变法、吴起为将，行「武卒制」：以严格标准考选士卒，中试者免除全家徭役、赐予田宅。所募之卒衣三属之甲，操十二石之弩，负矢五十，置戈其上，冠胄带剑，赢三日之粮，日中而趋百里，是战国精锐之最。"
+
+ # 魏武卒剑盾士
+
+ # 魏武卒弩射士
+
+ # 魏武卒戈戟士
+
+ # 齐技击革新
+ dmqbz_innovation_qijiji:0 "齐技击"
+ dmqbz_innovation_qijiji_desc:0 "齐桓公任管仲为相，作内政而寄军令：制国为二十一乡，工商之乡六、士乡十五。士乡之人，五家为轨，十轨为里，四里为连，十连为乡，五乡一帅，故万人为一军。择其勇力之民，教以击刺之术，是谓技击之士。"
+
+ # 技击之士
+
+ # 秦锐士革新
+ dmqbz_innovation_qinruishi:0 "秦锐士"
+ dmqbz_innovation_qinruishi_desc:0 "秦孝公纳商鞅之法，废井田、开阡陌、奖军功，行什伍连坐。募国之勇士为锐士，衣三属之甲，持长戟劲弩，赏罚明而令行禁止。故曰：齐之技击，不可以遇魏氏之武卒；魏氏之武卒，不可以遇秦之锐士。"
+
+ # 秦锐士甲卒
+
+ # 秦锐士发弩卒
+
+ # 秦锐士陷卒
+
+ # 研习兵种革新（决议）
+ dmqbz_learn_maa_innovations_decision:0 "研习兵种革新"
+ dmqbz_learn_maa_innovations_decision_desc:0 "召集国中巧匠与老卒，研习魏武卒之制、齐技击之法、秦锐士之规、赵边骑之术，将四国强兵之制纳入本国军制。"
+ dmqbz_learn_maa_innovations_decision_tooltip:0 "授予本国文化四条兵种革新"
+ dmqbz_learn_maa_innovations_decision_confirm:0 "研习兵种革新"
+ dmqbz_learn_maa_innovations_decision_effect_tt:0 "获得革新：#P 魏武卒#!、#P 齐技击#!、#P 秦锐士#!、#P 赵边骑#!"
+
+ # 革新解锁提示（custom 键，动态取兵士名）
+ dmqbz_unlock_weiwuzu_infantry:0 "可将 [GetMaA('dmqbz_weiwuzu_infantry').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_weiwuzu_crossbow:0 "可将 [GetMaA('dmqbz_weiwuzu_crossbow').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_weiwuzu_halberd:0 "可将 [GetMaA('dmqbz_weiwuzu_halberd').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_qijiji:0 "可将 [GetMaA('dmqbz_qijiji').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_qinruishi_infantry:0 "可将 [GetMaA('dmqbz_qinruishi_infantry').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_qinruishi_crossbow:0 "可将 [GetMaA('dmqbz_qinruishi_crossbow').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_qinruishi_halberd:0 "可将 [GetMaA('dmqbz_qinruishi_halberd').GetName] 招募为 [men_at_arms|E]"
+
+ # 赵边骑革新
+ dmqbz_innovation_zhaobianqi:0 "赵边骑"
+ dmqbz_innovation_zhaobianqi_desc:0 "赵武灵王北略中山之地，西至河，登黄华之上，召楼缓谋曰：「吾欲胡服。」遂变服骑射，以教百姓。北破林胡、楼烦，西抑强秦，拓地千里，赵为强国。"
+
+ # 赵边骑选骑
+
+ # 赵边骑彀骑
+
+ # 赵边骑解锁提示
+ dmqbz_unlock_zhaobianqi_rider:0 "可将 [GetMaA('dmqbz_zhaobianqi_rider').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_zhaobianqi_horse_archer:0 "可将 [GetMaA('dmqbz_zhaobianqi_horse_archer').GetName] 招募为 [men_at_arms|E]"
+
+ # 申息之师步卒
+
+ # 申息之师战车
+
+ # 若敖氏私卒
+
+ # 荆楚战法革新
+ dmqbz_innovation_chuzhanfa:0 "荆楚战法"
+ dmqbz_innovation_chuzhanfa_desc:0 "楚之军制，王族为军，公族为卒。役徒供力役，徒兵任近战，乘广为王之亲卫，分左右二广，迭为启闭。荆楚之法，进退有节，是以楚师虽屡挫而能复振。"
+
+ # 楚人役徒
+
+ # 楚人徒兵
+
+ # 楚王师乘广
+
+ # 荆楚战法解锁提示
+ dmqbz_unlock_churenyitu:0 "可将 [GetMaA('dmqbz_churen_yitu').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_churentubing:0 "可将 [GetMaA('dmqbz_churen_tubing').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_chuwangshi_chengguang:0 "王国级别以上的统治者可将 [GetMaA('dmqbz_chuwangshi_chengguang').GetName] 招募为 [men_at_arms|E]"
+
+ # 周天子虎贲
+
+ # 周天子旅贲
+
+ # 重建周六师和殷八师（修正）
+ dmqbz_rebuilt_zhou_armies_modifier:0 "重建的周六师和殷八师"
+ dmqbz_rebuilt_zhou_armies_modifier_desc:0 "周六师、殷八师既复，西土东都皆有常备之军。甲兵既足，戎车既备，王师可以东征西讨，天下诸侯莫敢不服。"
+
+ # 重建周六师和殷八师（决议）
+ dmqbz_rebuild_zhou_armies_decision:0 "重建周六师和殷八师"
+ dmqbz_rebuild_zhou_armies_decision_desc:0 "昔我周室既克殷，置六师于西土，设八师于殷墟，以为王畿之藩屏。成康之世，西六师与殷八师并峙，东征则奄、薄姑以平，南伐则淮夷、鄂侯以服，此周道所以盛也。\n\n今王室东迁，六师、八师之名虽存，其实已亡。戎车不修，甲士不练，诸侯朝聘之礼渐废，夷狄侵轶之患日闻。若不早图，将何以守先王之业、镇抚四方？\n\n宜征成周之赋，选练国中之众，复立六师、八师之制。西以拱卫宗周，东以弹压殷土，此诚中兴之基业也。"
+ dmqbz_rebuild_zhou_armies_decision_tooltip:0 "重建周六师和殷八师，恢复王室常备军"
+ dmqbz_rebuild_zhou_armies_decision_confirm:0 "重建六师八师"
+ dmqbz_rebuild_zhou_armies_decision_effect_tt:0 "获得修正：#P 重建的周六师和殷八师#!"
+
+ # 吴越战法（革新）
+ dmqbz_innovation_wuyuezhanfa:0 "吴越战法"
+ dmqbz_innovation_wuyuezhanfa_desc:0 "吴越之地，水行而山处，以船为车，以楫为马。习流者，习水战之卒也；死士者，吴之敢死之士；君子者，越之精锐六千也。"
+
+ # 吴越习流
+
+ # 吴死士
+
+ # 越君子
+
+ # 吴越战法解锁提示（custom 键，动态取兵士名）
+ dmqbz_unlock_wuyue_xiliu:0 "可将 [GetMaA('dmqbz_wuyue_xiliu').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_wu_sishi:0 "吴国头衔持有者可将 [GetMaA('dmqbz_wu_sishi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_yue_junzi:0 "越国头衔持有者可将 [GetMaA('dmqbz_yue_junzi').GetName] 招募为 [men_at_arms|E]"
+
+ # 齐人舟师
+
+ # 齐人甲士
+
+ # 齐三军（革新）
+ dmqbz_innovation_qisanjun:0 "齐三军"
+ dmqbz_innovation_qisanjun_desc:0 "管仲作内政而寄军令，三分齐国以为三军。择其贤民，使为里君；乡有行伍卒长，则其制令，且以田猎因以赏罚，则百姓通于军事矣。"
+
+ # 鲁作丘甲（革新）
+ dmqbz_innovation_zuoqiujia:0 "鲁作丘甲"
+ dmqbz_innovation_zuoqiujia_desc:0 "鲁成公元年，为齐难故，作丘甲。使丘出甲，按丘甸之制征赋，以厚其军实。"
+
+ # 公输班技艺（革新）
+ dmqbz_innovation_gongshuban:0 "公输班技艺"
+ dmqbz_innovation_gongshuban_desc:0 "公输班，鲁之巧人也。为楚造云梯之械，设机巧，善攻取。其术传于鲁，攻城之具益精。"
+
+ # 三军改制（修正）
+ dmqbz_sanjun_gaizhi_modifier:0 "三军改制"
+ dmqbz_sanjun_gaizhi_modifier_desc:0 "三军之制已立，甲兵之费有节，国中丁壮皆入行伍。"
+
+ # 齐国军改（决议）
+ dmqbz_qi_jungai_decision:0 "齐国军改"
+ dmqbz_qi_jungai_decision_desc:0 "齐国之军，自桓公以来因循旧制。今当更定三军之制，使甲兵有节、赋敛有度。"
+ dmqbz_qi_jungai_decision_tooltip:0 "传统的军制已经落后了，我们应当改革我们的军队"
+ dmqbz_qi_jungai_decision_confirm:0 "改革军制"
+ dmqbz_qi_jungai_decision_effect_tt:0 "齐文化获得革新#P 齐三军#!；获得修正#P 三军改制#!（持续 #P 10#! 年）"
+
+ # 实施作丘甲之法（决议）
+ dmqbz_lu_zuoqiujia_decision:0 "实施作丘甲之法"
+ dmqbz_lu_zuoqiujia_decision_desc:0 "鲁国地薄兵寡，外患日迫。当效成公作丘甲之制，按丘甸征赋，以厚军实。"
+ dmqbz_lu_zuoqiujia_decision_tooltip:0 "外敌的威胁近在咫尺，我们应当做好御敌准备"
+ dmqbz_lu_zuoqiujia_decision_confirm:0 "实施变法"
+
+ # 齐三军 / 公输班技艺 解锁提示
+ dmqbz_unlock_qi_zhoushi:0 "可将 [GetMaA('dmqbz_qi_zhoushi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_qi_jiashi:0 "可将 [GetMaA('dmqbz_qi_jiashi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_gongshuban:0 "攻城武器兵士招募花费 #P -20%#!，军团规模上限 #P +2#!，围城 #P +20%#!"
+
+ # ================================================================
+ # 触发器 / 脚本值 展示键（修复决议 tooltip 显示原始键名的紫色文字）
+ # culture_this_equal 由引擎为 culture = { this = culture:X } 自动生成的展示键
+ # ================================================================
+ culture_this_equal:0 "文化符合要求"
+ current_military_strength:0 "当前军事实力"
+
+ # 齐三军 / 鲁作丘甲 的效果展示文本（character_modifier 自动显示）
+ # 注：公输班技艺有专门的 siege_weapon_* 词条，原版会自动生成效果行，无需展示键
+ dmqbz_innovation_qisanjun_modifier_desc:0 "兵士军团数量上限 #P +1#!，兵士军团规模上限 #P +1#!"
+
+ # 兵士军团数量（决议条件展示键）
+ maa_regiments_count:0 "兵士军团数量"
+ maa_regiments_max_count:0 "兵士军团数量上限"
+ MAA_REGIMENTS_COUNT:0 "兵士军团数量"
+ MAA_REGIMENTS_MAX_COUNT:0 "兵士军团数量上限"
+ CURRENT_MILITARY_STRENGTH:0 "当前军事实力"
+
+ # 晋人卒伍
+
+ # 晋人甲士
+
+ # 晋战法（革新）
+ dmqbz_innovation_jinzhanfa:0 "晋战法"
+ dmqbz_innovation_jinzhanfa_desc:0 "晋居太行之险，四邻戎狄。甲士有限而疆土日广，故广征庶人为卒伍，以充行伍。君上亲临战阵，则士卒争先；举国之众尽为兵，则虽以小国，亦足以拒强邻。"
+
+ # 魏舒方阵（革新）
+ dmqbz_innovation_weishufangzhen:0 "魏舒方阵"
+ dmqbz_innovation_weishufangzhen_desc:0 "魏舒毁车为行，以步卒代车战。去战车之繁费，增步卒之行列，长枪重甲相错成阵，专克戎狄之骑。自是大原之役，晋师能却群狄而不败。"
+
+ # 毁车为行（决议）
+ dmqbz_jin_huicheweixing_decision:0 "毁车为行"
+ dmqbz_jin_huicheweixing_decision_desc:0 "晋人恃车战以御戎狄，然太原之地，沟壑险阻，车不得驰。魏舒尝毁车为行，以步卒代车战，卒败群狄。今戎狄环伺，若仍拘于车战之旧，是坐以待毙也。"
+ dmqbz_jin_huicheweixing_decision_tooltip:0 "毁弃战车，改行步阵，以步卒代车战"
+ dmqbz_jin_huicheweixing_decision_confirm:0 "毁车为行"
+
+ # 晋战法解锁提示
+ dmqbz_unlock_jin_zuwu:0 "可将 [GetMaA('dmqbz_jin_zuwu').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_jin_jiashi:0 "可将 [GetMaA('dmqbz_jin_jiashi').GetName] 招募为 [men_at_arms|E]"
+
+ # ================================================================
+ # 触发器展示键补充（修复紫色 "no localization" 提示）
+ # always 由引擎生成（"always = no" 的展示键），原版无词条
+ # ================================================================
+
+ # 决议一次性旗标（否则 UI 显示裸 key）
+ dmqbz_rebuilt_zhou_armies_flag:0 "已重建周六师和殷八师"
+ dmqbz_qi_jungai_flag:0 "已推行齐国军改"
+ dmqbz_lu_zuoqiujia_flag:0 "已实施作丘甲之法"
+
+ # 秦王决议链旗标（否则条件文本显示裸 key）
+ dmqbz_qin_ruishi_flag:0 "已简练秦之锐士"
+ dmqbz_dangping_xirong_done_flag:0 "已荡平西戎"
+ dmqbz_dongwang_haojing_done_flag:0 "已入觐周天子"
+ dmqbz_move_capital_done_flag:0 "已迁都咸阳"
+ dmqbz_conquer_bashu_done_flag:0 "已征服巴蜀"
+ dmqbz_self_crown_done_flag:0 "已自立为王"
+
+ # 决议「获得革新」提示（替代裸 add_innovation 展示）
+ dmqbz_qi_jungai_innovation_tt:0 "齐文化获得革新 #P 齐三军#!"
+ dmqbz_lu_zuoqiujia_innovation_tt:0 "鲁文化获得革新 #P 鲁作丘甲#!"
+ dmqbz_jin_huicheweixing_innovation_tt:0 "晋文化获得革新 #P 魏舒方阵#!"
+
+ # ================================================================
+ # 战车兵概念键（DM_zhanchebing 已在 common/game_concepts/ 注册为
+ #  parent = men_at_arms 的兵种类概念，与引擎 12 个基础兵种同机制）
+ # 战车兵概念键：已由补充包 DB 的百科总表 game_concepts/DM_concepts_military_l_simp_chinese.yml
+ #   （【DM_SG_game】节）提供
+ # ================================================================
+
+ # ================================================================
+ # 触发器展示键（消除紫色 "no localization" / "BUG" 提示）
+ # ================================================================
+ # 决议时代条件用（custom_tooltip 文本）
+ dmqbz_culture_era_2nd_tt:0 "本文化的时代已达到西周或更晚"
+ dmqbz_culture_era_3rd_tt:0 "本文化的时代已达到春秋或更晚"
+
+ # 引擎组合键：can_progress = { always = no } 的展示键（原版无）
+
+ # 重建周六师和殷八师 决议新增条件的展示键
+ # monthly_income 未在 trigger_localization 注册，用 custom_tooltip 提供文本
+ dmqbz_monthly_income_20_tt:0 "每月收入超过 #P 20#! 金币"
+ dmqbz_sub_realm_income_30_tt:0 "领地规模大于 #P 30#!"
+
+ # ================================================================
+ # Qin warfare (qin zhanfa): 1 innovation + 2 decisions
+ # ================================================================
+ dmqbz_innovation_hulangzhishi:0 "虎狼之师"
+ dmqbz_innovation_hulangzhishi_desc:0 "秦人尚首功，赏罚明而甲兵利。虎狼之师者，非徒恃勇也，盖以法驭众、以功励士，故士卒争赴死地而不可当。"
+
+ # 决议一的显示类效果
+
+ dmqbz_qin_ruishi_decision:0 "锐士之制"
+ dmqbz_ruishi_need_dangping_tt:0 "须已完成「荡平西戎」决议"
+ dmqbz_ruishi_need_movecapital_tt:0 "须已完成「迁都咸阳」决议"
+ dmqbz_ruishi_need_bashu_tt:0 "须已完成「征服巴蜀」决议"
+ dmqbz_qin_ruishi_decision_desc:0 "荀卿论兵，谓齐之技击不可以遇魏氏之武卒，魏氏之武卒不可以遇秦之锐士。秦之所以然者，功赏相长、什伍相保也。今宜因旧制而益修之，使关中精卒皆为天下所指。"
+ dmqbz_qin_ruishi_decision_tooltip:0 "简练国中锐士，行秦之军制"
+ dmqbz_qin_ruishi_decision_confirm:0 "简练锐士"
+
+ dmqbz_qin_ruishi_innovation_tt:0 "秦文化获得革新 #P 秦锐士#!"
+
+ # 西土之君 决议奖励的两个修正
+ dmqbz_ziliweiwang_modifier:0 "自立为王"
+ dmqbz_ziliweiwang_modifier_desc:0 "你不待天子之命而自正名号。周室虽衰，礼法尚存，此举在守礼者眼中无异于僭越。"
+ dmqbz_yiwuliguo_modifier:0 "以武立国"
+ dmqbz_yiwuliguo_modifier_desc:0 "国以战立，士以功显。举国上下皆以军功相高，尚武者翕然归心。"
+
+ # 周天子对僭越称王者的恶感
+ dmqbz_usurper_of_the_zhou_opinion:0 "僭号称王"
+
+ # ================================================================
+ # 秦王决议链（草稿：秦王.txt）—— 决议1 荡平西戎
+ # ================================================================
+ dmqbz_qin_once_only_tt:0 "此事尚未办过（仅可执行一次）"
+ dmqbz_dangping_xirong_decision:0 "荡平西戎"
+ dmqbz_dangping_xirong_decision_desc:0 "秦伯受命于周室，为西垂大夫，本以藩屏西土为职。然绵诸、绲戎之属，世居陇西，时服时叛，边鄙不宁。今我甲兵既利，当一扫而空之，使岐丰以西无复戎患。"
+ dmqbz_dangping_xirong_decision_tooltip:0 "扫穴犁庭，尽定西戎诸部"
+ dmqbz_dangping_xirong_decision_confirm:0 "出师西征"
+
+ dmqbz_dangping_xirong_effect_tt:0 "秦文化获得革新 #P 虎狼之师#!；获得永久修正 #P 荡平西戎#!（每月威望 #P +10%#!、全境控制力回升 #P +20%#!、部落与游牧制统治者关系 #P -30#!）"
+
+ dmqbz_dangping_xirong_modifier:0 "荡平西戎"
+ dmqbz_dangping_xirong_modifier_desc:0 "秦人既尽收西戎之地，威震陇西。戎狄闻秦师之名而胆落，边吏得以专力于东略。"
+
+ # 事件 dmqbz_qin_events.1
+ dmqbz_qin_events.1.t:0 "荡平西戎"
+ dmqbz_qin_events.1.desc:0 "《诗》云：「赫赫南仲，薄伐西戎。」今秦伯亲率锐士，逾陇山而西，绵诸、绲戎、翟、豲之属皆望风奔溃。\n\n自岐丰以西，河陇之间，不复见戎马之尘。太史公尝言「襄公于是始国，与诸侯通使聘享之礼」，盖秦之兴，实肇于此役。\n\n斥候来报：诸戎故地尽入版图，陇西诸部遣使请降。西土既定，秦之甲兵可以东向矣。"
+ dmqbz_qin_events.1.a:0 "西戎已定，东望镐京！"
+
+ # ================================================================
+ # 秦王决议链 —— 决议2 东望镐京
+ # ================================================================
+ dmqbz_dongwang_haojing_decision:0 "东望镐京"
+ dmqbz_dongwang_haojing_decision_desc:0 "西戎既平，秦伯之威行于陇西。然岐丰故地，本秦之旧疆，今为诸戎所据，而天子方居洛邑，不能正西土。臣请亲赴王畿，面陈西事，乞以岐丰之地赐秦，使秦得为天子守西陲。"
+ dmqbz_dongwang_haojing_decision_tooltip:0 "亲赴洛邑，面谒天子，请赐岐丰之地"
+ dmqbz_dongwang_haojing_decision_confirm:0 "东行入觐"
+ dmqbz_dongwang_haojing_effect_tt:0 "启程前往周天子之都，抵达后触发事件 #P 索取咸阳#!"
+
+ # 事件 dmqbz_qin_events.2
+ dmqbz_qin_events.2.t:0 "索取咸阳"
+ dmqbz_qin_events.2.desc:0 "洛邑王城，九鼎犹在，而王纲已弛。秦伯再拜稽首，陈西戎既平之功，因言：「岐、丰之地，犬戎所居，而实周之旧壤。今戎既破灭，此地久无主。臣愿受之，为天子屏藩西土。」\n\n天子默然良久。周室之衰久矣，河西之地，王师不能及，留之无益，而秦之力可以守之。乃许之曰：「西土之事，一以委伯。」\n\n秦伯再拜而出。自兹以往，岐、丰之地尽入于秦，西土诸国皆当听命于秦矣。"
+ dmqbz_qin_events.2.a:0 "谢天子隆恩！"
+
+ # 2026-09-27：CB 已移除，本提示只描述强宣称（原含"王国级征服宣战理由"）
+ dmqbz_qin_claim_effect_tt:0 "获得对 #P 岐、丰及西土十五国#! 及其全部法理头衔的 #P 强宣称#!"
+
+ # ================================================================
+ # 秦王决议链 —— 决议3 迁都咸阳
+ # ================================================================
+ dmqbz_move_capital_decision:0 "迁都咸阳"
+ dmqbz_move_capital_decision_desc:0 "岐丰之地既入于秦，而秦之旧都僻在陇西，不足以制东方。咸阳据渭水之北，山河四塞，沃野千里，昔周公营洛以宅中土，秦亦当择形胜之地以定都焉。"
+ dmqbz_move_capital_decision_tooltip:0 "定都咸阳，以图东略"
+ dmqbz_move_capital_decision_confirm:0 "迁都咸阳"
+ dmqbz_move_capital_effect_tt:0 "岐丰十五国之头衔尽废，其法理公国并入 #P 秦国#!；#P 咸阳#! 升为城堡、改宗秦文化并改奉 #P 你的信仰#!、发展度 #P +10#!，并定都于此；解锁决议 #P 征服巴蜀#!"
+
+ # ================================================================
+ # 秦王决议链 —— 决议4 征服巴蜀
+ # ================================================================
+ dmqbz_conquer_bashu_decision:0 "征服巴蜀"
+ dmqbz_conquer_bashu_decision_desc:0 "巴蜀沃野千里，天府之土，而山川险阻，自成一隅。昔蜀人恃其险远，不与中国通。今秦已定西土、都咸阳，若得巴蜀之饶，则财用足而形势全，东出之日无后顾之忧矣。"
+ dmqbz_conquer_bashu_decision_tooltip:0 "南下巴蜀，尽收天府之土"
+ dmqbz_conquer_bashu_decision_confirm:0 "兴师伐蜀"
+ dmqbz_conquer_bashu_effect_tt:0 "巴蜀诸国之头衔尽废，其法理公国并入 #P 秦国#!；#P 郫#! 升为城堡、改宗秦文化并改奉 #P 你的信仰#!、发展度 #P +5#!"
+
+ # ================================================================
+ # 秦王决议链 —— 决议5 自立秦王
+ # ================================================================
+ dmqbz_self_crown_decision:0 "自立秦王"
+ dmqbz_self_crown_decision_desc:0 "秦据雍州之固，西平戎狄，南取巴蜀，车甲之利甲于天下。而周室衰微，号令不出王畿，诸侯朝聘之礼久废。今秦之地足以王矣，何必待天子之命而后称王哉？"
+ dmqbz_self_crown_decision_tooltip:0 "正名号，称王于西土"
+ dmqbz_self_crown_decision_confirm:0 "自立为王"
+ dmqbz_self_crown_effect_tt:0 "获得 #P 雍州#! 帝国头衔；获得 #P 征服者#! 特质；获得永久修正 #P 自立为王#!；获得修正 #P 以武立国#!（#P 20#! 年）"
+
+ # 决议5 条件展示键
+ dmqbz_no_tribal_holding_tt:0 "领地内没有任何#V 部落#!或#V 游牧#!地产"
+ dmqbz_five_attributes_80_tt:0 "外交、管理、军事、谋略、学识之和至少为 #P 80#!"
+
+ # 修正符展示键（原版只有 tribal_government_opinion，缺 nomad 那条）
+ nomad_government_opinion:0 "[nomad_i|E]游牧制统治者好感"
+
+ # 决议条件：目标头衔已被销毁（is_title_created 未注册 trigger_localization，故包裹）
+ dmqbz_title_destroyed_tt:0 "该头衔已被销毁，仅需法理区在掌控中"
+
+ # ================================================================
+ # 齐国决议：征募技击之士
+ # ================================================================
+ dmqbz_qi_jiji_decision:0 "征募技击之士"
+ dmqbz_qi_jiji_decision_desc:0 "齐地之民，尚勇好斗，聚而相击，谓之技击。此辈虽非训练之卒，然各怀绝技，若能厚币招之，使为爪牙，亦足以壮国威。管子尝言「以勇授禄」，今宜仿其意而行之。"
+ dmqbz_qi_jiji_decision_tooltip:0 "厚募齐地技击之士，以充行伍"
+ dmqbz_qi_jiji_decision_confirm:0 "张榜募勇"
+ dmqbz_qi_jiji_innovation_tt:0 "齐文化获得革新 #P 齐技击#!"
+
+ # 条件展示键
+ dmqbz_courtier_prowess_25_tt:0 "宫中至少有 #P 1#! 名#V 勇武#!超过 #P 25#! 的廷臣"
+
+ # 决议一次性旗标
+ dmqbz_qi_jiji_flag:0 "已征募技击之士"
+
+ # ================================================================
+ # 西戎 / 北狄 / 东夷 / 蜀 战法（草稿：四份战法 txt）
+ # ================================================================
+
+ dmqbz_innovation_xirongzhanfa:0 "西戎战法"
+ dmqbz_innovation_xirongzhanfa_desc:0 "西戎之俗，逐水草而居，儿能骑羊，引弓射鸟鼠；少长则射狐兔，用为食。士力能弯弓，尽为甲骑。其俗宽则随畜，急则人习战攻以侵伐，此其天性也。故其骑轻疾，往来如风，利在平原旷野，不利险阻。"
+ dmqbz_innovation_beidizhanfa:0 "北狄战法"
+ dmqbz_innovation_beidizhanfa_desc:0 "北狄之地，荐草甘泉，宜于畜牧。其人生于马背，长于弓矢，驰突奔袭，倏忽百里。故其骑轻而不重，疾而不整，然野战之际，其锋不可当。"
+ dmqbz_innovation_dongyizhanfa:0 "东夷战法"
+ dmqbz_innovation_dongyizhanfa_desc:0 "东方曰夷，被发文身，有不火食者。其人便丘陵林麓之利，善走善射，聚则为兵，散则为农。弓矢之技，甲于诸夷。"
+ dmqbz_innovation_bashuzhanfa:0 "巴蜀战象"
+ dmqbz_innovation_bashuzhanfa_desc:0 "蜀地险阻，山林深密，多产犀象。蜀人役而驯之，被以甲胄，列于行阵。象之临敌，一冲而众溃，然山林之地，其力亦足相济。此巴蜀之所以雄于西南也。"
+
+ # 解锁提示
+ dmqbz_unlock_xirong_tuqi:0 "可将 [GetMaA('dmqbz_xirong_tuqi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_xirong_checheng:0 "可将 [GetMaA('dmqbz_xirong_checheng').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_beidi_tuqi:0 "可将 [GetMaA('dmqbz_beidi_tuqi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_beidi_youqi:0 "可将 [GetMaA('dmqbz_beidi_youqi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_dongyi_gongshou:0 "可将 [GetMaA('dmqbz_dongyi_gongshou').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_bashu_zhanxiang:0 "可将 [GetMaA('dmqbz_bashu_zhanxiang').GetName]、[GetMaA('dmqbz_bashu_jiantaxiang').GetName]、[GetMaA('dmqbz_bashu_zhangguxiang').GetName] 招募为 [men_at_arms|E]"
+
+ # ================================================================
+ # 西戎 / 北狄 / 东夷 / 蜀 兵士
+ # ================================================================
+
+ # ================================================================
+ # 燕 / 扶桑 战法
+ # ================================================================
+
+ dmqbz_innovation_yanzhanfa:0 "燕战法"
+ dmqbz_innovation_yanzhanfa_desc:0 "燕地僻处北陲，介于齐赵之间，东有朝鲜、辽东之险，北有林胡、楼烦之扰。故燕人重守御，习山林之战，其戟士被坚执锐，凭险而守，虽强敌不能猝下。所谓「燕赵之卒，勇于公战而怯于私斗」者，其俗然也。"
+ dmqbz_innovation_fusangzhanfa:0 "扶桑战法"
+ dmqbz_innovation_fusangzhanfa_desc:0 "扶桑孤悬东海之外，山川阻深，人多居丘陵山谷之间。其俗以石为兵，投掷精熟，虽无甲胄之利，然凭高据险，飞石如雨，足以御敌。"
+
+ # 解锁提示
+ dmqbz_unlock_yan_jishi:0 "可将 [GetMaA('dmqbz_yan_jishi').GetName]、[GetMaA('dmqbz_yanrongche').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_fusang_toushishou:0 "可将 [GetMaA('dmqbz_fusang_toushishou').GetName] 招募为 [men_at_arms|E]"
+
+ # ================================================================
+ # 燕 / 扶桑 兵士
+ # ================================================================
+
+ # ================================================================
+ # 宗族传承 —— 齐人传承（dmqbz_qi_legacy_track）
+ # ================================================================
+
+ dmqbz_qi_legacy_track_name:0 "齐人传承"
+ dmqbz_qi_legacy_track_desc:0 "通商工之业，便鱼盐之利。以容色结姻好，以辞令合诸侯，临淄之途，车毂击，人肩摩。"
+
+ # 1 级 · 硕人其颀
+ dmqbz_qi_legacy_1_name:0 "硕人其颀"
+ dmqbz_qi_legacy_1_desc:0 "姜姓世通婚姻，择配必求容色。硕人其颀，衣锦褧衣，齐女之美闻于诸夏。世代相求，故其族中儿女多俊秀，而形貌寝陋者渐稀。"
+
+ # 2 级 · 齐大非偶
+ dmqbz_qi_legacy_2_name:0 "齐大非偶"
+ dmqbz_qi_legacy_2_desc:0 "齐大，非吾耦也。齐女之适人，不趋小国之聘，而善结高门之欢。辞令婉转，密约幽成，虽在他人闺闼之间，亦能行其所欲。"
+
+ # 3 级 · 九合诸侯
+ dmqbz_qi_legacy_3_name:0 "九合诸侯"
+ dmqbz_qi_legacy_3_desc:0 "管仲相齐，通货积财，作内政而寄军令。齐桓公九合诸侯，一匡天下，盟车之辙遍于中原。齐人习于四方之语，行于远道，如履其庭。"
+
+ # 4 级 · 摩肩接踵
+ dmqbz_qi_legacy_4_name:0 "摩肩接踵"
+ dmqbz_qi_legacy_4_desc:0 "临淄之途，车毂击，人肩摩，连衽成帷，举袂成幕，挥汗成雨。市井之利日涌，府库之实岁增，粟帛自四方辐辏而至。"
+
+ # 5 级 · 妪乎采岂
+ dmqbz_qi_legacy_5_name:0 "妪乎采岂"
+ dmqbz_qi_legacy_5_desc:0 "妪乎采岂，归乎田成子。齐政宽厚，民乐其生，故田野之讴歌皆归于姜氏。民既亲附，则间谍入其室而不能觉。"
+
+ # ================================================================
+ # 宗族传承 —— 秦人传承（dmqbz_qin_legacy_track）
+ # ================================================================
+
+ dmqbz_qin_legacy_track_name:0 "秦人传承"
+ dmqbz_qin_legacy_track_desc:0 "襄公始国，僻处西陲。同袍同裳，修我戈矛，耕战为本，卒并六合。"
+
+ # 1 级 · 岂曰无衣
+ dmqbz_qin_legacy_1_name:0 "岂曰无衣"
+ dmqbz_qin_legacy_1_desc:0 "岂曰无衣？与子同裳。秦僻处雍州，与戎狄杂居，征战无岁不有。故其民习于军旅，资粮器用皆出于行伍，虽在兵间而府库不虚。"
+
+ # 2 级 · 与子同袍
+ dmqbz_qin_legacy_2_name:0 "与子同袍"
+ dmqbz_qin_legacy_2_desc:0 "岂曰无衣？与子同袍。王于兴师，修我戈矛，与子同仇。秦人尚首功，车士之勇冠于西土，临阵争先，死不旋踵。"
+
+ # 3 级 · 王于兴师
+ dmqbz_qin_legacy_3_name:0 "王于兴师"
+ dmqbz_qin_legacy_3_desc:0 "王于兴师，修我戈矛。秦君每出师，必亲临戎行，故三军用命，威名播于诸侯。战胜之誉，日增月盛，天下皆闻秦之强。"
+
+ # 4 级 · 修我甲兵
+ dmqbz_qin_legacy_4_name:0 "修我甲兵"
+ dmqbz_qin_legacy_4_desc:0 "修我甲兵，与子偕行。秦之工师，器用有法，戈矛甲胄皆循尺度而制，锋刃坚厚，非诸夏所能及。"
+
+ # 5 级 · 与子偕行
+ dmqbz_qin_legacy_5_name:0 "与子偕行"
+ dmqbz_qin_legacy_5_desc:0 "岂曰无衣？与子偕行。秦行耕战之制，编户齐民，举国皆兵。故其征发之众，甲兵之盛，甲于天下。"
+
+ # 齐人 3 级 / 秦人 3 级 的补充说明（引擎无对应修正键，用文字注明实际效果）
+ dmqbz_qin_legacy_3_extra_effect:0 "凡兴师动众之时，威名之积倍于平日"
+
+ # ================================================================
+ # 宗族传承 —— 鲁人传承（dmqbz_lu_legacy_track）
+ # ================================================================
+
+ dmqbz_lu_legacy_track_name:0 "鲁人传承"
+ dmqbz_lu_legacy_track_desc:0 "周公封鲁，秉周礼，备六代之乐。虽兵车不竞于列国，而礼乐之盛，诸侯莫比。"
+
+ # 1 级 · 俾侯于东
+ dmqbz_lu_legacy_1_name:0 "俾侯于东"
+ dmqbz_lu_legacy_1_desc:0 "乃命鲁公，俾侯于东，锡之山川，土田附庸。鲁据龟蒙之险，履洙泗之滨，编户相望，田畴相接，故仓廪充实，闾里无旷夫。"
+
+ # 2 级 · 周礼尽在
+ dmqbz_lu_legacy_2_name:0 "周礼尽在"
+ dmqbz_lu_legacy_2_desc:0 "周礼尽在鲁矣。鲁不弃周礼，晋侯观于鲁，见易象与春秋，叹曰：吾乃今知周公之德与周之所以王也。秉礼之国，世有令名。"
+
+ # 3 级 · 戎狄是膺
+ dmqbz_lu_legacy_3_name:0 "戎狄是膺"
+ dmqbz_lu_legacy_3_desc:0 "戎狄是膺，荆舒是惩，则莫我敢承。鲁秉周公之威，率诸侯以攘夷狄，出师有名，故军旅所指，天下翕然称之。"
+
+ # 4 级 · 税亩田赋
+ dmqbz_lu_legacy_4_name:0 "税亩田赋"
+ dmqbz_lu_legacy_4_desc:0 "初税亩，作丘甲。鲁改彻法而履亩取税，军赋按丘而出。仓廪之入既有常经，府库之积亦倍于旧。"
+
+ # 5 级 · 三都并立
+ dmqbz_lu_legacy_5_name:0 "三都并立"
+ dmqbz_lu_legacy_5_desc:0 "季孙、叔孙、孟孙三分公室，而各营其邑。费、郈、郕皆崇墉深池，雉堞相望。城守既固，攻具亦精，云梯冲车，皆中程式。"
+
+ # ================================================================
+ # 宗族传承 —— 晋人传承（dmqbz_jin_legacy_track）
+ # ================================================================
+
+ dmqbz_jin_legacy_track_name:0 "晋人传承"
+ dmqbz_jin_legacy_track_desc:0 "成王封唐，表里山河。作三军，设六卿，毁车崇卒，遂霸中原。"
+
+ # 1 级 · 一叶封唐
+ dmqbz_jin_legacy_1_name:0 "一叶封唐"
+ dmqbz_jin_legacy_1_desc:0 "成王与叔虞戏，削桐叶为珪以与叔虞，曰：以此封若。史佚请择日，王曰：吾与之戏耳。佚曰：天子无戏言。遂封叔虞于唐。受土既广，公室之业日辟。"
+
+ # 2 级 · 表里山河
+ dmqbz_jin_legacy_2_name:0 "表里山河"
+ dmqbz_jin_legacy_2_desc:0 "晋居深山，戎狄之与邻，而远于王政。然表里山河，必无害也。东有太行，西有吕梁，南阻大河，故田畴沃衍，关塞完固。"
+
+ # 3 级 · 平姬服狄
+ dmqbz_jin_legacy_3_name:0 "平姬服狄"
+ dmqbz_jin_legacy_3_desc:0 "晋以姬姓之亲，抚有戎狄，和战并用。既盟而背，诸侯不以为信，然晋之兵常先人，故不必久待盟约之期。"
+
+ # 4 级 · 三军六卿
+ dmqbz_jin_legacy_4_name:0 "三军六卿"
+ dmqbz_jin_legacy_4_desc:0 "晋作三军，设六卿，中军为尊，上下相维。军赋出于六卿之邑，故甲兵之众，车徒之盛，冠于诸夏。"
+
+ # 5 级 · 毁车以行
+ dmqbz_jin_legacy_5_name:0 "毁车以行"
+ dmqbz_jin_legacy_5_desc:0 "晋魏舒毁车为行，以什共车，五乘为三伍。去车战之繁而用徒卒之众，行伍相配，虽在险隘山林，进退如一。"
+
+ # 鲁人 3 级 / 晋人 3 级 的补充说明（引擎无对应修正键，用文字注明实际效果）
+ dmqbz_lu_legacy_3_extra_effect:0 "战争期间每月威望收入增加五成"
+ dmqbz_jin_legacy_3_extra_effect:0 "停战协议时长缩短 450 天（与原版「灵便停战」同款效果）"
+
+ # ================================================================
+ # 宗族传承 —— 周人传承（dmqbz_zhou_legacy_track）
+ # ================================================================
+
+ dmqbz_zhou_legacy_track_name:0 "周人传承"
+ dmqbz_zhou_legacy_track_desc:0 "后稷播时百谷，公刘迁于豳，太王居岐，周公制礼作乐——周以农事立本，以礼乐垂统。"
+
+ dmqbz_zhou_legacy_1_name:0 "后稷之穑"
+ dmqbz_zhou_legacy_1_desc:0 "诞后稷之穑，有相之道。茀厥丰草，种之黄茂。周人世居渭汭，平畴沃野，沟洫纵横，其民力于稼穑，故仓廪常实，亩收倍于列国。"
+
+ dmqbz_zhou_legacy_2_name:0 "于豳斯馆"
+ dmqbz_zhou_legacy_2_desc:0 "笃公刘，于豳斯馆。涉渭为乱，取厉取锻，止基乃理。周人营室筑馆，取材于山，取砺于水，工匠有程，故营建之费省而成功速。"
+
+ dmqbz_zhou_legacy_3_name:0 "凤鸣岐山"
+ dmqbz_zhou_legacy_3_desc:0 "周之兴也，鸑鷟鸣于岐山。太王、王季、文王三世积德，娶于有莘，配于太姒，瓜瓞绵绵，子孙众多，故其族之繁，甲于诸夏。"
+
+ dmqbz_zhou_legacy_4_name:0 "制礼作乐"
+ dmqbz_zhou_legacy_4_desc:0 "周公摄政，制礼作乐，立宗法，明嫡庶。尊尊亲亲，序昭穆而定世系，故姬姓之族世有令名，诸侯莫敢与之抗礼。"
+
+ dmqbz_zhou_legacy_5_name:0 "封建亲戚"
+ dmqbz_zhou_legacy_5_desc:0 "昔武王克商，光有天下，其兄弟之国者十有五人，姬姓之国者四十人。封建亲戚，以蕃屏周。宗室懿亲布列朝廷，同姓相扶，共奖王室，故内无携贰之虞。"
+
+ # ================================================================
+ # 宗族传承 —— 商人传承（dmqbz_shang_legacy_track）
+ # ================================================================
+
+ dmqbz_shang_legacy_track_name:0 "商人传承"
+ dmqbz_shang_legacy_track_desc:0 "天命玄鸟，降而生商，宅殷土芒芒。商以畜牧起家，以贸易致利，以车马称强。"
+
+ dmqbz_shang_legacy_1_name:0 "天命玄鸟"
+ dmqbz_shang_legacy_1_desc:0 "天命玄鸟，降而生商。有娀方将，帝立子生商。殷人尚鬼而重祀，其民勇悍善斗，不循中夏之礼法，视征伐劫掠为常事，无所顾忌。"
+
+ dmqbz_shang_legacy_2_name:0 "胲作服牛"
+ dmqbz_shang_legacy_2_desc:0 "胲作服牛，相土作乘马。殷人先驯牛马，以为服乘，引重致远，以利天下。故其商旅遍于四方，市易之利日增，行旅亦便。"
+
+ dmqbz_shang_legacy_3_name:0 "调鼎和羹"
+ dmqbz_shang_legacy_3_desc:0 "若作和羹，尔惟盐梅。高宗命傅说，伊尹负鼎而干汤。殷之贤相调燮阴阳，和合众务，百工各得其序，故庶事康而政务举。"
+
+ dmqbz_shang_legacy_4_name:0 "挞彼殷武"
+ dmqbz_shang_legacy_4_desc:0 "挞彼殷武，奋伐荆楚。殷之车马甲于天下，其为车也，毂辐坚良，驾以驷马，行于原隰，疾如风雨。战车既众，追奔逐北，莫之能御。"
+
+ dmqbz_shang_legacy_5_name:0 "孚号有厉"
+ dmqbz_shang_legacy_5_desc:0 "孚号有厉，告自邑。殷人尚鬼，凡用兵必先卜，得吉则行，获则告于宗庙。故其掠人可以无咎，祭享之礼亦倍于常。"
+
+ # ================================================================
+ # 宗族传承 —— 楚人传承（dmqbz_chu_legacy_track）
+ # ================================================================
+
+ dmqbz_chu_legacy_track_name:0 "楚人传承"
+ dmqbz_chu_legacy_track_desc:0 "帝高阳之苗裔兮，筚路蓝缕以启山林。楚人僻处荆蛮，自成风骨，不与中国之号谥。"
+
+ dmqbz_chu_legacy_1_name:0 "高阳苗裔"
+ dmqbz_chu_legacy_1_desc:0 "帝高阳之苗裔兮，朕皇考曰伯庸。楚人禀南国之秀，其民多寿而好文，屈宋之徒，辞赋满于江潭。宗族之间尤相亲附，同气连枝，无相侵夺。"
+
+ dmqbz_chu_legacy_2_name:0 "筚路蓝缕"
+ dmqbz_chu_legacy_2_desc:0 "昔我先王熊绎，辟在荆山，筚路蓝缕，以处草莽，跋涉山林，以事天子。楚人起于荆棘之中，营室筑邑，取材于本地，费省而工速，又能抚辑其民，故控制甚固。"
+
+ dmqbz_chu_legacy_3_name:0 "成礼会鼓"
+ dmqbz_chu_legacy_3_desc:0 "成礼兮会鼓，传芭兮代舞。楚人信巫鬼而重淫祀，东皇太一、云中君之属，皆立庙以祭。祠祀既盛，神祇来格，故其君受福，其族蒙休。"
+
+ dmqbz_chu_legacy_4_name:0 "我蛮夷也"
+ dmqbz_chu_legacy_4_desc:0 "熊渠曰：我蛮夷也，不与中国之号谥。楚不循中夏礼法，自成一体，故其行事不拘常度，虽背盟弃约，诸侯亦不能深责。"
+
+ dmqbz_chu_legacy_5_name:0 "带甲百万"
+ dmqbz_chu_legacy_5_desc:0 "楚地方五千里，带甲百万，车千乘，骑万匹，粟支十年。楚之甲士被坚执锐，进退有度，虽中原诸侯，未敢轻犯其锋。"
+
+ # ================================================================
+ # 宗族传承 —— 吴越传承（dmqbz_wuyue_legacy_track）
+ # ================================================================
+
+ dmqbz_wuyue_legacy_track_name:0 "吴越传承"
+ dmqbz_wuyue_legacy_track_desc:0 "太伯奔吴，断发文身；禹陵在会稽，欧冶铸剑。水乡泽国之间，舟楫为舆，剑戟为雄。"
+
+ dmqbz_wuyue_legacy_1_name:0 "禹陵在会"
+ dmqbz_wuyue_legacy_1_desc:0 "禹会诸侯于江南，计功而崩，因葬焉，命曰会稽。越人祠禹于会稽之山，岁时奉祀不绝。故其君承禹之绪，其民敬鬼神而勤于事。"
+
+ dmqbz_wuyue_legacy_2_name:0 "泰伯奔吴"
+ dmqbz_wuyue_legacy_2_desc:0 "泰伯、仲雍让国于季历，遂奔荆蛮，自号句吴。自岐山至江东，道路数千里，吴人习于远行，涉川越岭，履险如夷，舟车所至，无有阻滞。"
+
+ dmqbz_wuyue_legacy_3_name:0 "断发文身"
+ dmqbz_wuyue_legacy_3_desc:0 "越人断发文身，以避蛟龙之害。其民习于水斗，善用轻兵，进退剽疾，追逐奔北，虽强敌不能脱。"
+
+ dmqbz_wuyue_legacy_4_name:0 "欧冶因天"
+ dmqbz_wuyue_legacy_4_desc:0 "欧冶子因天之精神，悉其技巧，造为大刑三、小刑二。吴越之剑，肉试则断牛马，金试则截盘匜。故其兵利，其利亦溥及市井。"
+
+ dmqbz_wuyue_legacy_5_name:0 "观乐挂剑"
+ dmqbz_wuyue_legacy_5_desc:0 "季札观乐于鲁，尽知其意；又挂剑于徐君之墓，以践心许。吴之使节遍通上国，与人交而有信，故异邦之人亦乐与之亲。"
+
+ # ================================================================
+ # 宗族传承 —— 西戎传承（dmqbz_xirong_legacy_track）
+ # ================================================================
+
+ dmqbz_xirong_legacy_track_name:0 "西戎传承"
+ dmqbz_xirong_legacy_track_desc:0 "依随水草，以力为雄。西戎逐水草而居，长在山谷，果于触突。"
+
+ dmqbz_xirong_legacy_1_name:0 "依随水草"
+ dmqbz_xirong_legacy_1_desc:0 "西戎之俗，随畜逐水草，无城郭常处，以穹庐为室。水草既美，畜产蕃息，地力亦不耗竭，故其部众日众而牧地常新。"
+
+ dmqbz_xirong_legacy_2_name:0 "无相长一"
+ dmqbz_xirong_legacy_2_desc:0 "戎狄之俗，无君臣上下之别，以力为雄，强者为长。其民悍勇，不循礼法，视劫掠为常业，虽在城郭之世，犹行攻抄之事，无所忌惮。"
+
+ dmqbz_xirong_legacy_3_name:0 "以力为雄"
+ dmqbz_xirong_legacy_3_desc:0 "其俗贵壮健，贱老弱，以力相高。勇士临阵，一以当十。戎中妇女亦能骑射，不避锋镝，故虽男女之别未严，而战力倍之。"
+
+ dmqbz_xirong_legacy_4_name:0 "长在山谷"
+ dmqbz_xirong_legacy_4_desc:0 "西戎世居山谷之间，熟谙险隘。登高据险，进退自如，虽在崎岖之地，如履平地。故其将多习山川之形，战则据险而发，未战先得地利。"
+
+ dmqbz_xirong_legacy_5_name:0 "果于触突"
+ dmqbz_xirong_legacy_5_desc:0 "戎骑轻疾，果于触突。飘忽而来，倏忽而去，追之不及，避之不及。抄掠既速，去则远遁，故所获常多而所失常少。"
+
+ # ================================================================
+ # 宗族传承 —— 北狄传承（dmqbz_beidi_legacy_track）
+ # ================================================================
+
+ dmqbz_beidi_legacy_track_name:0 "北狄传承"
+ dmqbz_beidi_legacy_track_desc:0 "逐水草而徙，战攻侵伐。北狄控弦之士，力能毌弓，言语为约。"
+
+ dmqbz_beidi_legacy_1_name:0 "逐水草徙"
+ dmqbz_beidi_legacy_1_desc:0 "北狄随畜牧，逐水草，无文书，以言语为约束。夏居漠北，冬徙漠南，牧地不困，畜产日滋，牛马遍野，故其国之富，尽在牛羊。"
+
+ dmqbz_beidi_legacy_2_name:0 "战攻侵伐"
+ dmqbz_beidi_legacy_2_desc:0 "狄人尚武，以侵伐为业。其来如风，其去如电，抄掠之利倍于耕稼。虽有城郭之君，亦不能禁其劫夺，故边鄙之民苦之。"
+
+ dmqbz_beidi_legacy_3_name:0 "力能毌弓"
+ dmqbz_beidi_legacy_3_desc:0 "狄人力能毌弓，射则命中。骑而射之，往来如飞，进退不离鞍马。故其骑射之众，远出中夏之上，行军之速亦非步卒可比。"
+
+ dmqbz_beidi_legacy_4_name:0 "苟利所在"
+ dmqbz_beidi_legacy_4_desc:0 "苟利所在，不知礼义。狄人唯利是视，凡有金帛之赏，虽仇雠亦可为用。以财募之，则四方之戎皆至，惟其索价亦高。"
+
+ dmqbz_beidi_legacy_5_name:0 "言语为约"
+ dmqbz_beidi_legacy_5_desc:0 "狄人无文书，以言语为约束。一言既出，虽死不渝，故其俗重然诺而尚忠信。部众既以信相结，临阵亦不相弃，勇士效力，各尽其死力。"
+
+ # ================================================================
+ # 宗族传承 —— 巴蜀传承（dmqbz_bashu_legacy_track）
+ # ================================================================
+
+ dmqbz_bashu_legacy_track_name:0 "巴蜀传承"
+ dmqbz_bashu_legacy_track_desc:0 "蚕丛纵目，开明治水。巴蜀据山川之险，拥沃野之饶，自成一域。"
+
+ dmqbz_bashu_legacy_1_name:0 "蚕丛纵目"
+ dmqbz_bashu_legacy_1_desc:0 "蜀之先王曰蚕丛，其目纵，始称王。蜀地沃野千里，巴人擅渔盐之利，两川之产甲于西南，故其民殷富而国用饶。"
+
+ dmqbz_bashu_legacy_2_name:0 "廪君一统"
+ dmqbz_bashu_legacy_2_desc:0 "巴郡南郡蛮，本有五姓，共立廪君。廪君乘土船，浮夷水，遂君其地。巴人君长既立，诸部皆服，威德并施，故其下莫不震惧而归附。"
+
+ dmqbz_bashu_legacy_3_name:0 "望帝春心"
+ dmqbz_bashu_legacy_3_desc:0 "望帝春心托杜鹃。蜀王杜宇教民务农，禅位于鳖灵，去而隐于西山。蜀人思之，世祠不绝，故其族之名，长播于西南。"
+
+ dmqbz_bashu_legacy_4_name:0 "开明治水"
+ dmqbz_bashu_legacy_4_desc:0 "鳖灵决玉山，民得陆处。开明凿金堂、导岷江，水患既平，沃野乃成。行旅由是得安，沟洫由是得理，蜀地遂无凶年。"
+
+ dmqbz_bashu_legacy_5_name:0 "称戈比干"
+ dmqbz_bashu_legacy_5_desc:0 "巴师勇锐，歌舞以凌殷人。巴人前歌后舞，称戈比干，虽甲胄不备，而气足以夺敌。故巴蜀之兵，虽少而精，临阵争先，莫之能挡。"
+
+ # ================================================================
+ # 宗族传承 —— 东夷传承（dmqbz_dongyi_legacy_track）
+ # ================================================================
+
+ dmqbz_dongyi_legacy_track_name:0 "东夷传承"
+ dmqbz_dongyi_legacy_track_desc:0 "九黎之裔，后羿代夏。东夷居海岱之间，善射好勇，自成风俗。"
+
+ dmqbz_dongyi_legacy_1_name:0 "九黎之裔"
+ dmqbz_dongyi_legacy_1_desc:0 "东夷本九黎之裔，蚩尤之后。其民强悍善战，虽屡败于中夏，而勇武之气不改。故其兵卒勇于赴敌，勇士之众冠于东方。"
+
+ dmqbz_dongyi_legacy_2_name:0 "莱夷作牧"
+ dmqbz_dongyi_legacy_2_desc:0 "莱夷为牧，其地宜牛羊。东夷居海滨之地，水草丰美，畜牧之业兴焉。牛马既蕃，耕作亦便，故其民不忧饥而府库有余。"
+
+ dmqbz_dongyi_legacy_3_name:0 "岛夷皮服"
+ dmqbz_dongyi_legacy_3_desc:0 "岛夷皮服，夹右碣石入于河。东夷滨海，其民衣皮食蛤，耐寒暑而习风涛。其兵被坚执锐，守则弥坚，虽久战而不疲。"
+
+ dmqbz_dongyi_legacy_4_name:0 "后羿代夏"
+ dmqbz_dongyi_legacy_4_desc:0 "后羿自鉏迁于穷石，因夏民以代夏政。羿善射，其徒皆习弓矢，故东夷之弓手冠绝天下。又善用间，阴计迭出，使人莫测其所由。"
+
+ dmqbz_dongyi_legacy_5_name:0 "徐偃余绪"
+ dmqbz_dongyi_legacy_5_desc:0 "徐偃王好行仁义，陆地而朝者三十六国。东夷诸部虽分，而风气相类，其民勇于公战而怯于私斗，故征伐之际，士卒用命，军费亦省。"
+
+ # ---- 补充说明（无对应修正键的效果，用文字注明实际生效内容）----
+ dmqbz_beidi_legacy_4_extra_effect:0 "北狄传承者雇佣蛮族参战，对方 AI 接受度 +100，而索价亦增一成"
+
+ # ================================================================
+ # 2026-09-27 传承调整新增键
+ # ================================================================
+ # 北狄传承「苟利所在」与雇佣蛮族参战互动的联动（AI 接受度 +100）
+ dmqbz_hire_barbarian_army_beidi_legacy:0 "北狄传承：唯利是视，金帛之赏可动四方之戎"
+
+ # 周人 5 级「封建亲戚」——宫廷职位与内阁的等效效果
+
+ # 商人 3 级「调鼎和羹」——宫廷职位称职度
+ dmqbz_shang_legacy_3_extra_effect:0 "宫廷职位在任者愈众，威望与虔诚之入愈厚"
+
+ # 商人 5 级「孚号有厉」——抑制派系
+ dmqbz_shang_legacy_5_extra_effect:0 "殷人尚鬼而重祀，正统既明，则封臣不敢妄生异心"
+
+ # ================================================================
+ # 秦王决议链 · 地区判定 tooltip（2026-09-29 新增）
+ # 配合 common/scripted_triggers/dmqbz_qin_triggers.txt 使用；
+ # 三个地区定义见 map_data/geographical_regions/dmqbz_regions.txt。
+ # ================================================================
+ dmqbz_controls_xirong_region_tt:0 "你已经完全控制了[GetGeographicalRegion('dmqbz_region_xirong').GetName]地区"
+ dmqbz_controls_qifeng_region_tt:0 "你已经完全控制了[GetGeographicalRegion('dmqbz_region_qifeng').GetName]地区"
+ dmqbz_controls_bashu_region_tt:0 "你已经完全控制了[GetGeographicalRegion('dmqbz_region_bashu').GetName]地区"
+
+ # ================================================================
+ # 宗族传承 —— 朝鲜传承（dmqbz_chaoxian_legacy_track）
+ # ================================================================
+
+ dmqbz_chaoxian_legacy_track_name:0 "朝鲜传承"
+ dmqbz_chaoxian_legacy_track_desc:0 "檀君肇国于太白，箕子受封于朝鲜。教民以礼义田蚕，三韩迭兴，遂有海东之盛。"
+
+ dmqbz_chaoxian_legacy_1_name:0 "檀箕后裔"
+ dmqbz_chaoxian_legacy_1_desc:0 "檀君降于太白之山，箕子受封而不臣。其民承二圣之绪，婚姻以时，生育以繁，族姓日滋，遂为海东大姓。"
+
+ dmqbz_chaoxian_legacy_2_name:0 "白头山下"
+ dmqbz_chaoxian_legacy_2_desc:0 "白头山峻极于天，为海东之镇。其下溪谷深阻，山势盘纡，其人习于登陟，守险则敌不能攻，据高则战必得势。"
+
+ dmqbz_chaoxian_legacy_3_name:0 "栉文土器"
+ dmqbz_chaoxian_legacy_3_desc:0 "其民制器，以篦栉其文，陶土为皿，坚致可久。农桑之业既兴，器用之利亦溥，故仓廪充实而市井日盛。"
+
+ dmqbz_chaoxian_legacy_4_name:0 "无文土器"
+ dmqbz_chaoxian_legacy_4_desc:0 "后之制器，去其栉文而尚朴素，器成而用广，费省而功倍。宫室之营、甲兵之缮，皆以简约为则，故用度常足。"
+
+ dmqbz_chaoxian_legacy_5_name:0 "三韩崛起"
+ dmqbz_chaoxian_legacy_5_desc:0 "马韩、辰韩、弁韩并峙于海东，各君其国，而共奉朝贡之礼。既与上国通使，名分以正，社稷以立，遂称雄于东方。"
+
+ # ================================================================
+ # 宗族传承 —— 扶桑传承（dmqbz_fusang_legacy_track）
+ # 说明：本传承照搬原版日本专属传承（tgp_japan_legacy_track / 风雅传承）的 5 级效果，
+ #       故名称与描述亦沿用原版文本，仅替换轨道键名。
+ # ================================================================
+
+ dmqbz_fusang_legacy_track_name:0 "扶桑传承"
+ dmqbz_fusang_legacy_track_desc:0 "人生或许粗粝，但我们仍应追求至高的优雅"
+
+ dmqbz_fusang_legacy_1_name:0 "宗族义务"
+ dmqbz_fusang_legacy_2_name:0 "诗意之美"
+ dmqbz_fusang_legacy_3_name:0 "彬彬有礼"
+ dmqbz_fusang_legacy_4_name:0 "家族庄园"
+ dmqbz_fusang_legacy_5_name:0 "战争故事"
+
+ # 扶桑各级的补充说明：直接复用原版的通用效果键（同一机制共用同一文案）
+
+ # 朝鲜传承 1 级「檀箕后裔」的补充说明（难产减半，实现于 events/pregnancy_events.txt）
+ dmqbz_chaoxian_legacy_1_extra_effect:0 "宗族中的女子死于难产的概率减半"
+
+# ── 战车兵种（迁移自大梦春秋补充包 3750936567，2026-10-21）──
+# 键名保持 DM_maa_*：补充包的 scripted_effects（DM_jiazu_effect / SG_to_DM_effect）
+# 里仍有 create_maa_regiment type = DM_maa_* 的引用，改名会断。
+
+# [2026-10-31] 本处 game_concept_* 词条已迁至 localization/simp_chinese/game_concepts/DM_concepts_military_l_simp_chinese.yml
+
+# ────────────────────────────────────────────────────────────────
+# 战车勋号系统（2026-10-22）
+# ────────────────────────────────────────────────────────────────
+
+# ── 将领特质「戎车军将」（可升级，track 33/66/100）──
+
+# ── 战车勋号「冠军战车手」（accolade_type）──
+dmqbz_accolade_zhanche:0 "冠军战车手"
+dmqbz_accolade_zhanche_modifier:0 "$dmqbz_accolade_zhanche$[acclaimed_knight|E]"
+dmqbz_accolade_zhanche_adj:0 "善御战车的"
+dmqbz_accolade_zhanche_noun:0 "战车之士"
+ dmqbz_zhanche_attribute_tt:0 "军事 #high 12#! 以上，且勇武 #high 16#! 以上"
+# ── 驯兽师勋号（异兽兵士勋号，2026-11-16）──
+ dmqbz_accolade_tamer:0 "驯兽师"
+ dmqbz_accolade_tamer_modifier:0 "$dmqbz_accolade_tamer$[acclaimed_knight|E]"
+ dmqbz_accolade_tamer_adj:0 "善驯猛兽的"
+ dmqbz_accolade_tamer_noun:0 "驯兽之士"
+ dmqbz_tamer_attribute_tt:0 "军事 #high 10#! 以上，且勇武 #high 25#! 以上"
+
+# ── 勋号战车兵「冠军乘广」──
+
+ # ================================================================
+ # 2026-10-22 传承 perk 的"纯文字效果"文本
+ #   经 common/effect_localization/dmqbz_perk_effects.txt 注册后方可显示，
+ #   键名沿用原版惯例用全大写。
+ # ================================================================
+ DMQBZ_BEIDI_LEGACY_4_EFFECT:0 "自荐为蛮夷参战时：对方 AI 接受度 +100，所获金钱 +10%"
+ DMQBZ_JIN_LEGACY_3_EFFECT:0 "停战协议时长缩短 450 天"
+
+ # 自荐为雇佣兵互动 —— 北狄传承 4 级「苟利所在」的接受度说明
+ dmqbz_offer_barbarian_service_beidi_legacy:0 "北狄传承：唯利是视，自荐更易被接纳"
+
+# ────────────────────────────────────────────────────────────────
+# 2026-10-22 修复：兵科短键 + 特质轨道键
+#
+# 查证（原版与补充包均为两套键并存）：
+#   game_concepts_l_simp_chinese.yml:1107   game_concept_heavy_cavalry: "重骑兵"
+#   regiment_l_simp_chinese.yml:95          heavy_cavalry: "[heavy_cavalry|E]"
+#   game_concepts/DM_concepts_military_l_simp_chinese.yml【DM_SG_game】节
+#                                           game_concept_dmqbz_yeren: "野人"
+#                                           dmqbz_yeren: "[dmqbz_yeren|E]"
+# 只有 game_concept_* 一套时，tooltip 的「类型：」会回落到裸键名。
+#
+# 特质轨道键形见 common/traits/_traits.info:237 ——
+#   "Trait tracks should be localized with trait_track_<key> and trait_track_<key>_desc"
+# 单轨道（track = {} 速记）的轨道名即特质名。
+# ────────────────────────────────────────────────────────────────
+
+# 兵科短键（自引用，供 [X|E] 概念链接解析）
+dmqbz_zhanchebing: "[dmqbz_zhanchebing|E]"
+DM_zhanchebing: "[dmqbz_zhanchebing|E]"
+
+# 戎车军将 · 特质轨道
+
+# ────────────────────────────────────────────────────────────────
+# 宋：宋战法 + 门官（2026-10-25）
+# ────────────────────────────────────────────────────────────────
+
+# ── 革新 ──
+dmqbz_innovation_songzhanfa:0 "宋战法"
+dmqbz_innovation_songzhanfa_desc:0 "宋为殷商之后，守礼最严，其军制亦以环卫为先。门官者，宫门之卫也，居则守阙，出则从君。不务攻取，专以结阵相持为务，甲重而列密，故当骑冲而不乱。宋君亲征，门官翼卫左右，士心赖以安。"
+ dmqbz_innovation_modishouyu:0 "墨翟守御法"
+ dmqbz_innovation_modishouyu_desc:0 "墨翟之学，贵俭尚贤，而尤长于守御。公输般为楚造云梯、钩拒以攻宋，墨子解带为城，以牒为械，九设攻城之机变，九距之；公输般之攻械尽，墨子之守圉有余。故曰：善守者，敌不知其所攻。"
+dmqbz_unlock_men_guan:0 "可将 [GetMaA('dmqbz_men_guan').GetName] 招募为 [men_at_arms|E]"
+
+# ── 兵种 ──
+
+ dmqbz_innovation_yinshangzhanfa:0 "殷商战法"
+ dmqbz_innovation_yinshangzhanfa_desc:0 "汤武之兴，王作三师：右、中、左。众庶在野，农隙讲武；奴隶以供役使，徒卒以充行伍，射士以专弓矢。殷礼虽坠，其武未亡。\n\n战时俘获之众，可编为奴隶之兵：执戈前驱，随军效力，不费府库之财。"
+ dmqbz_unlock_yinshang_nuli:0 "可将 [GetMaA('dmqbz_yinshang_nuli').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_yinshang_tuzu:0 "可将 [GetMaA('dmqbz_yinshang_tuzu').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_yinshang_sheshi:0 "可将 [GetMaA('dmqbz_yinshang_sheshi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_yinshang_shinu.001.t:0 "战俘为役"
+ dmqbz_yinshang_shinu.001.desc:0 "锋镝既息，俘获麇至。营垒之外，系累者相属于道。\n\n军吏进言：「殷商之制，俘获皆役于王事。此辈驱之前阵，可耗敌锋；置之田垄，可给军粮。」\n\n#EMP 依战果可得 1–4 支#! [GetMaA('dmqbz_yinshang_nuli').GetName]#EMP 事件兵#!。"
+ dmqbz_yinshang_shinu.001.a:0 "尽收其众，编为役徒。"
+ dmqbz_yinshang_shinu_toast_t:0 "战俘为役"
+ dmqbz_yinshang_shinu_toast_desc:0 "军中得殷商俘虏，编为役徒，随军效力。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_1:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_1_desc:0 "军中战鼓催动，士气倍增（第 1 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_2:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_2_desc:0 "军中战鼓催动，士气倍增（第 2 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_3:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_3_desc:0 "军中战鼓催动，士气倍增（第 3 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_4:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_4_desc:0 "军中战鼓催动，士气倍增（第 4 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_5:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_5_desc:0 "军中战鼓催动，士气倍增（第 5 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_6:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_6_desc:0 "军中战鼓催动，士气倍增（第 6 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_7:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_7_desc:0 "军中战鼓催动，士气倍增（第 7 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_8:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_8_desc:0 "军中战鼓催动，士气倍增（第 8 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_9:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_9_desc:0 "军中战鼓催动，士气倍增（第 9 队鼓象，优势 +2）。"
+ modifier_dmqbz_bashu_zhangguxiang_adv_10:0 "战鼓催阵"
+ modifier_dmqbz_bashu_zhangguxiang_adv_10_desc:0 "军中战鼓催动，士气倍增（第 10 队鼓象，优势 +2）。"
+
+ # ================================================================
+ # 雇佣兵 / 无地冒险者专用兵种（草稿：雇佣兵&冒险者.txt）
+ # ================================================================
+
+ # ================================================================
+ # 革新解锁兵种 / 勋号（2026-11-10）
+ # ================================================================
+ dmqbz_unlock_light_horsemen:0 "可将 [GetMaA('light_horsemen').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_rongche:0 "可将 [GetMaA('dmqbz_rongche').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_zhongtian:0 "可将 [GetMaA('dmqbz_zhongtian').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_nubing:0 "可将 [GetMaA('dmqbz_nubing').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_ruishi:0 "可将 [GetMaA('dmqbz_ruishi').GetName] 招募为 [men_at_arms|E]"
+ dmqbz_unlock_jishi:0 "可将 [GetMaA('dmqbz_jishi').GetName] 招募为 [men_at_arms|E]"
+ eligible_accolade_outrider_attribute:0 "该[culture|E]的[knights|E]有资格获得[GetAccoladeType('outrider_attribute').GetName]"
+ eligible_accolade_zhanche_attribute:0 "该[culture|E]的[knights|E]有资格获得[GetAccoladeType('dmqbz_accolade_zhanche').GetName]"

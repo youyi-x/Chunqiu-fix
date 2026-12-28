@@ -1,0 +1,249 @@
+﻿# ==========================================================================
+# 大梦春秋补充包 —— 退位相关脚本效果
+# --------------------------------------------------------------------------
+# 退位决议专用，解决"退位后法律与常备军团不继承"的问题：
+#
+#   1. depose = yes（写在决议里）—— 原版废黜 / 退位机制，等同一次继承。
+#      引擎据此按继承规则移交头衔，并随继承一并处理：
+#        · realm law（含君权等级）
+#        · 常备军团：个人常备军转归继承人；行政制（天朝/官制）的头衔常备军
+#          本就"随头衔走"（原版 wiki：inherited by whoever inherits the title）
+#        · 封臣、共治摄政等 on_action 承继逻辑（transfer_type = flag:abdication）
+#      手工 change_title_holder 不具备以上任何一项 —— 这正是旧版退位后
+#      "法律不继承、常备军团不见"的根因。
+#
+#   2. 君权记录 / 复制（下面两个效果）—— 君权兜底。
+#      退位后旧君失去领地，就再读不到他原本的法案了，故先记录、后复制；
+#      若引擎已随继承带走，重设同一法案亦为幂等，属无害的双保险。
+# ==========================================================================
+
+# ---------------------------------------------------------------- 记录君权
+# 把本角色现行的王权法案记入角色变量 dm_abdication_authority（值为 flag:<法案键>）。
+# 必须在退位前、角色仍在位时调用。
+# 三套王权法互斥（封建 crown_authority / 天朝官制 celestial_bureaucracy / 部落 tribal_authority），
+# 角色只可能持有其一，故用 if / else_if 单链判定；判定顺序沿用 DM_authority_down_effect。
+dm_abdication_capture_authority_effect = {
+	hidden_effect = {
+		if = {
+			limit = { has_variable = dm_abdication_authority }
+			remove_variable = dm_abdication_authority
+		}
+		if = {
+			limit = { has_realm_law = crown_authority_3 }
+			set_variable = { name = dm_abdication_authority value = flag:crown_authority_3 }
+		}
+		else_if = {
+			limit = { has_realm_law = crown_authority_2 }
+			set_variable = { name = dm_abdication_authority value = flag:crown_authority_2 }
+		}
+		else_if = {
+			limit = { has_realm_law = crown_authority_1 }
+			set_variable = { name = dm_abdication_authority value = flag:crown_authority_1 }
+		}
+		else_if = {
+			limit = { has_realm_law = crown_authority_0 }
+			set_variable = { name = dm_abdication_authority value = flag:crown_authority_0 }
+		}
+		
+		
+		else_if = {
+			limit = { has_realm_law = celestial_bureaucracy_3 }
+			set_variable = { name = dm_abdication_authority value = flag:celestial_bureaucracy_3 }
+		}
+		else_if = {
+			limit = { has_realm_law = celestial_bureaucracy_2 }
+			set_variable = { name = dm_abdication_authority value = flag:celestial_bureaucracy_2 }
+		}
+		else_if = {
+			limit = { has_realm_law = celestial_bureaucracy_1 }
+			set_variable = { name = dm_abdication_authority value = flag:celestial_bureaucracy_1 }
+		}
+		else_if = {
+			limit = { has_realm_law = celestial_bureaucracy_0 }
+			set_variable = { name = dm_abdication_authority value = flag:celestial_bureaucracy_0 }
+		}
+		else_if = {
+			limit = { has_realm_law = tribal_authority_3 }
+			set_variable = { name = dm_abdication_authority value = flag:tribal_authority_3 }
+		}
+		else_if = {
+			limit = { has_realm_law = tribal_authority_2 }
+			set_variable = { name = dm_abdication_authority value = flag:tribal_authority_2 }
+		}
+		else_if = {
+			limit = { has_realm_law = tribal_authority_1 }
+			set_variable = { name = dm_abdication_authority value = flag:tribal_authority_1 }
+		}
+		else_if = {
+			limit = { has_realm_law = tribal_authority_0 }
+			set_variable = { name = dm_abdication_authority value = flag:tribal_authority_0 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------- 复制君权
+# 把 dm_abdication_capture_authority_effect 记下的法案设到 $TARGET$ 身上。
+# 应在 $TARGET$ 已经即位（持有头衔）之后调用。
+# 加冕法（crowned_laws）属个人仪典，不在复制之列（与原版废黜重置为未加冕的规则一致）。
+dm_abdication_apply_authority_effect = {
+	if = {
+		limit = { var:dm_abdication_authority ?= flag:crown_authority_3 }
+		$TARGET$ = { add_realm_law = crown_authority_3 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:crown_authority_2 }
+		$TARGET$ = { add_realm_law = crown_authority_2 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:crown_authority_1 }
+		$TARGET$ = { add_realm_law = crown_authority_1 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:crown_authority_0 }
+		$TARGET$ = { add_realm_law = crown_authority_0 }
+	}
+	
+	
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:celestial_bureaucracy_3 }
+		$TARGET$ = { add_realm_law = celestial_bureaucracy_3 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:celestial_bureaucracy_2 }
+		$TARGET$ = { add_realm_law = celestial_bureaucracy_2 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:celestial_bureaucracy_1 }
+		$TARGET$ = { add_realm_law = celestial_bureaucracy_1 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:celestial_bureaucracy_0 }
+		$TARGET$ = { add_realm_law = celestial_bureaucracy_0 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:tribal_authority_3 }
+		$TARGET$ = { add_realm_law = tribal_authority_3 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:tribal_authority_2 }
+		$TARGET$ = { add_realm_law = tribal_authority_2 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:tribal_authority_1 }
+		$TARGET$ = { add_realm_law = tribal_authority_1 }
+	}
+	else_if = {
+		limit = { var:dm_abdication_authority ?= flag:tribal_authority_0 }
+		$TARGET$ = { add_realm_law = tribal_authority_0 }
+	}
+}
+
+# ---------------------------------------------------------------- 冻结国号
+# 趁退位者仍持国号头衔，造一个工具人取号 DMGuoHao_global_var（称号文本赋予即定型），
+# 死后存进长期全局变量 dm_tuwei_guohao_global，供日后议谥挂 nick_DM_Guohao_tuwei 取用。
+dm_abdication_capture_guohao_effect = {
+	hidden_effect = {
+		create_character = {
+			template = new_warrior_character
+			location = root.location
+			culture = root.location.culture
+			faith = root.location.faith
+			gender_female_chance = root_soldier_female_chance
+			save_scope_as = dm_guohao_man
+		}
+		add_courtier = scope:dm_guohao_man
+		scope:dm_guohao_man = {
+			give_nickname = DMGuoHao_global_var
+			# 自然死亡：无凶手，不触发弒亲（补记：工程实证坑 6）
+			death = natural
+		}
+		set_global_variable = {
+			name = dm_tuwei_guohao_global
+			value = scope:dm_guohao_man
+		}
+	}
+}
+
+# ---------------------------------------------------------------- 传爵
+# 爵随国走：把施予者的爵位授与 $TARGET$（继承人），只升不降。
+# 不摘退位者本人的爵：谥号按爵定称，爵等只能由特质在死后读回。
+dm_abdication_pass_juewei_effect = {
+	# ── 公 ──
+	if = {
+		limit = { has_trait = Dm_Juewei_GongJue }
+		$TARGET$ = {
+			if = {
+				limit = { NOT = { has_trait = Dm_Juewei_GongJue } }
+				remove_trait = Dm_Juewei_HouJue
+				remove_trait = Dm_Juewei_BoJue
+				remove_trait = Dm_Juewei_ZiJue
+				remove_trait = Dm_Juewei_NanJue
+				add_trait = Dm_Juewei_GongJue
+			}
+		}
+	}
+	# ── 侯 ──
+	else_if = {
+		limit = { has_trait = Dm_Juewei_HouJue }
+		$TARGET$ = {
+			if = {
+				limit = {
+					NOR = {
+						has_trait = Dm_Juewei_GongJue
+						has_trait = Dm_Juewei_HouJue
+					}
+				}
+				remove_trait = Dm_Juewei_BoJue
+				remove_trait = Dm_Juewei_ZiJue
+				remove_trait = Dm_Juewei_NanJue
+				add_trait = Dm_Juewei_HouJue
+			}
+		}
+	}
+	# ── 伯 ──
+	else_if = {
+		limit = { has_trait = Dm_Juewei_BoJue }
+		$TARGET$ = {
+			if = {
+				limit = {
+					NOR = {
+						has_trait = Dm_Juewei_GongJue
+						has_trait = Dm_Juewei_HouJue
+						has_trait = Dm_Juewei_BoJue
+					}
+				}
+				remove_trait = Dm_Juewei_ZiJue
+				remove_trait = Dm_Juewei_NanJue
+				add_trait = Dm_Juewei_BoJue
+			}
+		}
+	}
+	# ── 子 ──
+	else_if = {
+		limit = { has_trait = Dm_Juewei_ZiJue }
+		$TARGET$ = {
+			if = {
+				limit = {
+					NOR = {
+						has_trait = Dm_Juewei_GongJue
+						has_trait = Dm_Juewei_HouJue
+						has_trait = Dm_Juewei_BoJue
+						has_trait = Dm_Juewei_ZiJue
+					}
+				}
+				remove_trait = Dm_Juewei_NanJue
+				add_trait = Dm_Juewei_ZiJue
+			}
+		}
+	}
+	# ── 男 ──
+	else_if = {
+		limit = { has_trait = Dm_Juewei_NanJue }
+		$TARGET$ = {
+			if = {
+				limit = { NOT = { DM_has_juewei_trigger = yes } }
+				add_trait = Dm_Juewei_NanJue
+			}
+		}
+	}
+}

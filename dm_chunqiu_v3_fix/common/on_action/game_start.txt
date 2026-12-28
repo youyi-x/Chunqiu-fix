@@ -1,0 +1,334 @@
+﻿on_game_start = {
+
+	effect = {
+		set_global_variable = { name = is_game_start_date days = 1 }
+		setup_rite_tenet_permissions_effect = yes
+		set_global_variable = {
+			name = start_epidemic_grace
+			value = yes
+			years = 10
+		}
+		add_to_global_variable_list = { name = earthquake_region_list target = geographical_region:world_asia_north_east }
+		add_to_global_variable_list = { name = earthquake_region_list target = geographical_region:world_steppe_west }
+		add_to_global_variable_list = { name = earthquake_region_list target = geographical_region:world_steppe_central }
+		add_to_global_variable_list = { name = earthquake_region_list target = geographical_region:world_steppe_east }
+		add_to_global_variable_list = { name = flood_region_list target = geographical_region:yellow_river_region }
+		set_global_variable = {
+			name = natural_disaster_initial_grace_period
+			years = natural_disaster_initial_grace_period_years
+		}
+		dm_funeral_bewailment_sweep_effect = yes
+	}
+}
+
+
+
+
+
+
+on_game_start_after_lobby = {#游戏开始时触发
+	on_actions = {#建立无地头衔
+        dm_create_nomad_title_action
+		dm_create_nob_famliy_title_action
+        dm_strat_change_government_action
+	}
+}
+
+
+
+
+dm_create_nob_famliy_title_action = {# #建立世族头衔
+	effect = {
+		every_ruler = {
+            if = {
+                limit = {
+					this = house.house_head
+					has_government = feudal_admin_government
+				}
+				save_scope_as = target
+				# 先立新衔，再毁旧衔（排除刚立的那枚）
+				# 宗家（家主即宗族创建者所在家族）无氏，只留「X姓」；分家仍为「X姓Y氏」
+				if = {
+					limit = {
+						exists = dynasty
+						exists = house
+						dynasty = {
+							exists = dynasty_founder
+							dynasty_founder = { exists = house  house = scope:target.house }
+						}
+					}
+					give_noble_family_title = {
+						name = DM_HOUSE_NAME_NO_SHI
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = feudal_admin_government
+						save_scope_as = family_title
+					}
+				}
+				else = {
+					give_noble_family_title = {
+						name = DM_HOUSE_NAME
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = feudal_admin_government
+						save_scope_as = family_title
+					}
+				}
+				scope:family_title ?= {
+					set_coa = scope:target.house
+				}
+				if = {
+					limit = { exists = scope:family_title }
+					if = {
+						limit = { scope:family_title = { holder = scope:target } }
+						every_held_title = {
+							limit = {
+								is_noble_family_title = yes
+								NOT = { this = scope:family_title }
+							}
+							scope:target = { destroy_title = prev }
+						}
+					}
+				}
+            }  
+        }
+	}
+}
+
+dm_strat_change_government_action = {
+    effect = {
+        every_ruler = {
+            if = {
+                limit = { NOT = { government_has_flag = government_is_mercenary } }
+                if = {
+                    limit = { capital_province = { has_holding_type = nomad_holding } }
+                    change_government = nomad_government
+                }
+                else_if = {
+                    limit = { capital_province = { has_holding_type = tribal_holding } }
+                    change_government = tribal_government
+                }
+                else = {
+                    limit = { capital_province = { has_holding_type = tribal_holding } }
+                    change_government = feudal_admin_government
+                }
+            }
+        }
+	}
+
+}
+
+dm_create_nomad_title_action = { #建立游牧营地
+    effect = {
+        every_ruler = {
+            if = {
+                limit = {
+                    government_has_flag = government_is_nomadic
+                    is_landed = yes
+                }
+                save_scope_as = holder
+                if = {
+                    limit = {
+                        NOT = {
+                            any_held_title = {
+                                is_nomad_title = yes
+                            }
+                        }
+                    }
+                    create_nomad_title = {
+                        name = nomad_title_name
+                        holder = scope:holder
+                        government = nomad_government
+                        save_scope_as = new_nomad_title
+                    }
+                }
+                if = {
+                    limit = {
+                        exists = situation:the_great_steppe
+                        any_character_situation = {
+                            this = situation:the_great_steppe
+                        }
+                    }
+                    add_trait = nomadic_philosophy
+                    dynasty ?= {
+                        every_dynasty_member = {
+                            limit = {
+                                top_liege ?= {
+                                    government_has_flag = government_is_nomadic
+                                }
+                            }
+                            add_trait = nomadic_philosophy
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        has_royal_court = yes
+                        NOT = { has_court_type = court_nomadic }
+                    }
+                    set_court_type = court_nomadic
+                }
+                every_councillor = {
+                    limit = {
+                        NOR = {
+                            has_council_position = councillor_spymaster
+                            has_council_position = councillor_court_chaplain
+                            has_council_position = councillor_spouse
+                        }
+                    }
+                    prev = { fire_councillor_skip_effects = prev }
+                    remove_opinion = {
+                        modifier = fired_from_council_opinion
+                        target = prev
+                    }
+                }
+                random_courtier = {
+                    limit = {
+                        is_adult = yes
+                    }
+                    save_scope_as = astrologer_character
+                    prev = {
+                        appoint_court_position = {
+                            recipient = scope:astrologer_character
+                            court_position = court_astrologer_court_position
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        OR = {
+                            NOT = { exists = cp:councillor_kurultai_1 }
+                            NOT = { exists = cp:councillor_kurultai_2 }
+                            NOT = { exists = cp:councillor_kurultai_3 }
+                            NOT = { exists = cp:councillor_kurultai_4 }
+                        }
+                    }
+                    ordered_vassal = {
+                        order_by = current_military_strength
+                        limit = {
+                            is_councillor = no
+                        }
+                        make_councillor_start_up_effect = yes
+                    }
+                }
+                if = {
+                    limit = {
+                        OR = {
+                            NOT = { exists = cp:councillor_kurultai_1 }
+                            NOT = { exists = cp:councillor_kurultai_2 }
+                            NOT = { exists = cp:councillor_kurultai_3 }
+                            NOT = { exists = cp:councillor_kurultai_4 }
+                        }
+                    }
+                    every_knight = {
+                        limit = {
+                            is_councillor = no
+                        }
+                        make_councillor_start_up_effect = yes
+                    }
+                }
+                ordered_councillor = {
+                    order_by = stewardship
+                    position = 0
+                    limit = {
+                        NOR = {
+                            has_council_position = councillor_spymaster
+                            has_council_position = councillor_court_chaplain
+                            has_council_position = councillor_spouse
+                        }
+                    }
+                    switch = {
+                        trigger = this
+                        liege_or_court_owner.cp:councillor_kurultai_1 = {
+                            set_council_task = {
+                                task_type = task_kurultai_fertility_1
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                        liege_or_court_owner.cp:councillor_kurultai_2 = {
+                            set_council_task = {
+                                task_type = task_kurultai_fertility_2
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                        liege_or_court_owner.cp:councillor_kurultai_3 = {
+                            set_council_task = {
+                                task_type = task_kurultai_fertility_3
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                        liege_or_court_owner.cp:councillor_kurultai_4 = {
+                            set_council_task = {
+                                task_type = task_kurultai_fertility_4
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                    }
+                }
+                ordered_councillor = {
+                    order_by = learning
+                    position = 0
+                    limit = {
+                        NOR = {
+                            has_council_position = councillor_spymaster
+                            has_council_position = councillor_court_chaplain
+                            has_council_position = councillor_spouse
+                            is_performing_council_task = task_kurultai_fertility_1
+                            is_performing_council_task = task_kurultai_fertility_2
+                            is_performing_council_task = task_kurultai_fertility_3
+                            is_performing_council_task = task_kurultai_fertility_4
+                        }
+                    }
+                    switch = {
+                        trigger = this
+                        liege_or_court_owner.cp:councillor_kurultai_1 = {
+                            set_council_task = {
+                                task_type = task_kurultai_court_astrologer_1
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                        liege_or_court_owner.cp:councillor_kurultai_2 = {
+                            set_council_task = {
+                                task_type = task_kurultai_court_astrologer_2
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                        liege_or_court_owner.cp:councillor_kurultai_3 = {
+                            set_council_task = {
+                                task_type = task_kurultai_court_astrologer_3
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                        liege_or_court_owner.cp:councillor_kurultai_4 = {
+                            set_council_task = {
+                                task_type = task_kurultai_court_astrologer_4
+                                target = liege_or_court_owner.capital_province
+                            }
+                        }
+                    }
+                }
+                if = {
+                    limit = {
+                        exists = situation:the_great_steppe
+                        any_character_situation = {
+                            this = situation:the_great_steppe
+                        }
+                        NOT = { has_trait = nomadic_philosophy }
+                    }
+                    add_trait = nomadic_philosophy
+                    dynasty ?= {
+                        every_dynasty_member = {
+                            limit = {
+                                top_liege ?= {
+                                    government_has_flag = government_is_nomadic
+                                }
+                            }
+                            add_trait = nomadic_philosophy
+                        }
+                    }
+                }
+            }
+        }
+
+    }
+}

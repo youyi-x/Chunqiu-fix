@@ -1,0 +1,380 @@
+﻿#国君去世，丧礼
+#谥号、爵位继承
+
+on_death = {#死亡时触发
+    on_actions = { 
+        dm_sangli_action
+		DM_shihao_action 
+        DM_shihao_tuwei_action
+        DM_Juewei_action
+	}
+}
+
+
+dm_sangli_action = {#国君去世，丧礼
+	trigger = {
+        is_ruler = yes
+        primary_title ?= { 
+            tier > tier_duchy 
+            is_noble_family_title = no 
+        }
+        OR = {
+            DM_has_juewei_trigger = yes
+            dm_lizhi_faith_trigger = yes
+        }
+		exists = primary_heir
+		primary_heir = {
+			dynasty ?= root.dynasty
+		}
+	}
+	effect = {
+		save_scope_as = dm_sangli_late_ruler
+		primary_heir = {
+			set_variable = { name = dm_sangli_late_ruler value = root }
+			trigger_event = { id = dm_sangli.1 days = 1 }
+		}
+	}
+}
+
+
+DM_shihao_action = {#谥号 / 日名 / 和风谥号 分流
+	trigger = { 
+        # 国君判定：政体 / 爵位 / 礼制之教（礼教，或持郊社宗庙教义者）；
+        # 或扶桑传承的帝国及以上君主（走和风谥号，天皇 / 大王，见 DM_tenno_trigger）
+        OR = {
+            DM_guojun_trigger = yes
+            DM_tenno_trigger = yes
+        }
+        # 退位国君（主父）不走本支，改由 DM_shihao_tuwei_action → DM_Shihao.020
+        NOT = { has_trait = DM_tuwei_guojun }
+        exists = primary_heir
+        primary_heir ?= { dynasty ?= root.dynasty }
+	}
+    effect = {
+        save_scope_as = XianDi
+        if = {
+            # 扶桑传承
+            limit = { DM_tenno_trigger = yes }
+            primary_heir = { trigger_event = { id = DM_Tenno_Shihao.010 days = 15 } }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    faith = { has_doctrine = doctrine_funeral_shang_riming }
+                    rite ?= { rite_has_doctrine = doctrine_funeral_shang_riming }
+                }
+                highest_held_title_tier >= tier_empire
+            }
+            primary_heir = { trigger_event = { id = DM_RiMing.010 days = 15 } }
+        }
+        else = {
+                primary_heir = { trigger_event = { id = DM_Shihao.010 days = 15 } }
+            }
+	}
+}
+
+DM_shihao_tuwei_action = {#谥号 · 退位国君（主父）
+    trigger = {
+        has_trait = DM_tuwei_guojun
+        # 已议过谥者不再重复
+        NOT = { has_dead_character_variable = dm_tuwei_shihao_done }
+    }
+    effect = {
+        save_scope_as = XianDi
+
+        # 国号由退位当日冻结的称号取回（见 dm_abdication_capture_guohao_effect）。
+        # 死者不能领事件：交宗主，再兜底雇主/所在宫廷。
+        if = {
+            limit = { exists = liege }
+            liege = { trigger_event = { id = DM_Shihao.020 days = 15 } }
+        }
+        else_if = {
+            limit = { exists = employer }
+            employer = { trigger_event = { id = DM_Shihao.020 days = 15 } }
+        }
+        else_if = {
+            limit = { exists = host }
+            host = { trigger_event = { id = DM_Shihao.020 days = 15 } }
+        }
+    }
+}
+
+DM_Juewei_action = {#爵位继承 / 失国诸侯的嗣子安置
+    trigger = {
+        DM_has_juewei_trigger = yes
+        # 须有可承嗣之人：有头衔者看主头衔继承人，无头衔（已失国）者看同宗男嗣。
+        # ★ 不再要求 is_ruler = yes —— 失国后仅余爵位特质者也要走本 action，
+        #   否则其嗣子既不得爵、也无所承之名分，爵位随死者静默湮灭。
+        OR = {
+            primary_heir ?= { dynasty ?= root.dynasty }
+            any_child = {
+                is_alive = yes
+                is_male = yes
+                dynasty ?= root.dynasty
+            }
+        }
+    }
+    effect = {
+        # ── ① 定嗣 ────────────────────────────────────────────────────────────
+        # 有头衔者必有 primary_heir；已失国（无任何头衔）者没有，改取最年长同宗男嗣。
+        if = {
+            limit = {
+                exists = primary_heir
+                primary_heir ?= { dynasty ?= root.dynasty }
+            }
+            primary_heir = { save_scope_as = dm_juewei_heir }
+        }
+        else_if = {
+            limit = {
+                any_child = {
+                    is_alive = yes
+                    is_male = yes
+                    dynasty ?= root.dynasty
+                }
+            }
+            ordered_child = {
+                limit = {
+                    is_alive = yes
+                    is_male = yes
+                    dynasty ?= root.dynasty
+                }
+                order_by = age
+                max = 1
+                save_scope_as = dm_juewei_heir
+            }
+        }
+
+        # ── ② 国君 → 承爵 ─────────────────────────────────────────────────────
+        # 死者身故时仍为诸侯（最高头衔王国级及以上），爵位照旧传嗣。
+        #
+        # ★ 降格防御：爵位只升不降。
+        #   原写法「只清低于所受之爵的旧爵，再无条件 add 所受之爵」有两处缺口：
+        #   清得掉低爵、清不掉高爵；add_trait 又不看现有爵等 —— 于是
+        #   「公爵嗣子承子爵之爵」的结果是公、子双持（不是替换，是并存）。
+        #   此后凡按「男→子→伯→侯→公」顺序结算的效果（DM_juewei_up_effect、
+        #   DM_juewei_restore.001）都会先命中子爵一档、以低爵为基准改写，
+        #   实机上就表现为「公爵的特质变成了子爵」。
+        #   现改为：先比对爵等，嗣子已持【同级或更高】之爵则整段跳过、特质零改动；
+        #   只有死者之爵严格高于嗣子现爵才承袭，且一次清尽旧爵，保证一爵一特质。
+        #   外层 if/else_if 只按死者爵等取最高一档（死者若因历史原因多爵，只认最高），
+        #   嗣子守卫放在内层，避开「死者多爵串档」造成的误降。
+        if = {
+            limit = {
+                exists = scope:dm_juewei_heir
+                OR = {
+                    highest_held_title_tier >= tier_kingdom
+                    # 退位国君按国君待遇传爵（正常路径已在决议里传过，此处兜底）
+                    has_trait = DM_tuwei_guojun
+                }
+            }
+            # 公（五爵之首）：嗣子非公爵时方受
+            if = {
+                limit = { has_trait = Dm_Juewei_GongJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = { NOT = { has_trait = Dm_Juewei_GongJue } }
+                    }
+                    scope:dm_juewei_heir = {
+                        remove_trait = Dm_Juewei_HouJue
+                        remove_trait = Dm_Juewei_BoJue
+                        remove_trait = Dm_Juewei_ZiJue
+                        remove_trait = Dm_Juewei_NanJue
+                        add_trait = Dm_Juewei_GongJue
+                    }
+                }
+            }
+            # 侯：嗣子已持公、侯者不受
+            else_if = {
+                limit = { has_trait = Dm_Juewei_HouJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOR = {
+                                has_trait = Dm_Juewei_GongJue
+                                has_trait = Dm_Juewei_HouJue
+                            }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        remove_trait = Dm_Juewei_BoJue
+                        remove_trait = Dm_Juewei_ZiJue
+                        remove_trait = Dm_Juewei_NanJue
+                        add_trait = Dm_Juewei_HouJue
+                    }
+                }
+            }
+            # 伯：嗣子已持公、侯、伯者不受
+            else_if = {
+                limit = { has_trait = Dm_Juewei_BoJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOR = {
+                                has_trait = Dm_Juewei_GongJue
+                                has_trait = Dm_Juewei_HouJue
+                                has_trait = Dm_Juewei_BoJue
+                            }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        remove_trait = Dm_Juewei_ZiJue
+                        remove_trait = Dm_Juewei_NanJue
+                        add_trait = Dm_Juewei_BoJue
+                    }
+                }
+            }
+            # 子：嗣子已持公、侯、伯、子者不受
+            else_if = {
+                limit = { has_trait = Dm_Juewei_ZiJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOR = {
+                                has_trait = Dm_Juewei_GongJue
+                                has_trait = Dm_Juewei_HouJue
+                                has_trait = Dm_Juewei_BoJue
+                                has_trait = Dm_Juewei_ZiJue
+                            }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        remove_trait = Dm_Juewei_NanJue
+                        add_trait = Dm_Juewei_ZiJue
+                    }
+                }
+            }
+            # 男（五爵之末）：嗣子已有任何爵位即不受
+            else_if = {
+                limit = { has_trait = Dm_Juewei_NanJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = { NOT = { DM_has_juewei_trigger = yes } }
+                    }
+                    scope:dm_juewei_heir = { add_trait = Dm_Juewei_NanJue }
+                }
+            }
+        }
+
+        # ── ③ 已失国 → 爵位不传，嗣子只存名分 ────────────────────────────────
+        # 死者已非国君（失国、降等、或仅余爵位特质）而嗣子亦非国君：
+        #   不授爵，改授「先君X嗣」修正（五档各异），为期三十年。
+        #   嗣子本人若另有其国（已及王国级），则既承其本爵，也不再叠此修正。
+        #
+        # ★ 同源防御：该修正的语义是「不及先君之爵的名分」，只该落在
+        #   【无爵、或爵等低于先君】的嗣子身上。若嗣子本身已持同级或更高之爵，
+        #   再冠「先君子爵嗣」，则 DM_Guojun_up_action → DM_juewei_restore.001
+        #   会依此修正把嗣子的爵「复」成低爵 —— 同一降格，只是延后到复国才发作。
+        #   故逐档比对，同级及以上一律跳过；同档修正在身者不重复添加（防叠年限）。
+        else_if = {
+            limit = {
+                exists = scope:dm_juewei_heir
+                NOT = { highest_held_title_tier >= tier_kingdom }
+                scope:dm_juewei_heir = {
+                    NOT = { highest_held_title_tier >= tier_kingdom }
+                }
+            }
+            # 公：嗣子非公爵（含无爵）才落
+            if = {
+                limit = { has_trait = Dm_Juewei_GongJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOT = { has_trait = Dm_Juewei_GongJue }
+                            NOT = { has_character_modifier = dm_juewei_son_gong_modifier }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        add_character_modifier = {
+                            modifier = dm_juewei_son_gong_modifier
+                            years = 30
+                        }
+                    }
+                }
+            }
+            # 侯：嗣子已持公、侯者不落
+            else_if = {
+                limit = { has_trait = Dm_Juewei_HouJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOR = {
+                                has_trait = Dm_Juewei_GongJue
+                                has_trait = Dm_Juewei_HouJue
+                            }
+                            NOT = { has_character_modifier = dm_juewei_son_hou_modifier }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        add_character_modifier = {
+                            modifier = dm_juewei_son_hou_modifier
+                            years = 30
+                        }
+                    }
+                }
+            }
+            # 伯：嗣子已持公、侯、伯者不落
+            else_if = {
+                limit = { has_trait = Dm_Juewei_BoJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOR = {
+                                has_trait = Dm_Juewei_GongJue
+                                has_trait = Dm_Juewei_HouJue
+                                has_trait = Dm_Juewei_BoJue
+                            }
+                            NOT = { has_character_modifier = dm_juewei_son_bo_modifier }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        add_character_modifier = {
+                            modifier = dm_juewei_son_bo_modifier
+                            years = 30
+                        }
+                    }
+                }
+            }
+            # 子：嗣子已持公、侯、伯、子者不落
+            else_if = {
+                limit = { has_trait = Dm_Juewei_ZiJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOR = {
+                                has_trait = Dm_Juewei_GongJue
+                                has_trait = Dm_Juewei_HouJue
+                                has_trait = Dm_Juewei_BoJue
+                                has_trait = Dm_Juewei_ZiJue
+                            }
+                            NOT = { has_character_modifier = dm_juewei_son_zi_modifier }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        add_character_modifier = {
+                            modifier = dm_juewei_son_zi_modifier
+                            years = 30
+                        }
+                    }
+                }
+            }
+            # 男（五爵之末）：嗣子已有任何爵位即不落
+            else_if = {
+                limit = { has_trait = Dm_Juewei_NanJue }
+                if = {
+                    limit = {
+                        scope:dm_juewei_heir = {
+                            NOT = { DM_has_juewei_trigger = yes }
+                            NOT = { has_character_modifier = dm_juewei_son_nan_modifier }
+                        }
+                    }
+                    scope:dm_juewei_heir = {
+                        add_character_modifier = {
+                            modifier = dm_juewei_son_nan_modifier
+                            years = 30
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

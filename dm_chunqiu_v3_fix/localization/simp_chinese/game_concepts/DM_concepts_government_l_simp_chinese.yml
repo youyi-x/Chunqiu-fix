@@ -1,0 +1,41 @@
+﻿l_simp_chinese:
+# ============================================================
+# 大梦春秋 · 游戏百科 —— 政体与权威（government）
+# 2026-10-31 按类型分册：同类归此册，异类各自成册。
+#   定义见 common/game_concepts/DM_concepts_government.txt
+#   键名与正文未改；分节标注原属模块，便于回溯。
+# ============================================================
+
+# ── 来源：DM_SG_game（原 DM_SG_game_concepts_l_simp_chinese.yml）
+
+# ────────────────────────────────────────────────────────────
+
+    always_not_create: "永远无法手动创建该头衔"
+
+# ── 来源：dm_tiger（原 dm_tiger_concepts_l_simp_chinese.yml）
+
+# ────────────────────────────────────────────────────────────
+
+ game_concept_crown_authority_legacy_head:0 "宗族领袖权威"
+ game_concept_crown_authority_legacy_head_desc:0 "宗族领袖依据法律对本宗成员行使的权威。"
+
+ game_concept_crown_authority_titular_liege:0 "名义领主权威"
+ game_concept_crown_authority_titular_liege_desc:0 "名义领主依据法律对附属统治者行使的权威。"
+
+# ── 来源：government_COPF（原 government_COPF_concepts_l_simp_chinese.yml）
+
+# ────────────────────────────────────────────────────────────
+
+ game_concept_feudal_admin_i: "@government_type_feudal_admin!"
+ game_concept_zongfa: "宗法分封"
+ game_concept_zongfa_government: "$feudal_admin_government$"
+ game_concept_zongfa_desc: "天子分封诸侯，诸侯又将采邑授予卿大夫。宗族以嫡庶别大宗与小宗，以昭穆序世次。[vassals|E]依[vassal_contract|E]向[liege|E]缴纳[taxes|E]，并在征战时提供[levies|E]。"
+ game_concept_zongfa_government_desc: "[GetGovernment('feudal_admin_government').GetRuleInfo][GetGovernment('feudal_admin_government').GetFlagInfo][GetGovernment('feudal_admin_government').GetDescription]"
+ dm_feudal_subtypes: "政体子类型：\n$BULLET_WITH_TAB$[GetGovernment('feudal_admin_government').GetNameWithIcon]\n$BULLET_WITH_TAB$[GetGovernment('japan_feudal_government').GetNameWithIcon]\n"
+ government_is_feudal_admin: "是[GetGovernment( 'feudal_admin_government' ).GetName]"
+ dm_zongfa_government_label: "[GetGovernment('feudal_admin_government').GetNameWithIcon]"
+ dm_standard_government_label: "[Character.Custom('GetGovernmentIcon')][Character.GetGovernment.GetAdjective]"
+
+# ── 来源：zz_gz_kurultai（原 zz_gz_kurultai_concepts_l_simp_chinese.yml）
+
+# ────────────────────────────────────────────────────────────

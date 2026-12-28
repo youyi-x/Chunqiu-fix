@@ -1,0 +1,380 @@
+﻿##### d_pinmushi ############################
+
+### c_qiyuan
+# QIYUAN
+930 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = cattle_district
+# 			level = 4
+# 		}
+	}
+}
+# XIANGLE
+2806 = {
+	holding = none
+}
+# LONGQUAN
+955 = {
+	holding = none
+}
+
+
+### c_didao
+# DIDAO
+947 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+	}
+}
+# QUYAN
+945 = {
+	holding = none
+}
+
+
+### c_li7
+# LI7
+944 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+	}
+}
+# YIJUN
+946 = {
+	holding = none
+}
+
+
+### c_niyang
+# NIYANG
+1469 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = cattle_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = mine_district
+# 			level = 4
+# 		}
+	}
+}
+# YIJU
+1468 = {
+	holding = none
+}
+
+
+##### d_bailuanshi ############################
+
+### c_bin
+# BIN
+952 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = cattle_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = furs_district
+# 			level = 4
+# 		}
+	}
+}
+# GANQUAN
+924 = {
+	holding = none
+}
+# TUQIAO
+951 = {
+	holding = none
+}
+
+
+### c_xun2
+# XUN2
+954 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = horses_district
+# 			level = 4
+# 		}
+	}
+}
+# SANSHUI
+953 = {
+	holding = none
+}
+
+
+### c_lvepang
+# LVEPANG
+1470 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = mine_district
+# 			level = 4
+# 		}
+	}
+}
+# DAYAO
+1467 = {
+	holding = none
+}
+
+
+##### d_bailangshi ############################
+
+### c_tongguan
+# TONGGUAN
+928 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = wool_district
+# 			level = 4
+# 		}
+	}
+}
+# HUAYUAN
+937 = {
+	holding = none
+}
+# FENGHUANGGU
+929 = {
+	holding = none
+}
+
+
+### c_wang
+# WANG
+942 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = wool_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = mine_district
+# 			level = 4
+# 		}
+	}
+}
+# CHANGLE
+940 = {
+	holding = none
+}
+
+
+### c_baishui
+# BAISHUI
+943 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = cattle_district
+# 			level = 4
+# 		}
+	}
+}
+
+
+##### d_bailushi ############################
+
+### c_duiyu
+# DUIYU
+926 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = wool_district
+# 			level = 4
+# 		}
+	}
+}
+# SANYUAN
+927 = {
+	holding = none
+}
+# MENGHOUYUAN
+949 = {
+	holding = none
+}
+
+
+### c_gaoping1
+# GAOPING1
+950 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = horses_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+	}
+}
+# BAILUYUAN
+948 = {
+	holding = none
+}
+
+
+### c_yunyang
+# YUNYANG
+923 = {
+	culture = quanrong
+	rite = xirongfangling
+	holding = nomad_holding
+	districts = {
+		district = {
+			type = nomad_holding_district
+			level = 1
+		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = grain_district
+# 			level = 4
+# 		}
+		# DM Fix: nomad no_buildings
+# district = {
+# 			type = cattle_district
+# 			level = 4
+# 		}
+	}
+}
+# JIAOHUO
+913 = {
+	holding = none
+}

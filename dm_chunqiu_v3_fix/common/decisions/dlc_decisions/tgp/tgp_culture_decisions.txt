@@ -1,0 +1,161 @@
+﻿# Write a book, poetry, fiction, philosophy or governance
+
+### Author Book ###
+author_book_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/tgp_study_asia.dds"
+	}
+	desc = author_book_decision_desc
+	sort_order = 100
+
+	selection_tooltip = author_book_decision_tooltip
+
+	cooldown = { years = 10 }
+
+	is_shown = {
+		dm_lizhi_faith_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cost = {
+		gold = minor_gold_value
+	}
+
+	widget = {
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+
+		item = {
+			value = poetry
+			current_description = poetry_book_desc
+			localization = poetry
+			icon = "gfx/interface/icons/court_position_task_types/grand_mentor_court_position_task_teach_liege.dds"
+			is_valid = {
+				
+			}
+			ai_chance = {
+				value = 30
+			}
+		}
+
+		item = {
+			value = prose 
+			current_description = prose_book_desc
+			localization = prose
+			icon = "gfx/interface/icons/court_position_task_types/court_poet_court_position_task_create_poetry.dds"
+			is_valid = {
+			}
+			ai_chance = {
+				value = 100
+			}
+		}
+
+		item = {
+			value = scholarship
+			current_description = scholarship_book_desc
+			localization = scholarship
+			icon = "gfx/interface/icons/court_position_task_types/guru_teach_learning.dds"
+			is_valid = {
+				learning >= 15
+			}
+			ai_chance = {
+				value = 100
+			}
+		}
+	}
+
+	effect = {
+	
+		# switch：多分支选择结构
+		# trigger = yes 表示所有分支都视为"匹配"，
+		# 依次检查每个分支，第一个 limit（这里是分支内部的条件）成立的分支生效
+		# 实际上这里三个分支分别是 scope:poetry / scope:prose / scope:scholarship，
+		# 由外部（活动/interaction 选项）save 的临时作用域决定进入哪个
+		switch = {
+			trigger = yes
+			
+			# ──────────────── 分支一：诗集（诗歌） ────────────────
+			scope:poetry = {
+				# 展示自定义提示文本（纯 UI，不产生效果）
+				custom_tooltip = poetry_book_desc              # 描述：这是一部什么样的书
+				custom_tooltip = poetry_book_effect_desc       # 效果说明
+				custom_tooltip = quickest_book_tt              # 提示：成书最快
+				
+				# 触发著书事件链的对应事件（诗 → 0001）
+				trigger_event = author_book.0001
+				
+				# show_as_tooltip：只用于预览显示，不实际执行
+				# 预览本次写作带来的压力变化
+				show_as_tooltip = {
+					stress_impact = {
+						base = minor_stress_impact_gain        # 基础：小幅压力增加（写诗最轻松）
+						lazy = minor_stress_impact_gain        # 懒惰特质：再加一小段压力
+						lifestyle_poet = minor_stress_impact_loss  # 诗人生活方式：减免一点，抵消惩罚
+					}
+				}
+			}
+			
+			# ──────────────── 分支二：文章（散文/文章） ────────────────
+			scope:prose = {
+				custom_tooltip = prose_book_desc
+				#custom_tooltip = prose_book_effect_desc
+				
+
+				
+				# 触发著书事件（文章 → 0004）
+				trigger_event = author_book.0004
+				
+				show_as_tooltip = {
+					stress_impact = {
+						base = medium_stress_impact_gain       # 基础：中幅压力（比写诗累）
+						lazy = minor_stress_impact_gain
+						journaller = minor_stress_impact_loss      # 日记爱好者特质：减免
+						confucian_education = minor_stress_impact_loss  # 儒家教育：减免
+					}
+				}
+			}
+			
+			# ──────────────── 分支三：学术著作（学问/经史） ────────────────
+			scope:scholarship = {
+				custom_tooltip = scholarship_book_desc
+				custom_tooltip = scholarship_effect_desc
+				custom_tooltip = most_time_consuming_book_tt   # 提示：成书最耗时
+				
+				# 触发著书事件（学问 → 0005）
+				trigger_event = author_book.0005
+				
+				show_as_tooltip = {
+					stress_impact = {
+						base = major_stress_impact_gain        # 基础：大幅压力（治学最苦）
+						lazy = minor_stress_impact_gain
+						journaller = minor_stress_impact_loss
+						confucian_education = minor_stress_impact_loss
+					}
+				}
+			}
+		}
+	}
+	
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 360
+		duchy = 360
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	
+	ai_potential = {
+		short_term_gold >= major_gold_value
+	}
+
+	ai_will_do = {
+		base = 30
+	}
+}

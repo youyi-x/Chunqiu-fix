@@ -1,0 +1,250 @@
+﻿# ============================================================
+# 大梦春秋 · 宗庙（zm）—— scripted_effects·【全图宗庙预设】
+# 本文件包含（2 个）：
+#   · zm_preset_temples_effect      全图扫描 → 逐家调用
+#   · zm_preset_one_temple_effect   单家预设（this = 该家当国者 / 家主）
+#
+# 【礼制口径】—— 2026-10-20 新增
+#   ① 只给「王国级及以上 · 宗法分封制（feudal_admin_government）· 家主」设庙。
+#      公国级 / 伯爵级一概不设（zm_miaozhi_ge_5_trigger 为假即跳过）。
+#   ② 太祖 = 本人【主要头衔】的历代持有者中，与本宗族（dynasty）相同、
+#      已故 · 成年 · 未在庙者里的【最早一位】（按 days_since_death 降序取首位，
+#      days_since_death 愈大 = 卒得愈早 = 在位愈早）。
+#   ③ 其后依同一先后次序逐位递补昭穆，直至在世的当国者为止；
+#      昭穆之位以庙制为限（五庙 2 昭 2 穆 / 七庙 3 昭 3 穆 / 九庙 4 昭 4 穆），
+#      超出者取【最近】的若干代，更久远的一律收入祧庙名录（先进先祧）。
+#   ④ 昭 / 穆按「距太祖的代数」定：第 1 代昭、第 2 代穆，循环 —— 与
+#      zm_reassign_zhaomu_effect（儿子昭、孙子穆）同口径。
+#
+# 【为何不调 zm_tao_shift_* / zm_reassign_zhaomu_effect / zm_put_*】
+#   · 预设是「从零一次写成」，没有存量神位要转，也不该触发记录与告庙事件；
+#   · 先数出历代人数、算出「末位窗口」，再一次写死，数据最可预期。
+#   ★ zm_put_taizu_effect 内部会调 zm_reassign_zhaomu_effect，
+#     而后者【先清空昭穆诸位】再按辈分重排 —— 会用辈分覆盖本预设的位序，故不用。
+#
+# 【临时变量】zm_ps_* 全部写在 house 上，收尾即删，不入存档。
+#   zm_ps_slots 昭穆席数（4/6/8，即庙数 - 1）
+#   zm_ps_h     历代同宗族亡者总数
+#   zm_ps_rem   本代之后还剩几人（每遍历一位减 1）
+#   zm_ps_k     遍历序号（0 = 太祖）
+#   zm_ps_par   本代归列：1 = 昭、0 = 穆（每位翻转一次）
+#   zm_ps_zc   昭列已用席数      zm_ps_mc  穆列已用席数
+# ============================================================
+
+# ------------------------------------------------------------
+# 全图扫描：给每个「王国级及以上 · 宗法分封制 · 家主」预设宗庙。
+#   求值作用域：this = 任意角色（一般由 zm_han_startup_effect 调用）。
+#   ★ 已手工预设过的家族（周室 / 李唐 / 赵宋）打 zm_preset_keep 标记，
+#     本效果见此标记即跳过 —— 那几家是逐人考订的家底，不能按头衔历代重排。
+#     其余家族【哪怕已有太祖 / 已有神位】，一律先清空再按头衔历代重排。
+# ------------------------------------------------------------
+zm_preset_temples_effect = {
+	every_ruler = {
+		limit = {
+			# 王国级及以上（公国 / 伯爵不设庙，此即门槛）
+			highest_held_title_tier >= tier_kingdom
+			# 宗法分封制
+			has_government = feudal_admin_government
+			# 家主
+			exists = house
+			this = house.house_head
+			# 须有主要头衔，方有「历任持有者」可依
+			exists = primary_title
+			# ★ 只跳过「手工预设」的家底（周室 / 李唐 / 赵宋 —— 带 zm_preset_keep）。
+			#   其余家族哪怕已有太祖、已有神位（被 AI 补庙 / 玩家填过），也一并按头衔历代重排。
+			house = { NOT = { has_variable = zm_preset_keep } }
+		}
+		zm_preset_one_temple_effect = yes
+	}
+}
+
+# ------------------------------------------------------------
+# 单家预设：this = 该家当国者（家主）。
+# ------------------------------------------------------------
+zm_preset_one_temple_effect = {
+	save_scope_as = zm_ruler
+	house = { save_scope_as = zm_house }
+
+	# ── 一、庙制 → 昭穆席数 ──
+	#   九庙 8 · 七庙 6 · 五庙 4；不足五庙（公 / 伯）不设，席数留 0。
+	scope:zm_house = {
+		set_variable = { name = zm_ps_slots value = 0 }
+		if = {
+			limit = { scope:zm_ruler = { zm_miaozhi_ge_9_trigger = yes } }
+			set_variable = { name = zm_ps_slots value = 8 }
+		}
+		else_if = {
+			limit = { scope:zm_ruler = { zm_seven_slots_trigger = yes } }
+			set_variable = { name = zm_ps_slots value = 6 }
+		}
+		else_if = {
+			limit = { scope:zm_ruler = { zm_miaozhi_ge_5_trigger = yes } }
+			set_variable = { name = zm_ps_slots value = 4 }
+		}
+	}
+
+	if = {
+		limit = { scope:zm_house = { var:zm_ps_slots >= 4 } }
+
+		# ── 二、数一数：主要头衔的历代同宗族亡者 ──
+		scope:zm_house = { set_variable = { name = zm_ps_h value = 0 } }
+		scope:zm_ruler = {
+			primary_title ?= {
+				every_past_holder = {
+					limit = {
+						is_alive = no
+						is_adult = yes
+						exists = dynasty
+						dynasty ?= scope:zm_ruler.dynasty
+						# 女性非「王国级及以上之君」者不预（与全模块同口径）
+						NOT = { zm_female_barred_trigger = yes }
+						NOT = { has_trait = saint }
+					}
+					scope:zm_house = { change_variable = { name = zm_ps_h add = 1 } }
+				}
+			}
+		}
+
+		# ── 二·五、重建：先把旧神位与祧庙名录清空 ──
+		#   ★ 只在【确有可立之人】时才清（zm_ps_h ≥ 1）——
+		#     否则一清就空，反倒把人家原有的庙毁掉。
+		#   ★ 清的是「神位 + 永世不祧标记 + 同昭穆 + 祧庙名录」，
+		#     不碰任何人的昭 / 穆代次特质（那是按辈分的，重排后仍有效）。
+		if = {
+			limit = { scope:zm_house = { var:zm_ps_h >= 1 } }
+			scope:zm_house = {
+				zm_clear_all_slots_effect = yes
+				clear_variable_list = zm_taomiao_list
+				# 太祖置空（zm_taizu_void）一并解掉 —— 大清算完要真立太祖，
+				# 否则界面仍画「虚位」黑影。（手工保留 void 的家底已带 zm_preset_keep，进不来）
+				remove_variable = zm_taizu_void
+			}
+		}
+
+		# ── 三、逐位写入（按卒年先后，最早的在前）──
+		scope:zm_house = {
+			set_variable = { name = zm_ps_rem value = var:zm_ps_h }
+			set_variable = { name = zm_ps_k value = 0 }
+			# 初始 0 = 穆：太祖（k = 0）不取用，遍历末尾翻转一次后
+			# 第 1 代（太祖之子）正好落到 1 = 昭 —— 与 zm_reassign_zhaomu_effect 同口径
+			set_variable = { name = zm_ps_par value = 0 }
+			set_variable = { name = zm_ps_zc value = 0 }
+			set_variable = { name = zm_ps_mc value = 0 }
+		}
+
+		scope:zm_ruler = {
+			primary_title ?= {
+				ordered_past_holder = {
+					limit = {
+						is_alive = no
+						is_adult = yes
+						exists = dynasty
+						dynasty ?= scope:zm_ruler.dynasty
+						NOT = { zm_female_barred_trigger = yes }
+						NOT = { has_trait = saint }
+					}
+					order_by = days_since_death
+					# ordered_* 默认只处理第 1 个；此处须全量
+					max = 200
+					check_range_bounds = no
+					save_scope_as = zm_cur
+
+					scope:zm_house = { change_variable = { name = zm_ps_rem subtract = 1 } }
+
+					# 〇、首位 → 太祖（百世不祧）
+					if = {
+						limit = { scope:zm_house = { var:zm_ps_k = 0 } }
+						scope:zm_house = {
+							set_variable = { name = zm_taizu value = scope:zm_cur }
+							# 太祖之庙百世不迁
+							set_variable = zm_bukiao_taizu
+						}
+						scope:zm_cur = {
+							zm_clear_zhaomu_mark_effect = yes
+						}
+					}
+					# 一、末位窗口内 → 正位（昭 / 穆各按已用席数顺延）
+					else_if = {
+						limit = { scope:zm_house = { var:zm_ps_rem < var:zm_ps_slots } }
+						if = {
+							limit = { scope:zm_house = { var:zm_ps_par = 1 } }
+							# —— 昭列 ——
+							if = {
+								limit = { scope:zm_house = { var:zm_ps_zc = 0 } }
+								scope:zm_house = { set_variable = { name = zm_zhao1 value = scope:zm_cur } }
+							}
+							else_if = {
+								limit = { scope:zm_house = { var:zm_ps_zc = 1 } }
+								scope:zm_house = { set_variable = { name = zm_zhao2 value = scope:zm_cur } }
+							}
+							else_if = {
+								limit = { scope:zm_house = { var:zm_ps_zc = 2 } }
+								scope:zm_house = { set_variable = { name = zm_zhao3 value = scope:zm_cur } }
+							}
+							else = {
+								scope:zm_house = { set_variable = { name = zm_zhao4 value = scope:zm_cur } }
+							}
+							scope:zm_house = { change_variable = { name = zm_ps_zc add = 1 } }
+							scope:zm_cur = {
+								zm_mark_zhao_effect = yes
+							}
+						}
+						else = {
+							# —— 穆列 ——
+							if = {
+								limit = { scope:zm_house = { var:zm_ps_mc = 0 } }
+								scope:zm_house = { set_variable = { name = zm_mu1 value = scope:zm_cur } }
+							}
+							else_if = {
+								limit = { scope:zm_house = { var:zm_ps_mc = 1 } }
+								scope:zm_house = { set_variable = { name = zm_mu2 value = scope:zm_cur } }
+							}
+							else_if = {
+								limit = { scope:zm_house = { var:zm_ps_mc = 2 } }
+								scope:zm_house = { set_variable = { name = zm_mu3 value = scope:zm_cur } }
+							}
+							else = {
+								scope:zm_house = { set_variable = { name = zm_mu4 value = scope:zm_cur } }
+							}
+							scope:zm_house = { change_variable = { name = zm_ps_mc add = 1 } }
+							scope:zm_cur = {
+								zm_mark_mu_effect = yes
+							}
+						}
+					}
+					# 二、其余（太祖之后、末位窗口之前）→ 祧庙名录（先进先祧）
+					else = {
+						scope:zm_ruler = { zm_taomiao_add_manual_effect = { XIANZU = scope:zm_cur } }
+					}
+
+					# 四、翻转昭 / 穆（每位一次，含太祖，保证第 1 代为昭）
+					if = {
+						limit = { scope:zm_house = { var:zm_ps_par = 1 } }
+						scope:zm_house = { set_variable = { name = zm_ps_par value = 0 } }
+					}
+					else = {
+						scope:zm_house = { set_variable = { name = zm_ps_par value = 1 } }
+					}
+					scope:zm_house = { change_variable = { name = zm_ps_k add = 1 } }
+				}
+			}
+		}
+
+		# ── 五、入庙序号归一（位序即次序：昭一最久 → 末位最新）──
+		if = {
+			limit = { scope:zm_house = { has_variable = zm_taizu } }
+			zm_normalize_order_effect = yes
+		}
+	}
+
+	# ── 六、临时变量清理（不入存档）──
+	scope:zm_house = {
+		remove_variable = zm_ps_slots
+		remove_variable = zm_ps_h
+		remove_variable = zm_ps_rem
+		remove_variable = zm_ps_k
+		remove_variable = zm_ps_par
+		remove_variable = zm_ps_zc
+		remove_variable = zm_ps_mc
+	}
+}

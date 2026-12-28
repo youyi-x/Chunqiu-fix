@@ -1,0 +1,31 @@
+﻿DM_WHSZ_si_project_ruler_modifier = {
+	icon = stewardship_positive
+	diplomacy = -1
+	prowess = -2
+}
+
+DM_WHSZ_si_construction_county_modifier = {
+	icon = county_modifier_development_negative
+	all_tax_mult = -0.10
+}
+
+DM_WHSZ_si_hydraulic_county_modifier = {
+	icon = county_modifier_development_positive
+	all_tax_mult = 0.05
+	prosperity_growth_factor = 0.10
+	popular_opinion_add = 5
+}
+
+DM_WHSZ_si_recovery_aid_county_modifier = {
+	icon = county_modifier_development_positive
+	popular_opinion_add = 20
+}
+
+# 平土成田暂时隐藏：不注册阻断用修正，避免游戏内出现无效地形入口。
+# DM_WHSZ_si_flatten_blocked_modifier = {
+# 	icon = county_modifier_development_negative
+# }
+
+DM_WHSZ_si_memorial_modifier = {
+	icon = stewardship_positive
+}

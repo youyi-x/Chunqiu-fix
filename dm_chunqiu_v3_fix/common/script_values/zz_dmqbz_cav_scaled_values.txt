@@ -1,0 +1,220 @@
+﻿# ============================================================================
+# 大梦春秋 · 建筑骑兵加成派生值（自动生成，请勿手改）
+#
+# 建筑原有引用原版脚本值（如 normal_maa_damage_tier_3）的修正，本次改造需
+# ×0.5 / ×2 / 相加，脚本内无法内联运算，故生成这些派生值。
+# ============================================================================
+
+dmqbz_cav_sum_23a3e866 = 0.0625
+
+dmqbz_cav_sum_4a5aba4e = 0.1875
+
+dmqbz_cav_sum_8c67dd2d = 0.1875
+
+dmqbz_cav_sum_c307c16f = 0.125
+
+dmqbz_cav_sum_cc2bab7d = 0.125
+
+dmqbz_cav_sum_d176fa30 = 0.0625
+
+dmqbz_double_duchy_high_maa_damage_tier_1 = 0.1
+
+dmqbz_double_duchy_high_maa_damage_tier_2 = 0.2
+
+dmqbz_double_duchy_high_maa_damage_tier_3 = 0.3
+
+dmqbz_double_duchy_high_maa_pursuit_tier_1 = 0.2
+
+dmqbz_double_duchy_high_maa_pursuit_tier_2 = 0.3
+
+dmqbz_double_duchy_high_maa_pursuit_tier_3 = 0.4
+
+dmqbz_double_duchy_high_maa_screen_tier_1 = 0.2
+
+dmqbz_double_duchy_high_maa_screen_tier_2 = 0.3
+
+dmqbz_double_duchy_high_maa_screen_tier_3 = 0.4
+
+dmqbz_double_duchy_high_maa_toughness_tier_1 = 0.1
+
+dmqbz_double_duchy_high_maa_toughness_tier_2 = 0.2
+
+dmqbz_double_duchy_high_maa_toughness_tier_3 = 0.3
+
+dmqbz_double_duchy_support_maa_damage_tier_3 = 0.12
+
+dmqbz_double_duchy_support_maa_damage_tier_4 = 0.16
+
+dmqbz_double_duchy_support_maa_damage_tier_5 = 0.2
+
+dmqbz_double_duchy_support_maa_toughness_tier_3 = 0.09
+
+dmqbz_double_duchy_support_maa_toughness_tier_4 = 0.12
+
+dmqbz_double_duchy_support_maa_toughness_tier_5 = 0.15
+
+dmqbz_double_imported_horses_cavalry_mult = 0.06
+
+dmqbz_double_low_maa_damage_tier_1 = 0.05
+
+dmqbz_double_low_maa_damage_tier_2 = 0.1
+
+dmqbz_double_low_maa_damage_tier_3 = 0.15
+
+dmqbz_double_low_maa_damage_tier_4 = 0.2
+
+dmqbz_double_low_maa_damage_tier_5 = 0.25
+
+dmqbz_double_low_maa_toughness_tier_1 = 0.05
+
+dmqbz_double_low_maa_toughness_tier_2 = 0.1
+
+dmqbz_double_low_maa_toughness_tier_3 = 0.15
+
+dmqbz_double_low_maa_toughness_tier_4 = 0.2
+
+dmqbz_double_low_maa_toughness_tier_5 = 0.25
+
+dmqbz_double_normal_maa_damage_tier_1 = 0.1
+
+dmqbz_double_normal_maa_damage_tier_2 = 0.2
+
+dmqbz_double_normal_maa_damage_tier_3 = 0.3
+
+dmqbz_double_normal_maa_damage_tier_4 = 0.4
+
+dmqbz_double_normal_maa_damage_tier_5 = 0.5
+
+dmqbz_double_normal_maa_screen_tier_3 = 0.5
+
+dmqbz_double_normal_maa_screen_tier_4 = 0.6
+
+dmqbz_double_normal_maa_screen_tier_5 = 0.7
+
+dmqbz_double_normal_maa_toughness_tier_1 = 0.1
+
+dmqbz_double_normal_maa_toughness_tier_2 = 0.2
+
+dmqbz_double_normal_maa_toughness_tier_3 = 0.3
+
+dmqbz_double_normal_maa_toughness_tier_4 = 0.4
+
+dmqbz_double_normal_maa_toughness_tier_5 = 0.5
+
+dmqbz_double_stationed_maa_need_maintenance_reduction = -0.04
+
+dmqbz_double_training_grounds_cavalry_horse_damage_mult = 0.06
+
+dmqbz_half_duchy_high_maa_damage_tier_1 = 0.025
+
+dmqbz_half_duchy_high_maa_damage_tier_2 = 0.05
+
+dmqbz_half_duchy_high_maa_damage_tier_3 = 0.075
+
+dmqbz_half_duchy_high_maa_pursuit_tier_1 = 0.05
+
+dmqbz_half_duchy_high_maa_pursuit_tier_2 = 0.075
+
+dmqbz_half_duchy_high_maa_pursuit_tier_3 = 0.1
+
+dmqbz_half_duchy_high_maa_screen_tier_1 = 0.05
+
+dmqbz_half_duchy_high_maa_screen_tier_2 = 0.075
+
+dmqbz_half_duchy_high_maa_screen_tier_3 = 0.1
+
+dmqbz_half_duchy_high_maa_toughness_tier_1 = 0.025
+
+dmqbz_half_duchy_high_maa_toughness_tier_2 = 0.05
+
+dmqbz_half_duchy_high_maa_toughness_tier_3 = 0.075
+
+dmqbz_half_duchy_support_maa_damage_tier_3 = 0.03
+
+dmqbz_half_duchy_support_maa_damage_tier_4 = 0.04
+
+dmqbz_half_duchy_support_maa_damage_tier_5 = 0.05
+
+dmqbz_half_duchy_support_maa_toughness_tier_3 = 0.0225
+
+dmqbz_half_duchy_support_maa_toughness_tier_4 = 0.03
+
+dmqbz_half_duchy_support_maa_toughness_tier_5 = 0.0375
+
+dmqbz_half_duchy_very_high_maa_damage_tier_1 = 0.0375
+
+dmqbz_half_duchy_very_high_maa_damage_tier_2 = 0.075
+
+dmqbz_half_duchy_very_high_maa_damage_tier_3 = 0.1125
+
+dmqbz_half_duchy_very_high_maa_pursuit_tier_1 = 0.075
+
+dmqbz_half_duchy_very_high_maa_pursuit_tier_2 = 0.1125
+
+dmqbz_half_duchy_very_high_maa_pursuit_tier_3 = 0.15
+
+dmqbz_half_duchy_very_high_maa_screen_tier_1 = 0.075
+
+dmqbz_half_duchy_very_high_maa_screen_tier_2 = 0.1125
+
+dmqbz_half_duchy_very_high_maa_screen_tier_3 = 0.15
+
+dmqbz_half_duchy_very_high_maa_toughness_tier_1 = 0.0375
+
+dmqbz_half_duchy_very_high_maa_toughness_tier_2 = 0.075
+
+dmqbz_half_duchy_very_high_maa_toughness_tier_3 = 0.1125
+
+dmqbz_half_imported_horses_cavalry_mult = 0.015
+
+dmqbz_half_low_maa_damage_tier_1 = 0.0125
+
+dmqbz_half_low_maa_damage_tier_2 = 0.025
+
+dmqbz_half_low_maa_damage_tier_3 = 0.0375
+
+dmqbz_half_low_maa_damage_tier_4 = 0.05
+
+dmqbz_half_low_maa_damage_tier_5 = 0.0625
+
+dmqbz_half_low_maa_toughness_tier_1 = 0.0125
+
+dmqbz_half_low_maa_toughness_tier_2 = 0.025
+
+dmqbz_half_low_maa_toughness_tier_3 = 0.0375
+
+dmqbz_half_low_maa_toughness_tier_4 = 0.05
+
+dmqbz_half_low_maa_toughness_tier_5 = 0.0625
+
+dmqbz_half_normal_maa_damage_tier_1 = 0.025
+
+dmqbz_half_normal_maa_damage_tier_2 = 0.05
+
+dmqbz_half_normal_maa_damage_tier_3 = 0.075
+
+dmqbz_half_normal_maa_damage_tier_4 = 0.1
+
+dmqbz_half_normal_maa_damage_tier_5 = 0.125
+
+dmqbz_half_normal_maa_screen_tier_3 = 0.125
+
+dmqbz_half_normal_maa_screen_tier_4 = 0.15
+
+dmqbz_half_normal_maa_screen_tier_5 = 0.175
+
+dmqbz_half_normal_maa_toughness_tier_1 = 0.025
+
+dmqbz_half_normal_maa_toughness_tier_2 = 0.05
+
+dmqbz_half_normal_maa_toughness_tier_3 = 0.075
+
+dmqbz_half_normal_maa_toughness_tier_4 = 0.1
+
+dmqbz_half_normal_maa_toughness_tier_5 = 0.125
+
+dmqbz_half_stationed_maa_need_maintenance_reduction = -0.01
+
+dmqbz_half_tiefutu_iron_cavalry_mult = 0.015
+
+dmqbz_half_training_grounds_cavalry_horse_damage_mult = 0.015

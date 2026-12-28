@@ -1,0 +1,121 @@
+﻿# 门客事件 —— 随机贤士或佞人加入宫廷
+# 事件格式遵循 AGENTS.md 第 11 条（用户指定模板）。
+
+namespace = dm_menke
+
+# 门客来投
+dm_menke.1 = {
+	type = character_event
+	title = dm_menke.1_t
+	desc = dm_menke.1_d
+	theme = faith
+	override_background = corridor_day
+
+	left_portrait = {
+		character = scope:new_menke
+		animation = idle
+		camera = camera_body_left_slight
+	}
+	immediate = {
+		random_list = {
+			# 贤士来投（五类各二成：说客 / 谋士 / 理财能臣 / 博士 / 剑客）
+			50 = {
+				random_list = {
+					20 = { # 说客 / 辩士 —— 擅长外交
+						create_character = {
+							template = dm_menke_shuoke_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+					20 = { # 谋士 / 策士 —— 擅长谋略
+						create_character = {
+							template = dm_menke_ceshe_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+					20 = { # 理财能臣 —— 擅长管理
+						create_character = {
+							template = dm_menke_zhisu_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+					20 = { # 博士 / 学士 —— 擅长学识
+						create_character = {
+							template = dm_menke_boshi_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+					20 = { # 剑客 / 游侠 —— 擅长武艺
+						create_character = {
+							template = dm_menke_jianke_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+				}
+			}
+			# 佞人来投（三类：酒徒 / 狂生 / 庸夫）
+			50 = {
+				random_list = {
+					34 = { # 酒徒 —— 嗜酒贪食，不任事
+						create_character = {
+							template = dm_menke_jiutu_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+					33 = { # 狂生 —— 言大而夸，终无可用
+						create_character = {
+							template = dm_menke_kuangsheng_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+					33 = { # 庸夫 —— 坐食门下，一无所长
+						create_character = {
+							template = dm_menke_yongfu_template
+							faith = root.faith
+							culture = root.culture
+							location = root.capital_province
+							save_scope_as = new_menke
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# 纳之门下
+	option = {
+		name = dm_menke.1.a
+		scope:new_menke = {
+			set_employer = root
+		}
+	}
+
+	# 闭门不纳
+	option = {
+		name = dm_menke.1.b
+		scope:new_menke = {
+			death = { death_reason = death_natural_causes }
+		}
+	}
+}
