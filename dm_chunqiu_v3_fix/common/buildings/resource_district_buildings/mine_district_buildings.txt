@@ -1,0 +1,2027 @@
+﻿#采矿建筑系列
+
+#被多种资源共用：
+#铁
+#黄金
+#白银
+#铜
+#明矾
+#宝石
+#玉石
+#盐
+
+#共用的附属建筑放这里，单一贸易品的建筑放进该贸易品的文件
+
+mine_tier_1 = {
+
+	construction_time = construction_time_6_months
+	can_construct_potential = {
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_iron }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_steel }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_copper }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gems }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_alum }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_jade }
+			county = {
+				has_potential_for_trade_good = trade_good_type:trade_good_salt
+				any_county_province = { has_building_with_flag = special_mine_salt }
+			}
+		}
+	}
+	can_construct_showing_failures_only = {
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_1_cost
+	province_modifier = {
+		building_slots_for_host_district = 1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_1_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_1_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_1_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_1_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_1_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_1_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_1_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_1_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_1_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_1_output
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_low
+	}
+
+	on_complete = {
+	}
+	next_building = mine_tier_2
+	type_icon = "district_buildings/mine_district.dds"
+	ai_value = {
+		base = 10 #采矿辖区稀少而重要
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		modifier = {
+			county = {
+				any_county_province  = {
+					has_building_with_flag = special_mine
+				}
+			}
+			factor = 2
+		}
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_new_building_modifier = yes
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_2 = {
+
+	construction_time = construction_time_9_months
+	can_construct_showing_failures_only = {
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_2_cost
+	province_modifier = {
+		building_slots_for_host_district = 1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_2_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_2_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_2_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_2_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_2_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_2_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_2_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_2_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_2_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_2_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_low
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_3
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 2 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_3 = {
+
+	construction_time = construction_time_1_year
+	can_construct_showing_failures_only = {
+		building_mineral_early_medieval_trigger = yes
+		holding_district_level_2_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_3_cost
+	province_modifier = {
+		building_slots_for_host_district = 2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_3_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_3_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_3_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_3_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_3_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_3_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_3_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_3_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_3_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_3_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_low
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_4
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 3 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_4 = {
+
+	construction_time = construction_time_2_years
+	can_construct_showing_failures_only = {
+		building_mineral_early_medieval_trigger = yes
+		holding_district_level_2_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_4_cost
+	province_modifier = {
+		building_slots_for_host_district = 2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_4_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_4_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_4_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_4_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_4_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_4_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_4_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_4_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_4_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_4_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_low
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_5
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 4 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_5 = {
+
+	construction_time = construction_time_3_years
+	can_construct_showing_failures_only = {
+		building_mineral_high_medieval_trigger = yes
+		holding_district_level_3_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_5_cost
+	province_modifier = {
+		building_slots_for_host_district = 3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_5_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_5_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_5_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_5_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_5_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_5_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_5_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_5_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_5_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_5_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_mid
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_6
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 5 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_6 = {
+
+	construction_time = construction_time_3_years
+	triggered_name = {
+		trigger = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_iron }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_steel }
+		}
+		reference = "mine_tier_6_iron"
+	}
+	can_construct_showing_failures_only = {
+		building_mineral_high_medieval_trigger = yes
+		holding_district_level_3_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_6_cost
+	province_modifier = {
+		building_slots_for_host_district = 3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_6_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_6_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_6_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_6_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_6_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_6_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_6_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_6_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_6_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_6_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_mid
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_7
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 6 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_7 = {
+
+	construction_time = construction_time_3_years
+	can_construct_showing_failures_only = {
+		building_mineral_late_medieval_trigger = yes
+		holding_district_level_4_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_7_cost
+	province_modifier = {
+		building_slots_for_host_district = 4
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_7_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_7_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_7_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_7_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_7_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_7_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_7_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_7_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_7_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_7_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_mid
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_8
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 7 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_8 = {
+
+	construction_time = construction_time_3_years
+	triggered_name = {
+		trigger = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_iron }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_steel }
+		}
+		reference = "mine_tier_8_iron"
+	}
+	can_construct_showing_failures_only = {
+		building_mineral_late_medieval_trigger = yes
+		holding_district_level_4_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_8_cost
+	province_modifier = {
+		building_slots_for_host_district = 4
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_8_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_8_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_8_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_8_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_8_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_8_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_8_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_8_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_8_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_8_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_mid
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_9
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 8 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_9 = {
+
+	construction_time = construction_time_3_years
+	can_construct_showing_failures_only = {
+		building_mineral_late_medieval_trigger = yes
+		holding_district_level_4_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_9_cost
+	province_modifier = {
+		building_slots_for_host_district = 4
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_9_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_9_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_9_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_9_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_9_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_9_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_9_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_9_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_9_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_9_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_high
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	next_building = mine_tier_10
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 9 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+
+mine_tier_10 = {
+
+	construction_time = construction_time_3_years
+	can_construct_showing_failures_only = {
+		building_mineral_late_medieval_trigger = yes
+		holding_district_level_4_trigger = yes
+	}
+	is_enabled = {
+	}
+	show_disabled = yes
+	can_construct = {
+	}
+	cost_gold = resource_district_normal_tier_10_cost
+	province_modifier = {
+		building_slots_for_host_district = 4
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_10_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_mining_tax = mine_resource_tier_10_main_income_tribal
+	}
+	#铁
+	# 只在有锡的矿区降低采买锡的费用。
+	county_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_buy_price_mult = -0.15
+	}
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_iron
+		trade_good_iron_production_add = dm_prod_x2_iron_mine_tier_10_main_resource
+	}
+	#铁
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_steel
+		trade_good_steel_production_add = dm_prod_x2_steel_mine_tier_10_main_resource
+	}
+	#铜
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_copper
+		trade_good_copper_production_add = dm_prod_x2_copper_mine_tier_10_main_resource
+	}
+	#黄金
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gold
+		trade_good_gold_production_add = dm_prod_x2_precious_mine_tier_10_main_resource
+	}
+	#白银
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_silver
+	}
+	#宝石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_gems
+		trade_good_gems_production_add = dm_prod_x2_precious_mine_tier_10_main_resource
+	}
+	#玉石
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_jade
+		trade_good_jade_production_add = dm_prod_x2_jade_mine_tier_10_main_resource
+	}
+	#明矾
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_alum
+		trade_good_alum_production_add = dm_prod_x2_mine_tier_10_main_resource
+	}
+	#盐
+	province_potential_trade_good_modifier = {
+		trade_good = trade_good_salt
+		trade_good_salt_production_add = dm_market_b_salt_tier_10_output
+	}
+	#役畜
+	market_modifier = {
+		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
+	}
+
+	province_culture_modifier = {
+		parameter = industrious_productivity_bonus
+		trade_category_minerals_production_mult = 0.1
+		monthly_mining_tax = industrious_tradition_tax_bonus_high
+	}
+
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden
+		amount = dm_half_basic_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_category_minerals_production_mult = mine_multiplier_per_beast_need
+				mining_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
+	on_complete = {
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_staple_need_modifier = { GOOD = trade_good_iron }
+		directive_to_build_economy_modifier = yes
+		ai_market_staple_shortage_modifier = { GOOD = trade_good_iron }
+		ai_resource_district_upgrade_modifier = { LEVEL = 10 }
+	}
+
+	# 盐铁之饶 · 铸造
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		culture_parameter = DM_goods_tradition_yantiezhirao
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 蓝田生玉 · 琢玉
+	trade_good_need = {
+		trade_good = trade_good_jade
+		amount = 1
+		culture_parameter = DM_goods_tradition_lantianshengyu
+		potential_trade_good = trade_good_jade
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 秦 · 修我甲兵
+	trade_good_need = {
+		trade_good = trade_good_iron
+		amount = 1
+		potential_trade_good = trade_good_iron
+		modifiers = {
+			province_modifier = { trade_good_iron_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_qin_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_iron_production_flat = -1
+			}
+		}
+	}
+	# 吴越 · 欧冶因天
+	trade_good_need = {
+		trade_good = trade_good_copper
+		amount = 1
+		potential_trade_good = trade_good_copper
+		modifiers = {
+			province_modifier = { trade_good_copper_production_flat = 1 }
+			province_dynasty_modifier = {
+				county_holder_dynasty_perk = dmqbz_wuyue_legacy_4
+				monthly_artisan_tax = 0.01
+				trade_good_copper_production_flat = -1
+			}
+		}
+	}
+}
+# 珠宝工坊
+jewellers_workshop_1 = {
+	construction_time = construction_time_6_months
+
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gems }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_jade }
+		}
+	}
+	can_construct_showing_failures_only = {
+	}
+	can_construct = {
+	}
+	show_disabled = yes
+
+	cost_gold = resource_district_normal_tier_1_cost
+
+	province_modifier = {
+		prosperity_growth = medium_prosperity_tier_1
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_1_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_1_main_income_tribal
+	}
+	market_modifier = {
+		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
+		trade_category_precious_metals_sell_price_mult = price_metal_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_jewelry_materials
+		amount = dm_half_guild_precious_stones_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_precious_metals
+		amount = dm_half_guild_precious_metals_resource_need
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	next_building = jewellers_workshop_2
+
+	type_icon = "resource_buildings/jeweller.dds"
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_jewelry }
+		directive_to_build_economy_modifier = yes
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_jewelry_materials }
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_precious_metals }
+
+		ai_income_production_building_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_jewelry }
+		ai_resource_new_building_modifier = yes
+	}
+}
+
+# 珠宝工坊
+jewellers_workshop_2 = {
+	construction_time = construction_time_9_months
+
+	district_level_requirement = 2
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gems }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_jade }
+		}
+	}
+	can_construct_showing_failures_only = {
+	}
+	can_construct = {
+	}
+	show_disabled = yes
+
+	cost_gold = resource_district_normal_tier_2_cost
+
+	province_modifier = {
+		prosperity_growth = medium_prosperity_tier_2
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_2_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_2_main_income_tribal
+	}
+	market_modifier = {
+		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
+		trade_category_precious_metals_sell_price_mult = price_metal_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_jewelry_materials
+		amount = dm_half_guild_precious_stones_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_precious_metals
+		amount = dm_half_guild_precious_metals_resource_need
+		can_be_filled_multiple_times = 2
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	next_building = jewellers_workshop_3
+
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_jewelry }
+		directive_to_build_economy_modifier = yes
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_jewelry_materials }
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_precious_metals }
+
+		ai_income_production_building_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_jewelry }
+		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
+	}
+}
+
+# 珠宝工坊
+jewellers_workshop_3 = {
+	construction_time = construction_time_1_year
+
+	district_level_requirement = 5
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gems }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_jade }
+		}
+	}
+	can_construct_showing_failures_only = {
+	}
+	can_construct = {
+	}
+	show_disabled = yes
+
+	cost_gold = resource_district_normal_tier_3_cost
+
+	province_modifier = {
+		prosperity_growth = medium_prosperity_tier_3
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_3_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_3_main_income_tribal
+	}
+	market_modifier = {
+		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
+		trade_category_precious_metals_sell_price_mult = price_metal_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_jewelry_materials
+		amount = dm_half_guild_precious_stones_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_precious_metals
+		amount = dm_half_guild_precious_metals_resource_need
+		can_be_filled_multiple_times = 3
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	next_building = jewellers_workshop_4
+
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_jewelry }
+		directive_to_build_economy_modifier = yes
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_jewelry_materials }
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_precious_metals }
+
+		ai_income_production_building_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_jewelry }
+		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
+	}
+}
+
+# 珠宝工坊
+jewellers_workshop_4 = {
+	construction_time = construction_time_2_years
+
+	district_level_requirement = 5
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gems }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_jade }
+		}
+	}
+	can_construct_showing_failures_only = {
+	}
+	can_construct = {
+	}
+	show_disabled = yes
+
+	cost_gold = resource_district_normal_tier_4_cost
+
+	province_modifier = {
+		prosperity_growth = medium_prosperity_tier_4
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_4_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_4_main_income_tribal
+	}
+	market_modifier = {
+		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
+		trade_category_precious_metals_sell_price_mult = price_metal_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_jewelry_materials
+		amount = dm_half_guild_precious_stones_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_precious_metals
+		amount = dm_half_guild_precious_metals_resource_need
+		can_be_filled_multiple_times = 4
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	next_building = jewellers_workshop_5
+
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_jewelry }
+		directive_to_build_economy_modifier = yes
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_jewelry_materials }
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_precious_metals }
+
+		ai_income_production_building_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_jewelry }
+		ai_resource_building_upgrade_modifier = { LEVEL = 4 }
+	}
+}
+
+# 珠宝工坊
+jewellers_workshop_5 = {
+	construction_time = construction_time_3_years
+
+	district_level_requirement = 9
+	can_construct_potential = {
+		building_requirement_non_tribal = yes
+		OR = {
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gold }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_silver }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_gems }
+			county = { has_potential_for_trade_good = trade_good_type:trade_good_jade }
+		}
+	}
+	can_construct_showing_failures_only = {
+	}
+	can_construct = {
+	}
+	show_disabled = yes
+
+	cost_gold = resource_district_normal_tier_5_cost
+
+	province_modifier = {
+		prosperity_growth = medium_prosperity_tier_5
+	}
+	province_government_modifier = {
+		not_parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_5_main_income
+	}
+	province_government_modifier = {
+		parameter = government_is_tribal
+		monthly_artisan_tax = resource_tier_5_main_income_tribal
+	}
+	market_modifier = {
+		trade_category_jewelry_materials_sell_price_mult = price_basic_building_1
+		trade_category_precious_metals_sell_price_mult = price_metal_building_1
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_jewelry_materials
+		amount = dm_half_guild_precious_stones_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	trade_good_need = {
+		trade_good_category = trade_category_precious_metals
+		amount = dm_half_guild_precious_metals_resource_need
+		can_be_filled_multiple_times = 5
+		modifiers = {
+			province_modifier = {
+				trade_good_jewelry_production_add = dm_prod_x2_jewelry_outpout_per_need_mines
+			}
+			province_government_modifier = {
+				not_parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income
+			}
+			province_government_modifier = {
+				parameter = government_is_tribal
+				monthly_artisan_tax = resource_tier_1_main_income_tribal
+			}
+		}
+	}
+	ai_value = {
+		base = 10
+		ai_resource_building_need_modifier = { GOOD = trade_good_jewelry }
+		directive_to_build_economy_modifier = yes
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_jewelry_materials }
+		ai_resource_building_consumer_need_category_modifier = { CATEGORY = trade_category_precious_metals }
+
+		ai_income_production_building_modifier = yes
+		ai_market_shortage_modifier = { GOOD = trade_good_jewelry }
+		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
+	}
+}
+

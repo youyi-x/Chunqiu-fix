@@ -1,16 +1,9 @@
 ﻿DM_Shihao_GuoHao_effect = {
     hidden_effect = {
-        if = {
-            limit = {
-                is_alive = yes
-                is_ruler = yes
-                primary_title ?= { tier >= tier_county }
-            }
-            dm_create_character_GuoHao_GongJuRen_effect = yes
-            scope:XianDi = { 
-                remove_nickname = yes 
-                give_nickname = nick_DM_Guohao 
-            }
+        dm_create_character_GuoHao_GongJuRen_effect = yes
+        scope:XianDi = { 
+            remove_nickname = yes 
+            give_nickname = nick_DM_Guohao 
         }
     }  
 }
@@ -18,7 +11,7 @@
 
 
 DM_Set_Shihao_effect = {#谥号
-    remove_nickname = yes 
+    # 谥字会读取上一步写入的国号，须保留当前称号。
     give_nickname = $ShiHao$
     #dynasty ?= { set_variable = $ShiHao$ }
     set_dead_character_variable = { name = $ShiHao$ value = yes years = 9999 } 
@@ -91,21 +84,58 @@ DM_Set_Shihao_effect = {#谥号
 
 
 
+# 临时角色仅在取号时借用先君的头衔。名单外仍从临时角色的宗主取号。
+dm_shihao_record_guohao_effect = {
+    if = {
+        limit = { exists = scope:dm_shihao_realm }
+        set_variable = { name = dm_shihao_realm value = scope:dm_shihao_realm }
+    }
+    give_nickname = DMGuoHao_global_var
+    if = {
+        limit = { has_variable = dm_shihao_realm }
+        remove_variable = dm_shihao_realm
+    }
+}
+
 dm_create_character_GuoHao_GongJuRen_effect = {#庙谥国号工具人
     hidden_effect = {
+        if = {
+            limit = { exists = root.location.culture }
+            root.location.culture = { save_temporary_scope_as = dmcf_guohao_culture }
+        }
+        else = { root.culture = { save_temporary_scope_as = dmcf_guohao_culture } }
+        if = {
+            limit = { exists = root.location.faith }
+            root.location.faith = { save_temporary_scope_as = dmcf_guohao_faith }
+        }
+        else = { root.faith = { save_temporary_scope_as = dmcf_guohao_faith } }
         create_character = {
-            template = new_warrior_character
             location = root.location
-            culture = root.location.culture
-            faith = root.location.faith
+            template = new_warrior_character
+            culture = scope:dmcf_guohao_culture
+            faith = scope:dmcf_guohao_faith
             gender_female_chance = root_soldier_female_chance
             save_scope_as = local_character
             save_scope_as = Gongjuren
         }
-        add_courtier = scope:Gongjuren
-        scope:Gongjuren = { 
-            give_nickname = DMGuoHao_global_var 
-            death = { death_reason = death_natural_causes }
+        # 仅在嗣君仍在位且工具人尚未入廷时招入；已在廷者照常取国号。
+        if = {
+            limit = {
+                is_alive = yes
+                is_ruler = yes
+                exists = primary_title
+                exists = scope:Gongjuren
+                scope:Gongjuren = {
+                    is_alive = yes
+                    is_ruler = no
+                    NOT = { is_courtier_of = root }
+                }
+            }
+            add_courtier = scope:Gongjuren
+        }
+        scope:Gongjuren = {
+            dm_shihao_record_guohao_effect = yes
+            death = natural
         }
         set_global_variable = {
             name = GuoHao_var_global
@@ -126,7 +156,7 @@ LiGuo_years_effect = {
                 any_past_holder = {
                     is_alive = no
                     count = 0
-                    dynasty = scope:Zhuhou.dynasty
+                    dynasty ?= scope:Zhuhou.dynasty
                 }
             }
         }
@@ -144,7 +174,7 @@ LiGuo_years_effect = {
                     dynasty ?= scope:Zhuhou.dynasty
                 }
                 order_by = days_since_death
-                max = 1
+                position = 0
                 save_scope_as = kaiguoxianzu
             }
         }
@@ -182,7 +212,7 @@ GuoJun_var_effect = {
 DM_set_GuoShi_effect = {
     if = {
         limit = {
-            NOT = { exists = story_cycle_ZhuHou }
+            NOT = { any_owned_story = { type = story_cycle_ZhuHou } }
         }
         save_scope_as = Zhuhou
         create_story = story_cycle_ZhuHou

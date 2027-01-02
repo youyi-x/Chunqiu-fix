@@ -106,12 +106,10 @@ story_cycle_hongyanhuoshui = {#红颜祸水
 
 	# 故事结束时执行的效果
 	on_end = {
-		story_owner ?= {
-            if = {
-                limit = { is_alive = yes }
-                remove_character_flag = DM_HyhuoShui_story_active
-            }
-        }
+		if = {
+			limit = { story_owner ?= { is_alive = yes } }
+			story_owner = { remove_character_flag = DM_HyhuoShui_story_active }
+		}
 	}
 	
 	# 持有者死亡时执行（继承逻辑）
@@ -134,3 +132,4 @@ story_cycle_hongyanhuoshui = {#红颜祸水
 		end_story = yes
 	}
 }
+

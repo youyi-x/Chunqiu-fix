@@ -231,3 +231,4 @@ balhae = {
 		100 = asian_manchu_korean
 	}
 }
+

@@ -1008,16 +1008,15 @@ fp1_other_decisions.0003 = {
 }
 
 scripted_trigger gruesome_festivals_will_gain_cannibal_trait_trigger = {
-        exists = scope:gf_faith
-        scope:activity ?= { has_variable = blot_sacrifice }
 	# Is human flesh potentially on the menu?
-	scope:gf_faith ?= { has_doctrine_parameter = cannibalism_legal }
+	scope:activity ?= { has_variable = gf_faith has_variable = blot_sacrifice }
+	scope:activity.var:gf_faith = { has_doctrine_parameter = cannibalism_legal }
 	# Are you already a cannibal?
 	NOT = { has_trait = cannibal }
 	# Is HumSac taking place to give meat to serve?
 	OR = {
-		scope:activity.var:blot_sacrifice ?= flag:humans_regular
-		scope:activity.var:blot_sacrifice ?= flag:humans_magnificent
+		scope:activity.var:blot_sacrifice = flag:humans_regular
+		scope:activity.var:blot_sacrifice = flag:humans_magnificent
 	}
 }
 
@@ -1048,7 +1047,8 @@ fp1_other_decisions.0011 = {
 		first_valid = {
 			triggered_desc = {
 				trigger = {
-					scope:gf_faith ?= { has_doctrine_parameter = cannibalism_legal }
+					scope:activity ?= { has_variable = gf_faith }
+					scope:activity.var:gf_faith = { has_doctrine_parameter = cannibalism_legal }
 				}
 				desc = fp1_other_decisions.0011.desc.cannibal_blot
 			}
@@ -1066,8 +1066,6 @@ fp1_other_decisions.0011 = {
 	trigger = {
 		# DLC check.
 		has_fp1_dlc_trigger = yes
-        exists = scope:gf_faith
-        scope:activity ?= { has_activity_type = activity_gruesome_festival has_variable = blot_sacrifice }
 	}
 
 	# We divide our options between gaining the cannibal trait and not gaining the cannibal trait.
@@ -2220,7 +2218,7 @@ fp1_other_decisions.0101 = {
 			add_gold = var:raise_stele_refund
 		}
 		# Clear the cooldown.
-
+		remove_decision_cooldown = raise_stele_decision
 
 		# No stress impact for opting out.
 		ai_chance = {

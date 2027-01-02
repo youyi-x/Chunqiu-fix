@@ -5227,7 +5227,7 @@ odds_celestial_siphon_treasury_scheme_misc_value = {
 		if = {
 			limit = {
 				scope:owner = {
-					always = no
+					has_title = title:e_minister_of_revenue
 					liege = {
 						tgp_has_access_to_ministry_trigger = yes
 					}
@@ -5981,7 +5981,7 @@ odds_gg_is_pope_negative_value = {
 		if = {
 			limit = {
 				scope:target = { 
-					any_held_title = { always = no }
+					any_held_title = { this = title:k_papal_state }
 				}
 			}
 			add = -50
@@ -5996,7 +5996,7 @@ odds_gg_is_kaiser_negative_value = {
 		if = {
 			limit = {
 				scope:target = { 
-					any_held_title = { always = no }
+					any_held_title = { this = title:e_hre }
 				}
 			}
 			add = -50
@@ -6064,7 +6064,7 @@ odds_gg_you_are_ghibelline_leader_positive_value = {
 				scope:target = { 
 					NOR = { 
 						top_participant_group:guelph_ghibelline ?= { participant_group_type = guelph_leader }
-						any_held_title = { always = no }
+						any_held_title = { this = title:k_papal_state }
 					}
 				}
 			}

@@ -1899,7 +1899,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_roma
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -1911,7 +1914,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mecca
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -1923,7 +1929,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_jerusalem
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -1942,7 +1951,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_baduspan
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -1954,7 +1966,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_upland
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -1966,7 +1981,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_braslau
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -1978,7 +1996,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kiev
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -1997,7 +2018,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kakisalmi
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2009,7 +2033,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_qayaliq
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2021,7 +2048,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_visegrad
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2042,7 +2072,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_khotan
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2054,7 +2087,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_awkar
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2066,7 +2102,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kasa
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2078,7 +2117,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_daura
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2090,7 +2132,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kumasi
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2102,7 +2147,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_owu
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2114,7 +2162,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_aswan
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2126,7 +2177,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mogadishu
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2138,7 +2192,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kabul
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2150,7 +2207,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_roma
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2162,7 +2222,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mathura
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2174,7 +2237,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_somnath
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2186,7 +2252,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_gaya
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2198,7 +2267,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_langshan
+							value >= ghw_target_distance_01_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_01_reduction
@@ -2231,7 +2303,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_roma
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2243,7 +2318,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mecca
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2255,7 +2333,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_jerusalem
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2274,7 +2355,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_baduspan
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2286,7 +2370,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_upland
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2298,7 +2385,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_braslau
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2310,7 +2400,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kiev
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2329,7 +2422,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kakisalmi
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2341,7 +2437,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_qayaliq
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2353,7 +2452,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_visegrad
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2374,7 +2476,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_khotan
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2386,7 +2491,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_awkar
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2398,7 +2506,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kasa
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2410,7 +2521,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_daura
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2422,7 +2536,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kumasi
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2434,7 +2551,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_owu
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2446,7 +2566,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_aswan
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2458,7 +2581,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mogadishu
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2470,7 +2596,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kabul
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2482,7 +2611,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_roma
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2494,7 +2626,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mathura
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2506,7 +2641,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_somnath
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2518,7 +2656,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_gaya
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2530,7 +2671,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_langshan
+							value >= ghw_target_distance_02_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_02_reduction
@@ -2563,7 +2707,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_roma
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2575,7 +2722,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mecca
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2587,7 +2737,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_jerusalem
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2606,7 +2759,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_baduspan
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2618,7 +2774,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_upland
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2630,7 +2789,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_braslau
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2642,7 +2804,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kiev
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2661,7 +2826,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kakisalmi
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2673,7 +2841,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_qayaliq
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2685,7 +2856,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_visegrad
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2706,7 +2880,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_khotan
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2718,7 +2895,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_awkar
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2730,7 +2910,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kasa
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2742,7 +2925,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_daura
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2754,7 +2940,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kumasi
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2766,7 +2955,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_owu
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2778,7 +2970,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_aswan
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2790,7 +2985,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mogadishu
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2802,7 +3000,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_kabul
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2814,7 +3015,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_roma
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2826,7 +3030,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_mathura
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2838,7 +3045,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_somnath
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2850,7 +3060,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_gaya
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2862,7 +3075,10 @@ great_holy_war_target_kingdom_weight = {
 			if = {
 				limit = {
 					title_capital_county = {
-						always = no
+						squared_distance = {
+							target = title:c_langshan
+							value >= ghw_target_distance_03_threshold
+						}
 					}
 				}
 				multiply = ghw_target_distance_03_reduction
@@ -2939,7 +3155,13 @@ great_holy_war_target_kingdom_weight = {
 			# Not a non-Catholic standard Christian faith.
 			scope:the_faith = { not_non_catholic_standard_christian_faith_trigger = yes }
 			# Definitely actually considers Jerusalem holy.
-			always = no
+			title:c_jerusalem = {
+				any_in_de_jure_hierarchy = {
+					tier = tier_barony
+					continue = { tier > tier_barony }
+					is_holy_site_of = scope:the_faith
+				}
+			}
 			# There's a GHWable kingdom in the area.
 			title_capital_county.title_province = { geographical_region = ghw_region_jerusalem }
 		}
@@ -2952,8 +3174,20 @@ great_holy_war_target_kingdom_weight = {
 			scope:the_faith.religion = religion:islam_religion
 			# Definitely actually considers at least Mecca or Medina holy.
 			OR = {
-				always = no
-				always = no
+				title:c_mecca = {
+					any_in_de_jure_hierarchy = {
+						tier = tier_barony
+						continue = { tier > tier_barony }
+						is_holy_site_of = scope:the_faith
+					}
+				}
+				title:c_medina = {
+					any_in_de_jure_hierarchy = {
+						tier = tier_barony
+						continue = { tier > tier_barony }
+						is_holy_site_of = scope:the_faith
+					}
+				}
 			}
 			# There's a GHWable kingdom in the area.
 			title_capital_county.title_province = { geographical_region = ghw_region_arabia }
@@ -3897,7 +4131,7 @@ create_hof_piety_cost = {
 				faith = {
 					NOT = {
 						any_eminent_holy_site = {
-							holy_site_county = {
+							holy_site_county ?= {
 								is_holy_site_controlled_by = root
 								holder.faith = root.faith
 							}
@@ -3928,7 +4162,7 @@ create_hof_gold_cost = {
 				faith = {
 					NOT = {
 						any_eminent_holy_site = {
-							holy_site_county = {
+							holy_site_county ?= {
 								is_holy_site_controlled_by = root
 								holder.faith = root.faith
 							}
@@ -4176,7 +4410,10 @@ great_holy_war_target_kingdom_weight_simplified = {
 	if = {
 		limit = {
 			title_capital_county ?= {
-				always = no
+				squared_distance = {
+					target = title:c_byzantion
+					value <= ghw_target_distance_01_threshold
+				}
 			}
 		}
 		multiply = 1.3
@@ -4184,7 +4421,7 @@ great_holy_war_target_kingdom_weight_simplified = {
 	if = {
 		limit = {
 			any_title_to_title_neighboring_and_across_water_empire = {
-				always = no
+				this = title:e_byzantium
 			}
 		}
 		multiply = 2
@@ -4193,7 +4430,10 @@ great_holy_war_target_kingdom_weight_simplified = {
 	if = {
 		limit = {
 			title_capital_county ?= {
-				always = no
+				squared_distance = {
+					target = title:c_byzantion
+					value >= ghw_target_distance_02_threshold
+				}
 			}
 		}
 		multiply = ghw_target_distance_02_reduction
@@ -4217,7 +4457,13 @@ great_holy_war_target_kingdom_weight_simplified = {
 			# Not a non-Catholic standard Christian faith.
 			scope:the_faith = { not_non_catholic_standard_christian_faith_trigger = yes }
 			# Definitely actually considers Jerusalem holy.
-			always = no
+			title:c_jerusalem = {
+				any_in_de_jure_hierarchy = {
+					tier = tier_barony
+					continue = { tier > tier_barony }
+					is_holy_site_of = scope:the_faith
+				}
+			}
 			# There's a GHWable kingdom in the area.
 			title_capital_county.title_province = { geographical_region = ghw_region_jerusalem }
 		}

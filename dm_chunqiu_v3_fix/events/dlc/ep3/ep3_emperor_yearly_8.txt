@@ -219,6 +219,7 @@ ep3_emperor_yearly.8000 = {
 							add = 5
 						}
 						modifier = {
+							exists = scope:suggestor
 							OR = {
 								is_of_major_interest_trigger = { CHARACTER = scope:suggestor }
 								liege = { is_of_major_interest_trigger = { CHARACTER = scope:suggestor } }
@@ -233,6 +234,7 @@ ep3_emperor_yearly.8000 = {
 							add = 5
 						}
 						modifier = {
+							exists = scope:suggestor
 							OR = {
 								is_of_minor_interest_trigger = { CHARACTER = scope:suggestor }
 								liege = { is_of_minor_interest_trigger = { CHARACTER = scope:suggestor } }
@@ -966,15 +968,24 @@ scripted_trigger ep3_emperor_yearly_8030_bosporos_trigger = {
 	any_sub_realm_county = {
 		is_coastal_county = yes
 		OR = {
-			always = no
-			always = no
-			always = no
-			always = no
+			duchy = title:d_thrace
+			duchy = title:d_optimatoi
+			duchy = title:d_opsikion
+			this = title:c_abydos
 		}
 	}
 }
 
-
+scripted_effect ep3_emperor_yearly_8030_coast_modifier_effect = {
+	every_in_list = {
+		list = coast_counties
+		custom = every_bosporos_coast_county_tt
+		add_county_modifier = {
+			modifier = ep3_leviathan_$MODIFIER$_county_modifier
+			years = 15
+		}
+	}
+}
 
 scripted_effect ep3_emperor_yearly_8030_sea_modifier_effect = {
 	every_in_list = {
@@ -1010,8 +1021,8 @@ ep3_emperor_yearly.8030 = {
 		# Have a marshal
 		cp:councillor_marshal ?= { is_ai = yes }
 		# Ensure you control the Bosporos strait
-		always = no # Dytika
-		always = no # Anatoli
+		completely_controls = title:c_byzantion # Dytika
+		completely_controls = title:c_bithynia # Anatoli
 		# Never twice
 		NOT = { has_character_flag = ep3_porphyrios_cooldown }
 	}
@@ -1023,11 +1034,26 @@ ep3_emperor_yearly.8030 = {
 		province:947 = { add_to_list = sea_provinces }
 		province:8665 = { add_to_list = sea_provinces }
 		# Coastal counties scopes
-		
-		
-		
-		
-		
+		title:c_byzantion = { add_to_list = coast_counties }
+		title:d_thrace = {
+			every_de_jure_county = {
+				limit = { is_coastal_county = yes }
+				add_to_list = coast_counties
+			}
+		}
+		title:d_optimatoi = {
+			every_de_jure_county = {
+				limit = { is_coastal_county = yes }
+				add_to_list = coast_counties
+			}
+		}
+		title:d_opsikion = {
+			every_de_jure_county = {
+				limit = { is_coastal_county = yes }
+				add_to_list = coast_counties
+			}
+		}
+		title:c_abydos = { add_to_list = coast_counties }
 		# Save marshal
 		cp:councillor_marshal = { save_scope_as = marshal }
 		# Complaining character scope
@@ -1047,7 +1073,7 @@ ep3_emperor_yearly.8030 = {
 			save_scope_as = complainer
 		}
 		# Justinian I for flavor
-		
+		character:70512 = { save_scope_as = justinian }
 		random = {
 			chance = 25
 			save_scope_as = artifact_reward
@@ -1142,7 +1168,7 @@ ep3_emperor_yearly.8030 = {
 								modifier = ep3_leviathan_failure_character_modifier
 								years = 15
 							}
-							
+							ep3_emperor_yearly_8030_coast_modifier_effect = { MODIFIER = loose }
 							ep3_emperor_yearly_8030_sea_modifier_effect = { MODIFIER = loose }
 						}
 					}
@@ -1166,7 +1192,7 @@ ep3_emperor_yearly.8030 = {
 	option = { # Rational
 		name = ep3_emperor_yearly.8030.c
 		remove_treasury_or_gold = minor_treasury_or_gold_value
-		
+		ep3_emperor_yearly_8030_coast_modifier_effect = { MODIFIER = mandate }
 		ep3_emperor_yearly_8030_sea_modifier_effect = { MODIFIER = mandate }
 		stress_and_fulfillment_impact = {
 			greedy = medium_stress_impact_gain
@@ -1186,7 +1212,7 @@ ep3_emperor_yearly.8030 = {
 		name = ep3_emperor_yearly.8030.d
 		flavor = ep3_emperor_yearly.8030.d.flavor
 		add_piety = major_piety_gain
-		
+		ep3_emperor_yearly_8030_coast_modifier_effect = { MODIFIER = loose }
 		ep3_emperor_yearly_8030_sea_modifier_effect = { MODIFIER = loose }
 		stress_and_fulfillment_impact = {
 			zealous = medium_stress_impact_loss
@@ -1227,7 +1253,7 @@ ep3_emperor_yearly.8040 = {
 				trigger = {
 					any_in_list = {
 						variable = formerly_infected_counties
-						always = no
+						this = title:c_byzantion
 					}
 				}
 				desc = ep3_emperor_yearly.8040.past_plague
@@ -1343,8 +1369,13 @@ ep3_emperor_yearly.8040 = {
 	immediate = {
 		add_character_flag = ep3_iconoclast_cooldown
 		capital_province = { save_scope_as = constantinople }
-		
-		
+		character:70502 = { save_scope_as = leo }
+		title:e_byzantium.previous_holder ?= {
+			if = {
+				limit = { faith = faith:iconoclast }
+				save_scope_as = predecessor
+			}
+		}
 		if = {
 			limit = {
 				any_close_family_member = {
@@ -1379,9 +1410,9 @@ ep3_emperor_yearly.8040 = {
 		}
 		if = {
 			limit = {
-				always = no
+				title:k_orthodox.holder = { is_vassal_of = root }
 			}
-			
+			title:k_orthodox.holder = { save_scope_as = priest }
 		}
 		else = {
 			ordered_vassal = {

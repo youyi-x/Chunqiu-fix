@@ -349,8 +349,8 @@ dm_chaojian_ai_reward_effect = {
 				root = { var:dm_chaojian_favor >= 3 }
 			}
 			root = {
-				send_interface_toast = {
-					type = event_toast_effect_good
+				send_interface_message = {
+					type = dm_feed_generic_good_effect
 					title = dm_chaojian_reward_wangming_title
 					custom_tooltip = dm_chaojian_reward_wangming_desc
 					left_icon = scope:tianzi
@@ -365,8 +365,8 @@ dm_chaojian_ai_reward_effect = {
 		}
 		35 = { # 金帛回赐
 			root = {
-				send_interface_toast = {
-					type = event_toast_effect_good
+				send_interface_message = {
+					type = dm_feed_generic_good_effect
 					title = dm_chaojian_reward_gold_title
 					custom_tooltip = dm_chaojian_reward_gold_desc
 					left_icon = scope:tianzi
@@ -376,8 +376,8 @@ dm_chaojian_ai_reward_effect = {
 		}
 		30 = { # 礼成遣归
 			root = {
-				send_interface_toast = {
-					type = event_toast_effect_neutral
+				send_interface_message = {
+					type = dm_feed_generic_neutral_effect
 					title = dm_chaojian_reward_courtesy_title
 					custom_tooltip = dm_chaojian_reward_courtesy_desc
 					left_icon = scope:tianzi
@@ -390,3 +390,4 @@ dm_chaojian_ai_reward_effect = {
 		dm_chaojian_clean_up_effect = yes
 	}
 }
+

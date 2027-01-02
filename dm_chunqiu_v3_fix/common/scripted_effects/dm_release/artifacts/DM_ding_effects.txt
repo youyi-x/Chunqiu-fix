@@ -1,0 +1,317 @@
+﻿# 铸鼎 · 脚本效果
+# 文件：common/scripted_effects/DM_ding_effects.txt
+# 作用域：character（铸鼎者本人）。由 events/DM_ding_events.txt 的 dm_ding.1 immediate 调用。
+#
+# 流程：遍历功业记忆 -> 铸器 -> 写动态鼎名与铭文 -> 按记忆条数定属性九档 -> 随身佩戴
+#
+# 两条硬约束（改这个文件时必须遵守）：
+#   1) 进入 scope:X = { … } 之后，当前作用域就是 X，里面读变量一律要写成
+#      scope:<变量宿主> = { … }。否则会去读 X 自己的变量，条件恒为假、静默走错分支。
+#   2) create_artifact 的 name / description 只放静态键；动态文本必须在铸成之后
+#      用 set_artifact_name / set_artifact_description 写，那条渲染路径才认脚本作用域。
+
+dm_ding_forge_effect = {
+	# 记下本人，供跨作用域改自己的变量
+	save_scope_as = dm_ding_owner
+
+	# ============================================================
+	# 一、按记忆创建日期从早到晚，遍历全部「可入铭记忆」
+	#     先计数、再按次序存成 dm_ding_mem_1 … dm_ding_mem_10，读取次序即铭文次序。
+	#     本地化没有循环，铭文只能嵌固定条数，故封顶 10 条，超出部分由收束语说明。
+	#     要点：
+	#       · min / max 必须给，否则有序迭代器只走一条
+	#       · 不要用 position 逐条去取：越界会被引擎夹到列表长度，导致多条指向同一条记忆
+	#       · 判定先 has_variable：构建提示时会预演效果，届时变量尚未创建
+	# ============================================================
+	set_variable = { name = dm_ding_mem_count value = 0 }
+	ordered_memory = {
+		limit = { dm_ding_inscribable_memory_trigger = yes }
+		order_by = memory_creation_date
+		min = 1
+		max = 100
+		check_range_bounds = no
+
+		scope:dm_ding_owner = {
+			change_variable = { name = dm_ding_mem_count add = 1 }
+		}
+
+		# 第 11 条起只计数、不再存作用域
+		if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 1 } }
+			save_scope_as = dm_ding_mem_1
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 2 } }
+			save_scope_as = dm_ding_mem_2
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 3 } }
+			save_scope_as = dm_ding_mem_3
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 4 } }
+			save_scope_as = dm_ding_mem_4
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 5 } }
+			save_scope_as = dm_ding_mem_5
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 6 } }
+			save_scope_as = dm_ding_mem_6
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 7 } }
+			save_scope_as = dm_ding_mem_7
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 8 } }
+			save_scope_as = dm_ding_mem_8
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 9 } }
+			save_scope_as = dm_ding_mem_9
+		}
+		else_if = {
+			limit = { scope:dm_ding_owner = { has_variable = dm_ding_mem_count  var:dm_ding_mem_count = 10 } }
+			save_scope_as = dm_ding_mem_10
+		}
+	}
+
+	# ============================================================
+	# 二、铸器
+	#     名与介绍先落静态占位键，随后（下一节）再改写为动态文本，
+	#     这样任何分支落空都不会出现空白文本。
+	# ============================================================
+	create_artifact = {
+		name = dm_ding_artifact_name_plain
+		description = dm_ding_artifact_desc
+		type = dm_bronze_ding
+		visuals = DM_art_ding
+		# 使用条件模板：非铸造者宗族不得享其全效。判定写在模板文件里。
+		template = dm_ding_heirloom_template
+		# 必须至少给一个修饰符，否则校验不通过、宝物不会生成。
+		# 这里挂原版占位修正，下一节按条数换成真档。
+		modifier = artifact_placeholder_modifier
+		rarity = common
+		quality = 60
+		wealth = 100
+		generate_history = yes
+		save_scope_as = dm_ding_artifact
+	}
+
+	# 记下铸造者的宗族：鼎是族中传器，非本宗族不得用之。
+	# 判定在 common/artifacts/templates/DM_ding_artifact_templates.txt 的
+	# dm_ding_heirloom_template 里，那里的 root = 当时持有者、scope:artifact = 本鼎。
+	# 铸造者本无宗族（has_dynasty = no）时不设此变量，模板随之不设限，
+	# 免得把鼎做成谁都碰不得的死物。
+	scope:dm_ding_artifact = {
+		if = {
+			limit = { scope:dm_ding_owner = { has_dynasty = yes } }
+			set_variable = {
+				name = dm_ding_dynasty
+				value = scope:dm_ding_owner.dynasty
+			}
+		}
+	}
+
+	# ============================================================
+	# 三、铸成之后：写动态鼎名 + 按入铭条数给属性（九档）
+	#     属性随记忆条数逐档递增：1 条一档 …… 9 条及以上一档。
+	#     修正全部复用原版 artifact 修正（common/modifiers/00_artifact_modifiers.txt）：
+	#       每月威望     artifact_monthly_prestige_{1..8}_modifier
+	#       每月宗族威望 artifact_monthly_prestige_add_{1..8}_modifier
+	#       宗族好感     artifact_dynasty_opinion_{1..8}_modifier
+	#       宫廷宏伟度   artifact_court_grandeur_baseline_add_{1..6}_modifier
+	#       正统性获取   artifact_legitimacy_gain_mult_{2..5}_modifier
+	#     最后的 else 兜第 1 档，保证鼎绝不会是无修正的空壳。
+	# ============================================================
+	scope:dm_ding_artifact = {
+		remove_artifact_modifier = artifact_placeholder_modifier
+		set_artifact_name = dm_ding_artifact_name_auto
+
+		# ---- 第 9 档：9 条及以上 ----
+		if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 9
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_8_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_8_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_8_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_6_modifier
+			add_artifact_modifier = artifact_legitimacy_gain_mult_5_modifier
+			set_artifact_rarity = illustrious
+		}
+		# ---- 第 8 档：8 条 ----
+		else_if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 8
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_8_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_8_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_8_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_6_modifier
+			add_artifact_modifier = artifact_legitimacy_gain_mult_4_modifier
+			set_artifact_rarity = illustrious
+		}
+		# ---- 第 7 档：7 条 ----
+		else_if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 7
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_7_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_7_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_7_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_6_modifier
+			add_artifact_modifier = artifact_legitimacy_gain_mult_3_modifier
+			set_artifact_rarity = illustrious
+		}
+		# ---- 第 6 档：6 条 ----
+		else_if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 6
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_6_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_6_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_6_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_6_modifier
+			add_artifact_modifier = artifact_legitimacy_gain_mult_2_modifier
+			set_artifact_rarity = famed
+		}
+		# ---- 第 5 档：5 条 ----
+		else_if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 5
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_5_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_5_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_5_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_5_modifier
+			add_artifact_modifier = artifact_legitimacy_gain_mult_2_modifier
+			set_artifact_rarity = famed
+		}
+		# ---- 第 4 档：4 条 ----
+		else_if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 4
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_4_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_4_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_4_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_4_modifier
+			set_artifact_rarity = masterwork
+		}
+		# ---- 第 3 档：3 条 ----
+		else_if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 3
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_3_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_3_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_3_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_3_modifier
+			set_artifact_rarity = masterwork
+		}
+		# ---- 第 2 档：2 条 ----
+		else_if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count >= 2
+				}
+			}
+			add_artifact_modifier = artifact_monthly_prestige_2_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_2_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_2_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_2_modifier
+			set_artifact_rarity = common
+		}
+		# ---- 第 1 档：1 条（兼作无记忆时的兜底） ----
+		else = {
+			add_artifact_modifier = artifact_monthly_prestige_1_modifier
+			add_artifact_modifier = artifact_monthly_prestige_add_1_modifier
+			add_artifact_modifier = artifact_dynasty_opinion_1_modifier
+			add_artifact_modifier = artifact_court_grandeur_baseline_add_1_modifier
+			set_artifact_rarity = common
+		}
+	}
+
+	# ============================================================
+	# 四、按入铭条数选用铭文版式
+	#     介绍文本用 [dm_ding_mem_N.GetDescription] 直接取游戏自带的记忆描述，
+	#     无需自己拼接人名、地点，且自动跟随游戏语言。
+	# ============================================================
+	scope:dm_ding_artifact = {
+		# 超过 10 条：只载前 10 条，收束语注明「其余未能尽载」
+		if = {
+			limit = {
+				scope:dm_ding_owner = {
+					has_variable = dm_ding_mem_count
+					var:dm_ding_mem_count > 10
+				}
+			}
+			set_artifact_description = dm_ding_artifact_desc_over
+		}
+		# 其余按条数从多到少挑版式：第 N 条存在即用 N 条版
+		else_if = { limit = { exists = scope:dm_ding_mem_10 } set_artifact_description = dm_ding_artifact_desc_10 }
+		else_if = { limit = { exists = scope:dm_ding_mem_9 } set_artifact_description = dm_ding_artifact_desc_9 }
+		else_if = { limit = { exists = scope:dm_ding_mem_8 } set_artifact_description = dm_ding_artifact_desc_8 }
+		else_if = { limit = { exists = scope:dm_ding_mem_7 } set_artifact_description = dm_ding_artifact_desc_7 }
+		else_if = { limit = { exists = scope:dm_ding_mem_6 } set_artifact_description = dm_ding_artifact_desc_6 }
+		else_if = { limit = { exists = scope:dm_ding_mem_5 } set_artifact_description = dm_ding_artifact_desc_5 }
+		else_if = { limit = { exists = scope:dm_ding_mem_4 } set_artifact_description = dm_ding_artifact_desc_4 }
+		else_if = { limit = { exists = scope:dm_ding_mem_3 } set_artifact_description = dm_ding_artifact_desc_3 }
+		else_if = { limit = { exists = scope:dm_ding_mem_2 } set_artifact_description = dm_ding_artifact_desc_2 }
+		else_if = { limit = { exists = scope:dm_ding_mem_1 } set_artifact_description = dm_ding_artifact_desc_1 }
+		else = { set_artifact_description = dm_ding_artifact_desc_none }
+	}
+
+	# ============================================================
+	# 五、入位
+	#     鼎是宫廷宝物（slot = pedestal），铸成后陈于朝堂台座。
+	#     宫廷宝物由游戏自动陈列；此处仍调 equip_artifact_to_owner 兜底，
+	#     四座已满或当前无宫廷时留在库存，不顶替旧陈设。
+	# ============================================================
+	scope:dm_ding_artifact = {
+		if = {
+			limit = {
+				is_equipped = no
+				artifact_owner ?= {
+					this = scope:dm_ding_owner
+					has_royal_court = yes
+					any_equipped_character_artifact = { count < 4 artifact_slot_type = pedestal }
+					can_equip_artifact = scope:dm_ding_artifact
+				}
+			}
+			equip_artifact_to_owner = yes
+		}
+	}
+
+	# ============================================================
+	# 六、留下「一辈子只铸一次」的印记，并清理计数变量
+	#     此角色标记终身有效（死亡才随角色消亡），铸鼎决议的 is_shown 靠它收起决议。
+	# ============================================================
+	add_character_flag = dm_ding_has_forged
+	remove_variable = dm_ding_mem_count
+}

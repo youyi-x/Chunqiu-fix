@@ -1,0 +1,350 @@
+﻿unity_regional_networks_decision = {
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	is_invisible = yes
+	
+	sort_order = 60
+
+	cooldown = { years = 20 }
+
+	is_shown = {
+		government_has_flag = government_uses_company_sentiment
+		government_has_flag = government_is_merchant
+	}
+
+	is_valid = {
+		is_house_head = yes
+	}
+
+	is_valid_showing_failures_only = {
+		house = {
+			NOT = { has_house_unity_modifier = unity_regional_networks_landless_merchant_modifier }
+		}
+		custom_tooltip = {
+			text = unity_required_level_not_met_tooltip
+			house = { has_house_unity_parameter = unity_regional_networks_decision }
+		}
+	}
+
+	effect = {
+		house = {
+			add_house_unity_modifier = {
+				modifier = unity_regional_networks_landless_merchant_modifier
+				years = 10
+			}
+		}
+	}
+	
+	cost = {
+		piety = {
+			value = 0
+			if = {
+				limit = { government_has_flag = government_is_clan }
+				add = unity_major_decision_piety_cost
+				add = {
+					value = 20
+					multiply = {
+						value = number_of_landed_house_members_value
+						subtract = 1 # We don't want to add any extra for the first ruler
+					}
+				}
+			}
+		}
+		prestige = {
+			value = 0
+			if = {
+				limit = {
+					NOT = { government_has_flag = government_is_clan }
+				}
+				add = unity_major_decision_prestige_cost
+				add = {
+					value = 20
+					multiply = {
+						value = number_of_landed_house_members_value
+						subtract = 1 # We don't want to add any extra for the first ruler
+					}
+				}
+			}
+		}
+	}
+	
+	ai_potential = {
+		house ?= { # Don't bother unless you have a few landed house members who would benefit
+			any_house_unity_member = {
+				count >= 3
+			}
+		}
+		OR = {
+			ai_has_warlike_personality = yes
+			ai_has_economical_boom_personality = yes
+		}
+	}
+
+	ai_will_do = {
+		base = 25
+	}
+}
+
+unity_family_business_decision = {
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+	is_invisible = yes
+	
+	sort_order = 60
+
+	cooldown = { years = 20 }
+
+	is_shown = {
+		government_has_flag = government_uses_company_sentiment
+		government_has_flag = government_is_merchant
+	}
+
+	is_valid = {
+		is_house_head = yes
+	}
+
+	is_valid_showing_failures_only = {
+		house = {
+			NOT = { has_house_unity_modifier = unity_family_business_landless_merchant_modifier }
+		}
+		custom_tooltip = {
+			text = unity_required_level_not_met_tooltip
+			house = { has_house_unity_parameter = unity_family_business_decision }
+		}
+	}
+
+	effect = {
+		house = {
+			add_house_unity_modifier = {
+				modifier = unity_family_business_landless_merchant_modifier
+				years = 10
+			}
+		}
+	}
+	
+	cost = {
+		piety = {
+			value = 0
+			if = {
+				limit = { government_has_flag = government_is_clan }
+				add = unity_major_decision_piety_cost
+				add = {
+					value = 20
+					multiply = {
+						value = number_of_landed_house_members_value
+						subtract = 1 # We don't want to add any extra for the first ruler
+					}
+				}
+			}
+		}
+		prestige = {
+			value = 0
+			if = {
+				limit = {
+					NOT = { government_has_flag = government_is_clan }
+				}
+				add = unity_major_decision_prestige_cost
+				add = {
+					value = 20
+					multiply = {
+						value = number_of_landed_house_members_value
+						subtract = 1 # We don't want to add any extra for the first ruler
+					}
+				}
+			}
+		}
+	}
+	
+	ai_potential = {
+		house ?= { # Don't bother unless you have a few landed house members who would benefit
+			any_house_unity_member = {
+				count >= 3
+			}
+		}
+		OR = {
+			ai_has_warlike_personality = yes
+			ai_has_economical_boom_personality = yes
+		}
+	}
+
+	ai_will_do = {
+		base = 25
+	}
+}
+
+unity_merchant_prosperity_decision = {
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_city.dds"
+	}
+	is_invisible = yes
+	
+	sort_order = 60
+
+	cooldown = { years = 20 }
+
+	is_shown = {
+		government_has_flag = government_uses_company_sentiment
+		government_has_flag = government_is_merchant
+	}
+
+	is_valid = {
+		is_house_head = yes
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = unity_merchant_prosperity_decision_cooldown_tooltip
+			house = {
+				NOT = { exists = var:unity_merchant_prosperity_decision_cooldown }
+			}
+		}
+		custom_tooltip = {
+			text = unity_required_level_not_met_tooltip
+			house = { has_house_unity_parameter = unity_merchant_prosperity_decision }
+		}
+	}
+
+	effect = {
+		house = {
+			set_variable = {
+				name = unity_merchant_prosperity_decision_cooldown
+				years = 10
+			}
+		}
+		domicile.domicile_location.county ?= {
+			add_county_modifier = {
+				modifier = unity_merchant_prosperity_modifier
+				years = 10
+			}
+		}
+		add_prestige = 100
+	}
+
+	cost = {
+		gold = {
+			value = major_gold_value
+		}
+	}
+	
+	ai_potential = {
+		house ?= { # Don't bother unless you have a few landed house members who would benefit
+			any_house_unity_member = {
+				count >= 3
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 10
+	}
+}
+
+unity_merchant_bailiffs_decision = {
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 0
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	is_invisible = yes
+	
+	sort_order = 60
+
+	cooldown = { years = 20 }
+
+	is_shown = {
+		government_has_flag = government_uses_company_sentiment
+		government_has_flag = government_is_merchant
+	}
+
+	is_valid = {
+		is_house_head = yes
+		custom_tooltip = {
+			text = unity_merchant_bailiffs_decision_control_tooltip
+			domicile.domicile_location.county ?= { county_control < county_control_baseline }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = unity_merchant_bailiffs_decision_cooldown_tooltip
+			house = {
+				NOT = { exists = var:unity_merchant_bailiffs_decision_cooldown }
+			}
+		}
+		custom_tooltip = {
+			text = unity_required_level_not_met_tooltip
+			house = { has_house_unity_parameter = unity_merchant_bailiffs_decision }
+		}
+	}
+
+	effect = {
+		house = {
+			set_variable = {
+				name = unity_merchant_bailiffs_decision_cooldown
+				years = 10
+			}
+		}
+		domicile.domicile_location.county ?= {
+			add_county_modifier = {
+				modifier = unity_merchant_bailiffs_modifier
+				years = 10
+			}
+		}
+		add_prestige = 100
+	}
+	
+	cost = {
+		gold = {
+			value = major_gold_value
+		}
+	}
+	
+	ai_potential = {
+		house ?= { # Don't bother unless you have a few landed house members who would benefit
+			any_house_unity_member = {
+				count >= 3
+			}
+		}
+		OR = {
+			ai_has_warlike_personality = yes
+			ai_has_economical_boom_personality = yes
+		}
+	}
+
+	ai_will_do = {
+		base = 25
+	}
+}
+

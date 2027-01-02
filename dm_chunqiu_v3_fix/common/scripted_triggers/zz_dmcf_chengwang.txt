@@ -1,0 +1,41 @@
+﻿# 与称王决议判定征战或和平的条件相同。此处不筛掉暂时交战的领主。
+dmcf_chengwang_opponent = {
+    is_landed = yes
+    this != root
+    NOR = {
+        top_liege ?= root
+        top_suzerain ?= root
+        is_allied_to = root
+    }
+}
+dmcf_chengwang_available = {
+    is_alive = yes
+    NOR = {
+        is_at_war_with = root
+        is_allied_in_war = root
+    }
+}
+# 头衔作用域。只有全部潜在守方都受已有战争牵制时才需等待。
+dmcf_chengwang_ready = {
+    OR = {
+        root = { is_at_war = no }
+        NOT = { any_de_jure_county_holder = { dmcf_chengwang_opponent = yes } }
+        any_de_jure_county_holder = {
+            dmcf_chengwang_opponent = yes
+            dmcf_chengwang_available = yes
+        }
+    }
+}
+# 与军书应召相同，在每次加入时按实时参战名单复核。
+dmcf_chengwang_join = {
+    is_alive = yes
+    exists = scope:dmcf_chengwang_war
+    scope:dmcf_chengwang_war = { has_valid_casus_belli = yes }
+    NOT = { is_participant_in_war = scope:dmcf_chengwang_war }
+    NOT = {
+        any_war_enemy = { is_participant_in_war = scope:dmcf_chengwang_war }
+    }
+    NOT = {
+        any_war_ally = { is_attacker_in_war = scope:dmcf_chengwang_war }
+    }
+}

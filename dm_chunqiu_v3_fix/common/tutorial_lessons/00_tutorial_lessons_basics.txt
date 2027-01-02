@@ -118,7 +118,7 @@ lesson_basics = {
 			if = {
 				limit = { 
 					ROOT = {
-						always = no
+						primary_title = title:d_munster
 					}
 				}
 				add_character_flag = {
@@ -256,7 +256,7 @@ lesson_basics = {
 
 		effect = {
 			close_all_views = yes
-			
+			pan_camera_to_title = title:k_ireland
 			remove_variable = hide_ui_timeline
 			remove_variable = hide_ui_bottom_left_bar
 			remove_variable = hide_ui_character
@@ -966,7 +966,7 @@ lesson_basics_quick_continued = {
 		highlight_widget = "tab_my_realm_tutorial_uses_this"
 
 		effect = {
-			
+			pan_camera_to_title = title:d_munster
 			add_character_flag = {
 				flag = tutorial_vassal_tab_open_complete
 				days = 200
@@ -2455,7 +2455,7 @@ lesson_basics_titles = {
 
 		effect = {
 			close_all_views = yes
-			
+			pan_camera_to_title = title:k_ireland
 		}
 
 		highlight_widget = "map_mode_duchies_button"
@@ -2903,7 +2903,7 @@ lesson_basics_domain = {
 
 		effect = {
 			close_all_views = yes
-			
+			pan_camera_to_title = title:d_munster
 		}
 
 		gui_transition = {

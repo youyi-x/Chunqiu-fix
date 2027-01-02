@@ -1,0 +1,601 @@
+﻿# 姒姓「禹功」运行效果。项目负责人始终在 root，every_in_list 内只写县变量。
+
+DM_WHSZ_si_rebuild_candidate_list_effect = {
+	clear_variable_list = DM_WHSZ_si_candidate_counties
+	set_variable = { name = DM_WHSZ_si_candidate_count value = 0 }
+	set_variable = { name = DM_WHSZ_si_excluded_occupied value = 0 }
+	set_variable = { name = DM_WHSZ_si_excluded_locked value = 0 }
+	every_sub_realm_county = {
+		limit = { DM_WHSZ_si_is_flood_county_trigger = yes }
+		if = {
+			limit = { title_province = { is_occupied = yes } }
+			root = { change_variable = { name = DM_WHSZ_si_excluded_occupied add = 1 } }
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_county_modifier = DM_WHSZ_si_hydraulic_county_modifier
+					has_county_modifier = DM_WHSZ_si_construction_county_modifier
+					has_county_modifier = DM_WHSZ_si_recovery_aid_county_modifier
+					AND = {
+						has_variable = DM_WHSZ_si_lock_until
+						var:DM_WHSZ_si_lock_until > current_date
+					}
+				}
+			}
+			root = { change_variable = { name = DM_WHSZ_si_excluded_locked add = 1 } }
+		}
+		else_if = {
+			limit = { DM_WHSZ_si_county_eligible_trigger = yes }
+			save_temporary_scope_as = DM_WHSZ_si_candidate_county
+			root = {
+				add_to_variable_list = { name = DM_WHSZ_si_candidate_counties target = scope:DM_WHSZ_si_candidate_county }
+				change_variable = { name = DM_WHSZ_si_candidate_count add = 1 }
+			}
+		}
+	}
+}
+
+DM_WHSZ_si_clear_project_record_effect = {
+	clear_variable_list = DM_WHSZ_si_project_counties
+	remove_variable = DM_WHSZ_si_project_count
+	remove_variable = DM_WHSZ_si_project_cost
+	remove_variable = DM_WHSZ_si_project_route
+	remove_variable = DM_WHSZ_si_project_started
+	remove_variable = DM_WHSZ_si_project_last_due
+	remove_variable = DM_WHSZ_si_project_stopped_count
+	remove_variable = DM_WHSZ_si_project_finished_count
+	remove_variable = DM_WHSZ_si_project_elapsed_months
+	remove_variable = DM_WHSZ_si_project_next_stress_month
+	remove_variable = DM_WHSZ_si_project_last_progress_date
+	remove_variable = DM_WHSZ_si_submission_valid
+	remove_character_flag = DM_WHSZ_si_project_active
+	remove_character_flag = DM_WHSZ_si_project_paid_12
+	remove_character_flag = DM_WHSZ_si_project_paid_24
+	remove_character_flag = DM_WHSZ_si_project_completed
+	remove_character_flag = DM_WHSZ_si_project_terminated
+	remove_character_flag = DM_WHSZ_si_project_pending_handover
+	remove_character_modifier = DM_WHSZ_si_project_ruler_modifier
+}
+
+DM_WHSZ_si_start_project_effect = {
+	DM_WHSZ_si_rebuild_candidate_list_effect = yes
+	if = {
+		limit = { var:DM_WHSZ_si_preview_count != var:DM_WHSZ_si_candidate_count }
+		set_variable = { name = DM_WHSZ_si_preview_count value = var:DM_WHSZ_si_candidate_count }
+		trigger_event = DM_WHSZ_si.0001
+	}
+	else = {
+		set_variable = { name = DM_WHSZ_si_submission_valid value = 1 }
+		every_in_list = {
+			variable = DM_WHSZ_si_candidate_counties
+			if = {
+				limit = { NOT = { DM_WHSZ_si_county_eligible_trigger = yes } }
+				root = { set_variable = { name = DM_WHSZ_si_submission_valid value = 0 } }
+			}
+		}
+		if = {
+			limit = {
+				var:DM_WHSZ_si_submission_valid = 1
+				var:DM_WHSZ_si_candidate_count >= 1
+				NOT = { has_character_flag = DM_WHSZ_si_project_active }
+				OR = {
+					AND = { $ROUTE$ = 1 short_term_treasury_or_gold >= DM_WHSZ_si_project_cost_value }
+					AND = { $ROUTE$ = 2 short_term_treasury_or_gold >= DM_WHSZ_si_first_payment_value }
+				}
+			}
+			if = {
+				limit = { NOT = { has_variable = DM_WHSZ_si_project_serial } }
+				set_variable = { name = DM_WHSZ_si_project_serial value = 0 }
+			}
+			change_variable = { name = DM_WHSZ_si_project_serial add = 1 }
+			set_variable = { name = DM_WHSZ_si_project_count value = var:DM_WHSZ_si_candidate_count }
+			set_variable = { name = DM_WHSZ_si_project_stopped_count value = 0 }
+			set_variable = { name = DM_WHSZ_si_project_finished_count value = 0 }
+			set_variable = { name = DM_WHSZ_si_project_elapsed_months value = 0 }
+			set_variable = { name = DM_WHSZ_si_project_next_stress_month value = 12 }
+			remove_variable = DM_WHSZ_si_project_last_progress_date
+			set_variable = { name = DM_WHSZ_si_project_cost value = DM_WHSZ_si_project_cost_value }
+			set_variable = { name = DM_WHSZ_si_project_route value = $ROUTE$ }
+			set_variable = { name = DM_WHSZ_si_project_started value = current_date }
+			set_variable = { name = DM_WHSZ_si_project_last_due value = current_date }
+			remove_character_flag = DM_WHSZ_si_project_completed
+			remove_character_flag = DM_WHSZ_si_project_terminated
+			clear_variable_list = DM_WHSZ_si_project_counties
+			every_in_list = {
+				variable = DM_WHSZ_si_candidate_counties
+				save_temporary_scope_as = DM_WHSZ_si_locked_county
+				scope:DM_WHSZ_si_locked_county = {
+					set_variable = { name = DM_WHSZ_si_project_id value = root }
+					set_variable = { name = DM_WHSZ_si_project_serial value = root.var:DM_WHSZ_si_project_serial }
+					set_variable = { name = DM_WHSZ_si_project_stopped value = 0 }
+					set_variable = { name = DM_WHSZ_si_project_finished value = 0 }
+					set_variable = { name = DM_WHSZ_si_worked_months value = 0 }
+					add_county_modifier = { modifier = DM_WHSZ_si_construction_county_modifier }
+				}
+				root = { add_to_variable_list = { name = DM_WHSZ_si_project_counties target = scope:DM_WHSZ_si_locked_county } }
+			}
+			if = {
+				limit = { $ROUTE$ = 1 }
+				remove_treasury_or_gold = DM_WHSZ_si_project_cost_value
+			}
+			else = { remove_treasury_or_gold = DM_WHSZ_si_first_payment_value }
+			add_stress = 15
+			add_character_modifier = { modifier = DM_WHSZ_si_project_ruler_modifier }
+			add_character_flag = DM_WHSZ_si_project_active
+			if = {
+				limit = { $ROUTE$ = 2 }
+				trigger_event = { id = DM_WHSZ_si.0110 months = 12 }
+			}
+			else = {
+				trigger_event = { id = DM_WHSZ_si.0140 months = 12 }
+			}
+			trigger_event = { id = DM_WHSZ_si.0160 months = 1 }
+		}
+	}
+}
+
+DM_WHSZ_si_pay_12_effect = {
+	if = {
+		limit = {
+			has_character_flag = DM_WHSZ_si_project_active
+			NOT = { has_character_flag = DM_WHSZ_si_project_paid_12 }
+		}
+		if = {
+			limit = { var:DM_WHSZ_si_project_route = 2 }
+			remove_treasury_or_gold = DM_WHSZ_si_installment_value
+		}
+		add_character_flag = DM_WHSZ_si_project_paid_12
+		set_variable = { name = DM_WHSZ_si_project_last_due value = current_date }
+	}
+}
+
+DM_WHSZ_si_pay_24_effect = {
+	if = {
+		limit = {
+			has_character_flag = DM_WHSZ_si_project_active
+			has_character_flag = DM_WHSZ_si_project_paid_12
+			NOT = { has_character_flag = DM_WHSZ_si_project_paid_24 }
+		}
+		if = {
+			limit = { var:DM_WHSZ_si_project_route = 2 }
+			remove_treasury_or_gold = DM_WHSZ_si_installment_value
+		}
+		add_character_flag = DM_WHSZ_si_project_paid_24
+		set_variable = { name = DM_WHSZ_si_project_last_due value = current_date }
+	}
+}
+
+DM_WHSZ_si_stop_occupied_counties_effect = {
+	if = {
+		limit = { DM_WHSZ_si_project_valid_trigger = yes }
+		remove_variable = DM_WHSZ_si_occupation_changed
+		every_in_list = {
+			variable = DM_WHSZ_si_project_counties
+			if = {
+				limit = {
+					var:DM_WHSZ_si_project_stopped = 0
+					var:DM_WHSZ_si_project_finished = 0
+					title_province = { is_occupied = yes }
+				}
+				remove_county_modifier = DM_WHSZ_si_construction_county_modifier
+				set_variable = { name = DM_WHSZ_si_project_stopped value = 1 }
+				root = {
+					set_variable = { name = DM_WHSZ_si_occupation_changed value = 1 }
+					change_variable = { name = DM_WHSZ_si_project_stopped_count add = 1 }
+				}
+			}
+			else_if = {
+				limit = {
+					var:DM_WHSZ_si_project_stopped = 1
+					var:DM_WHSZ_si_project_finished = 0
+					title_province = { is_occupied = no }
+				}
+				add_county_modifier = { modifier = DM_WHSZ_si_construction_county_modifier }
+				set_variable = { name = DM_WHSZ_si_project_stopped value = 0 }
+				root = {
+					set_variable = { name = DM_WHSZ_si_occupation_changed value = 1 }
+					change_variable = { name = DM_WHSZ_si_project_stopped_count add = -1 }
+				}
+			}
+		}
+		if = {
+			limit = { has_variable = DM_WHSZ_si_occupation_changed }
+			remove_variable = DM_WHSZ_si_occupation_changed
+			trigger_event = DM_WHSZ_si.0200
+		}
+	}
+}
+
+DM_WHSZ_si_pause_single_county_effect = {
+	if = {
+		limit = { has_character_flag = DM_WHSZ_si_project_active }
+		scope:DM_WHSZ_si_occupied_county = {
+			if = {
+				limit = {
+					var:DM_WHSZ_si_project_id = root
+					var:DM_WHSZ_si_project_finished = 0
+					title_province = { is_occupied = yes }
+				}
+				if = {
+					limit = { var:DM_WHSZ_si_project_stopped = 0 }
+					remove_county_modifier = DM_WHSZ_si_construction_county_modifier
+					set_variable = { name = DM_WHSZ_si_project_stopped value = 1 }
+					root = { change_variable = { name = DM_WHSZ_si_project_stopped_count add = 1 } }
+				}
+			}
+		}
+	}
+}
+
+DM_WHSZ_si_resume_single_county_effect = {
+	if = {
+		limit = { has_character_flag = DM_WHSZ_si_project_active }
+		scope:DM_WHSZ_si_liberated_county = {
+			if = {
+				limit = {
+					var:DM_WHSZ_si_project_id = root
+					var:DM_WHSZ_si_project_finished = 0
+					title_province = { is_occupied = no }
+				}
+				if = {
+					limit = { var:DM_WHSZ_si_project_stopped = 1 }
+					add_county_modifier = { modifier = DM_WHSZ_si_construction_county_modifier }
+					set_variable = { name = DM_WHSZ_si_project_stopped value = 0 }
+					root = { change_variable = { name = DM_WHSZ_si_project_stopped_count add = -1 } }
+				}
+			}
+		}
+	}
+}
+
+DM_WHSZ_si_complete_project_effect = {
+	if = {
+		limit = { DM_WHSZ_si_project_valid_trigger = yes }
+		remove_character_modifier = DM_WHSZ_si_project_ruler_modifier
+		remove_character_flag = DM_WHSZ_si_project_active
+		add_character_flag = DM_WHSZ_si_project_completed
+		trigger_event = DM_WHSZ_si.0100
+	}
+}
+
+# 每月推进固定县表。占领只暂停该县，解除占领后恢复；每县满 36 个有效施工月单独完工。
+DM_WHSZ_si_progress_project_effect = {
+	# 原版已付款但漏写负责人县表。全数匹配才修复，不重新立项、扣款或另排月度事件。
+	if = {
+		limit = {
+			has_character_flag = DM_WHSZ_si_project_active
+			NOT = { has_variable_list = DM_WHSZ_si_project_counties }
+			DM_WHSZ_si_project_owner_eligible_trigger = yes
+			var:DM_WHSZ_si_project_elapsed_months ?= 0
+			var:DM_WHSZ_si_project_finished_count ?= 0
+			has_variable = DM_WHSZ_si_project_count
+			var:DM_WHSZ_si_project_count > 0
+			any_sub_realm_county = {
+				count = root.var:DM_WHSZ_si_project_count
+				var:DM_WHSZ_si_project_id ?= root
+			}
+			any_sub_realm_county = {
+				count = root.var:DM_WHSZ_si_project_count
+				dmcf_si_stranded_county = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = DM_WHSZ_si_project_serial } }
+			set_variable = { name = DM_WHSZ_si_project_serial value = 1 }
+		}
+		every_sub_realm_county = {
+			limit = { dmcf_si_stranded_county = yes }
+			save_temporary_scope_as = dmcf_si_recovered_county
+			set_variable = { name = DM_WHSZ_si_project_serial value = root.var:DM_WHSZ_si_project_serial }
+			clear_variable_list = DM_WHSZ_si_project_counties
+			root = {
+				add_to_variable_list = { name = DM_WHSZ_si_project_counties target = scope:dmcf_si_recovered_county }
+			}
+		}
+	}
+	if = {
+		limit = {
+			DM_WHSZ_si_project_valid_trigger = yes
+			OR = {
+				NOT = { has_variable = DM_WHSZ_si_project_last_progress_date }
+				var:DM_WHSZ_si_project_last_progress_date != current_date
+			}
+		}
+		set_variable = { name = DM_WHSZ_si_project_last_progress_date value = current_date }
+		change_variable = { name = DM_WHSZ_si_project_elapsed_months add = 1 }
+		set_variable = { name = DM_WHSZ_si_working_this_month value = 0 }
+		every_in_list = {
+			variable = DM_WHSZ_si_project_counties
+			if = {
+				limit = {
+					var:DM_WHSZ_si_project_finished = 0
+					title_province = { is_occupied = yes }
+				}
+				if = {
+					limit = { var:DM_WHSZ_si_project_stopped = 0 }
+					remove_county_modifier = DM_WHSZ_si_construction_county_modifier
+					set_variable = { name = DM_WHSZ_si_project_stopped value = 1 }
+					root = { change_variable = { name = DM_WHSZ_si_project_stopped_count add = 1 } }
+				}
+			}
+			else_if = {
+				limit = {
+					var:DM_WHSZ_si_project_finished = 0
+					var:DM_WHSZ_si_project_stopped = 1
+					title_province = { is_occupied = no }
+				}
+				add_county_modifier = { modifier = DM_WHSZ_si_construction_county_modifier }
+				set_variable = { name = DM_WHSZ_si_project_stopped value = 0 }
+				root = { change_variable = { name = DM_WHSZ_si_project_stopped_count add = -1 } }
+			}
+			if = {
+				limit = {
+					var:DM_WHSZ_si_project_finished = 0
+					var:DM_WHSZ_si_project_stopped = 0
+				}
+				root = { set_variable = { name = DM_WHSZ_si_working_this_month value = 1 } }
+				change_variable = { name = DM_WHSZ_si_worked_months add = 1 }
+				if = {
+					limit = { var:DM_WHSZ_si_worked_months >= 36 }
+					remove_county_modifier = DM_WHSZ_si_construction_county_modifier
+					add_county_modifier = { modifier = DM_WHSZ_si_hydraulic_county_modifier years = 10 }
+					set_variable = { name = DM_WHSZ_si_governor value = root }
+					set_variable = { name = DM_WHSZ_si_hydraulic_started value = current_date }
+					set_variable = { name = DM_WHSZ_si_lock_until value = { value = current_date add = 3650 } }
+					set_variable = { name = DM_WHSZ_si_project_finished value = 1 }
+					remove_variable = DM_WHSZ_si_project_id
+					root = { change_variable = { name = DM_WHSZ_si_project_finished_count add = 1 } }
+				}
+			}
+		}
+		if = {
+			limit = {
+				var:DM_WHSZ_si_working_this_month = 1
+				var:DM_WHSZ_si_project_elapsed_months >= var:DM_WHSZ_si_project_next_stress_month
+			}
+			add_stress = 10
+			change_variable = { name = DM_WHSZ_si_project_next_stress_month add = 12 }
+		}
+		remove_variable = DM_WHSZ_si_working_this_month
+		if = {
+			limit = { var:DM_WHSZ_si_project_finished_count >= var:DM_WHSZ_si_project_count }
+			DM_WHSZ_si_complete_project_effect = yes
+		}
+	}
+}
+
+DM_WHSZ_si_terminate_project_effect = {
+	every_in_list = {
+		variable = DM_WHSZ_si_project_counties
+		remove_county_modifier = DM_WHSZ_si_construction_county_modifier
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = DM_WHSZ_si_lock_until }
+					var:DM_WHSZ_si_lock_until < current_date
+				}
+			}
+			set_variable = { name = DM_WHSZ_si_lock_until value = { value = current_date add = 1095 } }
+		}
+		remove_variable = DM_WHSZ_si_project_id
+	}
+	remove_character_modifier = DM_WHSZ_si_project_ruler_modifier
+	remove_character_flag = DM_WHSZ_si_project_active
+	remove_character_flag = DM_WHSZ_si_project_paid_12
+	remove_character_flag = DM_WHSZ_si_project_paid_24
+	add_character_flag = DM_WHSZ_si_project_terminated
+	trigger_event = DM_WHSZ_si.0500
+}
+
+DM_WHSZ_si_ai_yearly_start_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			DM_WHSZ_si_base_ruler_trigger = yes
+			NOT = { has_character_flag = DM_WHSZ_si_project_active }
+			NOT = { has_character_flag = DM_WHSZ_si_project_pending_handover }
+			stress < 60
+			is_at_war = no
+			is_in_debt = no
+		}
+		DM_WHSZ_si_rebuild_candidate_list_effect = yes
+		if = {
+			limit = {
+				var:DM_WHSZ_si_candidate_count >= 1
+				short_term_treasury_or_gold >= { value = DM_WHSZ_si_project_cost_value add = 100 }
+			}
+			set_variable = { name = DM_WHSZ_si_preview_count value = var:DM_WHSZ_si_candidate_count }
+			random = {
+				chance = 20
+				modifier = { add = 15 has_trait = diligent }
+				modifier = { add = 15 has_trait = generous }
+				modifier = { add = 10 has_trait = just }
+				modifier = { add = 10 stewardship >= 12 }
+				modifier = { add = -20 has_trait = lazy }
+				modifier = { add = -15 has_trait = greedy }
+				modifier = { add = -10 has_trait = callous }
+				DM_WHSZ_si_start_project_effect = { ROUTE = 1 }
+			}
+		}
+	}
+}
+
+DM_WHSZ_si_project_yearly_maintenance_effect = {
+	if = {
+		limit = { has_character_flag = DM_WHSZ_si_project_active }
+		DM_WHSZ_si_stop_occupied_counties_effect = yes
+	}
+	if = {
+		limit = {
+			has_character_flag = DM_WHSZ_si_project_active
+			NOT = { DM_WHSZ_si_project_owner_eligible_trigger = yes }
+			exists = primary_heir
+		}
+		DM_WHSZ_si_handover_project_effect = { EVENT = 1 }
+	}
+	else_if = {
+		limit = {
+			has_character_flag = DM_WHSZ_si_project_active
+			NOT = { DM_WHSZ_si_project_owner_eligible_trigger = yes }
+			NOT = { exists = primary_heir }
+		}
+		DM_WHSZ_si_terminate_project_effect = yes
+	}
+	if = {
+		limit = { has_variable_list = DM_WHSZ_si_project_counties }
+		every_in_list = {
+			variable = DM_WHSZ_si_project_counties
+			if = {
+				limit = {
+					has_variable = DM_WHSZ_si_lock_until
+					var:DM_WHSZ_si_lock_until <= current_date
+					NOT = { has_county_modifier = DM_WHSZ_si_hydraulic_county_modifier }
+				}
+				remove_variable = DM_WHSZ_si_lock_until
+			}
+		}
+	}
+}
+
+# 洪水阶段效果。资格在预警阶段写入县变量，并以 situation scope 绑定，
+# 因而预警之后才完成的水利不会追认到本场洪水，重叠洪水也不会互相刷新。
+DM_WHSZ_si_flood_warning_snapshot_effect = {
+	if = {
+		limit = {
+			situation_type = natural_disaster_flood
+			NOT = { has_variable = DM_WHSZ_si_flood_snapshot_ready }
+		}
+		set_variable = { name = DM_WHSZ_si_flood_snapshot_ready value = 1 }
+		every_situation_county = {
+			limit = {
+				has_county_modifier = DM_WHSZ_si_hydraulic_county_modifier
+				has_variable = DM_WHSZ_si_governor
+			}
+			set_variable = { name = DM_WHSZ_si_flood_snapshot value = scope:situation }
+			set_variable = { name = DM_WHSZ_si_flood_snapshot_governor value = var:DM_WHSZ_si_governor }
+		}
+	}
+}
+
+DM_WHSZ_si_flood_recovery_aid_effect = {
+	if = {
+		limit = {
+			situation_type = natural_disaster_flood
+			situation_current_phase = recovery
+			NOT = { has_variable = DM_WHSZ_si_recovery_aid_started }
+		}
+		set_variable = { name = DM_WHSZ_si_recovery_aid_started value = 1 }
+		every_situation_county = {
+			limit = {
+				has_county_modifier = DM_WHSZ_si_hydraulic_county_modifier
+				var:DM_WHSZ_si_flood_snapshot = scope:situation
+				NOT = { has_county_modifier = DM_WHSZ_si_recovery_aid_county_modifier }
+			}
+			add_county_modifier = { modifier = DM_WHSZ_si_recovery_aid_county_modifier years = 3 }
+			set_variable = { name = DM_WHSZ_si_recovery_aid_situation value = scope:situation }
+		}
+	}
+}
+
+DM_WHSZ_si_flood_control_aid_effect = {
+	if = {
+		limit = {
+			situation_type = natural_disaster_flood
+			situation_current_phase = recovery
+		}
+		every_situation_county = {
+			limit = {
+				has_county_modifier = DM_WHSZ_si_recovery_aid_county_modifier
+				var:DM_WHSZ_si_recovery_aid_situation = scope:situation
+				NOT = { has_variable = $STAGE$ }
+			}
+			change_county_control = 10
+			set_variable = { name = $STAGE$ value = scope:situation }
+		}
+	}
+}
+
+# 负责人死亡或在世失格时，把固定名单和付款状态交给 primary_heir。
+DM_WHSZ_si_handover_project_effect = {
+	if = {
+		limit = {
+			DM_WHSZ_si_project_valid_trigger = yes
+			exists = primary_heir
+			primary_heir = { DM_WHSZ_si_handover_eligible_trigger = yes }
+		}
+		primary_heir = {
+			save_scope_as = DM_WHSZ_si_handover_heir
+			set_variable = { name = DM_WHSZ_si_project_count value = root.var:DM_WHSZ_si_project_count }
+			set_variable = { name = DM_WHSZ_si_project_cost value = root.var:DM_WHSZ_si_project_cost }
+			set_variable = { name = DM_WHSZ_si_project_route value = root.var:DM_WHSZ_si_project_route }
+			set_variable = { name = DM_WHSZ_si_project_started value = root.var:DM_WHSZ_si_project_started }
+			set_variable = { name = DM_WHSZ_si_project_last_due value = root.var:DM_WHSZ_si_project_last_due }
+			set_variable = { name = DM_WHSZ_si_project_stopped_count value = root.var:DM_WHSZ_si_project_stopped_count }
+			set_variable = { name = DM_WHSZ_si_project_finished_count value = root.var:DM_WHSZ_si_project_finished_count }
+			set_variable = { name = DM_WHSZ_si_project_elapsed_months value = root.var:DM_WHSZ_si_project_elapsed_months }
+			set_variable = { name = DM_WHSZ_si_project_next_stress_month value = root.var:DM_WHSZ_si_project_next_stress_month }
+			set_variable = { name = DM_WHSZ_si_project_serial value = root.var:DM_WHSZ_si_project_serial }
+			set_variable = { name = DM_WHSZ_si_project_former_owner value = root }
+			clear_variable_list = DM_WHSZ_si_project_counties
+			if = { limit = { root = { has_character_flag = DM_WHSZ_si_project_paid_12 } } add_character_flag = DM_WHSZ_si_project_paid_12 }
+			if = { limit = { root = { has_character_flag = DM_WHSZ_si_project_paid_24 } } add_character_flag = DM_WHSZ_si_project_paid_24 }
+			add_character_flag = DM_WHSZ_si_project_active
+			add_character_modifier = { modifier = DM_WHSZ_si_project_ruler_modifier }
+		}
+		every_in_list = {
+			variable = DM_WHSZ_si_project_counties
+			save_temporary_scope_as = DM_WHSZ_si_handover_county
+			scope:DM_WHSZ_si_handover_county = {
+				set_variable = { name = DM_WHSZ_si_project_id value = scope:DM_WHSZ_si_handover_heir }
+			}
+			scope:DM_WHSZ_si_handover_heir = {
+				add_to_variable_list = { name = DM_WHSZ_si_project_counties target = scope:DM_WHSZ_si_handover_county }
+			}
+		}
+		root = {
+			DM_WHSZ_si_clear_project_record_effect = yes
+			remove_character_flag = DM_WHSZ_si_project_pending_handover
+		}
+		primary_heir = {
+			remove_character_flag = DM_WHSZ_si_project_pending_handover
+			if = {
+				limit = { $EVENT$ = 1 }
+				add_character_modifier = { modifier = DM_WHSZ_si_memorial_modifier }
+				trigger_event = DM_WHSZ_si.0400
+			}
+			else = { trigger_event = DM_WHSZ_si.0410 }
+			if = {
+				limit = { var:DM_WHSZ_si_project_route = 1 }
+				if = {
+					limit = { NOT = { has_character_flag = DM_WHSZ_si_project_paid_12 } }
+					trigger_event = { id = DM_WHSZ_si.0140 months = 1 }
+				}
+				else_if = {
+					limit = { NOT = { has_character_flag = DM_WHSZ_si_project_paid_24 } }
+					trigger_event = { id = DM_WHSZ_si.0150 months = 1 }
+				}
+				else = { }
+			}
+			else_if = {
+				limit = { NOT = { has_character_flag = DM_WHSZ_si_project_paid_12 } }
+				trigger_event = { id = DM_WHSZ_si.0110 months = 1 }
+			}
+			else_if = {
+				limit = { NOT = { has_character_flag = DM_WHSZ_si_project_paid_24 } }
+				trigger_event = { id = DM_WHSZ_si.0120 months = 1 }
+			}
+			else = { }
+		}
+		primary_heir = { trigger_event = { id = DM_WHSZ_si.0160 months = 1 } }
+	}
+	else_if = {
+		limit = { DM_WHSZ_si_project_valid_trigger = yes }
+		DM_WHSZ_si_terminate_project_effect = yes
+	}
+}
+
+# 平土成田暂时隐藏：动态永久地形转换接口尚未在当前版本得到可靠证据。
+# DM_WHSZ_si_flatten_blocked_effect = {
+# 	custom_tooltip = DM_WHSZ_si_flatten_blocked_tt
+# }

@@ -1,0 +1,12 @@
+﻿# 旧版立项后每县错误地把自己存入本县的名单。只按已有记录认领。
+dmcf_si_stranded_county = {
+    var:DM_WHSZ_si_project_id ?= root
+    var:DM_WHSZ_si_project_finished ?= 0
+    var:DM_WHSZ_si_worked_months ?= 0
+    has_variable_list = DM_WHSZ_si_project_counties
+    is_target_in_variable_list = { name = DM_WHSZ_si_project_counties target = this }
+    OR = {
+        has_county_modifier = DM_WHSZ_si_construction_county_modifier
+        var:DM_WHSZ_si_project_stopped ?= 1
+    }
+}

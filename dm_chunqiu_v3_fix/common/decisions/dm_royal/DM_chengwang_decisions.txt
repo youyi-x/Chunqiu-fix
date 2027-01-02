@@ -1,0 +1,577 @@
+﻿dm_chengwang_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/SanGong_decisions_illustrations_13.dds" }
+	desc = dm_chengwang_decision_desc
+	selection_tooltip = dm_chengwang_decision_tooltip
+	confirm_text = dm_chengwang_decision_confirm
+	decision_group_type = DM_decision_group
+	sort_order = 130
+	cooldown = { years = 10 }
+	is_shown = {
+		NOT = { exists = global_var:DM_erwangbingli }
+		religion = religion:lijiao_religion
+		is_landed = yes
+		highest_held_title_tier = tier_kingdom
+		OR = {
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jizhou EMPIRE = e_jizhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_bingzhou EMPIRE = e_bingzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_youzhou EMPIRE = e_youzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_qingzhou EMPIRE = e_qingzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yuzhou EMPIRE = e_yanzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jingzhou EMPIRE = e_jingzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yangzhou EMPIRE = e_yangzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yizhou EMPIRE = e_liangzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yongzhou EMPIRE = e_yongzhou }
+		}
+	}
+	is_valid = {
+		custom_tooltip = {
+			text = dm_chengwang_war_defeat_cd_tt
+			NOT = { has_character_flag = dm_chengwang_war_defeat_cd }
+		}
+		custom_tooltip = {
+			text = dm_chaojian_decision.no_erwangbingli_tt
+			NOT = { exists = global_var:DM_erwangbingli }
+		}
+		is_independent_ruler = yes
+		prestige_level >= 3
+		trigger_if = {
+			limit = {
+				AND = {
+					NOT = {
+						exists = global_var:jianyue_chengwang
+					}
+					title:e_zhoutianzi ?= { is_title_created = yes }
+				}
+			}
+			custom_tooltip = {
+				text = DM_jianyue_chengwang_first_king_military_check
+				current_military_strength >= title:e_zhoutianzi.holder.current_military_strength
+			}
+			sub_realm_size >= 100
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = become_conqueror_decision_enough_troops
+				current_military_strength >= 4000
+			}
+			sub_realm_size >= 60
+		}
+	}
+	is_valid_showing_failures_only = {
+		custom_tooltip = {
+			text = dm_chengwang_war_defeat_cd_tt
+			NOT = { has_character_flag = dm_chengwang_war_defeat_cd }
+		}
+		is_independent_ruler = yes
+		prestige_level >= 3
+		trigger_if = {
+			limit = {
+				AND = {
+					NOT = {
+						exists = global_var:jianyue_chengwang
+					}
+					title:e_zhoutianzi ?= { is_title_created = yes }
+				}
+			}
+			custom_tooltip = {
+				text = DM_jianyue_chengwang_first_king_military_check
+				current_military_strength >= title:e_zhoutianzi.holder.current_military_strength
+			}
+			sub_realm_size >= 100
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = become_conqueror_decision_enough_troops
+				current_military_strength >= 4000
+			}
+			sub_realm_size >= 60
+		}
+	}
+	cost = {
+		prestige = {
+			value = 500
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				multiply = 0.1
+			}
+		}
+	}
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = dm_chengwang_second_step_button
+		show_from_start = yes
+		item = {
+			value = dm_chengwang_jizhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jizhou EMPIRE = e_jizhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_jizhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_jizhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_jizhou_desc
+			localization = dm_chengwang_opt_jizhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jizhou EMPIRE = e_jizhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_bingzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_bingzhou EMPIRE = e_bingzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_bingzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_bingzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_bingzhou_desc
+			localization = dm_chengwang_opt_bingzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_bingzhou EMPIRE = e_bingzhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_youzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_youzhou EMPIRE = e_youzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_youzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_youzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_youzhou_desc
+			localization = dm_chengwang_opt_youzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_youzhou EMPIRE = e_youzhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_qingzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_qingzhou EMPIRE = e_qingzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_qingzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_qingzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_qingzhou_desc
+			localization = dm_chengwang_opt_qingzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_qingzhou EMPIRE = e_qingzhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_yanzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yuzhou EMPIRE = e_yanzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_yanzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_yanzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_yanzhou_desc
+			localization = dm_chengwang_opt_yanzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yuzhou EMPIRE = e_yanzhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_jingzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jingzhou EMPIRE = e_jingzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_jingzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_jingzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_jingzhou_desc
+			localization = dm_chengwang_opt_jingzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jingzhou EMPIRE = e_jingzhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_yangzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yangzhou EMPIRE = e_yangzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_yangzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_yangzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_yangzhou_desc
+			localization = dm_chengwang_opt_yangzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yangzhou EMPIRE = e_yangzhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_liangzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yizhou EMPIRE = e_liangzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_liangzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_liangzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_liangzhou_desc
+			localization = dm_chengwang_opt_liangzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yizhou EMPIRE = e_liangzhou }
+					}
+					add = 100
+				}
+			}
+		}
+		item = {
+			value = dm_chengwang_yongzhou
+			is_shown = { always = yes }
+			is_valid = {
+				custom_tooltip = {
+					text = dm_chengwang_option_region_tt
+					dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yongzhou EMPIRE = e_yongzhou }
+				}
+				custom_tooltip = {
+					text = dm_chengwang_option_empire_created_tt
+					title:e_yongzhou ?= { is_title_created = no }
+				}
+				custom_tooltip = {
+					text = dmcf_chengwang_ready_tt
+					title:e_yongzhou = { dmcf_chengwang_ready = yes }
+				}
+			}
+			current_description = dm_chengwang_opt_yongzhou_desc
+			localization = dm_chengwang_opt_yongzhou
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = {
+				value = 0
+				if = {
+					limit = {
+						dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yongzhou EMPIRE = e_yongzhou }
+					}
+					add = 100
+				}
+			}
+		}
+	}
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = { scope:dm_chengwang_jizhou = yes }
+				title:e_jizhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_bingzhou = yes }
+				title:e_bingzhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_youzhou = yes }
+				title:e_youzhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_qingzhou = yes }
+				title:e_qingzhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_yanzhou = yes }
+				title:e_yanzhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_jingzhou = yes }
+				title:e_jingzhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_yangzhou = yes }
+				title:e_yangzhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_liangzhou = yes }
+				title:e_liangzhou = { save_scope_as = title_scope }
+			}
+			else_if = {
+				limit = { scope:dm_chengwang_yongzhou = yes }
+				title:e_yongzhou = { save_scope_as = title_scope }
+			}
+		}
+		if = {
+			limit = {
+				scope:title_scope ?= {
+					trigger_if = {
+						limit = { exists = holder }
+						holder = { dmcf_chengwang_available = yes }
+					}
+					trigger_else = { dmcf_chengwang_ready = yes }
+				}
+			}
+			set_global_variable = jianyue_chengwang
+			if = {
+				limit = {
+					exists = scope:title_scope.holder
+				}
+				hidden_effect = {
+					scope:title_scope.holder = { save_scope_as = main_defender }
+					root = {
+						if = {
+							limit = {
+								any_truce_target = { this = scope:main_defender }
+							}
+							cancel_truce_both_ways = scope:main_defender
+						}
+					}
+					start_war = {
+						cb = dm_domination_cb
+						target = scope:main_defender
+						target_title = scope:title_scope
+					}
+				}
+				custom_tooltip = dm_chengwang_war_holder_tt
+			}
+			else_if = {
+				limit = {
+					scope:title_scope ?= {
+						NOT = { exists = holder }
+						any_de_jure_county_holder = {
+							is_landed = yes
+							NOT = { this = root }
+							NOR = {
+								top_liege ?= root
+								top_suzerain ?= root
+								is_allied_to = root
+							}
+						}
+					}
+				}
+				hidden_effect = {
+					scope:title_scope = {
+						every_de_jure_county_holder = {
+							limit = {
+								is_landed = yes
+								NOT = { this = root }
+								NOR = {
+									top_liege ?= root
+									top_suzerain ?= root
+									is_allied_to = root
+								}
+							}
+							add_to_list = war_targets
+						}
+						ordered_in_list = {
+							list = war_targets
+							limit = { dmcf_chengwang_available = yes }
+							order_by = current_military_strength
+							max = 1
+							save_scope_as = main_defender
+						}
+					}
+					root = {
+						if = {
+							limit = {
+								any_truce_target = { this = scope:main_defender }
+							}
+							cancel_truce_both_ways = scope:main_defender
+						}
+					}
+					start_war = {
+						cb = dm_domination_cb
+						target = scope:main_defender
+						target_title = scope:title_scope
+					}
+					random_character_war = {
+						limit = {
+							using_cb = dm_domination_cb
+							primary_attacker = root
+							primary_defender = scope:main_defender
+						}
+						save_temporary_scope_as = dmcf_chengwang_war
+						every_in_list = {
+							list = war_targets
+							limit = {
+								dmcf_chengwang_join = yes
+							}
+							prev = {
+								add_defender = prev
+							}
+						}
+					}
+				}
+				custom_tooltip = dm_chengwang_war_powers_tt
+			}
+			else = {
+				hidden_effect = {
+					if = {
+						limit = { exists = scope:title_scope }
+						scope:title_scope = {
+							create_title_and_vassal_change = {
+								type = created
+								save_scope_as = change
+							}
+							change_title_holder = {
+								holder = root
+								change = scope:change
+							}
+							resolve_title_and_vassal_change = scope:change
+						}
+					}
+				}
+				custom_tooltip = dm_chengwang_peaceful_gain_tt
+				# 【2026-11-07】无战而取全州（称王战争未触发）：同样视为天下无共主，转入礼崩乐坏
+				DM_cycle_libengyuehuai_effect = yes
+				every_player = {
+					send_interface_message = {
+						type = dm_feed_event_religious_bad_with_text
+						title = DM_lizhi_liyuebenghuai_toast_t
+						desc = DM_lizhi_liyuebenghuai_toast_d
+					}
+				}
+			}
+		}
+	}
+	ai_potential = {
+		religion = religion:lijiao_religion
+		is_landed = yes
+		highest_held_title_tier = tier_kingdom
+		OR = {
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jizhou EMPIRE = e_jizhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_bingzhou EMPIRE = e_bingzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_youzhou EMPIRE = e_youzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_qingzhou EMPIRE = e_qingzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yuzhou EMPIRE = e_yanzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_jingzhou EMPIRE = e_jingzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yangzhou EMPIRE = e_yangzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yizhou EMPIRE = e_liangzhou }
+			dm_chengwang_state_option_available_trigger = { REGION = world_huaxia_yongzhou EMPIRE = e_yongzhou }
+		}
+		current_military_strength >= 2000
+	}
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 6
+		empire = 0
+		hegemony = 0
+	}
+	ai_will_do = {
+		base = 100
+	}
+}

@@ -692,7 +692,7 @@ guest_intent_coronation_events.0020 = {
 			}
 		}
 		set_variable = {
-			name = coronation_guest_intent_petition_var_prosperity
+			name = coronation_guest_intent_petition_var_development
 			days = 60
 		}
 		ai_chance = {
@@ -794,7 +794,7 @@ guest_intent_coronation_events.0020 = {
 		show_as_tooltip = {
 			every_held_county = {
 				limit = { is_landless_type_title = no popular_opinion < 100 }
-                add_popular_opinion = 10
+				add_popular_opinion = 10
 			}
 			if = {
 				limit = {
@@ -818,7 +818,7 @@ guest_intent_coronation_events.0020 = {
 							}
 							every_held_county = {
 								limit = { is_landless_type_title = no popular_opinion < 100 }
-                add_popular_opinion = 10
+								add_popular_opinion = 10
 							}
 						}
 					}
@@ -1982,6 +1982,7 @@ scripted_trigger guest_intent_coronation_events_0100_indirect_threat_trigger = {
 	}
 }
 
+# HOST - Accept/Deny petition
 guest_intent_coronation_events.0100 = {
 	type = activity_event
 	title = guest_intent_coronation_events.0100.t
@@ -2111,7 +2112,7 @@ guest_intent_coronation_events.0100 = {
 			}
 			triggered_desc = {
 				trigger = {
-					scope:petition_sender = { has_variable = coronation_guest_intent_petition_var_prosperity }
+					scope:petition_sender = { has_variable = coronation_guest_intent_petition_var_development }
 				}
 				desc = guest_intent_coronation_events.0100.desc.prosperity
 			}
@@ -2314,7 +2315,7 @@ guest_intent_coronation_events.0100 = {
 			limit = {
 				scope:petition_sender = {
 					has_variable = {
-						name = coronation_guest_intent_petition_var_prosperity
+						name = coronation_guest_intent_petition_var_development
 						name = coronation_guest_intent_petition_var_control
 						name = coronation_guest_intent_petition_var_popular_opinion
 					}
@@ -2387,7 +2388,7 @@ guest_intent_coronation_events.0100 = {
 			limit = {
 				scope:petition_sender = {
 					has_variable = {
-						name = coronation_guest_intent_petition_var_prosperity
+						name = coronation_guest_intent_petition_var_development
 						name = coronation_guest_intent_petition_var_control
 						name = coronation_guest_intent_petition_var_popular_opinion
 					}
@@ -2810,7 +2811,7 @@ guest_intent_coronation_events.0100 = {
 		}
 		else_if = {
 			limit = {
-				scope:petition_sender = { has_variable = coronation_guest_intent_petition_var_prosperity }
+				scope:petition_sender = { has_variable = coronation_guest_intent_petition_var_development }
 			}
 			scope:petition_sender = {
 				send_interface_toast = {
@@ -2852,7 +2853,7 @@ guest_intent_coronation_events.0100 = {
 					title = guest_intent_coronation_events.0100.a.tt
 					left_icon = scope:host
 					every_held_county = {
-						limit = { county_control < county_control_baseline }
+						limit = { county_control < 100 }
 						change_county_control = major_county_control_gain
 					}
 					root = { # To make the tooltip look nice
@@ -2864,11 +2865,11 @@ guest_intent_coronation_events.0100 = {
 										this != scope:petition_sender
 										has_activity_intent = coronation_advocate_domain
 										any_held_county = {
-											county_control < county_control_baseline
+											county_control < 100
 										}
 									}
 									every_held_county = {
-										limit = { county_control < county_control_baseline }
+										limit = { county_control < 100 }
 										change_county_control = major_county_control_gain
 									}
 								}

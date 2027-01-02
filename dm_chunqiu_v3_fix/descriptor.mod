@@ -1,5 +1,5 @@
-﻿name="大梦春秋v3 Fix"
-version="1.0"
+name="大梦春秋v3 Fix"
+version="1.1.0.1"
 supported_version="1.21.2"
 dependencies={ "大梦春秋III" }
 tags={ "Gameplay" }

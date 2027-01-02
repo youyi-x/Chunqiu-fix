@@ -3610,16 +3610,6 @@ hold_court.4001 = {
 			character_gender_can_inherit_from_trigger = { CHARACTER = root }
 			is_child_of = root
 			root = { is_valid_designated_heir = prev }
-			save_temporary_scope_as = dmcf_4001_alternative
-			root = {
-			    any_vassal = {
-			        is_ai = yes
-			        has_court_event_flag = no
-			        this != root.primary_heir
-			        this != scope:dmcf_4001_alternative
-			        NOT = { is_parent_of = root.primary_heir }
-			    }
-			}
 		}
 	}
 
@@ -3650,16 +3640,6 @@ hold_court.4001 = {
 				is_child_of = root
 				is_ai = yes
 				root = { is_valid_designated_heir = prev }
-				save_temporary_scope_as = dmcf_4001_alternative
-				root = {
-				    any_vassal = {
-				        is_ai = yes
-				        has_court_event_flag = no
-				        this != root.primary_heir
-				        this != scope:dmcf_4001_alternative
-				        NOT = { is_parent_of = root.primary_heir }
-				    }
-				}
 			}
 			court_event_character_flag_effect = yes
 			save_scope_as = preferred_heir
@@ -3876,7 +3856,7 @@ hold_court.4001 = {
 		scope:annoyed_vassal ?= {
 			clear_court_event_participation = yes
 		}
-		scope:annoying_heir = {
+		scope:annoying_heir ?= {
 			clear_court_event_participation = yes
 		}
 	}
@@ -7788,6 +7768,7 @@ hold_court.6080 = {
 			}
 			if = {
 				limit = {
+					vassal_contract_obligation_level_can_be_increased = title_revocation_rights
 					government_has_flag = government_is_feudal
 				}
 				vassal_contract_set_obligation_level = {
@@ -11002,6 +10983,7 @@ hold_court.6170 = {
 				hold_court_6170_valid_vassal_trigger = yes
 			}
 			save_scope_as = 6170_vassal
+			save_temporary_scope_as = vassal_scope
 			court_event_character_flag_effect = yes
 		}
 		if = {
@@ -11040,12 +11022,12 @@ hold_court.6170 = {
 		}
 		else = {
 			scope:6170_vassal = {
-				betrothed = {
+				betrothed ?= {
 					save_scope_as = 6170_relative
 				}
 			}
 		}
-		scope:6170_relative = {
+		scope:6170_relative ?= {
 			court_event_character_flag_effect = yes
 			imprisoner = {
 				save_scope_as = 6170_rival
@@ -11167,7 +11149,7 @@ hold_court.6170 = {
 		scope:6170_vassal = {
 			clear_court_event_participation = yes		
 		}
-		scope:6170_relative = {
+		scope:6170_relative ?= {
 			clear_court_event_participation = yes
 		}
 		# Finish up the chain if relevant.
@@ -12680,6 +12662,15 @@ scripted_trigger hold_court_8010_lord_trigger = {
 	}
 }
 
+# DMCQ: the zongfa contract uses different obligations. Never translate vanilla level numbers into its ten pacts.
+scripted_trigger dm_court_has_special_contract_trigger = {
+	OR = {
+		has_subject_contract_group = feudal_vassal
+		has_subject_contract_group = clan_vassal
+		has_subject_contract_group = japan_feudal_vassal
+	}
+}
+
 scripted_trigger hold_court_8010_contract_trigger = {
 	scope:frontier_lord = {
 		government_has_flag = government_is_feudal
@@ -12690,10 +12681,11 @@ scripted_trigger hold_court_8010_contract_trigger = {
 				vassal_contract_obligation_level_can_be_increased = fortification_rights
 			}
 			AND = {
+				dm_court_has_special_contract_trigger = yes
 				root.culture = { has_innovation = innovation_bannus }
 				NOT = { vassal_contract_has_flag = has_march_contract }
 				OR = {
-					primary_title = { always = no }
+					primary_title = { has_variable = historical_margrave }
 					any_sub_realm_county = {
 						any_neighboring_county = {
 							holder.top_liege != scope:frontier_lord.top_liege
@@ -12837,7 +12829,8 @@ hold_court.8010 = {
 					level = 1
 				}
 			}
-			else = {
+			else_if = {
+				limit = { dm_court_has_special_contract_trigger = yes }
 				vassal_contract_set_obligation_level = {
 					type = special_contract
 					level = 2
@@ -22887,6 +22880,23 @@ hold_court.8161 = {
 # 8180
 ##################################################
 
+# Candidate selection, the three special offers and their acceptance must agree.
+scripted_trigger dm_court_8180_special_available_trigger = {
+	dm_court_has_special_contract_trigger = yes
+	NOT = { vassal_contract_obligation_level_can_be_decreased = special_contract }
+}
+
+scripted_trigger dm_court_8180_offer_valid_trigger = {
+	exists = scope:contract_lord
+	scope:contract_lord = {
+		has_variable = hc_8180_contract_var
+		OR = {
+			var:hc_8180_contract_var < 7
+			dm_court_8180_special_available_trigger = yes
+		}
+	}
+}
+
 # Is there a duke or higher vassal has room for a positive contract change?
 scripted_trigger hold_court_8180_lord_trigger = {
 	has_court_event_flag = no
@@ -22926,28 +22936,22 @@ scripted_trigger hold_court_8180_lord_trigger = {
 			vassal_contract_obligation_level_can_be_increased = title_revocation_rights # Title Revocation
 		}
 		AND = { # Scutage
+			dm_court_8180_special_available_trigger = yes
 			liege.culture = {
 				has_innovation = innovation_scutage
 			}
 			NOT = { vassal_contract_has_flag = has_scutage_contract }
 		}
 		AND = { # March
+			dm_court_8180_special_available_trigger = yes
 			liege.culture = {
 				has_innovation = innovation_bannus
 			}
-			save_temporary_scope_as = dmcf_march_lord
-			OR = {
-							vassal_contract_has_flag = has_march_contract
-							primary_title = { always = no }
-							any_sub_realm_county = {
-								any_neighboring_county = {
-									holder.top_liege != scope:dmcf_march_lord.top_liege
-								}
-							}
-						}
 			NOT = { vassal_contract_has_flag = has_march_contract }
 		}
 		AND = { # Palatinate
+			is_powerful_vassal = yes
+			dm_court_8180_special_available_trigger = yes
 			liege.culture = {
 				has_innovation = innovation_divine_right
 			}
@@ -22997,21 +23001,30 @@ scripted_effect hold_court_8180_grant_contract_effect = {
 			}
 		}
 		7 = { # Scutage
-			vassal_contract_set_obligation_level = {
-				type = special_contract
-				level = 1
+			if = {
+				limit = { dm_court_8180_special_available_trigger = yes }
+				vassal_contract_set_obligation_level = {
+					type = special_contract
+					level = 1
+				}
 			}
 		}
 		8 = { # March
-			vassal_contract_set_obligation_level = {
-				type = special_contract
-				level = 2
+			if = {
+				limit = { dm_court_8180_special_available_trigger = yes }
+				vassal_contract_set_obligation_level = {
+					type = special_contract
+					level = 2
+				}
 			}
 		}
 		9 = { # Palatinate
-			vassal_contract_set_obligation_level = {
-				type = special_contract
-				level = 3
+			if = {
+				limit = { dm_court_8180_special_available_trigger = yes }
+				vassal_contract_set_obligation_level = {
+					type = special_contract
+					level = 3
+				}
 			}
 		}
 	}
@@ -23197,7 +23210,7 @@ hold_court.8180 = {
 				base = 1
 				modifier = {
 					factor = 2
-					NOT = { vassal_contract_obligation_level_can_be_decreased = special_contract } # No existing special contract
+					dm_court_8180_special_available_trigger = yes # No existing special contract
 				}
 				modifier = {
 					factor = 2
@@ -23426,7 +23439,7 @@ hold_court.8180 = {
 							liege.culture = {
 								has_innovation = innovation_scutage
 							}
-							NOT = { vassal_contract_obligation_level_can_be_decreased = special_contract } # No existing special contract
+							dm_court_8180_special_available_trigger = yes # No existing special contract
 						}
 						modifier = {
 							factor = 2
@@ -23447,17 +23460,7 @@ hold_court.8180 = {
 							liege.culture = {
 								has_innovation = innovation_bannus
 							}
-			save_temporary_scope_as = dmcf_march_lord
-			OR = {
-							vassal_contract_has_flag = has_march_contract
-							primary_title = { always = no }
-							any_sub_realm_county = {
-								any_neighboring_county = {
-									holder.top_liege != scope:dmcf_march_lord.top_liege
-								}
-							}
-						}
-							NOT = { vassal_contract_obligation_level_can_be_decreased = special_contract } # No existing special contract
+							dm_court_8180_special_available_trigger = yes # No existing special contract
 						}
 						modifier = {
 							factor = 2
@@ -23480,7 +23483,7 @@ hold_court.8180 = {
 								has_innovation = innovation_divine_right
 							}
 							is_powerful_vassal = yes
-							NOT = { vassal_contract_obligation_level_can_be_decreased = special_contract } # No existing special contract
+							dm_court_8180_special_available_trigger = yes # No existing special contract
 						}
 						modifier = {
 							factor = 2
@@ -23599,6 +23602,7 @@ hold_court.8180 = {
 			trigger = { scope:contract_lord.var:hc_8180_contract_var = 11 }
 			text = hold_court.8180.a.centralized_power
 		}
+		trigger = { dm_court_8180_offer_valid_trigger = yes }
 		if = {
 			limit = {
 				can_add_hook = {
@@ -23639,6 +23643,7 @@ hold_court.8180 = {
 	option = { # Demand payment
 		name = hold_court.8180.b
 		trigger = {
+			dm_court_8180_offer_valid_trigger = yes
 			scope:contract_lord = { short_term_gold >= root.medium_gold_value }
 		}
 		random_list = {
@@ -23711,7 +23716,7 @@ hold_court.8180 = {
 
 	option = { # Demand artifact
 		name = hold_court.8180.c
-		trigger = { exists = scope:vassal_artifact }
+		trigger = { dm_court_8180_offer_valid_trigger = yes exists = scope:vassal_artifact }
 		random_list = {
 			2 = {
 				desc = hold_court.8180.c.tt.success
@@ -23787,7 +23792,7 @@ hold_court.8180 = {
 
 	option = { # Demand title
 		name = hold_court.8180.d
-		trigger = { exists = scope:vassal_title }
+		trigger = { dm_court_8180_offer_valid_trigger = yes exists = scope:vassal_title }
 		random_list = {
 			2 = {
 				desc = hold_court.8180.d.tt.success
@@ -23867,6 +23872,7 @@ hold_court.8180 = {
 	option = { # Demand forced partition
 		name = hold_court.8180.e
 		trigger = {
+			dm_court_8180_offer_valid_trigger = yes
 			scope:contract_lord = { vassal_contract_obligation_level_can_be_increased = succession_rights }
 		}
 		random_list = {
@@ -23950,6 +23956,7 @@ hold_court.8180 = {
 	option = { # Demand contract change
 		name = hold_court.8180.f
 		trigger = {
+			dm_court_8180_offer_valid_trigger = yes
 			scope:contract_lord = { has_variable = hc_8180_increase_var }
 		}
 		scope:contract_lord = {
@@ -26494,7 +26501,13 @@ hold_court.8270 = {
 			}
 			# Feudal vassals get contracts.
 			if = {
-				limit = { government_has_flag = government_is_feudal }
+				limit = {
+					government_has_flag = government_is_feudal
+					OR = {
+						has_subject_contract_group = feudal_vassal
+						has_subject_contract_group = japan_feudal_vassal
+					}
+				}
 				hidden_effect = {
 					if = {
 						limit = { top_liege != this } # To avoid errors during tooltip generation (prior to the contract being generated)

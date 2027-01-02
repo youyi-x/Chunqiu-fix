@@ -741,6 +741,7 @@ child_personality.7010 = {
 		if = {
 			limit = {
 				scope:sermon_priest ?= {
+					this != scope:child
 					NOT = {
 						has_trait = cynical
 					}
@@ -2938,17 +2939,20 @@ child_personality.7050 = {
 					}
 				}
 			}
-			scope:teacher ?= { if = { limit = { this != scope:child } 
-				progress_towards_friend_effect = {
-					CHARACTER = scope:child
-					OPINION = 0
-					REASON = friend_impressed_by_justice
+			if = {
+				limit = { scope:teacher ?= { this != scope:child } }
+				scope:teacher = {
+					progress_towards_friend_effect = {
+						CHARACTER = scope:child
+						OPINION = 0
+						REASON = friend_impressed_by_justice
+					}
+					add_opinion = {
+						target = scope:child
+						modifier = clever_child_opinion
+					}
 				}
-				add_opinion = {
-					target = scope:child
-					modifier = clever_child_opinion
-				}
-			 } }
+			}
 		}
 		
 		if = {
@@ -2997,18 +3001,21 @@ child_personality.7050 = {
 					}
 				}
 			}
-			scope:teacher ?= { if = { limit = { this != scope:child } 
-				if = {
-					limit = {
-						can_set_relation_friend_trigger = { CHARACTER = scope:child }
+			if = {
+				limit = { scope:teacher ?= { this != scope:child } }
+				scope:teacher = {
+					if = {
+						limit = {
+							can_set_relation_friend_trigger = { CHARACTER = scope:child }
+						}
+						set_relation_friend = { reason = friend_took_lessons_to_heart target = scope:child }
 					}
-					set_relation_friend = { reason = friend_took_lessons_to_heart target = scope:child }
+					add_opinion = {
+						target = scope:child
+						modifier = clever_child_opinion
+					}
 				}
-				add_opinion = {
-					target = scope:child
-					modifier = clever_child_opinion
-				}
-			 } }
+			}
 		}
 		
 		if = {
@@ -3053,18 +3060,21 @@ child_personality.7050 = {
 					}
 				}
 			}
-			scope:teacher ?= { if = { limit = { this != scope:child } 
-				if = {
-					limit = {
-						can_set_relation_friend_trigger = { CHARACTER = scope:child }
+			if = {
+				limit = { scope:teacher ?= { this != scope:child } }
+				scope:teacher = {
+					if = {
+						limit = {
+							can_set_relation_friend_trigger = { CHARACTER = scope:child }
+						}
+						set_relation_friend = { reason = friend_took_lessons_to_heart target = scope:child }
 					}
-					set_relation_friend = { reason = friend_took_lessons_to_heart target = scope:child }
+					add_opinion = {
+						target = scope:child
+						modifier = clever_child_opinion
+					}
 				}
-				add_opinion = {
-					target = scope:child
-					modifier = clever_child_opinion
-				}
-			 } }
+			}
 		}
 		
 		if = {
@@ -4589,7 +4599,7 @@ child_personality.7080 = {
 		}
 		add_trait = arrogant
 		
-		scope:teacher ?= { if = { limit = { this != scope:child } 
+		scope:teacher = {
 			add_opinion = {
 				target = scope:child
 				modifier = disappointed_opinion
@@ -4599,7 +4609,7 @@ child_personality.7080 = {
 				target = scope:child
 				gold = tiny_gold_value
 			}
-		 } }
+		}
 		
 		if = {
 			limit = {
@@ -4985,28 +4995,31 @@ child_personality.7090 = {
 		}
 		add_trait = forgiving
 		
-		scope:teacher ?= { if = { limit = { this != scope:child } 
-			if = {
-				limit = {
-					OR = {
-						has_trait = forgiving
-						has_trait = compassionate
+		if = {
+			limit = { scope:teacher ?= { this != scope:child } }
+			scope:teacher = {
+				if = {
+					limit = {
+						OR = {
+							has_trait = forgiving
+							has_trait = compassionate
+						}
+						NOT = {
+							has_trait = vengeful
+						}
 					}
-					NOT = {
-						has_trait = vengeful
+					progress_towards_friend_effect = {
+						CHARACTER = scope:child
+						OPINION = 0
+						REASON = friend_impressed_by_forgiveness
 					}
-				}
-				progress_towards_friend_effect = {
-					CHARACTER = scope:child
-					OPINION = 0
-					REASON = friend_impressed_by_forgiveness
-				}
-				add_opinion = {
-					target = scope:child
-					modifier = clever_child_opinion
+					add_opinion = {
+						target = scope:child
+						modifier = clever_child_opinion
+					}
 				}
 			}
-		 } }
+		}
 		
 		if = {
 			limit = {
@@ -5038,28 +5051,31 @@ child_personality.7090 = {
 		}
 		add_trait = trusting
 		
-		scope:teacher ?= { if = { limit = { this != scope:child } 
-			if = {
-				limit = {
-					OR = {
-						has_trait = trusting
-						has_trait = gregarious
+		if = {
+			limit = { scope:teacher ?= { this != scope:child } }
+			scope:teacher = {
+				if = {
+					limit = {
+						OR = {
+							has_trait = trusting
+							has_trait = gregarious
+						}
+						NOT = {
+							has_trait = paranoid
+						}
 					}
-					NOT = {
-						has_trait = paranoid
+					progress_towards_friend_effect = {
+						CHARACTER = scope:child
+						OPINION = 0
+						REASON = friend_impressed_by_forgiveness
 					}
-				}
-				progress_towards_friend_effect = {
-					CHARACTER = scope:child
-					OPINION = 0
-					REASON = friend_impressed_by_forgiveness
-				}
-				add_opinion = {
-					target = scope:child
-					modifier = clever_child_opinion
+					add_opinion = {
+						target = scope:child
+						modifier = clever_child_opinion
+					}
 				}
 			}
-		 } }
+		}
 		
 		if = {
 			limit = {
@@ -5097,28 +5113,31 @@ child_personality.7090 = {
 		}
 		add_trait = patient
 		
-		scope:teacher ?= { if = { limit = { this != scope:child } 
-			if = {
-				limit = {
-					OR = {
-						has_trait = patient
-						has_trait = calm
+		if = {
+			limit = { scope:teacher ?= { this != scope:child } }
+			scope:teacher = {
+				if = {
+					limit = {
+						OR = {
+							has_trait = patient
+							has_trait = calm
+						}
+						NOT = {
+							has_trait = impatient
+						}
 					}
-					NOT = {
-						has_trait = impatient
+					progress_towards_friend_effect = {
+						CHARACTER = scope:child
+						OPINION = 0
+						REASON = friend_impressed_by_forgiveness
 					}
-				}
-				progress_towards_friend_effect = {
-					CHARACTER = scope:child
-					OPINION = 0
-					REASON = friend_impressed_by_forgiveness
-				}
-				add_opinion = {
-					target = scope:child
-					modifier = clever_child_opinion
+					add_opinion = {
+						target = scope:child
+						modifier = clever_child_opinion
+					}
 				}
 			}
-		 } }
+		}
 		
 		if = {
 			limit = {

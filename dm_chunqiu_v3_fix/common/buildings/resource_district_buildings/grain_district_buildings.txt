@@ -37,6 +37,18 @@ minor_grain_farms_1 = {
 		parameter = government_is_tribal
 		monthly_agricultural_tax = secondary_resource_building_income_1_tribal
 	}
+	# 民风奢靡的乡醴。每座小田至多酿一份，沿用宴饮禁酒条件，不叠加作坊税。
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = dm_half_basic_resource_need
+		culture_parameter = northern_beer_imports
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				trade_good_beer_production_add = dm_prod_x2_brewery_output_per_level
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = minor_grain_farms_2
@@ -49,6 +61,15 @@ minor_grain_farms_1 = {
 		ai_resource_new_building_modifier = yes
 	}
 
+	# 禹迹田功 · 农食
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_yujitiangong
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
 }
 
 minor_grain_farms_2 = {
@@ -80,6 +101,18 @@ minor_grain_farms_2 = {
 		parameter = government_is_tribal
 		monthly_agricultural_tax = secondary_resource_building_income_2_tribal
 	}
+	# 民风奢靡的乡醴。每座小田至多酿一份，沿用宴饮禁酒条件，不叠加作坊税。
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = dm_half_basic_resource_need
+		culture_parameter = northern_beer_imports
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				trade_good_beer_production_add = dm_prod_x2_brewery_output_per_level
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = minor_grain_farms_3
@@ -91,6 +124,15 @@ minor_grain_farms_2 = {
 		ai_resource_building_upgrade_modifier = { LEVEL = 2 }
 	}
 
+	# 禹迹田功 · 农食
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_yujitiangong
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
 }
 
 minor_grain_farms_3 = {
@@ -122,6 +164,18 @@ minor_grain_farms_3 = {
 		parameter = government_is_tribal
 		monthly_agricultural_tax = secondary_resource_building_income_3_tribal
 	}
+	# 民风奢靡的乡醴。每座小田至多酿一份，沿用宴饮禁酒条件，不叠加作坊税。
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = dm_half_basic_resource_need
+		culture_parameter = northern_beer_imports
+		not_rite_parameter = alcohol_forbidden
+		modifiers = {
+			province_modifier = {
+				trade_good_beer_production_add = dm_prod_x2_brewery_output_per_level
+			}
+		}
+	}
 	on_complete = {
 	}
 	ai_value = {
@@ -132,6 +186,15 @@ minor_grain_farms_3 = {
 		ai_resource_building_upgrade_modifier = { LEVEL = 3 }
 	}
 
+	# 禹迹田功 · 农食
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_yujitiangong
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
 }
 
 #主资源：谷物系列
@@ -165,8 +228,11 @@ grain_resource_building_1 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_good_cattle_sell_price_mult = price_basic_building_1
 	}
 
@@ -176,21 +242,21 @@ grain_resource_building_1 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_low
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -199,17 +265,17 @@ grain_resource_building_1 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	#第一级无需求
 	on_complete = {
 	}
@@ -229,6 +295,36 @@ grain_resource_building_1 = {
 		ai_resource_new_building_modifier = yes
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_2 = {
@@ -263,8 +359,11 @@ grain_resource_building_2 = {
 		parameter = government_is_tribal
 		monthly_agricultural_tax = grain_tier_2_main_income_tribal
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_good_cattle_sell_price_mult = price_basic_building_1
 	}
 
@@ -274,21 +373,21 @@ grain_resource_building_2 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_low
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -297,17 +396,17 @@ grain_resource_building_2 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	flag = agricultural_district_building
@@ -325,6 +424,36 @@ grain_resource_building_2 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 2 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_3 = {
@@ -361,8 +490,11 @@ grain_resource_building_3 = {
 		parameter = government_is_tribal
 		monthly_agricultural_tax = grain_tier_3_main_income_tribal
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_good_cattle_sell_price_mult = price_basic_building_1
 	}
 
@@ -372,22 +504,22 @@ grain_resource_building_3 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_low
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 2
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -396,18 +528,18 @@ grain_resource_building_3 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 2
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = grain_resource_building_4
@@ -425,6 +557,36 @@ grain_resource_building_3 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 3 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_4 = {
@@ -457,8 +619,11 @@ grain_resource_building_4 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
 	}
 
@@ -468,22 +633,22 @@ grain_resource_building_4 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_low
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 2
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -492,18 +657,18 @@ grain_resource_building_4 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 2
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = grain_resource_building_5
@@ -520,6 +685,36 @@ grain_resource_building_4 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 4 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_5 = {
@@ -552,8 +747,11 @@ grain_resource_building_5 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
 	}
 
@@ -563,22 +761,22 @@ grain_resource_building_5 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_mid
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 3
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -587,18 +785,18 @@ grain_resource_building_5 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 3
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = grain_resource_building_6
@@ -615,6 +813,36 @@ grain_resource_building_5 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 5 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_6 = {
@@ -647,8 +875,11 @@ grain_resource_building_6 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
 	}
 
@@ -658,22 +889,22 @@ grain_resource_building_6 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_mid
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 3
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -682,18 +913,18 @@ grain_resource_building_6 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 3
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = grain_resource_building_7
@@ -710,6 +941,36 @@ grain_resource_building_6 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 6 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_7 = {
@@ -742,8 +1003,11 @@ grain_resource_building_7 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
 	}
 
@@ -753,22 +1017,22 @@ grain_resource_building_7 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_mid
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 4
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -777,18 +1041,18 @@ grain_resource_building_7 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 4
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = grain_resource_building_8
@@ -805,6 +1069,36 @@ grain_resource_building_7 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 7 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_8 = {
@@ -837,8 +1131,11 @@ grain_resource_building_8 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
 	}
 
@@ -848,22 +1145,22 @@ grain_resource_building_8 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_mid
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 4
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -872,18 +1169,18 @@ grain_resource_building_8 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 4
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = grain_resource_building_9
@@ -900,6 +1197,36 @@ grain_resource_building_8 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 8 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_9 = {
@@ -932,8 +1259,11 @@ grain_resource_building_9 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
 	}
 
@@ -943,22 +1273,22 @@ grain_resource_building_9 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_high
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = { #满足第一项需求
+		trade_good = trade_good_iron #重犁
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 5
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -967,18 +1297,18 @@ grain_resource_building_9 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 5
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	next_building = grain_resource_building_10
@@ -995,6 +1325,36 @@ grain_resource_building_9 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 9 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 grain_resource_building_10 = {
@@ -1027,8 +1387,11 @@ grain_resource_building_10 = {
 		terrain = mountains
 		trade_good_grain_production_mult = 0.25
 	}
+	market_culture_modifier = {
+		parameter = heavy_plow
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
+	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
 		trade_category_beasts_of_burden_sell_price_mult = price_basic_building_1
 	}
 
@@ -1038,22 +1401,22 @@ grain_resource_building_10 = {
 		monthly_agricultural_tax = industrious_tradition_tax_bonus_high
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good = trade_good_iron #犁具
+		amount = dm_half_metal_resource_need
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_iron_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	trade_good_need = {
 		trade_good = trade_good_cattle #公牛 —— 拉犁
 		amount = dm_half_low_resource_district_need
 		can_be_filled_multiple_times = 5
-
+		not_culture_parameter = heavy_plow
 		modifiers = {
 			province_modifier = {
 				trade_good_grain_production_mult = grain_multiplier_per_beast_need
@@ -1062,18 +1425,18 @@ grain_resource_building_10 = {
 		}
 	}
 
-	
-
-
-
-
-
-
-
-
-
-
-
+	trade_good_need = {
+		trade_good_category = trade_category_beasts_of_burden #公牛或马，需先有重犁
+		amount = dm_half_low_resource_district_need
+		can_be_filled_multiple_times = 5
+		culture_parameter = heavy_plow
+		modifiers = {
+			province_modifier = {
+				trade_good_grain_production_mult = grain_multiplier_per_beast_need
+				agricultural_tax_mult = tax_mult_per_production_need
+			}
+		}
+	}
 	on_complete = {
 	}
 	flag = agricultural_district_building
@@ -1089,6 +1452,36 @@ grain_resource_building_10 = {
 		ai_resource_district_upgrade_modifier = { LEVEL = 10 }
 	}
 
+	# 好农务本 · 种粮
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_tradition_haonongwuben
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 先民
+	trade_good_need = {
+		trade_good = trade_good_grain
+		amount = 1
+		culture_parameter = DM_goods_heritage_huaxiaxianmin
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 扶桑 · 家族庄园
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_fusang_legacy_4
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
+	# 周 · 后稷之穑
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_zhou_legacy_1
+		monthly_artisan_tax = 0.01
+		trade_good_grain_production_flat = -1
+	}
 }
 
 beer_brewery_1 = {
@@ -1097,6 +1490,10 @@ beer_brewery_1 = {
 
 	district_level_requirement = 3
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = grain_resource_building_1
+			has_building_or_higher = minor_grain_farms_1
+		}
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
@@ -1163,6 +1560,10 @@ beer_brewery_2 = {
 	construction_time = construction_time_9_months
 	district_level_requirement = 3
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = grain_resource_building_1
+			has_building_or_higher = minor_grain_farms_1
+		}
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
@@ -1230,6 +1631,10 @@ beer_brewery_3 = {
 	construction_time = construction_time_1_year
 	district_level_requirement = 5
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = grain_resource_building_1
+			has_building_or_higher = minor_grain_farms_1
+		}
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
@@ -1297,6 +1702,10 @@ beer_brewery_4 = {
 	construction_time = construction_time_2_years
 	district_level_requirement = 5
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = grain_resource_building_1
+			has_building_or_higher = minor_grain_farms_1
+		}
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {
@@ -1364,6 +1773,10 @@ beer_brewery_5 = {
 	construction_time = construction_time_3_years
 	district_level_requirement = 9
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = grain_resource_building_1
+			has_building_or_higher = minor_grain_farms_1
+		}
 		NOT = { rite = { rite_has_parameter = alcohol_forbidden_strict } }
 	}
 	can_construct_showing_failures_only = {

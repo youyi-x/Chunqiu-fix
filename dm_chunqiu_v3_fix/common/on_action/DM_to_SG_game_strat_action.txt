@@ -21,7 +21,7 @@ DM_to_SG_story_on = {
                         has_title = title:e_zhoutianzi
                         has_title = title:e_zhoutianzi1
                     }
-                    NOT = { exists = story_Zhou_BenJi }
+                    NOT = { any_owned_story = { type = story_Zhou_BenJi } }
                 }
                 save_scope_as = TianZi
                 create_story = story_Zhou_BenJi
@@ -43,23 +43,30 @@ DM_to_SG_story_on = {
 
 
 
-Chixu_set_action = {#所有活着的添加齿序
+Chixu_set_action = { # 开局共用一次遍历。齿序与冠礼、笄礼资格分别判断。
     effect = {
         every_living_character = {
-            limit = {
-                NOT = { has_variable = child_rank }
-                #faith.religion = religion:lijiao_religion
-            }
-            save_scope_as = child
+            # 开局成年人均视作已经行礼。只补永久修正，不登记待办，也不补发威望、关系或通知。
             if = {
-                limit = {
-                    is_female = yes 
+                limit = { dm_education_rite_candidate_trigger = yes }
+                if = {
+                    limit = { is_male = yes }
+                    add_character_modifier = dm_capped_modifier
                 }
-                set_variable = {  name = child_rank value = father.DM_child_female_chixu }
+                else = { add_character_modifier = dm_pinned_modifier }
             }
-            else = {
-                set_variable = {  name = child_rank value = father.DM_child_male_chixu }
-            }  
+
+            if = {
+                limit = { NOT = { has_variable = child_rank } }
+                save_scope_as = child
+                if = {
+                    limit = { is_female = yes }
+                    set_variable = { name = child_rank value = father.DM_child_female_chixu }
+                }
+                else = {
+                    set_variable = { name = child_rank value = father.DM_child_male_chixu }
+                }
+            }
         }
     }
 }
@@ -69,10 +76,10 @@ Chixu_set_action = {#所有活着的添加齿序
 
 DM_historic_dynasty_prestige_level_action = { #历史宗族威望等级
     effect = {
-        character:han1310.dynasty = { add_dynasty_prestige_level = 9 }
-        character:han3197.dynasty = { add_dynasty_prestige_level = 9 }
-        title:e_zhoutianzi1 = { set_title_name = e_zhoutianzi1 }
-        title:e_zhoutianzi = { set_title_name = e_zhoutianzi }
+        character:han1310.dynasty ?= { add_dynasty_prestige_level = 9 }
+        character:han3197.dynasty ?= { add_dynasty_prestige_level = 9 }
+        title:e_zhoutianzi1 ?= { set_title_name = e_zhoutianzi1 }
+        title:e_zhoutianzi ?= { set_title_name = e_zhoutianzi }
     }
 }
 
@@ -92,7 +99,7 @@ DM_startup_ruler_boost_action = {#开局国君加强
                     primary_title.tier >= tier_kingdom
                     is_landed = yes
                 }
-                add_legitimacy = 3000
+                if = { limit = { has_legitimacy = yes } add_legitimacy = 3000 }
                 if = {
                     limit = { 
                         exists = house 

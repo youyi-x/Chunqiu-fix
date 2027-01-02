@@ -446,35 +446,15 @@ dm_domination_cb = {#称王战争
 
 	on_victory = {
 		if = {
-            limit = { exists = title:e_zhoutianzi.holder }
+            limit = { exists = title:e_zhoutianzi.holder.faith }
             title:e_zhoutianzi.holder.faith = {
                 change_fervor = { value = -30 desc = dm_domination_cb }
             }
         }
 		scope:attacker = { show_pow_release_message_effect = yes }
-		if = {
-            limit = { exists = scope:attacker.primary_title }
-            scope:attacker = {
-                if = {
-                    limit = { is_alive = yes has_dlc_feature = legends }
-                    gain_heroic_legend_seed_tooltip_effect = yes
-                    hidden_effect = {
-                        create_legend_seed = {
-                			type = heroic
-                			quality = famed
-                			chronicle = new_title
-                			properties = {
-                				title = scope:attacker.primary_title
-                				founder = scope:attacker
-                			}
-                		}
-                    }
-                }
-            }
-        }
 		every_player = {
-            send_interface_toast = {
-                type = event_religious_bad_with_text
+            send_interface_message = {
+                type = dm_feed_event_religious_bad_with_text
                 title = DM_lizhi_liyuebenghuai_toast_t
                 desc = DM_lizhi_liyuebenghuai_toast_d
             }
@@ -499,6 +479,27 @@ dm_domination_cb = {#称王战争
 
 		resolve_title_and_vassal_change = scope:change
 
+		if = {
+            limit = { exists = scope:attacker.primary_title }
+            scope:attacker = {
+                if = {
+                    limit = { is_alive = yes has_dlc_feature = legends }
+                    gain_heroic_legend_seed_tooltip_effect = yes
+                    hidden_effect = {
+                        create_legend_seed = {
+                			type = heroic
+                			quality = famed
+                			chronicle = new_title
+                			properties = {
+                				title = scope:attacker.primary_title
+                				founder = scope:attacker
+                			}
+                		}
+                    }
+                }
+            }
+        }
+
 		scope:war = {
 			every_war_defender = {
 				custom = every_defender
@@ -509,24 +510,27 @@ dm_domination_cb = {#称王战争
 					}
 				}
 				if = {
-					limit = {
-						exists = this.confederation
+					limit = { is_independent_ruler = yes }
+					if = {
+						limit = {
+							exists = this.confederation
+						}
+						confederation = { remove_confederation_member = prev }
 					}
-					confederation = { remove_confederation_member = prev }
-				}
 
-				if = { # This if/else exists for localization purposes, since it could be parsed before the war starts
-					limit = { exists = root.war }
-					start_tributary_from_war_effect = {
-						TRIBUTARY = this
-						SUZERAIN = scope:attacker
-						WAR = root.war
+					if = { # This if/else exists for localization purposes, since it could be parsed before the war starts
+						limit = { exists = root.war }
+						start_tributary_from_war_effect = {
+							TRIBUTARY = this
+							SUZERAIN = scope:attacker
+							WAR = root.war
+						}
 					}
-				}
-				else = {
-					start_tributary_interaction_effect = {
-						TRIBUTARY = this
-						SUZERAIN = scope:attacker
+					else = {
+						start_tributary_interaction_effect = {
+							TRIBUTARY = this
+							SUZERAIN = scope:attacker
+						}
 					}
 				}
 

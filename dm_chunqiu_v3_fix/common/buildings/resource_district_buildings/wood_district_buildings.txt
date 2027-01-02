@@ -3,10 +3,7 @@ minor_forestry_1 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 		NOT = {
@@ -49,10 +46,7 @@ minor_forestry_2 = {
 	construction_time = construction_time_9_months
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 		NOT = {
@@ -95,10 +89,7 @@ minor_forestry_3 = {
 	construction_time = construction_time_1_year
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 		NOT = {
@@ -141,10 +132,7 @@ forestry_resource_building_1 = {
 	construction_time = construction_time_6_months
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -202,16 +190,37 @@ forestry_resource_building_1 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_new_building_modifier = yes
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_2 = {
 	construction_time = construction_time_9_months
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -241,7 +250,7 @@ forestry_resource_building_2 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -271,16 +280,37 @@ forestry_resource_building_2 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 2 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_3 = {
 	construction_time = construction_time_1_year
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -312,7 +342,7 @@ forestry_resource_building_3 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -342,16 +372,37 @@ forestry_resource_building_3 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 3 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_4 = {
 	construction_time = construction_time_2_years
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -383,7 +434,7 @@ forestry_resource_building_4 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -413,16 +464,37 @@ forestry_resource_building_4 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 4 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_5 = {
 	construction_time = construction_time_3_years
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -454,7 +526,7 @@ forestry_resource_building_5 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -486,16 +558,37 @@ forestry_resource_building_5 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 5 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_6 = {
 	construction_time = construction_time_3_years
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -527,7 +620,7 @@ forestry_resource_building_6 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -559,16 +652,37 @@ forestry_resource_building_6 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 6 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_7 = {
 	construction_time = construction_time_3_years
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -600,7 +714,7 @@ forestry_resource_building_7 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -632,16 +746,37 @@ forestry_resource_building_7 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 7 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_8 = {
 	construction_time = construction_time_3_years
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -656,7 +791,7 @@ forestry_resource_building_8 = {
 	}
 	cost_gold = resource_district_normal_tier_8_cost
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 	province_modifier = {
 		building_slots_for_host_district = 4
@@ -705,16 +840,37 @@ forestry_resource_building_8 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 8 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_9 = {
 	construction_time = construction_time_3_years
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -746,7 +902,7 @@ forestry_resource_building_9 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -778,16 +934,37 @@ forestry_resource_building_9 = {
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 9 }
 	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
+	}
 }
 
 forestry_resource_building_10 = {
 	construction_time = construction_time_3_years
 	can_construct_potential = {
 		OR = {
-			OR = {
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_wood }
-			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
-		}
 			county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 		}
 	}
@@ -819,7 +996,7 @@ forestry_resource_building_10 = {
 		trade_good_wood_production_mult = 0.25
 	}
 	market_modifier = {
-		trade_good_iron_sell_price_mult = price_metal_building_1
+		trade_good_iron_sell_price_mult = dm_tin_tool_sell_mult
 	}
 
 	province_culture_modifier = {
@@ -849,6 +1026,30 @@ forestry_resource_building_10 = {
 		directive_to_build_economy_modifier = yes
 		ai_market_staple_shortage_modifier = { GOOD = trade_good_wood }
 		ai_resource_district_upgrade_modifier = { LEVEL = 10 }
+	}
+	# 山林之饶 · 木作
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_shanlinzhirao
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 舟楫之利 · 造舟
+	trade_good_need = {
+		trade_good = trade_good_wood
+		amount = 1
+		culture_parameter = DM_goods_tradition_zhoujizhili
+		modifiers = {
+			province_modifier = { monthly_artisan_tax = 0.01 }
+		}
+	}
+	# 楚 · 筚路蓝缕
+	province_dynasty_modifier = {
+		county_holder_dynasty_perk = dmqbz_chu_legacy_2
+		monthly_artisan_tax = 0.01
+		trade_good_wood_production_flat = -1
 	}
 }
 
@@ -1916,8 +2117,12 @@ lacquerware_workshop_1 = {
 
 	district_level_requirement = 3
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = forestry_resource_building_1
+			has_building_or_higher = minor_forestry_1
+		}
 		building_requirement_non_tribal = yes
-		culture = { always = no }
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -1986,8 +2191,12 @@ lacquerware_workshop_2 = {
 	construction_time = construction_time_9_months
 	district_level_requirement = 3
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = forestry_resource_building_1
+			has_building_or_higher = minor_forestry_1
+		}
 		building_requirement_non_tribal = yes
-		culture = { always = no }
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -2068,8 +2277,12 @@ lacquerware_workshop_3 = {
 	construction_time = construction_time_1_year
 	district_level_requirement = 5
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = forestry_resource_building_1
+			has_building_or_higher = minor_forestry_1
+		}
 		building_requirement_non_tribal = yes
-		culture = { always = no }
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -2161,8 +2374,12 @@ lacquerware_workshop_4 = {
 	construction_time = construction_time_2_years
 	district_level_requirement = 5
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = forestry_resource_building_1
+			has_building_or_higher = minor_forestry_1
+		}
 		building_requirement_non_tribal = yes
-		culture = { always = no }
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -2265,8 +2482,12 @@ lacquerware_workshop_5 = {
 	construction_time = construction_time_3_years
 	district_level_requirement = 9
 	can_construct_potential = {
+		OR = {
+			has_building_or_higher = forestry_resource_building_1
+			has_building_or_higher = minor_forestry_1
+		}
 		building_requirement_non_tribal = yes
-		culture = { always = no }
+		county = { has_potential_for_trade_good = trade_good_type:trade_good_lacquerware }
 	}
 	show_disabled = yes
 	can_construct = {
@@ -2374,3 +2595,4 @@ lacquerware_workshop_5 = {
 		ai_resource_building_upgrade_modifier = { LEVEL = 5 }
 	}
 }
+

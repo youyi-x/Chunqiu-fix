@@ -1,0 +1,510 @@
+﻿namespace = DM_hongyanhuoshui
+
+# 父亲的通知事件
+DM_hongyanhuoshui.0001 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0001_t
+	desc = DM_hongyanhuoshui.0001_d
+	theme = family
+	override_background = garden
+	right_portrait = {
+		character = scope:hongyan_owner
+		animation = happiness
+	}
+	trigger = {
+		years_from_game_start >= 0.274
+		exists = scope:hongyan_owner
+	}
+	option = {
+		name = DM_hongyanhuoshui.0001.a
+	}
+}
+
+# 列国玩家的传闻事件
+DM_hongyanhuoshui.0002 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0002_t
+	desc = DM_hongyanhuoshui.0002_d
+	theme = seduction
+	override_background = market
+	right_portrait = {
+		character = scope:hongyan_owner
+		animation = happiness
+	}
+	trigger = {
+		years_from_game_start >= 0.274
+		exists = scope:hongyan_owner
+		exists = scope:hongyan_father
+	}
+	option = {
+		name = DM_hongyanhuoshui.0002.a
+	}
+}
+
+# 领地内传闻事件（玩家是父亲的领主）
+DM_hongyanhuoshui.0003 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0003_t
+	desc = DM_hongyanhuoshui.0003_d
+	theme = intrigue
+	override_background = throne_room
+	right_portrait = {
+		character = scope:hongyan_owner
+		animation = happiness
+	}
+	trigger = {
+		years_from_game_start >= 0.274
+		exists = scope:hongyan_owner
+		exists = scope:hongyan_father
+	}
+	option = {
+		name = DM_hongyanhuoshui.0003.a
+	}
+}
+
+# 结婚：主要配偶的温柔乡事件
+DM_hongyanhuoshui.0006 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0006_t
+	desc = DM_hongyanhuoshui.0006_d
+	theme = love
+	override_background = bedchamber
+	right_portrait = {
+		character = scope:hongyan_wife
+		animation = flirtation
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_wife
+	}
+	immediate = {
+		# 温柔乡：主配偶获得修正与减压；红颜祸水若可生育则立即受孕，并锁定男嗣
+		add_stress = { value = medium_stress_loss }
+		if = {
+			limit = { NOT = { has_character_modifier = dm_hongyanhuoshui_wenrouxiang_modifier } }
+			add_character_modifier = {
+				modifier = dm_hongyanhuoshui_wenrouxiang_modifier
+				years = 10
+			}
+		}
+		scope:hongyan_wife = {
+			if = {
+				limit = {
+					is_female = yes
+					can_have_children = yes
+					fertility > 0
+					is_pregnant = no
+				}
+				make_pregnant_no_checks = { father = root }
+				set_pregnancy_gender = male
+			}
+		}
+
+	}
+	# 领受温柔乡
+	option = {
+		name = DM_hongyanhuoshui.0006.a
+	}
+}
+
+# ============================================================================
+# 枕边风（唯一剧情事件，一次性）
+# 触发：她的儿子已过十二岁、且不是现任继承人 → 她入帐进言，请废长立幼。
+# 若有好色之性（色欲），或谋略／学识不及她，则说不出口，只能废立。
+# ============================================================================
+DM_hongyanhuoshui.0013 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0013_t
+	desc = {
+		# first_valid：只取第一个命中的分支，避免两段文本同时显示
+		first_valid = {
+			# 无法拒绝：有色欲，或谋略／学识不及她
+			triggered_desc = {
+				trigger = {
+					OR = {
+						has_trait = lustful
+						intrigue < scope:hongyan_wife.intrigue
+						learning < scope:hongyan_wife.learning
+					}
+				}
+				desc = DM_hongyanhuoshui.0013_d_forced
+			}
+			# 兜底：尚可拒绝
+			desc = DM_hongyanhuoshui.0013_d
+		}
+	}
+	theme = intrigue
+	override_background = bedchamber
+	left_portrait = {
+		character = scope:hongyan_wife
+		animation = flirtation
+		camera = camera_event_left
+	}
+	right_portrait = {
+		character = scope:hongyan_son
+		animation = happiness
+		camera = camera_event_right
+	}
+	trigger = {
+		exists = scope:hongyan_wife
+		exists = scope:hongyan_son
+		scope:hongyan_wife = {
+			is_alive = yes
+			has_trait = DM_HyhuoShui
+			primary_spouse ?= root
+		}
+		scope:hongyan_son = {
+			is_alive = yes
+			mother ?= scope:hongyan_wife
+		}
+	}
+	immediate = {
+		# 记下现任继承人
+		if = {
+			limit = { exists = primary_heir }
+			primary_heir = { save_scope_as = hongyan_deposed }
+		}
+	}
+	# 从之：废长立幼
+	option = {
+		name = DM_hongyanhuoshui.0013.a
+		# 遂了她的意：心头一块石头落地
+		add_stress = { value = massive_stress_loss }
+		# 立幼
+		scope:hongyan_son = { remove_trait = disinherited }
+		set_designated_heir = scope:hongyan_son
+		# 废长的处置，交给他自己决定（0014）
+		if = {
+			limit = { exists = scope:hongyan_deposed }
+			save_scope_as = hongyan_ruler
+			# 记下被废的人，供 0015-0018 显示其人物模型
+			set_variable = { name = dm_hy_deposed_char value = scope:hongyan_deposed }
+			# [子嗣复仇] 记下被废的前任继承人，供复仇脉冲检测
+			set_variable = { name = dm_hongyanhuoshui_revenge_wronged_child value = scope:hongyan_deposed }
+			scope:hongyan_deposed = {
+				trigger_event = { id = DM_hongyanhuoshui.0014 days = 1 }
+			}
+		}
+	}
+	# 斥之：心志不受其惑、谋学俱压倒她时，才真的说得出口
+	option = {
+		name = DM_hongyanhuoshui.0013.b
+		# 条件不满足时按钮置灰、不可点（EventOption.IsValid）
+		trigger = {
+			NOT = { has_trait = lustful }
+			intrigue >= scope:hongyan_wife.intrigue
+			learning >= scope:hongyan_wife.learning
+		}
+		# 当面驳她：压力陡增
+		add_stress = { value = massive_stress_gain }
+		scope:hongyan_wife = {
+			add_opinion = {
+				target = root
+				modifier = dm_hy_zbf_refused_opinion
+			}
+		}
+		scope:hongyan_son = {
+			add_opinion = {
+				target = root
+				modifier = dm_hy_zbf_refused_son_opinion
+			}
+		}
+	}
+}
+
+# ============================================================================
+# 废储（0014，发给被废的继承人）
+# 四个分支：俯首 / 出奔 / 自尽 / 弑君上位（仅野心勃勃）
+# 每条分支各自回报一个事件给废立者（0015-0018）；弑君得手则直接换人坐庄。
+# ============================================================================
+DM_hongyanhuoshui.0014 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0014_t
+	desc = DM_hongyanhuoshui.0014_d
+	theme = intrigue
+	override_background = throne_room
+	# 被废的人自己（本事件就是发给他的）
+	left_portrait = {
+		character = root
+		animation = anger
+		camera = camera_event_left
+	}
+	right_portrait = {
+		character = scope:hongyan_ruler
+		animation = anger
+		camera = camera_event_right
+	}
+	trigger = { exists = scope:hongyan_ruler }
+
+	# 俯首：交出一切，换一条命
+	option = {
+		name = DM_hongyanhuoshui.0014.a
+		if = { limit = { is_ruler = yes } force_step_down_landed_titles = yes }
+		add_trait = disinherited
+		scope:hongyan_ruler = { trigger_event = { id = DM_hongyanhuoshui.0015 days = 3 } }
+		ai_chance = {
+			base = 20
+			modifier = { add = 40 has_trait = content }
+			modifier = { add = 30 has_trait = craven }
+			modifier = { add = 20 has_trait = just }
+			modifier = { add = 20 has_trait = honest }
+			modifier = { add = -30 has_trait = ambitious }
+			modifier = { add = -20 has_trait = brave }
+		}
+	}
+	# 出奔：弃爵而走，自立营寨（无地冒险者）
+	option = {
+		name = DM_hongyanhuoshui.0014.b
+		# 先弃爵：领地头衔交还领主，不留下无主之地
+		if = { limit = { is_ruler = yes } force_step_down_landed_titles = yes }
+		# 营地之主不能是别人的封臣：若弃爵后仍挂着臣籍，就地脱籍独立
+		if = {
+			limit = {
+				exists = liege
+				NOT = { liege = this }
+			}
+			create_title_and_vassal_change = {
+				type = independency
+				add_claim_on_loss = no
+				save_scope_as = hy_indep_change
+			}
+			becomes_independent = { change = scope:hy_indep_change }
+			resolve_title_and_vassal_change = scope:hy_indep_change
+		}
+		# 弃爵之后不投他人，纠合亡命、结营于野
+		if = {
+			limit = { has_ep3_dlc_trigger = yes }
+			create_landless_adventurer_title_effect = {
+				REASON = flag:voluntary
+				FLAVOR_CHAR = scope:hongyan_ruler
+			}
+		}
+		else = {
+			# 未启用无地冒险者机制时的退路：投奔领主或他国
+			if = {
+				limit = { exists = scope:hongyan_ruler.liege }
+				set_employer = scope:hongyan_ruler.liege
+			}
+			else = {
+				random_living_character = {
+					limit = {
+						is_alive = yes
+						is_landed = yes
+						NOT = { this = scope:hongyan_ruler }
+					}
+					save_scope_as = hongyan_host
+				}
+				if = {
+					limit = { exists = scope:hongyan_host }
+					set_employer = scope:hongyan_host
+				}
+			}
+		}
+		add_character_modifier = dm_hy_exile_prince_modifier
+		add_opinion = {
+			target = scope:hongyan_ruler
+			modifier = dm_hy_exile_hate_opinion
+		}
+		scope:hongyan_ruler = { trigger_event = { id = DM_hongyanhuoshui.0016 days = 3 } }
+		ai_chance = {
+			base = 25
+			modifier = { add = 30 has_trait = brave }
+			modifier = { add = 30 has_trait = ambitious }
+			modifier = { add = 20 has_trait = arrogant }
+			modifier = { add = -25 has_trait = content }
+			modifier = { add = -25 has_trait = craven }
+		}
+	}
+	# 自尽：不受此辱
+	option = {
+		name = DM_hongyanhuoshui.0014.c
+		if = { limit = { is_ruler = yes } force_step_down_landed_titles = yes }
+		scope:hongyan_ruler = { trigger_event = { id = DM_hongyanhuoshui.0017 days = 3 } }
+		death = { death_reason = death_suicide }
+		ai_chance = {
+			base = 5
+			modifier = { add = 35 has_trait = depressed }
+			modifier = { add = 20 has_trait = craven }
+			modifier = { add = -20 has_trait = brave }
+			modifier = { add = -20 has_trait = zealous }
+		}
+	}
+	# 起兵弑君：四艺相较，三项盖过废立者方成
+	option = {
+		name = DM_hongyanhuoshui.0014.d
+		trigger = { has_trait = ambitious }
+		hidden_effect = {
+			set_variable = { name = dm_hy_coup value = 0 }
+			if = {
+				limit = { intrigue > scope:hongyan_ruler.intrigue }
+				change_variable = { name = dm_hy_coup add = 1 }
+			}
+			if = {
+				limit = { learning > scope:hongyan_ruler.learning }
+				change_variable = { name = dm_hy_coup add = 1 }
+			}
+			if = {
+				limit = { diplomacy > scope:hongyan_ruler.diplomacy }
+				change_variable = { name = dm_hy_coup add = 1 }
+			}
+			if = {
+				limit = { martial > scope:hongyan_ruler.martial }
+				change_variable = { name = dm_hy_coup add = 1 }
+			}
+			if = {
+				limit = { var:dm_hy_coup >= 3 }
+				# 得手之后要清算的人：先记下那位进言的宠妃，供 0019 使用
+				if = {
+					limit = { exists = scope:hongyan_wife }
+					set_variable = { name = dm_hy_fox_wife value = scope:hongyan_wife }
+				}
+				else_if = {
+					limit = { exists = scope:hongyan_ruler }
+					scope:hongyan_ruler = {
+						random_spouse = {
+							limit = {
+								has_trait = DM_HyhuoShui
+								is_alive = yes
+							}
+							save_scope_as = hy_fox
+						}
+					}
+					if = {
+						limit = { exists = scope:hy_fox }
+						set_variable = { name = dm_hy_fox_wife value = scope:hy_fox }
+					}
+				}
+				# 弑君得手：先占储位，再动手（旧账里的废标签一并抹去）
+				remove_trait = disinherited
+				scope:hongyan_ruler = {
+					set_designated_heir = root
+					death = {
+						killer = root
+						death_reason = death_murder
+					}
+				}
+			}
+			else = {
+				# 事败，伏诛
+				scope:hongyan_ruler = { trigger_event = { id = DM_hongyanhuoshui.0018 days = 3 } }
+				death = {
+					killer = scope:hongyan_ruler
+					death_reason = death_execution
+				}
+			}
+			remove_variable = dm_hy_coup
+		}
+		ai_chance = {
+			base = 10
+			modifier = { add = 30 has_trait = brave }
+			modifier = { add = 20 has_trait = vengeful }
+			modifier = { add = 20 has_trait = callous }
+			modifier = { add = -20 has_trait = content }
+			modifier = { add = -20 has_trait = craven }
+			modifier = { add = -20 has_trait = just }
+		}
+	}
+}
+
+# 后果之一：俯首
+DM_hongyanhuoshui.0015 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0015_t
+	desc = DM_hongyanhuoshui.0015_d
+	theme = family
+	override_background = corridor_day
+	immediate = {
+		if = {
+			limit = { has_variable = dm_hy_deposed_char }
+			var:dm_hy_deposed_char = { save_scope_as = hongyan_deposed }
+		}
+	}
+	# 被废的那个孩子
+	left_portrait = {
+		character = scope:hongyan_deposed
+		trigger = { exists = scope:hongyan_deposed }
+		animation = shame
+		camera = camera_event_left
+	}
+	option = {
+		name = DM_hongyanhuoshui.0015.a
+		remove_variable = dm_hy_deposed_char
+	}
+}
+
+# 后果之二：出奔
+DM_hongyanhuoshui.0016 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0016_t
+	desc = DM_hongyanhuoshui.0016_d
+	theme = family
+	override_background = market
+	immediate = {
+		if = {
+			limit = { has_variable = dm_hy_deposed_char }
+			var:dm_hy_deposed_char = { save_scope_as = hongyan_deposed }
+		}
+	}
+	# 被废的那个孩子
+	left_portrait = {
+		character = scope:hongyan_deposed
+		trigger = { exists = scope:hongyan_deposed }
+		animation = anger
+		camera = camera_event_left
+	}
+	option = {
+		name = DM_hongyanhuoshui.0016.a
+		remove_variable = dm_hy_deposed_char
+	}
+}
+
+# 后果之三：自尽
+DM_hongyanhuoshui.0017 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0017_t
+	desc = DM_hongyanhuoshui.0017_d
+	theme = family
+	override_background = bedchamber
+	immediate = {
+		if = {
+			limit = { has_variable = dm_hy_deposed_char }
+			var:dm_hy_deposed_char = { save_scope_as = hongyan_deposed }
+		}
+	}
+	# 被废的那个孩子
+	left_portrait = {
+		character = scope:hongyan_deposed
+		trigger = { exists = scope:hongyan_deposed }
+		animation = dead
+	}
+	option = {
+		name = DM_hongyanhuoshui.0017.a
+		remove_variable = dm_hy_deposed_char
+	}
+}
+
+# 后果之四：弑君未成
+DM_hongyanhuoshui.0018 = {
+	type = character_event
+	title = DM_hongyanhuoshui.0018_t
+	desc = DM_hongyanhuoshui.0018_d
+	theme = intrigue
+	override_background = throne_room
+	immediate = {
+		if = {
+			limit = { has_variable = dm_hy_deposed_char }
+			var:dm_hy_deposed_char = { save_scope_as = hongyan_deposed }
+		}
+	}
+	# 被废的那个孩子
+	left_portrait = {
+		character = scope:hongyan_deposed
+		trigger = { exists = scope:hongyan_deposed }
+		animation = dead
+	}
+	option = {
+		name = DM_hongyanhuoshui.0018.a
+		remove_variable = dm_hy_deposed_char
+	}
+}
+

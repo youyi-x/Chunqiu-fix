@@ -1,0 +1,436 @@
+﻿# DM_chaojian 朝觐周天子 —— 事件链
+# 0001 抵达检查（隐藏）→ 0002 结算（交割 + 天子所得 + 诸侯必得 + 赏赐分派）
+# 0003 玩家天子择赐（仅天子为玩家时触发）
+# 续发事件一律从角色变量重新恢复 scope（跨事件不依赖链上 scope 残留）。
+
+namespace = dm_chaojian
+
+# 抵达王庭：目标校验与减员处理
+dm_chaojian.0001 = {
+	hidden = yes
+	immediate = {
+		var:dm_chaojian_target_scope ?= {
+			save_scope_as = tianzi
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:tianzi }
+					AND = {
+						exists = scope:tianzi
+						scope:tianzi = { is_alive = no }
+					}
+				}
+			}
+			# 天子亡故或目标丢失：贡金退还，行程作废
+			if = {
+				limit = { has_variable = offered_gold_value }
+				add_gold = var:offered_gold_value
+			}
+			send_interface_message = {
+				type = dm_feed_generic_neutral_effect
+				title = dm_chaojian_mission_void_title
+				custom_tooltip = dm_chaojian_mission_void_desc
+				left_icon = root
+			}
+			dm_chaojian_clean_up_effect = yes
+		}
+		else_if = {
+			# 途中身亡、被囚或已成为统治者的随员不再交割，其他贡品照常结算。
+			limit = {
+				OR = {
+					var:offered_nvle ?= { OR = { is_alive = no is_imprisoned = yes is_ruler = yes } }
+					var:offered_siren ?= { OR = { is_alive = no is_imprisoned = yes is_ruler = yes } }
+				}
+			}
+			if = {
+				limit = { var:offered_nvle ?= { OR = { is_alive = no is_imprisoned = yes is_ruler = yes } } }
+				remove_variable = offered_nvle
+			}
+			if = {
+				limit = { var:offered_siren ?= { OR = { is_alive = no is_imprisoned = yes is_ruler = yes } } }
+				remove_variable = offered_siren
+			}
+			trigger_event = dm_chaojian.0002
+		}
+		else = {
+			trigger_event = dm_chaojian.0002
+		}
+	}
+}
+
+# 结算：交割 + 双方所得 + 礼成入贡 + 赏赐分派（root = 朝觐诸侯）
+dm_chaojian.0002 = {
+	type = character_event
+	title = dm_chaojian.0002_t
+	desc = dm_chaojian.0002_d
+	theme = court
+	override_background = DM_dadian
+	left_portrait = {
+		character = root
+		animation = gongshou_with_hu
+		camera = camera_event_left_away
+	}
+	right_portrait = {
+		character = scope:tianzi
+		animation = frontend_center_idle
+		camera = camera_event_horse_left_centered
+	}
+	# 所献人物与宝物入画：女乐居左下、寺人居右下、宝器居中下（条件显示，未献不占位）
+	lower_left_portrait = {
+		character = scope:dm_chaojian_nvle_char
+		animation = idle
+		trigger = { exists = scope:dm_chaojian_nvle_char }
+	}
+	lower_right_portrait = {
+		character = scope:dm_chaojian_siren_char
+		animation = idle
+		trigger = { exists = scope:dm_chaojian_siren_char }
+	}
+	artifact = {
+		target = scope:dm_chaojian_offered_artifact
+		position = lower_center_portrait
+		trigger = { exists = scope:dm_chaojian_offered_artifact }
+	}
+	trigger = {
+		exists = var:dm_chaojian_target_scope
+	}
+	immediate = {
+		var:dm_chaojian_target_scope ?= {
+			save_scope_as = tianzi
+		}
+		save_scope_as = zhuhou
+		# —— 交割 ——
+		if = {
+			limit = { has_variable = offered_gold_value }
+			scope:tianzi = {
+				add_gold = root.var:offered_gold_value
+			}
+		}
+		if = {
+			limit = { has_variable = offered_artifact }
+			var:offered_artifact ?= {
+				set_owner = scope:tianzi
+				save_scope_as = dm_chaojian_offered_artifact
+			}
+		}
+		if = {
+			limit = { var:offered_nvle ?= { is_alive = yes is_imprisoned = no is_ruler = no } }
+			var:offered_nvle ?= {
+				save_scope_as = dm_chaojian_nvle_char
+			}
+			hidden_effect = {
+				current_travel_plan ?= {
+					remove_character = scope:dm_chaojian_nvle_char
+				}
+			}
+			scope:tianzi = {
+				if = {
+					limit = {
+						scope:dm_chaojian_nvle_char = {
+							can_become_concubine_of_character_valid_trigger = { CHARACTER = scope:tianzi }
+						}
+					}
+					make_concubine = scope:dm_chaojian_nvle_char
+				}
+				else = {
+					if = {
+						limit = { scope:dm_chaojian_nvle_char = { employer != scope:tianzi } }
+						add_courtier = scope:dm_chaojian_nvle_char
+					}
+				}
+			}
+		}
+		if = {
+			limit = { var:offered_siren ?= { is_alive = yes is_imprisoned = no is_ruler = no } }
+			var:offered_siren ?= {
+				save_scope_as = dm_chaojian_siren_char
+			}
+			hidden_effect = {
+				current_travel_plan ?= {
+					remove_character = scope:dm_chaojian_siren_char
+				}
+			}
+			scope:tianzi = {
+				if = {
+					limit = { scope:dm_chaojian_siren_char = { employer != scope:tianzi } }
+					add_courtier = scope:dm_chaojian_siren_char
+				}
+			}
+		}
+		# —— 天子所得 ——
+		save_temporary_scope_value_as = {
+			name = dm_chaojian_legitimacy_gain
+			value = dm_chaojian_tianzi_legitimacy_value
+		}
+		scope:tianzi = {
+			add_prestige = medium_prestige_gain
+			add_legitimacy_effect = { LEGITIMACY = scope:dm_chaojian_legitimacy_gain }
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = dm_feed_generic_good_effect
+					title = dm_chaojian_tianzi_gain_title
+					left_icon = root
+					right_icon = this
+					# 消息块内没有任何效果 ⇒ 正文须由 custom_tooltip 给出。
+					# （desc 填的是 $EFFECT$ 效果文本，块内无效果时该处为空白，看起来就像"格式不对"。）
+					custom_tooltip = dm_chaojian_tianzi_gain_desc
+				}
+			}
+		}
+		# —— 诸侯必得：威望 + 天子观感 + 王宠 ——
+		add_prestige = minor_prestige_gain
+		scope:tianzi = {
+			add_opinion = {
+				target = root
+				modifier = dm_chaojian_chaojin_opinion
+			}
+		}
+		set_variable = {
+			name = dm_chaojian_favor
+			value = dm_chaojian_favor_new_value
+			years = 10
+		}
+		# —— 无爵者受爵：朝觐礼成，天子命以子爵 ——
+		#   旧朝觐链（DM_lizhi_event.1000 → 1001/1002）里原有「无爵者赐爵」一段，
+		#   但那条链的入口（1000）只在 DM_chaojian_decisions.txt:271 的注释里出现过，
+		#   换朝觐实现后已不可达；赐爵逻辑未随之搬到本链，故此处补回。
+		#   朝贡所授最低一等定为子爵（男爵不由朝贡授，另途得之）。
+		if = {
+			limit = {
+				has_government = feudal_admin_government
+				DM_has_juewei_trigger = no
+			}
+			add_trait = Dm_Juewei_ZiJue
+		}
+		# —— 请求天子承认：僭越之家礼成得洗 ——
+		# 与本体「朝于天子」DM_chaojin_tianzi_decision 的洗僭越效果同款（重金已於启程时预扣，此处转呈天子）
+		if = {
+			limit = {
+				has_variable = dm_chaojian_type
+				var:dm_chaojian_type ?= flag:dm_chaojian_chengren_tribute
+				house = { has_house_modifier = dm_Jianyue_house_modifier }
+			}
+			house = {
+				remove_house_modifier = dm_Jianyue_house_modifier
+				add_house_modifier = dm_Guojun_house_modifier
+			}
+			scope:tianzi = {
+				add_gold = dm_chaojian_chengren_tianzi_gold_value
+				add_piety = -500
+			}
+			send_interface_message = {
+				type = dm_feed_generic_good_effect
+				title = dm_chaojian_chengren_title
+				left_icon = scope:tianzi
+				right_icon = this
+				# 消息块内没有任何效果（洗僭越、转金都在块外）⇒ 正文走 custom_tooltip；
+				# 若写 desc，此模板只渲染 $EFFECT$，这里会是空白。
+				custom_tooltip = dm_chaojian_chengren_desc
+			}
+		}
+		# —— 朝贡关系：原非贡臣者，礼成入贡 ——
+		# 机制与本体「朝于天子」DM_lizhi_event.1000/1001 同款（start_tributary，tributary_celestial 契约组）
+		if = {
+			limit = {
+				NOT = { is_tributary_of = scope:tianzi }
+			}
+			start_tributary = {
+				contract_group = tributary_celestial
+				suzerain = scope:tianzi
+			}
+			add_legitimacy_effect = { LEGITIMACY = 50 }
+			add_stress = -20
+			send_interface_message = {
+				type = dm_feed_generic_good_effect
+				title = dm_chaojian_new_tributary_title
+				custom_tooltip = dm_chaojian_new_tributary_desc
+				left_icon = scope:tianzi
+				right_icon = this
+			}
+		}
+		# —— 赏赐分派 ——
+		if = {
+			limit = { scope:tianzi = { is_ai = yes } }
+			dm_chaojian_ai_reward_effect = yes
+		}
+		else = {
+			# 玩家天子亲自择赐：先把诸侯挂成天子身上的待赏变量
+			scope:tianzi = {
+				set_variable = {
+					name = dm_chaojian_pending_zhuhou
+					value = root
+				}
+				trigger_event = {
+					id = dm_chaojian.0003
+					days = 1
+				}
+			}
+		}
+	}
+	option = {
+		name = dm_chaojian.0002.a
+		custom_tooltip = dm_chaojian.0002.a_tt
+	}
+}
+
+# 天子命赏（root = 周天子，仅玩家天子会收到）
+dm_chaojian.0003 = {
+	type = character_event
+	title = dm_chaojian.0003_t
+	desc = dm_chaojian.0003_d
+	theme = court
+	override_background = DM_dadian
+	left_portrait = {
+		character = root
+		animation = frontend_center_idle
+		camera = camera_event_horse_left_centered
+	}
+	right_portrait = {
+		character = scope:zhuhou
+		animation = gongshou_with_hu
+		camera = camera_event_left_away
+	}
+	# 所献人物与宝物入画（从诸侯身上的贡品变量恢复 scope，条件显示）
+	lower_left_portrait = {
+		character = scope:dm_chaojian_nvle_char
+		animation = idle
+		trigger = { exists = scope:dm_chaojian_nvle_char }
+	}
+	lower_right_portrait = {
+		character = scope:dm_chaojian_siren_char
+		animation = idle
+		trigger = { exists = scope:dm_chaojian_siren_char }
+	}
+	artifact = {
+		target = scope:dm_chaojian_offered_artifact
+		position = lower_center_portrait
+		trigger = { exists = scope:dm_chaojian_offered_artifact }
+	}
+	immediate = {
+		var:dm_chaojian_pending_zhuhou ?= {
+			save_scope_as = zhuhou
+		}
+		remove_variable = dm_chaojian_pending_zhuhou
+		if = {
+			limit = { exists = scope:zhuhou }
+			scope:zhuhou = {
+				var:offered_nvle ?= { save_scope_as = dm_chaojian_nvle_char }
+				var:offered_siren ?= { save_scope_as = dm_chaojian_siren_char }
+				var:offered_artifact ?= { save_scope_as = dm_chaojian_offered_artifact }
+			}
+		}
+	}
+	option = { # 锡命嘉之
+		name = dm_chaojian.0003.a
+		custom_tooltip = dm_chaojian.0003.a_tt
+		if = {
+			limit = { exists = scope:zhuhou }
+			scope:zhuhou = {
+				add_character_modifier = {
+					modifier = dm_chaojian_wangming_modifier
+					years = 5
+				}
+				add_prestige = medium_prestige_gain
+				dm_chaojian_clean_up_effect = yes
+			}
+		}
+	}
+	option = { # 赐以金帛
+		name = dm_chaojian.0003.b
+		custom_tooltip = dm_chaojian.0003.b_tt
+		if = {
+			limit = { exists = scope:zhuhou }
+			scope:zhuhou = {
+				add_gold = dm_chaojian_reward_gold_value
+				dm_chaojian_clean_up_effect = yes
+			}
+		}
+	}
+	option = { # 礼成遣归
+		name = dm_chaojian.0003.c
+		custom_tooltip = dm_chaojian.0003.c_tt
+		if = {
+			limit = { exists = scope:zhuhou }
+			scope:zhuhou = {
+				add_prestige = minor_prestige_gain
+				dm_chaojian_clean_up_effect = yes
+			}
+		}
+	}
+}
+
+# 途中生变：天子驾崩或兵戎相见（root = 朝觐诸侯，由 travel_events_on_action 触发）
+dm_chaojian.0100 = {
+	type = character_event
+	title = dm_chaojian.0100_t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:dm_chaojian_target_scope ?= { is_alive = no } }
+				desc = dm_chaojian.0100.desc_dead
+			}
+			desc = dm_chaojian.0100.desc_war
+		}
+	}
+	theme = court
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	# 右立绘：驾崩则显示嗣君，开战则显示敌国天子（同一 scope：在位者）
+	right_portrait = {
+		character = scope:dm_chaojian_new_tianzi
+		animation = frontend_center_idle
+		trigger = { exists = scope:dm_chaojian_new_tianzi }
+	}
+	immediate = {
+		var:dm_chaojian_target_scope ?= {
+			save_scope_as = dm_chaojian_old_tianzi
+		}
+		if = {
+			limit = { dm_chaojian_tianzi_valid_trigger = yes }
+			title:e_zhoutianzi.holder = {
+				save_scope_as = dm_chaojian_new_tianzi
+			}
+		}
+	}
+	option = { # 继续朝贡：改以在位者为贡主
+		name = dm_chaojian.0100.a
+		custom_tooltip = dm_chaojian.0100.a_tt
+		trigger = { dm_chaojian_tianzi_valid_trigger = yes }
+		if = {
+			limit = { dm_chaojian_tianzi_valid_trigger = yes }
+			title:e_zhoutianzi.holder = {
+				save_scope_as = tianzi
+			}
+			set_variable = {
+				name = dm_chaojian_target_scope
+				value = scope:tianzi
+			}
+		}
+		add_character_flag = dm_chaojian_pushed_on
+	}
+	option = { # 返国：退款、清冷却
+		name = dm_chaojian.0100.b
+		custom_tooltip = dm_chaojian.0100.b_tt
+		if = {
+			limit = { has_variable = offered_gold_value }
+			add_short_term_gold = var:offered_gold_value
+		}
+		current_travel_plan = {
+			if = {
+				limit = { can_cancel = yes }
+				cancel_travel_plan = yes
+			}
+		}
+		# 返国：清空朝觐决议冷却
+		remove_variable = dm_chaojin_decision_cooldown
+		dm_chaojian_clean_up_effect = yes
+	}
+	after = {
+		remove_character_flag = dm_chaojian_interruption_pending
+	}
+}
+

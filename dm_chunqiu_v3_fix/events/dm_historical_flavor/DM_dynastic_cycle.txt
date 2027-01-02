@@ -1,0 +1,261 @@
+﻿#历史相关事件
+namespace = DM_dynastic_cycle
+DM_dynastic_cycle.0001 = {  #礼崩乐坏
+    type = character_event
+    title = DM_dynastic_cycle.0001_t
+    desc = DM_dynastic_cycle.0001_d
+    theme = mental_health
+    override_background = battlefield
+    window = fullscreen_event
+    queue_icon = "gfx/interface/icons/situation_types/dynastic_cycle.dds"
+    immediate = {
+		show_as_tooltip = {
+			dm_wangji_dejure_transfer_effect = yes
+		}
+        custom_tooltip = DM_dynastic_cycle.0001_tt
+    }
+    widgets = {
+		widget = {
+ 			gui = "event_window_widget_situation_info_dynastic_cycle"
+ 			container = "dynamic_content_widget"
+ 			controller = situation_info
+ 			setup_scope = { situation:dynastic_cycle = { save_scope_as = situation } }
+		}
+	}
+    option = { 
+        name = DM_dynastic_cycle.0001.a
+
+    }
+
+}
+
+
+
+
+DM_dynastic_cycle.2000 = {
+	hidden = yes          # 隐藏事件，玩家不会看到弹出窗口
+	trigger = {           # 触发条件
+		liege = root      # 该角色是事件根角色（root）的领主
+		is_landed = yes   # 必须是有领地的角色
+		#tgp_chinese_naming_tier_trigger = yes   # 满足“中式命名等级”条件（头衔等级足够高，如皇帝/霸主级别）
+		NOT = { has_character_flag = received_chinese_hegemonic_ascension_event }  # 尚未处理过霸权登基事件（防止重复触发）
+	}
+	immediate = {        # 立即执行的效果（无选项界面）
+		# ── 分支一：新王朝建立 ──
+		if = {
+			limit = {
+				OR = {
+					primary_title = {
+						has_custom_title_name = no   # 主要头衔还没有自定义名称（未被改朝换代命名过）
+					}
+					dynasty != primary_title.previous_holder.dynasty  # 或者：现任统治者与前任持有者不属于同一个王朝（改朝换代！）
+				}
+			}
+			add_character_flag = received_chinese_hegemonic_ascension_event  # 打上标记，避免重复触发
+			trigger_event = {
+				id = DM_dynastic_cycle.2001   # 触发子事件 9001（新王朝登基，可能命名国号等）
+			}
+		}
+
+	}
+}
+
+
+DM_dynastic_cycle.2001 = {
+	type = character_event
+	title = DM_dynastic_cycle.2001.t
+	desc = DM_dynastic_cycle.2001.desc
+	theme = ep2_video_test
+    override_background = DM_dadian
+	left_portrait = {
+		character = root
+		animation = emperor
+	}
+	# tier check done in DM_dynastic_cycle.2000
+	#NAMING WIDGET
+	widget = {
+		gui = "event_window_widget_enter_text"
+		container = "dynamic_birth_name"
+		controller = {
+			type = text
+			data = {
+				key = new_realm_title_name
+				# 预填：升格前的主要头衔名
+				default = {
+					localization_key = DM_title_name
+				}
+			}
+		}
+		setup_scope = {
+			root = { save_scope_as = text_target }
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_tgp_dynastic_cycle_end
+		# ── 直接取「升格前的主头衔」 ──
+		# on_rank_up 的 scope:title 就是 old primary title（见 title_on_actions.txt 官方注释），
+		# 由 DM_change_tier_empire_name_action 存进 DM_old_primary_title 变量带过来，无需遍历。
+		hidden_effect = {
+			if = {
+				limit = { exists = var:DM_old_primary_title }
+				var:DM_old_primary_title = { save_scope_as = prev_title }
+			}
+			primary_title = { save_scope_as = primary_title }
+			# 变量留到 after 再清：选项二的第三层兜底还要用它
+		}
+	}
+	# 选项一：以升格前的主要头衔为国号
+	option = {
+		trigger = { is_ai = yes }
+		name = DM_dynastic_cycle.2001.a
+		if = {
+			limit = { exists = scope:prev_title }
+			primary_title = { set_title_name_custom_text = DM_prev_title_name }
+		}
+	}
+	# 选项二：自定义输入；优先级 = 选择列表国号 > 手输国号 > 升格前的老国号
+	option = {
+		trigger = { is_ai = no }
+        name = DM_dynastic_cycle.2001.b
+		# 1) 当前选择列表里的国号（flag 变量，走官方 GetFlagKey 路径）
+		if = {
+			limit = {
+				has_variable = new_realm_title_name
+			}
+			primary_title = {
+				set_title_name_dynamic = DM_title_name
+			}
+		}
+		else = {
+			# 2) 玩家在输入框里自定义的国号
+			# We entered custom text into the pop up
+			primary_title = {
+				set_title_name_custom_text = new_realm_title_name_entered_text
+			}
+		}
+	}
+    after = {
+        # 国号已落地，清掉临时变量避免长期留在角色身上
+        remove_variable = DM_old_primary_title
+        trigger_event = { id = DM_dynastic_cycle.2002 }
+    }
+}
+
+DM_dynastic_cycle.2002 = {
+	type = character_event
+	title = DM_dynastic_cycle.2002.t
+	desc = DM_dynastic_cycle.2002.desc
+	theme = ep2_video_test
+    override_background = DM_dadian
+	left_portrait = {
+		character = root
+		animation = emperor
+	}
+	trigger = {
+		primary_title.tier > tier_empire
+	}
+    immediate = {
+		add_prestige = monumental_prestige_gain
+		change_influence = massive_influence_gain
+		add_legitimacy_effect = { LEGITIMACY = massive_legitimacy_gain }
+		dynasty ?= { add_dynasty_prestige = monumental_dynasty_prestige_gain }
+	}
+	option = {
+		name = DM_dynastic_cycle.2002.green
+		primary_title = {
+			set_title_color = { 7 99 99 }
+		}
+
+	}
+	option = {
+		name = DM_dynastic_cycle.2002.red
+		primary_title = {
+			set_title_color = { 125 0 0 }
+		}
+
+	}
+	option = {
+		name = DM_dynastic_cycle.2002.yellow
+		primary_title = {
+			set_title_color = { 250 180 0 }
+		}
+
+	}
+	option = {
+		name = DM_dynastic_cycle.2002.white
+		primary_title = {
+			set_title_color = { 180 200 200 }
+		}
+
+	}
+	option = {
+		name = DM_dynastic_cycle.2002.black
+		primary_title = {
+			set_title_color = { 15 15 15 }
+		}
+	}
+    after = {
+        trigger_event = { id = DM_dynastic_cycle.2003 }
+    }
+}
+scripted_effect DM_clear_hegemony_titles_effect = {
+    remove_global_variable = DM_hegemony_tianhuang
+    remove_global_variable = DM_hegemony_dihuang
+    remove_global_variable = DM_hegemony_taihuang
+    remove_global_variable = DM_hegemony_huangdi
+    remove_global_variable = DM_hegemony_wudi
+    remove_global_variable = DM_hegemony_wang
+}
+DM_dynastic_cycle.2003 = {
+	type = character_event
+	title = DM_dynastic_cycle.2003.t
+	desc = DM_dynastic_cycle.2003.desc
+	theme = ep2_video_test
+    override_background = DM_dadian
+	left_portrait = {
+		character = root
+		animation = emperor
+	}
+	trigger = {
+		highest_held_title_tier > tier_empire
+	}
+    immediate = {
+	}
+	# 天皇——上应古初
+	option = {
+		name = DM_dynastic_cycle.2003.tianhuang
+		DM_clear_hegemony_titles_effect = yes
+        set_global_variable = DM_hegemony_tianhuang
+	}
+	# 地皇——兴于九州
+	option = {
+		name = DM_dynastic_cycle.2003.dihuang
+		DM_clear_hegemony_titles_effect = yes
+        set_global_variable = DM_hegemony_dihuang
+	}
+	# 泰皇——群臣之议，三皇之贵
+	option = {
+		name = DM_dynastic_cycle.2003.taihuang
+		DM_clear_hegemony_titles_effect = yes
+        set_global_variable = DM_hegemony_taihuang
+	}
+	# 皇帝——德兼三皇，功过五帝
+	option = {
+		name = DM_dynastic_cycle.2003.huangdi
+		DM_clear_hegemony_titles_effect = yes
+        set_global_variable = DM_hegemony_huangdi
+	}
+	# 帝——采上古五帝之位
+	option = {
+		name = DM_dynastic_cycle.2003.di
+		DM_clear_hegemony_titles_effect = yes
+        set_global_variable = DM_hegemony_wudi
+	}
+	# 王——守三代文武之号
+	option = {
+		name = DM_dynastic_cycle.2003.wang
+		DM_clear_hegemony_titles_effect = yes
+        set_global_variable = DM_hegemony_wang
+	}
+}

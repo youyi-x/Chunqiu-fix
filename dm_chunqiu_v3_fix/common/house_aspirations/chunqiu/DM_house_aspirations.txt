@@ -1,0 +1,1381 @@
+﻿# 国君四志、卿大夫五志。每项六级，采用原版威望与五年冷却。
+# 全程合计 8500 威望。can_upgrade 写在当前级，决定能否升入下一级。
+# 原版 has_house_aspiration_trigger 只识别三级标记，四至六级保留 aspiration_level_3。
+# 国君自定治国之志；卿大夫受原版集团首家志向约束。
+
+# 王道
+dm_aspiration_wangdao = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= { dm_aspiration_guojun_trigger = yes }
+	}
+
+	# 失国成为封臣后沿用卿族集团默认典礼型，不改志向或等级。
+	confederation_type = house_bloc_ceremony
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			diplomacy = 1
+		}
+		house_head_modifier = {
+			vassal_opinion = 2
+			legitimacy_gain_mult = 0.02
+		}
+		parameters = {
+			dm_aspiration_wangdao = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_wangdao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			diplomacy = 1
+		}
+		house_head_modifier = {
+			vassal_opinion = 3
+			legitimacy_gain_mult = 0.04
+		}
+		parameters = {
+			dm_aspiration_wangdao = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_wangdao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			diplomacy = 1
+		}
+		house_head_modifier = {
+			vassal_opinion = 4
+			legitimacy_gain_mult = 0.05
+		}
+		parameters = {
+			dm_aspiration_wangdao = yes
+			aspiration_level_3 = yes
+			ceremony_cheaper_feasts = yes
+		}
+		ai_score = { value = dm_aspiration_wangdao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			diplomacy = 1
+		}
+		house_head_modifier = {
+			vassal_opinion = 5
+			legitimacy_gain_mult = 0.06
+		}
+		parameters = {
+			dm_aspiration_wangdao = yes
+			aspiration_level_3 = yes
+			ceremony_cheaper_feasts = yes
+		}
+		ai_score = { value = dm_aspiration_wangdao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			diplomacy = 2
+		}
+		house_head_modifier = {
+			vassal_opinion = 6
+			legitimacy_gain_mult = 0.08
+		}
+		parameters = {
+			dm_aspiration_wangdao = yes
+			aspiration_level_3 = yes
+			ceremony_cheaper_feasts = yes
+			increased_marriage_acceptance_1 = yes
+		}
+		ai_score = { value = dm_aspiration_wangdao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			diplomacy = 2
+		}
+		house_head_modifier = {
+			vassal_opinion = 8
+			legitimacy_gain_mult = 0.1
+		}
+		parameters = {
+			dm_aspiration_wangdao = yes
+			aspiration_level_3 = yes
+			ceremony_cheaper_feasts = yes
+			increased_marriage_acceptance_1 = yes
+		}
+		ai_score = { value = dm_aspiration_wangdao_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	illustration = "gfx/interface/icons/culture_pillars/ethos_courtly.dds"
+}
+
+# 霸道
+dm_aspiration_badao = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= { dm_aspiration_guojun_trigger = yes }
+	}
+
+	# 失国成为封臣后沿用卿族集团默认典礼型，不改志向或等级。
+	confederation_type = house_bloc_ceremony
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			martial = 1
+		}
+		house_head_modifier = {
+			dread_baseline_add = 2
+			army_maintenance_mult = -0.01
+		}
+		parameters = {
+			dm_aspiration_badao = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_badao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			martial = 1
+		}
+		house_head_modifier = {
+			dread_baseline_add = 3
+			army_maintenance_mult = -0.02
+		}
+		parameters = {
+			dm_aspiration_badao = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_badao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			martial = 1
+		}
+		house_head_modifier = {
+			movement_speed = 0.02
+			dread_baseline_add = 4
+			army_maintenance_mult = -0.03
+		}
+		parameters = {
+			dm_aspiration_badao = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_badao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			martial = 1
+		}
+		house_head_modifier = {
+			movement_speed = 0.02
+			dread_baseline_add = 5
+			army_maintenance_mult = -0.04
+		}
+		parameters = {
+			dm_aspiration_badao = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_badao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			martial = 2
+		}
+		house_head_modifier = {
+			siege_phase_time = -0.03
+			movement_speed = 0.03
+			dread_baseline_add = 6
+			army_maintenance_mult = -0.05
+		}
+		parameters = {
+			dm_aspiration_badao = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_badao_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			martial = 2
+		}
+		house_head_modifier = {
+			siege_phase_time = -0.05
+			movement_speed = 0.04
+			dread_baseline_add = 8
+			army_maintenance_mult = -0.06
+		}
+		parameters = {
+			dm_aspiration_badao = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_badao_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	illustration = "gfx/interface/icons/culture_pillars/ethos_bellicose.dds"
+}
+
+# 富国
+dm_aspiration_fuguo = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= { dm_aspiration_guojun_trigger = yes }
+	}
+
+	# 失国成为封臣后沿用卿族集团默认典礼型，不改志向或等级。
+	confederation_type = house_bloc_ceremony
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.01
+		}
+		house_head_modifier = {
+			monthly_control_change_when_below_baseline_mult = 0.02
+		}
+		parameters = {
+			dm_aspiration_fuguo = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_fuguo_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.02
+		}
+		house_head_modifier = {
+			monthly_control_change_when_below_baseline_mult = 0.04
+		}
+		parameters = {
+			dm_aspiration_fuguo = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_fuguo_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.03
+		}
+		house_head_modifier = {
+			monthly_control_change_when_below_baseline_mult = 0.05
+			holding_build_gold_cost = -0.04
+		}
+		parameters = {
+			dm_aspiration_fuguo = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_fuguo_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.04
+		}
+		house_head_modifier = {
+			monthly_control_change_when_below_baseline_mult = 0.06
+			holding_build_gold_cost = -0.06
+		}
+		parameters = {
+			dm_aspiration_fuguo = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_fuguo_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			stewardship = 2
+			build_gold_cost = -0.05
+		}
+		house_head_modifier = {
+			monthly_control_change_when_below_baseline_mult = 0.08
+			holding_build_gold_cost = -0.08
+			build_speed = -0.03
+		}
+		parameters = {
+			dm_aspiration_fuguo = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_fuguo_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			stewardship = 2
+			build_gold_cost = -0.06
+		}
+		house_head_modifier = {
+			monthly_control_change_when_below_baseline_mult = 0.1
+			holding_build_gold_cost = -0.1
+			build_speed = -0.05
+		}
+		parameters = {
+			dm_aspiration_fuguo = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_fuguo_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	illustration = "gfx/interface/icons/culture_pillars/ethos_bureaucratic.dds"
+}
+
+# 尚贤
+dm_aspiration_shangxian = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= { dm_aspiration_guojun_trigger = yes }
+	}
+
+	# 失国成为封臣后沿用卿族集团默认典礼型，不改志向或等级。
+	confederation_type = house_bloc_ceremony
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			learning = 1
+			courtier_and_guest_opinion = 2
+		}
+		house_head_modifier = {
+			councillor_opinion = 1
+		}
+		parameters = {
+			dm_aspiration_shangxian = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_shangxian_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			learning = 1
+			courtier_and_guest_opinion = 3
+		}
+		house_head_modifier = {
+			councillor_opinion = 2
+		}
+		parameters = {
+			dm_aspiration_shangxian = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_shangxian_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			learning = 1
+			courtier_and_guest_opinion = 4
+		}
+		house_head_modifier = {
+			councillor_opinion = 3
+		}
+		parameters = {
+			dm_aspiration_shangxian = yes
+			aspiration_level_3 = yes
+			service_house_improved_educator_outcome_chance = yes
+		}
+		ai_score = { value = dm_aspiration_shangxian_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			learning = 1
+			courtier_and_guest_opinion = 5
+		}
+		house_head_modifier = {
+			councillor_opinion = 4
+		}
+		parameters = {
+			dm_aspiration_shangxian = yes
+			aspiration_level_3 = yes
+			service_house_improved_educator_outcome_chance = yes
+		}
+		ai_score = { value = dm_aspiration_shangxian_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			learning = 2
+			courtier_and_guest_opinion = 6
+		}
+		house_head_modifier = {
+			councillor_opinion = 5
+		}
+		parameters = {
+			dm_aspiration_shangxian = yes
+			aspiration_level_3 = yes
+			service_house_improved_educator_outcome_chance = yes
+			improved_stewardship_court_position_efficiency = yes
+		}
+		ai_score = { value = dm_aspiration_shangxian_ai_score }
+		can_upgrade = {
+			is_house_head = yes
+			dm_aspiration_guojun_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			learning = 2
+			courtier_and_guest_opinion = 8
+		}
+		house_head_modifier = {
+			councillor_opinion = 6
+		}
+		parameters = {
+			dm_aspiration_shangxian = yes
+			aspiration_level_3 = yes
+			service_house_improved_educator_outcome_chance = yes
+			improved_stewardship_court_position_efficiency = yes
+		}
+		ai_score = { value = dm_aspiration_shangxian_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	illustration = "gfx/interface/icons/culture_pillars/ethos_egalitarian.dds"
+}
+
+# 权谋
+dm_aspiration_quanmou = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+		}
+	}
+	confederation_type = house_bloc_determination
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			intrigue = 1
+			owned_hostile_scheme_success_chance_max_add = 1
+		}
+		house_head_modifier = {
+			enemy_hostile_scheme_success_chance_add = -1
+		}
+		powerful_family_member_modifier = {
+			owned_hostile_scheme_success_chance_growth_add = 1
+		}
+		parameters = {
+			dm_aspiration_quanmou = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_quanmou_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			intrigue = 1
+			owned_hostile_scheme_success_chance_max_add = 2
+		}
+		house_head_modifier = {
+			enemy_hostile_scheme_success_chance_add = -2
+		}
+		powerful_family_member_modifier = {
+			owned_hostile_scheme_success_chance_growth_add = 1
+		}
+		parameters = {
+			dm_aspiration_quanmou = yes
+			aspiration_level_2 = yes
+			determination_spymaster_task_find_secrets_efficiency = yes
+		}
+		ai_score = { value = dm_aspiration_quanmou_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			intrigue = 1
+			owned_hostile_scheme_success_chance_max_add = 2
+		}
+		house_head_modifier = {
+			enemy_hostile_scheme_success_chance_add = -2
+		}
+		powerful_family_member_modifier = {
+			owned_hostile_scheme_success_chance_growth_add = 2
+		}
+		parameters = {
+			dm_aspiration_quanmou = yes
+			aspiration_level_3 = yes
+			determination_spymaster_task_find_secrets_efficiency = yes
+		}
+		ai_score = { value = dm_aspiration_quanmou_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			intrigue = 1
+			owned_hostile_scheme_success_chance_max_add = 3
+		}
+		house_head_modifier = {
+			enemy_hostile_scheme_success_chance_add = -3
+		}
+		powerful_family_member_modifier = {
+			owned_hostile_scheme_success_chance_growth_add = 2
+		}
+		parameters = {
+			dm_aspiration_quanmou = yes
+			aspiration_level_3 = yes
+			determination_spymaster_task_find_secrets_efficiency = yes
+			determination_spymaster_task_disrupt_schemes_efficiency = yes
+		}
+		ai_score = { value = dm_aspiration_quanmou_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			intrigue = 2
+			owned_hostile_scheme_success_chance_max_add = 3
+		}
+		house_head_modifier = {
+			enemy_hostile_scheme_success_chance_add = -3
+		}
+		powerful_family_member_modifier = {
+			owned_hostile_scheme_success_chance_growth_add = 2
+		}
+		parameters = {
+			dm_aspiration_quanmou = yes
+			aspiration_level_3 = yes
+			determination_spymaster_task_find_secrets_efficiency = yes
+			determination_spymaster_task_disrupt_schemes_efficiency = yes
+		}
+		ai_score = { value = dm_aspiration_quanmou_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			intrigue = 2
+			owned_hostile_scheme_success_chance_max_add = 4
+		}
+		house_head_modifier = {
+			enemy_hostile_scheme_success_chance_add = -4
+		}
+		powerful_family_member_modifier = {
+			owned_hostile_scheme_success_chance_growth_add = 3
+		}
+		parameters = {
+			dm_aspiration_quanmou = yes
+			aspiration_level_3 = yes
+			determination_spymaster_task_find_secrets_efficiency = yes
+			determination_spymaster_task_disrupt_schemes_efficiency = yes
+			determination_spymaster_task_support_schemes_efficiency = yes
+		}
+		ai_score = { value = dm_aspiration_quanmou_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	on_changed = {
+		if = {
+			limit = { exists = scope:house.house_confederation }
+			trigger_event = { id = tgp_house_blocs.0010 delayed = yes }
+		}
+	}
+	illustration = "gfx/interface/icons/culture_pillars/ethos_bellicose.dds"
+}
+
+# 奉祀
+dm_aspiration_fengsi = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+		}
+	}
+	confederation_type = house_bloc_humility
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			learning = 1
+			monthly_piety_gain_mult = 0.02
+		}
+		house_head_modifier = {
+			dynasty_house_opinion = 2
+		}
+		powerful_family_member_modifier = {
+			same_faith_opinion = 1
+		}
+		parameters = {
+			dm_aspiration_fengsi = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_fengsi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			learning = 1
+			monthly_piety_gain_mult = 0.04
+		}
+		house_head_modifier = {
+			dynasty_house_opinion = 3
+		}
+		powerful_family_member_modifier = {
+			same_faith_opinion = 2
+		}
+		parameters = {
+			dm_aspiration_fengsi = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_fengsi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			learning = 1
+			monthly_piety_gain_mult = 0.05
+		}
+		house_head_modifier = {
+			dynasty_house_opinion = 4
+		}
+		powerful_family_member_modifier = {
+			same_faith_opinion = 3
+		}
+		parameters = {
+			dm_aspiration_fengsi = yes
+			aspiration_level_3 = yes
+			humility_pilgrimage_discount = yes
+		}
+		ai_score = { value = dm_aspiration_fengsi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			learning = 1
+			monthly_piety_gain_mult = 0.06
+		}
+		house_head_modifier = {
+			dynasty_house_opinion = 5
+		}
+		powerful_family_member_modifier = {
+			same_faith_opinion = 4
+		}
+		parameters = {
+			dm_aspiration_fengsi = yes
+			aspiration_level_3 = yes
+			humility_pilgrimage_discount = yes
+		}
+		ai_score = { value = dm_aspiration_fengsi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			learning = 2
+			monthly_piety_gain_mult = 0.08
+		}
+		house_head_modifier = {
+			dynasty_house_opinion = 6
+		}
+		powerful_family_member_modifier = {
+			same_faith_opinion = 5
+		}
+		parameters = {
+			dm_aspiration_fengsi = yes
+			aspiration_level_3 = yes
+			humility_pilgrimage_discount = yes
+			service_house_improved_educator_outcome_chance = yes
+		}
+		ai_score = { value = dm_aspiration_fengsi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			learning = 2
+			monthly_piety_gain_mult = 0.1
+		}
+		house_head_modifier = {
+			dynasty_house_opinion = 8
+		}
+		powerful_family_member_modifier = {
+			same_faith_opinion = 6
+		}
+		parameters = {
+			dm_aspiration_fengsi = yes
+			aspiration_level_3 = yes
+			humility_pilgrimage_discount = yes
+			service_house_improved_educator_outcome_chance = yes
+		}
+		ai_score = { value = dm_aspiration_fengsi_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	on_changed = {
+		if = {
+			limit = { exists = scope:house.house_confederation }
+			trigger_event = { id = tgp_house_blocs.0010 delayed = yes }
+		}
+	}
+	illustration = "gfx/interface/icons/culture_pillars/ethos_spiritual.dds"
+}
+
+# 兴邑
+dm_aspiration_xingyi = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+		}
+	}
+	confederation_type = house_bloc_prosperity
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.02
+		}
+		house_head_modifier = {
+			domicile_build_gold_cost = -0.02
+		}
+		powerful_family_member_modifier = {
+			domain_tax_mult = 0.02
+		}
+		parameters = {
+			dm_aspiration_xingyi = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_xingyi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.03
+		}
+		house_head_modifier = {
+			domicile_build_gold_cost = -0.04
+		}
+		powerful_family_member_modifier = {
+			domain_tax_mult = 0.03
+		}
+		parameters = {
+			dm_aspiration_xingyi = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_xingyi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.04
+		}
+		house_head_modifier = {
+			domicile_build_speed = -0.04
+			domicile_build_gold_cost = -0.05
+		}
+		powerful_family_member_modifier = {
+			domain_tax_mult = 0.04
+		}
+		parameters = {
+			dm_aspiration_xingyi = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_xingyi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			stewardship = 1
+			build_gold_cost = -0.05
+		}
+		house_head_modifier = {
+			domicile_build_speed = -0.05
+			domicile_build_gold_cost = -0.06
+		}
+		powerful_family_member_modifier = {
+			domain_tax_mult = 0.05
+		}
+		parameters = {
+			dm_aspiration_xingyi = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_xingyi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			stewardship = 2
+			build_gold_cost = -0.06
+		}
+		house_head_modifier = {
+			build_speed = -0.03
+			domicile_build_speed = -0.06
+			domicile_build_gold_cost = -0.08
+		}
+		powerful_family_member_modifier = {
+			domain_tax_mult = 0.06
+		}
+		parameters = {
+			dm_aspiration_xingyi = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_xingyi_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			stewardship = 2
+			build_gold_cost = -0.08
+		}
+		house_head_modifier = {
+			build_speed = -0.05
+			domicile_build_speed = -0.08
+			domicile_build_gold_cost = -0.1
+		}
+		powerful_family_member_modifier = {
+			domain_tax_mult = 0.08
+		}
+		parameters = {
+			dm_aspiration_xingyi = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_xingyi_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	on_changed = {
+		if = {
+			limit = { exists = scope:house.house_confederation }
+			trigger_event = { id = tgp_house_blocs.0010 delayed = yes }
+		}
+	}
+	illustration = "gfx/interface/icons/culture_pillars/ethos_bureaucratic.dds"
+}
+
+# 秉政
+dm_aspiration_bingzheng = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+		}
+	}
+	confederation_type = house_bloc_service
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			fellow_vassal_opinion = 2
+			liege_opinion = 2
+		}
+		house_head_modifier = {
+			vassal_opinion = 1
+		}
+		powerful_family_member_modifier = {
+			monthly_prestige = 0.05
+		}
+		parameters = {
+			dm_aspiration_bingzheng = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_bingzheng_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			fellow_vassal_opinion = 3
+			liege_opinion = 3
+		}
+		house_head_modifier = {
+			vassal_opinion = 2
+		}
+		powerful_family_member_modifier = {
+			monthly_prestige = 0.1
+		}
+		parameters = {
+			dm_aspiration_bingzheng = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_bingzheng_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			fellow_vassal_opinion = 4
+			liege_opinion = 4
+		}
+		house_head_modifier = {
+			personal_scheme_phase_duration_add = -3
+			vassal_opinion = 3
+		}
+		powerful_family_member_modifier = {
+			monthly_prestige = 0.15
+		}
+		parameters = {
+			dm_aspiration_bingzheng = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_bingzheng_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			fellow_vassal_opinion = 5
+			liege_opinion = 5
+		}
+		house_head_modifier = {
+			personal_scheme_phase_duration_add = -3
+			vassal_opinion = 4
+		}
+		powerful_family_member_modifier = {
+			monthly_prestige = 0.2
+		}
+		parameters = {
+			dm_aspiration_bingzheng = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_bingzheng_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			fellow_vassal_opinion = 6
+			liege_opinion = 6
+		}
+		house_head_modifier = {
+			political_scheme_phase_duration_add = -3
+			personal_scheme_phase_duration_add = -5
+			vassal_opinion = 5
+		}
+		powerful_family_member_modifier = {
+			monthly_prestige = 0.25
+		}
+		parameters = {
+			dm_aspiration_bingzheng = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_bingzheng_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			fellow_vassal_opinion = 8
+			liege_opinion = 8
+		}
+		house_head_modifier = {
+			political_scheme_phase_duration_add = -5
+			personal_scheme_phase_duration_add = -5
+			vassal_opinion = 6
+		}
+		powerful_family_member_modifier = {
+			monthly_prestige = 0.3
+		}
+		parameters = {
+			dm_aspiration_bingzheng = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_bingzheng_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	on_changed = {
+		if = {
+			limit = { exists = scope:house.house_confederation }
+			trigger_event = { id = tgp_house_blocs.0010 delayed = yes }
+		}
+	}
+	illustration = "gfx/interface/icons/culture_pillars/ethos_communal.dds"
+}
+
+# 治军
+dm_aspiration_zhijun = {
+	show_in_main_hud = yes
+	is_shown = {
+		house_head ?= {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+		}
+	}
+	confederation_type = house_bloc_strength
+
+	level = {
+		cost = { prestige = 500 }
+		any_house_member_modifier = {
+			martial = 1
+			levy_size = 0.02
+		}
+		house_head_modifier = {
+			heavy_cavalry_damage_mult = 0.02
+		}
+		powerful_family_member_modifier = {
+			heavy_cavalry_toughness_mult = 0.02
+		}
+		parameters = {
+			dm_aspiration_zhijun = yes
+			aspiration_level_1 = yes
+		}
+		ai_score = { value = dm_aspiration_zhijun_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 750 }
+		any_house_member_modifier = {
+			martial = 1
+			levy_size = 0.03
+		}
+		house_head_modifier = {
+			heavy_cavalry_damage_mult = 0.04
+		}
+		powerful_family_member_modifier = {
+			heavy_cavalry_toughness_mult = 0.04
+		}
+		parameters = {
+			dm_aspiration_zhijun = yes
+			aspiration_level_2 = yes
+		}
+		ai_score = { value = dm_aspiration_zhijun_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1000 }
+		any_house_member_modifier = {
+			martial = 1
+			levy_size = 0.04
+		}
+		house_head_modifier = {
+			men_at_arms_recruitment_cost = -0.03
+			heavy_cavalry_damage_mult = 0.05
+		}
+		powerful_family_member_modifier = {
+			heavy_cavalry_toughness_mult = 0.05
+		}
+		parameters = {
+			dm_aspiration_zhijun = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_zhijun_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 1500 }
+		any_house_member_modifier = {
+			martial = 1
+			levy_size = 0.05
+		}
+		house_head_modifier = {
+			men_at_arms_recruitment_cost = -0.03
+			heavy_cavalry_damage_mult = 0.06
+		}
+		powerful_family_member_modifier = {
+			heavy_cavalry_toughness_mult = 0.06
+		}
+		parameters = {
+			dm_aspiration_zhijun = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_zhijun_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2000 }
+		any_house_member_modifier = {
+			martial = 2
+			levy_size = 0.06
+		}
+		house_head_modifier = {
+			knight_limit = 1
+			men_at_arms_recruitment_cost = -0.05
+			heavy_cavalry_damage_mult = 0.08
+		}
+		powerful_family_member_modifier = {
+			heavy_cavalry_toughness_mult = 0.08
+		}
+		parameters = {
+			dm_aspiration_zhijun = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_zhijun_ai_score }
+		can_upgrade = {
+			has_government = feudal_admin_government
+			dm_aspiration_guojun_trigger = no
+			can_upgrade_house_aspiration_trigger = yes
+		}
+	}
+
+	level = {
+		cost = { prestige = 2750 }
+		any_house_member_modifier = {
+			martial = 2
+			levy_size = 0.08
+		}
+		house_head_modifier = {
+			knight_limit = 1
+			men_at_arms_recruitment_cost = -0.05
+			heavy_cavalry_damage_mult = 0.1
+		}
+		powerful_family_member_modifier = {
+			heavy_cavalry_toughness_mult = 0.1
+		}
+		parameters = {
+			dm_aspiration_zhijun = yes
+			aspiration_level_3 = yes
+		}
+		ai_score = { value = dm_aspiration_zhijun_ai_score }
+	}
+
+	cooldown = { years = 5 }
+	on_changed = {
+		if = {
+			limit = { exists = scope:house.house_confederation }
+			trigger_event = { id = tgp_house_blocs.0010 delayed = yes }
+		}
+	}
+	illustration = "gfx/interface/icons/culture_pillars/ethos_stoic.dds"
+}

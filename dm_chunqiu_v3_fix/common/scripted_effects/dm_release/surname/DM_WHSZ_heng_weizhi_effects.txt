@@ -26,7 +26,7 @@ DM_WHSZ_heng_weizhi_update_subrealm_effect = {
 	if = { limit = { OR = { has_variable = DM_WHSZ_heng_weizhi_initialized
 				any_liege_or_above = { has_variable = DM_WHSZ_heng_weizhi_initialized }
 				AND = { exists = scope:old_liege scope:old_liege = { OR = { has_variable = DM_WHSZ_heng_weizhi_initialized any_liege_or_above = { has_variable = DM_WHSZ_heng_weizhi_initialized } } } } } }
-		every_sub_realm_title = { limit = { tier <= tier_county var:DM_WHSZ_heng_weizhi_cached_holder = holder }
+		every_sub_realm_title = { limit = { tier <= tier_county exists = holder var:DM_WHSZ_heng_weizhi_cached_holder ?= holder }
 			DM_WHSZ_heng_weizhi_update_title_realm_effect = yes } }
 }
 
@@ -96,19 +96,46 @@ DM_WHSZ_heng_weizhi_initialize_effect = {
 DM_WHSZ_heng_weizhi_guarantee_state_effect = {
 	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron }
 		set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_state value = $STATE$ } save_scope_as = DM_WHSZ_heng_weizhi_guaranteed
-		var:DM_WHSZ_heng_weizhi_guarantee_patron = { if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_1 = scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_1_state value = $STATE$ }
+		var:DM_WHSZ_heng_weizhi_guarantee_patron = { if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_1 ?= scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_1_state value = $STATE$ }
 				if = { limit = { scope:DM_WHSZ_heng_weizhi_guaranteed = { has_variable = DM_WHSZ_heng_weizhi_blocked_reason } } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_1_reason value = scope:DM_WHSZ_heng_weizhi_guaranteed.var:DM_WHSZ_heng_weizhi_blocked_reason } } }
-			if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_2 = scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_2_state value = $STATE$ }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_2 ?= scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_2_state value = $STATE$ }
 				if = { limit = { scope:DM_WHSZ_heng_weizhi_guaranteed = { has_variable = DM_WHSZ_heng_weizhi_blocked_reason } } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_2_reason value = scope:DM_WHSZ_heng_weizhi_guaranteed.var:DM_WHSZ_heng_weizhi_blocked_reason } } }
-			if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_3 = scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_3_state value = $STATE$ }
+			if = { limit = { var:DM_WHSZ_heng_weizhi_guarantee_3 ?= scope:DM_WHSZ_heng_weizhi_guaranteed } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_3_state value = $STATE$ }
 				if = { limit = { scope:DM_WHSZ_heng_weizhi_guaranteed = { has_variable = DM_WHSZ_heng_weizhi_blocked_reason } } set_variable = { name = DM_WHSZ_heng_weizhi_guarantee_3_reason value = scope:DM_WHSZ_heng_weizhi_guaranteed.var:DM_WHSZ_heng_weizhi_blocked_reason } } } } }
 }
 
 DM_WHSZ_heng_weizhi_untrack_effect = {
 	save_scope_as = DM_WHSZ_heng_weizhi_untracked
-	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_patron var:DM_WHSZ_heng_weizhi_patron = { is_alive = yes } } var:DM_WHSZ_heng_weizhi_patron = { remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked } } }
-	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_guarantee_patron var:DM_WHSZ_heng_weizhi_guarantee_patron = { is_alive = yes } } var:DM_WHSZ_heng_weizhi_guarantee_patron = { remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked } } }
-	if = { limit = { exists = var:DM_WHSZ_heng_weizhi_source_patron var:DM_WHSZ_heng_weizhi_source_patron = { is_alive = yes } } var:DM_WHSZ_heng_weizhi_source_patron = { remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked } } }
+	var:DM_WHSZ_heng_weizhi_patron ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				has_variable_list = DM_WHSZ_heng_weizhi_tracked
+				is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked }
+			}
+			remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked }
+		}
+	}
+	var:DM_WHSZ_heng_weizhi_guarantee_patron ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				has_variable_list = DM_WHSZ_heng_weizhi_tracked
+				is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked }
+			}
+			remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked }
+		}
+	}
+	var:DM_WHSZ_heng_weizhi_source_patron ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				has_variable_list = DM_WHSZ_heng_weizhi_tracked
+				is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked }
+			}
+			remove_list_variable = { name = DM_WHSZ_heng_weizhi_tracked target = scope:DM_WHSZ_heng_weizhi_untracked }
+		}
+	}
 }
 
 DM_WHSZ_heng_weizhi_add_roster_effect = {
@@ -214,7 +241,7 @@ DM_WHSZ_heng_weizhi_capture_land_effect = {
 			save_scope_value_as = { name = DM_WHSZ_heng_weizhi_transaction value = var:DM_WHSZ_heng_weizhi_pending_transaction }
 			trigger_event = { id = DM_WHSZ_heng_weizhi.9000 days = 1 }
 		}
-		if = { limit = { var:DM_WHSZ_heng_weizhi_pending_patron = { has_variable = DM_WHSZ_heng_weizhi_realm_ready }
+		if = { limit = { var:DM_WHSZ_heng_weizhi_pending_patron ?= { is_alive = yes has_variable = DM_WHSZ_heng_weizhi_realm_ready }
 				NOT = { scope:title = { is_target_in_variable_list = { name = DM_WHSZ_heng_weizhi_realm_patrons target = scope:DM_WHSZ_heng_weizhi_talent.var:DM_WHSZ_heng_weizhi_pending_patron } } } }
 			set_variable = { name = DM_WHSZ_heng_weizhi_external value = yes }
 		}
@@ -355,7 +382,6 @@ DM_WHSZ_heng_weizhi_settle_effect = {
 		remove_variable = DM_WHSZ_heng_weizhi_three_years
 		remove_variable = DM_WHSZ_heng_weizhi_guaranteed_transaction
 		remove_variable = DM_WHSZ_heng_weizhi_sponsored_transaction
-		remove_variable = DM_WHSZ_heng_weizhi_departure_snapshot
 	}
 }
 

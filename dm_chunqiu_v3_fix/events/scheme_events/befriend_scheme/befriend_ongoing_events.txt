@@ -248,9 +248,7 @@ befriend_ongoing.1001 = {
 			modifier = friendliness_opinion
 			opinion = 10
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = scheme_progress_gain
-		 } }
+		scope:scheme ?= { if = { limit = { scheme_owner ?= { is_alive = yes } } add_scheme_progress = scheme_progress_gain } }
 		stress_and_fulfillment_impact = {
 			arrogant = minor_stress_impact_gain
 			humble = minor_stress_impact_loss
@@ -570,9 +568,9 @@ befriend_ongoing.1003 = {
 	option = {
 		name = befriend_ongoing.1003.b
 		add_dread = minor_dread_loss
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
-		 } }
+		}
 		if = {
 			limit = {
 				scope:rival = { is_ai = yes }
@@ -741,12 +739,12 @@ befriend_ongoing.2001 = {
 
 	option = {
 		name = befriend_ongoing.2001.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			shy = medium_stress_impact_gain
 		}
@@ -864,13 +862,13 @@ befriend_ongoing.3001 = {
 
 	option = {
 		name = befriend_ongoing.3001.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_modifier = {
 				type = befriend_envoy_working_modifier
 				days = 730
 			}
 			add_scheme_progress = scheme_progress_loss
-		 } }
+		}
 		ai_chance = {
 			base = 50
 			modifier = {
@@ -1152,12 +1150,12 @@ befriend_ongoing.3007 = {
 
 	option = {
 		name = befriend_ongoing.3007.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		add_piety = miniscule_piety_value
 		ai_chance = {
 			base = 60
@@ -1258,12 +1256,12 @@ befriend_ongoing.3009 = {
 								opinion = 15
 							}
 						}
-						scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+						scope:scheme = {
 							add_scheme_progress = {
 								value = scheme_progress_gain
 								multiply = 2
 							}
-						 } }
+						}
 					}
 					scope:target = {
 						trigger_event = {
@@ -1280,12 +1278,12 @@ befriend_ongoing.3009 = {
 						min = -9
 					}
 					show_as_tooltip = {
-						scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+						scope:scheme = {
 							add_scheme_progress = {
 								value = scheme_progress_loss
 								multiply = 2
 							}
-						 } }
+						}
 					}
 					trigger_event = {
 						id = befriend_ongoing.3012
@@ -1397,12 +1395,15 @@ befriend_ongoing.3011 = {
 	
 	option = {
 		name = befriend_ongoing.3011.a
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 	}
 }
 
@@ -1432,12 +1433,12 @@ befriend_ongoing.3012 = {
 	
 	option = {
 		name = befriend_ongoing.3012.a
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_loss
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -1572,9 +1573,9 @@ befriend_ongoing.3015 = {
 
 	option = {
 		name = befriend_ongoing.3015.a
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
-		 } }
+		}
 		add_opinion = {
 			target = scope:spouse
 			modifier = cruelty_opinion
@@ -1630,12 +1631,12 @@ befriend_ongoing.4000 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -1833,12 +1834,15 @@ befriend_ongoing.4010 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 	}
 }
 
@@ -1966,9 +1970,7 @@ befriend_ongoing.4014 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4012_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = scheme_progress_gain
-		 } }
+		scope:scheme ?= { if = { limit = { scheme_owner ?= { is_alive = yes } } add_scheme_progress = scheme_progress_gain } }
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -1984,10 +1986,10 @@ befriend_ongoing.4014 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4012_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4012_negative
-		 } }
+		}
 	}
 }
 
@@ -2036,12 +2038,12 @@ befriend_ongoing.4020 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -2165,9 +2167,9 @@ befriend_ongoing.4024 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4022_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -2183,10 +2185,10 @@ befriend_ongoing.4024 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4022_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4022_negative
-		 } }
+		}
 	}
 }
 
@@ -2235,12 +2237,12 @@ befriend_ongoing.4030 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -2364,9 +2366,9 @@ befriend_ongoing.4034 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4032_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -2382,10 +2384,10 @@ befriend_ongoing.4034 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4032_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4032_negative
-		 } }
+		}
 	}
 }
 
@@ -2434,12 +2436,12 @@ befriend_ongoing.4040 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -2563,9 +2565,9 @@ befriend_ongoing.4044 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4042_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -2581,10 +2583,10 @@ befriend_ongoing.4044 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4042_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4042_negative
-		 } }
+		}
 	}
 }
 
@@ -2633,12 +2635,12 @@ befriend_ongoing.4050 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -2789,9 +2791,9 @@ befriend_ongoing.4054 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4052_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -2807,10 +2809,10 @@ befriend_ongoing.4054 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4052_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4052_negative
-		 } }
+		}
 	}
 }
 
@@ -2863,12 +2865,12 @@ befriend_ongoing.4060 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -2999,9 +3001,7 @@ befriend_ongoing.4064 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4062_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = scheme_progress_gain
-		 } }
+		scope:scheme ?= { if = { limit = { scheme_owner ?= { is_alive = yes } } add_scheme_progress = scheme_progress_gain } }
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -3017,10 +3017,10 @@ befriend_ongoing.4064 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4062_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4062_negative
-		 } }
+		}
 	}
 }
 
@@ -3069,12 +3069,15 @@ befriend_ongoing.4070 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 	}
 }
 
@@ -3198,9 +3201,9 @@ befriend_ongoing.4074 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4072_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -3216,10 +3219,10 @@ befriend_ongoing.4074 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4072_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4072_negative
-		 } }
+		}
 	}
 }
 
@@ -3269,12 +3272,12 @@ befriend_ongoing.4080 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -3405,9 +3408,7 @@ befriend_ongoing.4084 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4082_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = scheme_progress_gain
-		 } }
+		scope:scheme ?= { if = { limit = { scheme_owner ?= { is_alive = yes } } add_scheme_progress = scheme_progress_gain } }
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -3423,10 +3424,10 @@ befriend_ongoing.4084 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4082_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4082_negative
-		 } }
+		}
 	}
 }
 
@@ -3475,12 +3476,12 @@ befriend_ongoing.4090 = {
 
 	option = {
 		name = befriend_ongoing.4000.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 	}
 }
 
@@ -3611,9 +3612,9 @@ befriend_ongoing.4094 = {
 		trigger = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4092_negative }
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -3629,10 +3630,10 @@ befriend_ongoing.4094 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4092_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4092_negative
-		 } }
+		}
 	}
 }
 
@@ -3686,12 +3687,12 @@ befriend_ongoing.4100 = {
 
 	option = {
 		name = befriend_ongoing.4100.a	# We are brothers in arms
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -3783,12 +3784,12 @@ befriend_ongoing.4110 = {
 
 	option = {
 		name = befriend_ongoing.4110.a	# We have a common objective
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -3895,9 +3896,9 @@ befriend_ongoing.4300 = {
 
 	option = {
 		name = befriend_ongoing.4300.b	# Do Not Contact them
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			sadistic = medium_stress_impact_gain
 			callous = minor_stress_impact_gain
@@ -4086,9 +4087,9 @@ befriend_ongoing.4304 = {
 			}
 
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -4116,9 +4117,9 @@ befriend_ongoing.4304 = {
 			}
 
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -4147,9 +4148,9 @@ befriend_ongoing.4304 = {
 			}
 
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -4189,9 +4190,9 @@ befriend_ongoing.4304 = {
 				killer = root
 			}
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_gain
-		 } }
+		}
 		scope:target = {
 			add_opinion = {
 				target = root
@@ -4219,9 +4220,9 @@ befriend_ongoing.4304 = {
 			NOT = { exists = scope:scheme.var:befriend_ongoing_4302_negative }
 		}
 
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
-		 } }
+		}
 
 		scope:target = {
 			add_opinion = {
@@ -4244,10 +4245,10 @@ befriend_ongoing.4304 = {
 		trigger = {
 			exists = scope:scheme.var:befriend_ongoing_4302_negative
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = scheme_progress_loss
 			remove_variable = befriend_ongoing_4302_negative
-		 } }	
+		}	
 	}
 }
 
@@ -4282,6 +4283,9 @@ befriend_ongoing.5001 = {
 	}
 
 	trigger = {
+		exists = scope:scheme
+		exists = scope:scheme.scheme_owner
+		exists = scope:scheme.scheme_target_character
 		scope:scheme.scheme_owner = {
 			has_trait = cynical
 		}
@@ -4342,12 +4346,12 @@ befriend_ongoing.5001 = {
 
 	option = {
 		name = befriend_ongoing.5001.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 
 		ai_chance = {
 			base = 50
@@ -4382,6 +4386,9 @@ befriend_ongoing.5002 = {
 	}
 
 	trigger = {
+		exists = scope:scheme
+		exists = scope:scheme.scheme_owner
+		exists = scope:scheme.scheme_target_character
 		scope:scheme.scheme_owner = {
 			has_trait = trusting
 		}
@@ -4438,12 +4445,12 @@ befriend_ongoing.5002 = {
 		stress_and_fulfillment_impact = {
 			base = medium_stress_gain
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 
 		ai_chance = {
 			base = 100
@@ -4479,6 +4486,9 @@ befriend_ongoing.5003 = {
 	}
 
 	trigger = {
+		exists = scope:scheme
+		exists = scope:scheme.scheme_owner
+		exists = scope:scheme.scheme_target_character
 		scope:scheme.scheme_owner = {
 			has_trait = gregarious
 		}
@@ -4521,12 +4531,12 @@ befriend_ongoing.5003 = {
 		name = befriend_ongoing.5003.c
 		trait = compassionate
 
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 4
 			}
-		 } }
+		}
 
 		ai_chance = {
 			base = 5
@@ -4560,12 +4570,12 @@ befriend_ongoing.5003 = {
 		stress_and_fulfillment_impact = {
 			base = medium_stress_gain
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 
 		ai_chance = {
 			base = 100
@@ -4605,6 +4615,9 @@ befriend_ongoing.5004 = {
 	}
 
 	trigger = {
+		exists = scope:scheme
+		exists = scope:scheme.scheme_owner
+		exists = scope:scheme.scheme_target_character
 		scope:scheme.scheme_owner = {
 			has_trait = gluttonous
 		}
@@ -4666,12 +4679,12 @@ befriend_ongoing.5004 = {
 
 	option = {
 		name = befriend_ongoing.5004.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 
 		ai_chance = {
 			base = 50
@@ -4706,6 +4719,9 @@ befriend_ongoing.5005 = {
 	}
 
 	trigger = {
+		exists = scope:scheme
+		exists = scope:scheme.scheme_owner
+		exists = scope:scheme.scheme_target_character
 		scope:scheme.scheme_owner = {
 			has_trait = ambitious
 		}
@@ -4769,12 +4785,12 @@ befriend_ongoing.5005 = {
 
 	option = {
 		name = befriend_ongoing.5005.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 
 		ai_chance = {
 			base = 50
@@ -4853,12 +4869,12 @@ befriend_ongoing.5006 = {
 
 	option = {
 		name = befriend_ongoing.5006.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		ai_chance = {
 			base = 10
 		}
@@ -5057,12 +5073,15 @@ befriend_ongoing.5007 = {
 	option = { #I'd rather take it easy
 		name = befriend_ongoing.5007.b
 		add_stress = minor_stress_loss
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			diligent = minor_stress_impact_gain
 			stubborn = minor_stress_impact_gain
@@ -5270,12 +5289,15 @@ befriend_ongoing.6004 = {
 			limit = {
 				exists = scope:scheme
 			}
-			scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-				add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+			scope:scheme ?= {
+				if = {
+					limit = { scheme_owner ?= { is_alive = yes } }
+					add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
+				}
 			}
-			 } }
 		}
 		stress_and_fulfillment_impact = {
 			stubborn = minor_stress_impact_gain
@@ -5541,7 +5563,7 @@ befriend_ongoing.6009 = {
 			}
 			trigger_event = befriend_ongoing.6010
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_modifier = {
 				type = offered_favor_modifier
 			}
@@ -5552,7 +5574,7 @@ befriend_ongoing.6009 = {
 					multiply = 2
 				}
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			patient = medium_stress_impact_gain
 			greedy = minor_stress_impact_gain
@@ -5614,9 +5636,7 @@ befriend_ongoing.6009 = {
 	option = { #Decline
 		name = befriend_ongoing.6009.c
 		custom_tooltip = befriend_ongoing.6009.c.tt
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = scheme_progress_loss
-		 } }
+		scope:scheme ?= { if = { limit = { scheme_owner ?= { is_alive = yes } } add_scheme_progress = scheme_progress_loss } }
 		stress_and_fulfillment_impact = {
 			generous = minor_stress_impact_gain
 		}
@@ -5767,12 +5787,12 @@ befriend_ongoing.6011 = {
 	option = {
 		name = befriend_ongoing.6011.b
 		custom_tooltip = befriend_ongoing.6011.b.tt
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			gregarious = minor_stress_impact_gain
 			generous = minor_stress_impact_gain
@@ -5921,12 +5941,12 @@ befriend_ongoing.6013 = {
 
 	option = {
 		name = befriend_ongoing.6013.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			gregarious = minor_stress_impact_gain
 			generous = minor_stress_impact_gain
@@ -6147,12 +6167,15 @@ befriend_ongoing.6015 = {
 
 	option = {
 		name = befriend_ongoing.6015.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			compassionate = medium_stress_impact_gain
 		}
@@ -6399,12 +6422,12 @@ befriend_ongoing.6017 = {
 	option = { # Forget it
 		name = befriend_ongoing.6017.b
 		custom_tooltip = befriend_ongoing.6017.b.tt
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		ai_chance = {
 			base = 50
 			ai_value_modifier = {
@@ -6561,12 +6584,15 @@ befriend_ongoing.6019 = {
 	option = { #They should explain it!
 		name = befriend_ongoing.6019.a
 		add_prestige = minor_prestige_loss
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 		scope:opinion_target = {
 			add_opinion = {
 				target = scope:target
@@ -6588,12 +6614,15 @@ befriend_ongoing.6019 = {
 
 	option = { #I want to be loved!!
 		name = befriend_ongoing.6019.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_loss
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_loss
+					multiply = 2
+				}
 			}
-		 } }
+		}
 		scope:opinion_target = {
 			add_opinion = {
 				target = root
@@ -6693,12 +6722,15 @@ befriend_ongoing.9100 = {
 		scope:scoped_rival = {
 			add_prestige = minor_prestige_loss
 		}
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 		ai_chance = {
 			base = 40
 		}
@@ -6748,12 +6780,12 @@ befriend_ongoing.9100 = {
 					title = befriend_ongoing.9100.b.failure.desc.tt
 						add_prestige = medium_prestige_loss
 				}
-				scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+				scope:scheme = {
 					add_scheme_progress = {
 				value = scheme_progress_loss
 				multiply = 2
 			}
-				 } }
+				}
 				stress_and_fulfillment_impact = {
 					base = minor_stress_impact_gain
 					wrathful = minor_stress_impact_gain
@@ -6844,12 +6876,15 @@ befriend_ongoing.9101 = {
 	#Accept
 	option = {
 		name = befriend_ongoing.9101.a
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_loss
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_loss
+					multiply = 2
+				}
 			}
-		 } }
+		}
 		show_as_tooltip = {
 			scope:scoped_friend = {
 				if = {
@@ -6884,12 +6919,15 @@ befriend_ongoing.9101 = {
 	#Refuse
 	option = {
 		name = befriend_ongoing.9101.b
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
-			add_scheme_progress = {
-				value = scheme_progress_gain
-				multiply = 2
+		scope:scheme ?= {
+			if = {
+				limit = { scheme_owner ?= { is_alive = yes } }
+				add_scheme_progress = {
+					value = scheme_progress_gain
+					multiply = 2
+				}
 			}
-		 } }
+		}
 		ai_chance = {
 			base = 10
 		}
@@ -7015,12 +7053,12 @@ befriend_ongoing.9103 = {
 	option = {
 		name = befriend_ongoing.9103.a
 		add_dread = minor_dread_gain
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			compassionate = minor_stress_impact_gain
 			forgiving = minor_stress_impact_gain
@@ -7341,12 +7379,12 @@ befriend_ongoing.9104 = {
 
 	option = { #Never mind...
 		name = befriend_ongoing.9104.z
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			zealous = minor_stress_impact_gain
 		}
@@ -7592,12 +7630,12 @@ befriend_ongoing.9105 = {
 
 	option = { #Never mind...
 		name = befriend_ongoing.9104.z
-		scope:scheme ?= { if = { limit = { exists = scheme_owner } 
+		scope:scheme = {
 			add_scheme_progress = {
 				value = scheme_progress_gain
 				multiply = 2
 			}
-		 } }
+		}
 		stress_and_fulfillment_impact = {
 			zealous = minor_stress_impact_gain
 		}

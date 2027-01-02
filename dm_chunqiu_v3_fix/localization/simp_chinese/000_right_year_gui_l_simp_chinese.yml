@@ -1,8 +1,0 @@
-﻿l_simp_chinese:
- #宗族
- #角色死亡
- #游戏结束
- SUCCESSION_DYNASTY_INFO:0 "[Dynasty.GetName]\n$RIGHT_SUCCESSION_START_DATE_YEAR$年－$RIGHT_SUCCESSION_END_DATE_YEAR$年\n[Dynasty.GetNumberOfMembers]个成员（扮演过[SuccessionEventWindow.GetNumberOfPlayed]）\n[Dynasty.GetPrestigeLevelName]\n[GetDataModelSize( Dynasty.GetDynastyHouses )]个[Select_CString( EqualTo_int32( GetDataModelSize( Dynasty.GetDynastyHouses ), '(int32)1' ), '家族', '家族' )]"
- #捏人
- #选人
- #文化

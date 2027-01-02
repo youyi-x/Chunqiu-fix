@@ -1,0 +1,70 @@
+﻿# 原版改语通知的 root 是观察者，实际改语者为 target_character。
+# 冷却跟随主头衔。玩家沿用引擎冷却，不改全局 defines。
+on_court_language_changed = {
+	on_actions = { dm_court_language_changed }
+}
+
+dm_court_language_changed = {
+	trigger = {
+		exists = scope:target_character
+		scope:target_character = {
+			is_ai = yes
+			has_royal_court = yes
+			exists = primary_title
+		}
+	}
+	effect = {
+		scope:target_character.primary_title = {
+			set_variable = { name = dm_court_language_cooldown years = 20 }
+			# 下次年检只建立基准，不重复起算。
+			if = {
+				limit = { has_variable = dm_court_language_last }
+				remove_variable = dm_court_language_last
+			}
+		}
+	}
+}
+
+# 通知依赖观察者。年检补记未发出通知的变化，不遍历其他宫廷或郡。
+yearly_playable_pulse = {
+	on_actions = { dm_court_language_yearly }
+}
+
+dm_court_language_yearly = {
+	trigger = {
+		is_ai = yes
+		has_royal_court = yes
+		exists = primary_title
+	}
+	effect = {
+		if = {
+			limit = { is_alive = yes is_ai = yes exists = primary_title has_royal_court = yes }
+			# 对应 common/culture/pillars/DM_language.txt，编号保持稳定。
+			switch = {
+				trigger = has_court_language
+				language_huaxia = { save_temporary_scope_value_as = { name = dm_current_court_language value = 1 } }
+				language_jingchu = { save_temporary_scope_value_as = { name = dm_current_court_language value = 2 } }
+				language_baiyue = { save_temporary_scope_value_as = { name = dm_current_court_language value = 3 } }
+				language_baipu = { save_temporary_scope_value_as = { name = dm_current_court_language value = 4 } }
+				language_xirong = { save_temporary_scope_value_as = { name = dm_current_court_language value = 5 } }
+				language_beidi = { save_temporary_scope_value_as = { name = dm_current_court_language value = 6 } }
+				language_dongbei = { save_temporary_scope_value_as = { name = dm_current_court_language value = 7 } }
+				language_guwoyu = { save_temporary_scope_value_as = { name = dm_current_court_language value = 8 } }
+			}
+			if = {
+				limit = { exists = scope:dm_current_court_language }
+				primary_title = {
+					if = {
+						limit = { NOT = { has_variable = dm_court_language_last } }
+						set_variable = { name = dm_court_language_last value = scope:dm_current_court_language }
+					}
+					else_if = {
+						limit = { var:dm_court_language_last != scope:dm_current_court_language }
+						set_variable = { name = dm_court_language_last value = scope:dm_current_court_language }
+						set_variable = { name = dm_court_language_cooldown years = 20 }
+					}
+				}
+			}
+		}
+	}
+}

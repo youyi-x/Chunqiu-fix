@@ -1,0 +1,266 @@
+﻿namespace = DM_WHSZ_si
+
+DM_WHSZ_si.0001 = {
+	type = character_event
+	title = DM_WHSZ_si.0001.t
+	desc = DM_WHSZ_si.0001.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = thinking }
+	trigger = { is_alive = yes DM_WHSZ_si_can_preview_trigger = yes }
+	immediate = { DM_WHSZ_si_rebuild_candidate_list_effect = yes }
+	option = {
+		name = DM_WHSZ_si.0001.a
+		trigger = { short_term_treasury_or_gold >= DM_WHSZ_si_project_cost_value }
+		hidden_effect = { DM_WHSZ_si_start_project_effect = { ROUTE = 1 } }
+	}
+	option = {
+		name = DM_WHSZ_si.0001.b
+		trigger = { short_term_treasury_or_gold >= DM_WHSZ_si_first_payment_value }
+		hidden_effect = { DM_WHSZ_si_start_project_effect = { ROUTE = 2 } }
+	}
+	option = { name = DM_WHSZ_si.0001.c }
+}
+
+# 分期节点立即扣款，并把下一节点排入队列。
+DM_WHSZ_si.0110 = {
+	type = character_event
+	title = DM_WHSZ_si.0110.t
+	desc = DM_WHSZ_si.0110.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = worry }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active var:DM_WHSZ_si_project_route = 2 }
+	immediate = {
+		DM_WHSZ_si_pay_12_effect = yes
+		trigger_event = { id = DM_WHSZ_si.0120 months = 12 }
+	}
+	option = { name = DM_WHSZ_si.0110.a }
+}
+
+DM_WHSZ_si.0120 = {
+	type = character_event
+	title = DM_WHSZ_si.0120.t
+	desc = DM_WHSZ_si.0120.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = worry }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active var:DM_WHSZ_si_project_route = 2 }
+	immediate = {
+		DM_WHSZ_si_pay_24_effect = yes
+	}
+	option = { name = DM_WHSZ_si.0120.a }
+}
+
+# 全款路线没有付款提示，但仍在第 12、24 月结算施工压力。
+DM_WHSZ_si.0140 = {
+	type = character_event
+	hidden = yes
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active var:DM_WHSZ_si_project_route = 1 }
+	immediate = {
+		add_character_flag = DM_WHSZ_si_project_paid_12
+		trigger_event = { id = DM_WHSZ_si.0150 months = 12 }
+	}
+}
+
+DM_WHSZ_si.0150 = {
+	type = character_event
+	hidden = yes
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active var:DM_WHSZ_si_project_route = 1 }
+	immediate = {
+		add_character_flag = DM_WHSZ_si_project_paid_24
+	}
+}
+
+# 每月推进事件。项目交接时会在新负责人身上重新排入。
+DM_WHSZ_si.0160 = {
+	type = character_event
+	hidden = yes
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active }
+	immediate = {
+		DM_WHSZ_si_progress_project_effect = yes
+		if = {
+			limit = { has_character_flag = DM_WHSZ_si_project_active }
+			trigger_event = { id = DM_WHSZ_si.0160 months = 1 }
+		}
+	}
+}
+
+DM_WHSZ_si.0130 = {
+	type = character_event
+	hidden = yes
+	title = DM_WHSZ_si.0130.t
+	desc = DM_WHSZ_si.0130.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = acknowledging }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active }
+	immediate = { DM_WHSZ_si_progress_project_effect = yes }
+}
+
+DM_WHSZ_si.0100 = {
+	type = character_event
+	title = DM_WHSZ_si.0100.t
+	desc = DM_WHSZ_si.0100.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = acknowledging }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_completed }
+	option = { name = DM_WHSZ_si.0100.a }
+}
+
+DM_WHSZ_si.0200 = {
+	type = character_event
+	title = DM_WHSZ_si.0200.t
+	desc = DM_WHSZ_si.0200.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = worry }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active }
+	option = { name = DM_WHSZ_si.0200.a }
+}
+
+DM_WHSZ_si.0300 = {
+	type = character_event
+	title = DM_WHSZ_si.0300.t
+	desc = DM_WHSZ_si.0300.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = thinking }
+	trigger = { is_alive = yes DM_WHSZ_si_can_view_trigger = yes }
+	option = { name = DM_WHSZ_si.0300.a }
+	option = {
+		name = DM_WHSZ_si.0300.b
+		trigger = { has_character_flag = DM_WHSZ_si_project_active }
+		trigger_event = DM_WHSZ_si.0310
+	}
+}
+
+DM_WHSZ_si.0310 = {
+	type = character_event
+	title = DM_WHSZ_si.0310.t
+	desc = DM_WHSZ_si.0310.desc
+	theme = stewardship
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = worry }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active }
+	option = {
+		name = DM_WHSZ_si.0310.a
+		hidden_effect = { DM_WHSZ_si_terminate_project_effect = yes }
+	}
+	option = { name = DM_WHSZ_si.0310.b }
+}
+
+DM_WHSZ_si.0400 = {
+	type = character_event
+	title = DM_WHSZ_si.0400.t
+	desc = DM_WHSZ_si.0400.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = var:DM_WHSZ_si_project_former_owner animation = sadness }
+	right_portrait = { character = root animation = acknowledging }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active has_character_modifier = DM_WHSZ_si_memorial_modifier }
+	option = { name = DM_WHSZ_si.0400.a }
+}
+
+DM_WHSZ_si.0410 = {
+	type = character_event
+	title = DM_WHSZ_si.0410.t
+	desc = DM_WHSZ_si.0410.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	left_portrait = { character = var:DM_WHSZ_si_project_former_owner animation = worry }
+	right_portrait = { character = root animation = thinking }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_active }
+	option = { name = DM_WHSZ_si.0410.a }
+}
+
+DM_WHSZ_si.0500 = {
+	type = character_event
+	title = DM_WHSZ_si.0500.t
+	desc = DM_WHSZ_si.0500.desc
+	theme = realm
+	override_background = { reference = council_chamber }
+	right_portrait = { character = root animation = sadness }
+	trigger = { is_alive = yes has_character_flag = DM_WHSZ_si_project_terminated }
+	option = { name = DM_WHSZ_si.0500.a }
+}
+
+# 洪水预警快照：由原版 natural_disaster_warning_events 调用，隐藏且不打断原版事件。
+DM_WHSZ_si.0590 = {
+	type = character_event
+	hidden = yes
+	trigger = { scope:situation = { situation_type = natural_disaster_flood } }
+	immediate = { scope:situation = { DM_WHSZ_si_flood_warning_snapshot_effect = yes } }
+}
+
+# 洪水进入恢复阶段后发放一次灾后援助，并排入 12、24、36 月控制恢复节点。
+DM_WHSZ_si.0600 = {
+	type = character_event
+	hidden = yes
+	trigger = { scope:situation = { situation_type = natural_disaster_flood } }
+	immediate = {
+		if = {
+			limit = {
+				scope:situation = {
+					situation_current_phase = recovery
+					NOT = { has_variable = DM_WHSZ_si_recovery_aid_started }
+				}
+			}
+			scope:situation = { DM_WHSZ_si_flood_recovery_aid_effect = yes }
+			trigger_event = { id = DM_WHSZ_si.0601 months = 12 }
+			trigger_event = { id = DM_WHSZ_si.0602 months = 24 }
+			trigger_event = { id = DM_WHSZ_si.0603 months = 36 }
+		}
+		else_if = {
+			# Impact 事件通常早于 recovery 触发；局势仍存在时轮询，
+			# 局势结束后停止，避免失效 situation scope 无限排队。
+			limit = {
+				scope:situation = {
+					OR = {
+						situation_current_phase = warning
+						situation_current_phase = impact
+					}
+				}
+			}
+			trigger_event = { id = DM_WHSZ_si.0600 days = 15 }
+		}
+	}
+}
+
+DM_WHSZ_si.0601 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		scope:situation ?= {
+			situation_type = natural_disaster_flood
+			situation_current_phase = recovery
+		}
+	}
+	immediate = { scope:situation = { DM_WHSZ_si_flood_control_aid_effect = { STAGE = DM_WHSZ_si_flood_aid_12 } } }
+}
+
+DM_WHSZ_si.0602 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		scope:situation ?= {
+			situation_type = natural_disaster_flood
+			situation_current_phase = recovery
+		}
+	}
+	immediate = { scope:situation = { DM_WHSZ_si_flood_control_aid_effect = { STAGE = DM_WHSZ_si_flood_aid_24 } } }
+}
+
+DM_WHSZ_si.0603 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		scope:situation ?= {
+			situation_type = natural_disaster_flood
+			situation_current_phase = recovery
+		}
+	}
+	immediate = { scope:situation = { DM_WHSZ_si_flood_control_aid_effect = { STAGE = DM_WHSZ_si_flood_aid_36 } } }
+}
+

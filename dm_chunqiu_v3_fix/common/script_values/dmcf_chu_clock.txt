@@ -1,3 +1,0 @@
-﻿dmcf_chu_remaining_days = {
-	value = title:k_chuguo1.var:DM_LGZ_CHU_remaining
-}
